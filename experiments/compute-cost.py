@@ -56,6 +56,8 @@ PRICES = {
     # opus-5-5 comparison read total_tokens first.
     "opus-5-5":         (4.00,  20.00, 0.20, 5.00),
     "opus-5-5-no-thinking": (4.00, 20.00, 0.20, 5.00),
+    # Effort is not a tariff axis: same per-token rates as opus-5-5.
+    "opus-5-5-xhigh":   (4.00,  20.00, 0.20, 5.00),
     # fable-5 / fable-5-1: native (bare claude-fable-* via OAuth bypass), real
     # Anthropic list price 10.00/50.00/*/12.50 (5m cache write). cache_read
     # separates the two: Fable 5 uses the standard 0.1x multiplier (1.00),
@@ -73,6 +75,7 @@ PRICES = {
     # Fable-generation comparison read total_tokens before cost_usd.
     "fable-5-2":        (8.00,  40.00, 0.20, 10.00),
     "fable-5-2-no-thinking": (8.00, 40.00, 0.20, 10.00),
+    "fable-5-2-high":   (8.00,  40.00, 0.20, 10.00),
     # opus-cursor: cursor-agent route, model claude-opus-4-8-medium (native, medium
     # effort). cost_usd=null in cursor stream-json → tokens×price needed. Native
     # list prices (cursor routes directly, no Requesty markup).

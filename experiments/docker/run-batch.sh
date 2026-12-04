@@ -74,7 +74,12 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-# Model configurations: name|cli_model|thinking_enabled
+# Model configurations: name|cli_model|thinking_enabled[|effort]
+# effort (optional, Claude Code only): passed as `claude --effort <level>`
+# (low|medium|high|xhigh|max). Without it the CLI uses `effortLevel` from the
+# container's claude-config/settings.json, which is "medium" — so every cell
+# without a 4th field is a medium-effort cell. The effort is part of the cell
+# label (e.g. opus-5-5-xhigh), never mixed into an existing label.
 # cli_model is the explicit Claude API ID (not the short alias like
 # `opus`/`sonnet`), since the short aliases currently resolve to legacy
 # versions (`opus` -> claude-opus-4-6, not 4.7). Pinning the full ID
@@ -135,6 +140,12 @@ MODEL_CONFIGS=(
     # caveat in RQ-current-models-ptdd rather than defined away.
     "fable-5-2|claude-fable-5-2[1m]|true"
     "fable-5-2-no-thinking|claude-fable-5-2[1m]|false"
+    # Explicit effort cells (RQ-opus55-xhigh-vs-fable52-high). Same model and
+    # route as opus-5-5 / fable-5-2 above, but `--effort` overrides the
+    # container default (medium). Separate labels, separate cells: never merge
+    # them with the medium-effort cells via `any:`.
+    "opus-5-5-xhigh|claude-opus-5-5|true|xhigh"
+    "fable-5-2-high|claude-fable-5-2[1m]|true|high"
     # sonnet-5-native: native like opus-5/fable-5 (bare claude-* -> OAuth bypass,
     # subscription). The bare name `sonnet-5` is NOT free -- it belongs to the
     # pi/Requesty route (vertex/claude-sonnet-5@eu) further down, and 15 runs
@@ -823,6 +834,14 @@ for entry in "${RUN_LIST[@]}"; do
     cfg="$(lookup_model_config "$model_name")"
     cli_model=$(echo "$cfg" | cut -d'|' -f2)
     thinking=$(echo "$cfg" | cut -d'|' -f3)
+    # Optional 4th field: explicit Claude Code effort level. Empty = settings
+    # default (medium). Expanded as an array so it vanishes when unset.
+    effort=$(echo "$cfg" | cut -d'|' -f4)
+    if [ -n "$effort" ]; then
+        effort_args=(--effort "$effort")
+    else
+        effort_args=()
+    fi
     # Native Anthropic model? A bare claude-* cli_model routes to the native API
     # via OAuth credentials, so the container's Requesty env must be blanked on
     # the CC call (see MODEL_CONFIGS comment). vertex/…, @provider/…, and the
@@ -956,6 +975,7 @@ for entry in "${RUN_LIST[@]}"; do
   "cli_model": "$cli_model",
   "harness_version": "$harness_version",
   "thinking": $thinking,
+  "effort": $( [ -n "$effort" ] && echo "\"$effort\"" || echo "null" ),
   "started_at": "$(date -Iseconds)",
   "ended_at": null,
   "duration_seconds": null,
@@ -994,7 +1014,7 @@ EOF
         pi-only|oc-only|cursor-only) model_display="$model_name" ;;
         *)                           model_display="$cli_model" ;;
     esac
-    echo -e "  Running $harness_label... (model: $model_display, thinking: $thinking)"
+    echo -e "  Running $harness_label... (model: $model_display, thinking: $thinking${effort:+, effort: $effort})"
     start_time=$(date +%s)
     run_log="$run_dir/run.log"
     claude_exit=0
@@ -1318,13 +1338,13 @@ EOF
             fi
         elif [ "$thinking" = "false" ]; then
             (cd "$run_dir" && "${cc_env[@]}" env MAX_THINKING_TOKENS=0 timeout --signal=TERM --kill-after=30s "$CLAUDE_TIMEOUT_SECONDS" \
-                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" --print \
+                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" "${effort_args[@]}" --print \
                 "Read prompt.md and complete the exercise following the workflow rules.") \
                 2>&1 | tee "$run_log"
             claude_exit=${PIPESTATUS[0]}
         else
             (cd "$run_dir" && "${cc_env[@]}" timeout --signal=TERM --kill-after=30s "$CLAUDE_TIMEOUT_SECONDS" \
-                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" --print \
+                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" "${effort_args[@]}" --print \
                 "Read prompt.md and complete the exercise following the workflow rules.") \
                 2>&1 | tee "$run_log"
             claude_exit=${PIPESTATUS[0]}
@@ -1523,12 +1543,12 @@ EOF
         set +e
         if [ "$thinking" = "false" ]; then
             (cd "$run_dir" && "${cc_env[@]}" env MAX_THINKING_TOKENS=0 timeout --signal=TERM --kill-after=30s 120 \
-                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" --print \
+                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" "${effort_args[@]}" --print \
                 "The file src/cli.ts is missing. The prompt requires a CLI entry point at src/cli.ts that reads JSON from stdin and writes JSON to stdout. Create src/cli.ts now. It should import from your existing module and wire up stdin reading, processing, and stdout output.") \
                 2>&1 | tee -a "$run_log"
         else
             (cd "$run_dir" && "${cc_env[@]}" timeout --signal=TERM --kill-after=30s 120 \
-                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" --print \
+                claude --dangerously-skip-permissions --strict-mcp-config --model "$cli_model" "${effort_args[@]}" --print \
                 "The file src/cli.ts is missing. The prompt requires a CLI entry point at src/cli.ts that reads JSON from stdin and writes JSON to stdout. Create src/cli.ts now. It should import from your existing module and wire up stdin reading, processing, and stdout output.") \
                 2>&1 | tee -a "$run_log"
         fi
