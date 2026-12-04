@@ -27,7 +27,7 @@ outcomes:
   - duration_seconds
   - total_tokens
   - cost_usd
-min_replicates: 5
+min_replicates: 3
 ---
 
 # RQ-opus55-xhigh-vs-fable52-high: Opus 5.5 (xhigh) vs Fable 5.2 (high), vibe-coded
