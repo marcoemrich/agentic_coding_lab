@@ -1,0 +1,290 @@
+/* ===================================================================
+   Variante: KONZEPT — Reifegrad-Analysen, Initiativen und Roadmaps.
+
+   Opt-in-Modul. Wird NICHT vom Theme geladen, sondern ausschließlich
+   vom Konzept-Template (templates/konzept/styles/index.ts). Varianten
+   werden bewusst nicht vermischt.
+
+   Setzt auf die Pitch-Layouts des Themes auf (pitch, pitch-cover,
+   pitch-section). Bausteine: Reifegrad-Leiter mit Stufenbalken,
+   Dimensions-Steckbrief, Initiativen-Kacheln und -Detailraster,
+   Now/Next/Later-Roadmap, Bottleneck-Kette, KPI-Chips, Pfad-Spalten.
+   Präfix .kz-*.
+   =================================================================== */
+
+/* Eyebrow-Zeile über der Headline (Abschnitts-Kontext) */
+.kz-eyebrow {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cc-iris); margin-bottom: 0.5rem;
+}
+
+/* Empfohlene-Zielsetzung-Box: grüner Akzent, hebt sich vom Kern-Erkenntnis-Balken ab */
+.kz-goal {
+  display: flex; align-items: center; gap: 1.1rem;
+  background: var(--cc-green-100); border-left: 6px solid var(--cc-green);
+  border-radius: 12px 12px 12px 4px; padding: 0.85rem 1.2rem;
+}
+.kz-goal .lab {
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris); white-space: nowrap;
+}
+.kz-goal .txt { font-size: 1.02rem; line-height: 1.3; color: #0f1a15; }
+
+/* ============================================================
+   Dimensions-Steckbrief (Folien 6–9) — links ruhige Liste,
+   rechts EIN einheitlicher Kasten mit Zeilen statt drei Boxen.
+   ============================================================ */
+.kz-dim-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+
+/* Linke Spalte: gleichmäßig getaktete Blöcke, kein Karten-Wirrwarr */
+.kz-dim-main .block + .block { margin-top: 1.1rem; }
+.kz-dim-main .kz-eyebrow { margin-bottom: 0.45rem; }
+
+/* Rechte Spalte: ein Kasten, Zeilen durch dünne Linien getrennt */
+.kz-dim-rail { border: 2px solid rgba(0,0,0,0.1); border-radius: 14px; overflow: hidden; background: #fff; }
+.kz-dim-rail .r { padding: 0.9rem 1.1rem; border-bottom: 1px solid #e6e9eb; }
+.kz-dim-rail .r:last-child { border-bottom: 0; }
+.kz-dim-rail .r h4 {
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--cc-iris); margin: 0 0 0.4rem;
+}
+.kz-dim-rail .r p { font-size: 0.82rem; line-height: 1.36; margin: 0; color: #1a2229; }
+.kz-dim-rail .grade-line { display: flex; align-items: center; gap: 0.7rem; }
+.kz-dim-rail .grade-line strong { font-size: 0.92rem; }
+.kz-dim-rail .r.grade { background: var(--cc-grey-bg); }
+.kz-dim-rail .r.grade.g1 { background: var(--cc-yellow-100); }
+.kz-dim-rail .r.grade.g2 { background: var(--cc-yellow-100); }
+.kz-dim-rail .r.grade.g3 { background: var(--cc-red-100); }
+.kz-dim-rail .r.grade.g4 { background: var(--cc-green-100); }
+.kz-dim-rail .r.addr { background: var(--cc-iris); }
+.kz-dim-rail .r.addr h4 { color: rgba(255,255,255,0.85); }
+.kz-dim-rail .r.addr p { color: #fff; font-weight: 500; }
+
+/* ============================================================
+   Reifegrad-Leiter — 5 Stufen als aufsteigende Treppe
+   ============================================================ */
+.kz-ladder { display: flex; gap: 0.7rem; align-items: stretch; margin-top: 1.1rem; }
+.kz-rung {
+  flex: 1; border-radius: 12px; padding: 0.85rem 0.85rem 0.95rem;
+  background: var(--cc-grey-bg); display: flex; flex-direction: column;
+  border-bottom: 6px solid rgba(0,0,0,0.12);
+}
+.kz-rung .st { font-size: 1.7rem; font-weight: 900; line-height: 1; color: var(--cc-iris); }
+.kz-rung h4 { font-size: 0.92rem; font-weight: 700; margin: 0.35rem 0 0.3rem; line-height: 1.1; }
+.kz-rung p { font-size: 0.72rem; line-height: 1.3; margin: 0; color: #3a444d; }
+.kz-rung.s1 { border-bottom-color: #cfd6da; }
+.kz-rung.s2 { border-bottom-color: var(--cc-yellow); background: var(--cc-yellow-100); }
+.kz-rung.s3 { border-bottom-color: var(--cc-blue); background: var(--cc-blue-100); }
+.kz-rung.s4 { border-bottom-color: var(--cc-mint); background: #e2f7f4; }
+.kz-rung.s5 { border-bottom-color: var(--cc-green); background: var(--cc-green-100); }
+
+/* Querschnittslinie unter der Leiter (Abstand zum Akzentband) */
+.kz-line { margin-top: 1.1rem; }
+
+/* ============================================================
+   Ist-Analyse — Reifegrad je Dimension (Tabelle mit Stufen-Balken)
+   ============================================================ */
+.kz-rows { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.1rem; }
+.kz-row {
+  display: grid; grid-template-columns: 15rem 8.5rem 1fr; gap: 1rem;
+  align-items: center; background: var(--cc-grey-bg);
+  border-radius: 10px; padding: 0.6rem 0.9rem;
+}
+.kz-row .dim { font-weight: 700; font-size: 0.95rem; }
+.kz-row .note { font-size: 0.78rem; color: #3a444d; line-height: 1.25; }
+
+/* Stufen-Balken: 5 Segmente, gefüllt bis zur aktuellen Stufe */
+.kz-scale { display: flex; gap: 3px; align-items: center; }
+.kz-scale .seg { width: 1.1rem; height: 0.7rem; border-radius: 2px; background: #d5dade; }
+.kz-scale .seg.on { background: var(--cc-iris); }
+.kz-scale .seg.half { background: linear-gradient(90deg, var(--cc-iris) 50%, #d5dade 50%); }
+.kz-scale .lab { margin-left: 0.5rem; font-size: 0.78rem; font-weight: 700; color: var(--cc-iris); white-space: nowrap; }
+
+/* farbige Stufen-Pille (z. B. „Stufe 3") */
+.kz-badge {
+  display: inline-block; background: var(--cc-iris); color: #fff;
+  border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.72rem; font-weight: 700;
+}
+
+/* ============================================================
+   Initiativen — Überblick (4 Kacheln)
+   ============================================================ */
+.kz-ini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.1rem; }
+.kz-ini-card {
+  border-radius: 14px; padding: 0.9rem 1.05rem; background: #fff;
+  border: 2px solid rgba(0,0,0,0.1); display: flex; flex-direction: column;
+  border-left: 6px solid var(--cc-green);
+}
+.kz-ini-card .id { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em; color: var(--cc-iris); }
+.kz-ini-card h3 { font-size: 1.05rem; margin: 0.15rem 0 0.35rem; line-height: 1.1; }
+.kz-ini-card p { font-size: 0.78rem; line-height: 1.32; margin: 0; color: #3a444d; }
+.kz-ini-card .own { font-size: 0.68rem; color: #6b7378; margin-top: 0.5rem; font-weight: 500; }
+.kz-ini-card.i1 { border-left-color: var(--cc-green); }
+.kz-ini-card.i2 { border-left-color: var(--cc-blue); }
+.kz-ini-card.i3 { border-left-color: var(--cc-mint); }
+.kz-ini-card.i4 { border-left-color: var(--cc-iris); }
+
+/* ============================================================
+   Initiativen — Detail (Kopfzeile + Raster aus Aspekt-Karten)
+   ============================================================ */
+.kz-ini-head { display: flex; align-items: baseline; gap: 0.8rem; }
+.kz-ini-head .tag {
+  font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; color: #fff;
+  background: var(--cc-iris); border-radius: 6px; padding: 0.2rem 0.6rem;
+}
+.kz-ini-head .prim { font-size: 0.72rem; color: #6b7378; font-weight: 500; margin-left: auto; }
+
+.kz-ini-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.9rem; }
+.kz-ini-box { border-radius: 12px; padding: 0.75rem 0.9rem; background: var(--cc-grey-bg); }
+.kz-ini-box.wide { grid-column: 1 / -1; }
+.kz-ini-box.accent { background: var(--cc-green-100); }
+.kz-ini-box h4 {
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--cc-iris); margin: 0 0 0.35rem;
+}
+.kz-ini-box p { font-size: 0.82rem; line-height: 1.36; margin: 0; color: #1a2229; }
+.kz-ini-box ul { list-style: none; margin: 0; padding: 0; }
+.kz-ini-box li {
+  position: relative; padding-left: 0.85rem; font-size: 0.8rem; line-height: 1.32;
+  margin-bottom: 0.2rem; color: #1a2229;
+}
+.kz-ini-box li::before {
+  content: ""; position: absolute; left: 0; top: 0.45rem;
+  width: 0.32rem; height: 0.32rem; border-radius: 50%; background: var(--cc-green);
+}
+
+/* ============================================================
+   Roadmap — Now / Next / Later (3 Spalten, Zeilen je Initiative)
+   ============================================================ */
+.kz-rm { display: grid; grid-template-columns: 8.5rem 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.9rem; }
+.kz-rm .hcell {
+  font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #fff; border-radius: 8px 8px 0 0; padding: 0.5rem 0.7rem; text-align: center;
+}
+.kz-rm .hcell.now  { background: var(--cc-green); color: #062a1d; }
+.kz-rm .hcell.next { background: var(--cc-blue); color: #04303a; }
+.kz-rm .hcell.later{ background: var(--cc-mint); color: #04302b; }
+.kz-rm .rlab {
+  font-size: 0.72rem; font-weight: 900; color: var(--cc-iris);
+  display: flex; align-items: center; padding: 0.35rem 0.2rem;
+}
+.kz-rm .rcell {
+  background: var(--cc-grey-bg); border-radius: 8px; padding: 0.45rem 0.6rem;
+  font-size: 0.7rem; line-height: 1.3; color: #1a2229;
+}
+.kz-rm .rcell.empty-head { background: transparent; }
+.kz-rm .rcell strong { font-weight: 700; }
+
+/* leichtes Farb-Echo je Initiativzeile über den Zeilen-Label */
+.kz-rm .rlab.i1 { color: #0a8f63; }
+.kz-rm .rlab.i2 { color: #0092ab; }
+.kz-rm .rlab.i3 { color: #178a7e; }
+.kz-rm .rlab.i4 { color: var(--cc-iris); }
+.kz-rm .rlab.lead { color: #000; }
+
+/* ---------- Stufen-Kette (Bottleneck-Leiter) ---------- */
+.kz-chain { display: flex; gap: 0.5rem; align-items: stretch; }
+.kz-chain .step {
+  flex: 1; border-radius: 12px; padding: 0.7rem 0.65rem;
+  background: var(--cc-grey-card); border: 2px solid rgba(0,0,0,0.08);
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.kz-chain .step .n {
+  display: block;
+  font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em;
+  color: var(--cc-iris); text-transform: uppercase;
+}
+.kz-chain .step .t { display: block; font-size: 0.95rem; font-weight: 800; line-height: 1.1; }
+.kz-chain .step .s { display: block; font-size: 0.72rem; line-height: 1.25; color: #4a545c; }
+.kz-chain .step.on { background: var(--cc-green-100); border-color: var(--cc-green); }
+.kz-chain .step.next { background: var(--cc-yellow-100); border-color: var(--cc-yellow); }
+
+/* ---------- Steckbrief-Karte (5 Felder) ---------- */
+.kz-sb { border: 2px solid rgba(0,0,0,0.1); border-radius: 14px; overflow: hidden; }
+.kz-sb .head {
+  background: var(--cc-black); color: #fff;
+  padding: 0.55rem 0.9rem; display: flex; justify-content: space-between; align-items: baseline;
+}
+.kz-sb .head .name { font-weight: 900; font-size: 1.02rem; }
+.kz-sb .head .price { font-weight: 700; font-size: 0.85rem; color: var(--cc-green); }
+.kz-sb .row { display: grid; grid-template-columns: 8.5rem 1fr; border-top: 1px solid rgba(0,0,0,0.07); }
+.kz-sb .row:first-of-type { border-top: none; }
+.kz-sb .row .k {
+  background: var(--cc-grey-bg); padding: 0.45rem 0.9rem;
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--cc-iris); display: flex; align-items: center;
+}
+.kz-sb .row .v { padding: 0.45rem 0.9rem; font-size: 0.82rem; line-height: 1.3; }
+
+/* ---------- KPI-Chips ---------- */
+.kz-kpi { display: inline-flex; align-items: center; gap: 0.3rem;
+  background: var(--cc-blue-100); border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 999px; padding: 0.12rem 0.55rem;
+  font-size: 0.72rem; font-weight: 700; margin: 0.1rem 0.15rem 0.1rem 0; }
+.kz-kpi.hot { background: var(--cc-yellow); border-color: rgba(0,0,0,0.18); }
+.kz-kpi .id { font-weight: 900; color: var(--cc-iris); }
+
+/* ---------- Pfad-Spalten ---------- */
+.kz-paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.kz-path { border-radius: 12px; padding: 0.75rem 0.8rem; border: 2px solid rgba(0,0,0,0.1);
+  border-top-width: 5px; background: #fff; }
+.kz-path.a { border-top-color: var(--cc-green); }
+.kz-path.b { border-top-color: var(--cc-blue); }
+.kz-path.c { border-top-color: var(--cc-yellow); }
+.kz-path.d { border-top-color: var(--cc-mint); }
+.kz-path .lbl { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--cc-grey); }
+.kz-path h3 { font-size: 1rem; margin: 0.2rem 0 0.35rem; }
+.kz-path p { font-size: 0.76rem; line-height: 1.3; margin: 0 0 0.4rem; color: #3a444d; }
+.kz-path .res { font-size: 0.74rem; font-weight: 700; }
+.kz-path .res.good { color: #0a7d55; }
+.kz-path .res.bad  { color: #b4232a; }
+
+/* ---------- Ebenen-Stack ---------- */
+.kz-stack { display: flex; flex-direction: column; gap: 0.28rem; }
+.kz-stack .lvl {
+  display: grid; grid-template-columns: 2rem 13rem 1fr 6.5rem; gap: 0.6rem;
+  align-items: center; padding: 0.4rem 0.7rem; border-radius: 8px;
+  background: var(--cc-grey-bg); font-size: 0.8rem;
+}
+.kz-stack .lvl .no { font-weight: 900; color: var(--cc-grey); }
+.kz-stack .lvl .nm { font-weight: 800; }
+.kz-stack .lvl .q  { color: #4a545c; font-size: 0.76rem; }
+.kz-stack .lvl .st { font-size: 0.7rem; font-weight: 800; text-align: right; }
+.kz-stack .lvl.have { background: var(--cc-green-100); }
+.kz-stack .lvl.have .st { color: #0a7d55; }
+.kz-stack .lvl.gap  { background: var(--cc-red-100); }
+.kz-stack .lvl.gap .st { color: #b4232a; }
+
+/* ---------- Flow-Pfeil zwischen Boxen ---------- */
+.kz-flow { display: flex; align-items: center; gap: 0.45rem; }
+.kz-flow .arw { font-size: 1.3rem; color: var(--cc-grey); font-weight: 300; }
+.kz-box { border-radius: 12px; padding: 0.6rem 0.8rem; border: 2px solid rgba(0,0,0,0.1);
+  background: #fff; text-align: center; flex: 1; }
+.kz-box .t { display: block; font-weight: 800; font-size: 0.88rem; line-height: 1.15; }
+.kz-box .s { display: block; font-size: 0.72rem; color: #4a545c; margin-top: 0.2rem; line-height: 1.25; }
+.kz-box.hl { background: var(--cc-green); border-color: var(--cc-black); }
+.kz-box.soft { background: var(--cc-grey-card); }
+
+/* ---------- kompakte Tabelle ---------- */
+.kz-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.kz-table th {
+  text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--cc-iris); border-bottom: 2px solid var(--cc-black);
+  padding: 0.35rem 0.55rem; font-weight: 900;
+}
+.kz-table td { padding: 0.35rem 0.55rem; border-bottom: 1px solid rgba(0,0,0,0.08); vertical-align: top; }
+.kz-table tr.hl td { background: var(--cc-green-100); font-weight: 600; }
+.kz-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Zwei-Spalten-Grid ---------- */
+.kz-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.kz-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+
+/* ---------- Merksatz ---------- */
+.kz-quote {
+  border-left: 5px solid var(--cc-green); background: var(--cc-grey-bg);
+  padding: 0.7rem 1rem; border-radius: 0 10px 10px 0;
+  font-size: 0.95rem; line-height: 1.35;
+}
+.kz-quote strong { font-weight: 900; }

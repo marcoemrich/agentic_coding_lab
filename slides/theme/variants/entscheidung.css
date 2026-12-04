@@ -1,0 +1,170 @@
+/* ===================================================================
+   Variante: ENTSCHEIDUNG — Entscheidungsvorlagen und Optionsvergleiche.
+
+   Opt-in-Modul. Wird NICHT vom Theme geladen, sondern ausschließlich
+   vom Entscheidung-Template (templates/entscheidung/styles/index.ts).
+   Varianten werden bewusst nicht vermischt.
+
+   Setzt auf die Pitch-Layouts des Themes auf (pitch, pitch-cover,
+   pitch-section). Bausteine: Options-Overview mit gedämpfter
+   Darstellung verworfener Optionen, Vor-/Nachteil-Spalten,
+   Prämissen-Kacheln, Annahmen-Liste, Bewertungsraster, Peer-Chips.
+   Präfix .ent-*.
+   =================================================================== */
+
+/* Eyebrow-Zeile über der Headline (Abschnitts-Kontext) */
+.ent-eyebrow {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cc-iris); margin-bottom: 0.5rem;
+}
+
+/* Content-Bereich füllt die Resthöhe unter Headline/Divider.
+   .center → mittig · .spread → gleichmäßig über den ganzen Frame verteilt. */
+.ent-fill { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.ent-fill.center { justify-content: center; }
+.ent-fill.spread { justify-content: space-between; }
+.ent-fill.spread-around { justify-content: space-around; }
+
+/* ---------- Agenda-Zeilen ---------- */
+.ent-ag {
+  display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline;
+  padding: 0.32rem 0; border-bottom: 1px solid #e4e7e8;
+}
+.ent-ag:last-child { border-bottom: 0; }
+.ent-ag .t { font-weight: 700; color: var(--cc-iris); font-size: 0.82rem; letter-spacing: 0.02em; }
+.ent-ag .b { font-size: 0.9rem; }
+.ent-ag .b strong { font-weight: 700; }
+.ent-ag.pause .b { color: #8a9196; font-style: italic; }
+.ent-ag.pause .t { color: #b3b9bd; }
+
+/* ---------- Options-Overview-Tabelle ---------- */
+.ent-opt {
+  display: grid; grid-template-columns: 2.4rem 12rem 1fr; gap: 1rem; align-items: start;
+  padding: 0.55rem 0; border-bottom: 1px solid #e4e7e8;
+}
+.ent-opt:last-child { border-bottom: 0; }
+.ent-opt .n {
+  width: 2.1rem; height: 2.1rem; border-radius: 8px; background: var(--cc-green);
+  color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem;
+}
+.ent-opt:nth-child(2) .n { background: var(--cc-blue); }
+.ent-opt:nth-child(3) .n { background: var(--cc-mint); }
+.ent-opt:nth-child(4) .n { background: var(--cc-yellow); }
+.ent-opt:nth-child(5) .n { background: var(--cc-red); }
+.ent-opt .name { font-weight: 700; font-size: 0.98rem; line-height: 1.2; }
+.ent-opt .idea { font-size: 0.86rem; color: #3a444d; line-height: 1.32; }
+
+/* verworfene Option: gedämpft */
+.ent-opt.dropped .n { background: #cdd2d5; color: #5c6469; }
+
+/* ---------- Vor-/Nachteil-Spalten (Option-Detail) ---------- */
+.ent-procon { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: stretch; }
+.ent-col { border-radius: 12px; padding: 0.85rem 1rem; }
+.ent-col.pro { background: var(--cc-green-100); }
+.ent-col.con { background: var(--cc-red-100); }
+.ent-col .lab {
+  font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris); display: block; margin-bottom: 0.4rem;
+}
+.ent-col.con .lab { color: #b23a3e; }
+.ent-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.38rem; }
+.ent-list > li {
+  position: relative; padding-left: 1rem; font-size: 0.8rem; line-height: 1.3;
+}
+.ent-list > li::before {
+  content: ""; position: absolute; left: 0; top: 0.42rem;
+  width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--cc-green);
+}
+.ent-col.con .ent-list > li::before { background: var(--cc-red); }
+.ent-list strong { font-weight: 700; }
+
+/* ---------- Option-Detail: Inhalt über den ganzen Frame strecken ----------
+   Slide bekommt via Frontmatter `class: opt-detail`. Kernidee oben, Pro/Con
+   füllt die Resthöhe (höhere Karten, Bullets vertikal verteilt), Fußnote unten. */
+.ent-detail .ent-procon { flex: 1; align-items: stretch; margin-bottom: 0.2rem; }
+.ent-detail .ent-col { display: flex; flex-direction: column; padding: 1.4rem 1.5rem; }
+.ent-detail .ent-col .lab { margin-bottom: 0.9rem; }
+.ent-detail .ent-list { flex: 1; justify-content: space-around; gap: 0.5rem; }
+.ent-detail .ent-list > li { font-size: 0.92rem; line-height: 1.34; padding-left: 1.2rem; }
+.ent-detail .ent-list > li::before { top: 0.5rem; }
+.ent-detail .ent-idea { margin-bottom: 0; padding: 1rem 1.3rem; }
+.ent-detail .ent-idea .txt { font-size: 0.98rem; line-height: 1.36; }
+.ent-detail .ent-means { font-size: 0.86rem; margin-top: 0.2rem; }
+
+/* Option 6 (Kap. 8) nutzt cc-grid statt pro-con — sparse Inhalt, daher Block
+   vertikal ins Zentrum rücken statt Karten auf leere Höhe aufblähen. */
+.ent-detail .cc-grid { flex: 1; align-content: center; align-items: center; margin-top: 1rem; }
+.ent-detail .cc-grid .ent-col { padding: 1.5rem 1.6rem; }
+.ent-detail .cc-grid .ent-col .lab { margin-bottom: 0.9rem; }
+.ent-detail .cc-grid .ent-list { gap: 0.75rem; }
+.ent-detail .cc-grid .ent-list > li { font-size: 0.92rem; line-height: 1.34; padding-left: 1.2rem; }
+.ent-detail .cc-grid .ent-list > li::before { top: 0.5rem; }
+
+/* Kernidee-Band über den Spalten */
+.ent-idea {
+  display: flex; align-items: center; gap: 0.9rem; background: var(--cc-grey-bg);
+  border-left: 6px solid var(--cc-green); border-radius: 10px 10px 10px 4px;
+  padding: 0.7rem 1.1rem; margin-bottom: 1rem;
+}
+.ent-idea .lab {
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris); white-space: nowrap;
+}
+.ent-idea .txt { font-size: 0.9rem; line-height: 1.3; }
+.ent-idea.blue { border-color: var(--cc-blue); }
+.ent-idea.mint { border-color: var(--cc-mint); }
+.ent-idea.yellow { border-color: var(--cc-yellow); }
+.ent-idea.red { border-color: var(--cc-red); }
+
+/* Optionsnummer-Badge in der Headline */
+.ent-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 8px; background: var(--cc-green);
+  color: #000; font-weight: 900; font-size: 0.95rem; margin-right: 0.2rem;
+}
+.ent-badge.b2 { background: var(--cc-blue); }
+.ent-badge.b3 { background: var(--cc-mint); }
+.ent-badge.b4 { background: var(--cc-yellow); }
+.ent-badge.b5 { background: var(--cc-red); }
+
+/* „Wenn wir X nehmen"-Fußnote */
+.ent-means {
+  margin-top: 0.9rem; font-size: 0.78rem; color: #46505a; line-height: 1.35;
+  border-top: 1px dashed #cfd4d6; padding-top: 0.55rem;
+}
+.ent-means strong { color: var(--cc-iris); }
+
+/* ---------- Prämissen-Kacheln ---------- */
+.ent-prem { border-radius: 14px; padding: 1.4rem 1.5rem; background: var(--cc-grey-bg); }
+.ent-prem .pn {
+  font-size: 0.74rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris);
+}
+.ent-prem h4 { font-size: 1.12rem; margin: 0.35rem 0 0.5rem; line-height: 1.15; }
+.ent-prem p { font-size: 0.92rem; margin: 0; color: #3a444d; line-height: 1.4; }
+
+/* ---------- Annahmen-Liste ---------- */
+.ent-assum { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.7rem; align-items: start;
+  padding: 0.34rem 0; }
+.ent-assum .an {
+  width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--cc-blue);
+  color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+}
+.ent-assum .at { font-size: 0.84rem; line-height: 1.32; }
+.ent-assum .at strong { font-weight: 700; }
+
+/* ---------- Bewertungsraster-Tabelle ---------- */
+.ent-raster { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.ent-raster th, .ent-raster td { padding: 0.32rem 0.45rem; border-bottom: 1px solid #e0e3e5; text-align: center; }
+.ent-raster th { font-weight: 700; border-bottom: 2px solid #000; }
+.ent-raster td.krit { text-align: left; font-weight: 500; }
+.ent-raster td.gew { color: #8a9196; font-size: 0.68rem; }
+.ent-raster .empty { color: #c4c9cc; }
+
+/* Benchmark-Peer-Chips */
+.ent-peer {
+  display: inline-block; background: var(--cc-grey-card); border-radius: 999px;
+  padding: 0.14rem 0.6rem; font-size: 0.7rem; font-weight: 500; margin: 0 0.28rem 0.3rem 0;
+}
