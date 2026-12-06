@@ -100,7 +100,9 @@ uses a consumer-shaped command config, and no lab vocabulary leaked.
 **Project templates ship with the export.** `distribution-root/` next to the
 script mirrors the distribution repo's root and is the source of `setup.sh` and
 `templates/<stack>/` (the per-stack project skeletons participants install with
-`./setup.sh <stack>`). The export copies both into the snapshot root, and
+`./setup.sh <stack>` or the `setup` skill), plus `.gitattributes`, which pins
+`*.sh` to LF so a Windows checkout does not hand bash CRLF scripts. The export
+copies all three into the snapshot root, and
 `--sync-distribution` replaces them on all five branches — edit them here, never
 in the distribution repo, or the next sync overwrites the edit. Validation fails
 when the set of templates and the set of required stack profiles differ, or a
@@ -410,7 +412,7 @@ present, the isolated profile still delegating and the default still inline.
 
 ### Step 2b: optional skills in every subtree
 
-Every exported harness subtree also ships two **user-invoked** skills that are
+Every exported harness subtree also ships three **user-invoked** skills that are
 not phases of the workflow:
 
 - `skills/example-mapping/SKILL.md` — the requirements conversation before the
@@ -418,6 +420,15 @@ not phases of the workflow:
 - `skills/end-refactor/SKILL.md` — the whole-`src/` measured cleanup, as a
   **manual extra**. The frontmatter description must say it is never invoked
   automatically. One harness-neutral file serves every subtree.
+- `skills/setup/SKILL.md` — a thin wrapper around `setup.sh` for the exercises.
+  The **LLM** maps a loosely named stack (`/setup TypeScript`, `/setup vitest`)
+  to one directory under `templates/`; there is deliberately no alias table, so
+  a new template needs no edit here. The script stays the deterministic
+  executor. The skill also says how to reach bash per OS: directly where the
+  command tool is a bash, through Git Bash from PowerShell on Windows (never a
+  bare `bash`, which there resolves to WSL). One harness-neutral file serves
+  every subtree; OpenCode additionally gets a `setup` command whose template
+  ends in `$ARGUMENTS`, because a skill directory is no slash command there.
 
 These do not count as phases for validation 12. In particular, shipping
 `skills/end-refactor/` does **not** port the end-refactor phase into a
@@ -433,8 +444,9 @@ the `AskUserQuestion` tool and slash commands while the other harnesses do not:
 `example-mapping-cc.md` for cc, `example-mapping-neutral.md` for pi, oc, cursor
 and copilot. `end-refactor.md` is byte-identical everywhere.
 
-`export-sol.py` enforces this in `validate()`: both skills must exist in every
-exported subtree, `agents/end-refactor.md` must not exist, and the
+`export-sol.py` enforces this in `validate()`: all three skills must exist in every
+exported subtree, the `setup` body must still hand a `templates/` name to
+`./setup.sh <stack>`, OpenCode's `setup` command must carry `$ARGUMENTS`, `agents/end-refactor.md` must not exist, and the
 `end-refactor` body must keep its "optional, manually invoked" framing. The
 2026-09-13/14/15 and ptdd-v1-2026-09-16 SOL snapshots predate the fix and ship
 neither skill — `sync_distribution` then deleted the consumer's copies on

@@ -25,7 +25,9 @@ DEFAULT_HARNESSES = ("cc", "pi", "oc", "cursor", "copilot")
 # entry on every distribution branch. Everything else at the distribution root
 # (README intro, .devcontainer/, .gitignore) stays hand-maintained there.
 DISTRIBUTION_ROOT = Path(__file__).parent / "distribution-root"
-DISTRIBUTION_ROOT_ENTRIES = ("setup.sh", "templates")
+# `.gitattributes` keeps the shell scripts at LF line endings on a Windows
+# checkout, where Git for Windows otherwise converts them and bash refuses them.
+DISTRIBUTION_ROOT_ENTRIES = (".gitattributes", "setup.sh", "templates")
 TEMPLATE_CONTRACT = ("SETUP.md", "install.sh", "verify.sh", "files")
 
 
@@ -361,18 +363,21 @@ same method; they have been tested manually and in workshops, not in lab batches
 
 
 def optional_skills(harness: str) -> dict[str, str]:
-    """Step 2b: the two user-invoked skills that are not phases of the workflow.
+    """Step 2b: the user-invoked skills that are not phases of the workflow.
 
     `end-refactor` is a manual extra, never invoked automatically and never
     wired into the orchestration; `example-mapping` is the requirements
-    conversation that runs before the loop. cc keeps the AskUserQuestion and
-    slash-command wording; every other harness gets the neutral port.
+    conversation that runs before the loop; `setup` resolves a loosely named
+    stack to a `templates/` directory and runs `setup.sh` with it. cc keeps the
+    AskUserQuestion and slash-command wording for example-mapping; every other
+    harness gets the neutral port. `setup` is the same on every harness.
     """
     templates = Path(__file__).parent / "templates/optional-skills"
     mapping = "example-mapping-cc.md" if harness == "cc" else "example-mapping-neutral.md"
     return {
         "skills/end-refactor/SKILL.md": (templates / "end-refactor.md").read_text(),
         "skills/example-mapping/SKILL.md": (templates / mapping).read_text(),
+        "skills/setup/SKILL.md": (templates / "setup.md").read_text(),
     }
 
 
@@ -622,6 +627,13 @@ one of them into an empty project root, installs its tools and runs the example
 test: `./setup.sh <stack>`. Each template documents its prerequisites and
 commands in `templates/<stack>/SETUP.md`.
 
+The `setup` skill in every harness tree wraps the script: `/setup TypeScript`,
+`/setup vitest` or `/setup Rust` (`/skill:setup ...` on pi) lets the agent map
+the loose name to one template directory and run `setup.sh` with it. The script
+needs bash. On Windows the skill runs it through Git Bash from PowerShell;
+Git for Windows must be installed, and the stack's tools must be on the Windows
+`PATH`.
+
 ## Credits
 
 The Guessing Game and Predictive TDD approach used here is inspired by
@@ -704,6 +716,14 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
                 "description": phase_descriptions[phase],
                 "template": strip(manual_phases[f"skills/{phase}/SKILL.md"]),
             }
+        # `/setup TypeScript` must reach the skill with its argument; an
+        # OpenCode template only sees the words after the command through
+        # $ARGUMENTS.
+        setup_body = (Path(__file__).parent / "templates/optional-skills/setup.md").read_text()
+        config_json["command"]["setup"] = {
+            "description": "Set up the exercise project for a stack named loosely, e.g. /setup TypeScript.",
+            "template": strip(setup_body) + "\n## Requested stack\n\n$ARGUMENTS\n",
+        }
         (root / "opencode.json").write_text(json.dumps(config_json, indent=2) + "\n")
     else:
         for skill_name, content in (
@@ -755,7 +775,9 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
     required_stacks = (
         "typescript-vitest.md", "java-junit-maven.md", "python-pytest.md",
         "rust-cargo.md")
-    required_optional = ("skills/end-refactor/SKILL.md", "skills/example-mapping/SKILL.md")
+    required_optional = (
+        "skills/end-refactor/SKILL.md", "skills/example-mapping/SKILL.md",
+        "skills/setup/SKILL.md")
     # A stack profile without a project template is a stack the agent can work
     # in but a participant cannot set up — the gap rust-cargo had until
     # 2026-11. The reverse is as wrong: a template the workflow has no
@@ -763,6 +785,9 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
     setup = target / "setup.sh"
     if not setup.is_file() or not setup.stat().st_mode & 0o111:
         raise SystemExit(f"Missing or non-executable setup script: {setup}")
+    attributes = target / ".gitattributes"
+    if not attributes.is_file() or "*.sh text eol=lf" not in attributes.read_text():
+        raise SystemExit(f"Missing LF rule for shell scripts: {attributes}")
     templates = {path.name for path in (target / "templates").iterdir() if path.is_dir()}
     profiles = {name.removesuffix(".md") for name in required_stacks}
     if templates != profiles:
@@ -787,7 +812,7 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
             stack = target / config / "skills/predictive-tdd/stacks" / filename
             if not stack.is_file():
                 raise SystemExit(f"Missing stack profile: {stack}")
-        # Step 2b: both user-invoked skills ship in every subtree.
+        # Step 2b: every user-invoked skill ships in every subtree.
         for rel in required_optional:
             skill = target / config / rel
             if not skill.is_file():
@@ -821,11 +846,13 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
             raise SystemExit(f"Missing refactor subagent: {agent}")
         if harness == "oc":
             commands = json.loads((target / config / "opencode.json").read_text())["command"]
-            for key in ("exact-coding", "exact-coding-isolated-refactor", *PHASE_SKILLS):
+            for key in ("exact-coding", "exact-coding-isolated-refactor", *PHASE_SKILLS, "setup"):
                 if key not in commands:
                     raise SystemExit(f"OpenCode is missing the {key} command")
                 if "template" not in commands[key]:
                     raise SystemExit(f"OpenCode command {key} has no template")
+            if "$ARGUMENTS" not in commands["setup"]["template"]:
+                raise SystemExit("OpenCode setup command does not receive the stack argument")
         else:
             for profile in ("exact-coding", "exact-coding-isolated-refactor"):
                 skill = target / config / "skills" / profile / "SKILL.md"
@@ -842,6 +869,10 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
         end_refactor = (target / config / "skills/end-refactor/SKILL.md").read_text()
         if "optional, manually invoked" not in end_refactor:
             raise SystemExit(f"end-refactor lost its manual-extra framing: {config}")
+        # setup only resolves the name; the script stays the executor.
+        setup_skill = (target / config / "skills/setup/SKILL.md").read_text()
+        if "./setup.sh <stack>" not in setup_skill or "templates/" not in setup_skill:
+            raise SystemExit(f"setup skill no longer hands a templates/ name to setup.sh: {config}")
     oc = target / ".opencode/opencode.json"
     if oc.exists():
         data = json.loads(oc.read_text())
