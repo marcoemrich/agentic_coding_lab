@@ -9,11 +9,15 @@ layout: cc
 
 <h2 class="slash">Predictive TDD drittelt die Komplexität</h2>
 
+<div class="dense">
+
 | Workflow | `cognitive_max` | `longest_function` | Mutation Score | Kosten |
 |---|---:|---:|---:|---:|
-| „Use TDD“ im Prompt | 7.6 | 26.2 | 0.76 | **$1.31** |
-| Predictive TDD | 2.4 | **13.0** | 0.94 | $9.79 |
-| Predictive TDD + Refactor-Sub-Agent | **2.0** | 14.2 | **0.95** | $28.34 |
+| „Use TDD“ im Prompt | 7.6 ± 2.1 | 26.2 ± 2.0 | 0.76 ± 0.10 | **$1.31** ± 0.17 |
+| Predictive TDD | 2.4 ± 0.5 | **13.0** ± 1.6 | 0.94 ± 0.05 | $9.79 ± 0.49 |
+| Predictive TDD + Refactor-Sub-Agent | **2.0** ± 0.0 | 14.2 ± 2.2 | **0.95** ± 0.03 | $28.34 ± 3.30 |
+
+</div>
 
 <p class="note">Claim Office, Opus 5.5, Korrektheit überall ≥ 0.96, n = 5 pro Zeile. Komplexität: niedriger ist besser.</p>
 
@@ -36,10 +40,10 @@ layout: cc
 
 | Workflow | `cognitive_max` | `longest_function` | Smells |
 |---|---:|---:|---:|
-| One-Shot („Vibe Coding“) | 18.8 | 31.7 | 4.8 |
-| Iterativ | 16.2 | 32.1 | 4.1 |
-| „Use TDD“ im Prompt | 21.8 | 32.5 | 6.0 |
-| Hybrid-TDD, Refactor-Sub-Agent | **6.5** | **14.2** | **2.4** |
+| One-Shot („Vibe Coding“) | 18.8 ± 3.6 | 31.7 ± 3.3 | 4.8 ± 1.2 |
+| Iterativ | 16.2 ± 3.6 | 32.1 ± 4.6 | 4.1 ± 1.3 |
+| „Use TDD“ im Prompt | 21.8 ± 3.6 | 32.5 ± 5.8 | 6.0 ± 1.4 |
+| Hybrid-TDD, Refactor-Sub-Agent | **6.5** ± 3.2 | **14.2** ± 6.3 | **2.4** ± 0.5 |
 
 <p class="note">Game of Life, Opus 4.7, n = 5–10 pro Zeile. Niedriger ist besser.</p>
 
@@ -77,10 +81,10 @@ layout: cc
 
 | Architektur | `cognitive_max` | Korrektheit |
 |---|---:|---:|
-| Alle Phasen im selben Kontext | 14.8 | 1.00 |
-| Alle vier Phasen als Sub-Agents | 26.8 **± 24** | 0.96 |
-| Nur Refactor isoliert | **5.7** | **1.00** |
-| Green + Refactor isoliert | **5.0** | 0.98 |
+| Alle Phasen im selben Kontext | 14.8 ± 4.2 | 1.00 ± 0.00 |
+| Alle vier Phasen als Sub-Agents | 26.8 **± 24.1** | 0.96 ± 0.09 |
+| Nur Refactor isoliert | **5.7** ± 2.9 | **1.00** ± 0.00 |
+| Green + Refactor isoliert | **5.0** ± 1.0 | 0.98 ± 0.04 |
 
 <p class="note">Claim Office, Opus 4.7, n = 3–7.</p>
 
@@ -99,11 +103,11 @@ layout: cc
 
 | Workflow | Korrektheit | `cognitive_max` | Kosten |
 |---|---:|---:|---:|
-| EXACT Coding (Predictive TDD) | 1.00 | 2.4 | $9.79 |
-| EXACT + Refactor-Sub-Agent | 0.96 | 2.0 | $28.34 |
-| Kesseler | 1.00 | 3.6 | $6.85 |
-| Superpowers | 1.00 | 4.0 | $3.45 |
-| Pocock | 1.00 | 7.2 | **$2.97** |
+| EXACT Coding (Predictive TDD) | 1.00 ± 0.00 | 2.4 ± 0.5 | $9.79 ± 0.49 |
+| EXACT + Refactor-Sub-Agent | 0.96 ± 0.09 | 2.0 ± 0.0 | $28.34 ± 3.30 |
+| Kesseler | 1.00 ± 0.00 | 3.6 ± 1.3 | $6.85 ± 0.84 |
+| Superpowers | 1.00 ± 0.00 | 4.0 ± 1.4 | $3.45 ± 0.25 |
+| Pocock | 1.00 ± 0.00 | 7.2 ± 3.4 | **$2.97** ± 0.33 |
 
 <p class="note">Claim Office, Opus 5.5, n = 5. Kosten sind Listenpreis-Vergleichswerte.</p>
 
