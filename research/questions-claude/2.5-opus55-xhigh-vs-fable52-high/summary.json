@@ -1,0 +1,268 @@
+{
+  "cells": [
+    {
+      "kata": "game-of-life-prose",
+      "workflow": "baseline-oneshot-v1-cc",
+      "model": "opus-5-5-xhigh",
+      "counts": {
+        "runs": 3,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-04_21-46-04_game-of-life-prose_baseline-oneshot-v1-cc_opus-5-5-xhigh",
+          "started_at": "2026-12-04T21:46:05+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-04_21-46-04_game-of-life-prose_baseline-oneshot-v1-cc_opus-5-5-xhigh-2",
+          "started_at": "2026-12-04T21:46:05+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-04_21-47-34_game-of-life-prose_baseline-oneshot-v1-cc_opus-5-5-xhigh",
+          "started_at": "2026-12-04T21:47:34+00:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "code_mass": {
+          "kind": "num",
+          "n": 3,
+          "mean": 188.66666666666666,
+          "sd": 15.947831618540915,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 3,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 3,
+          "mean": 46,
+          "sd": 5.5677643628300215,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 3,
+          "mean": 5.666666666666667,
+          "sd": 1.1547005383792515,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 3,
+          "mean": 6.21,
+          "sd": 0.903493220782536,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 3,
+          "mean": 12.666666666666666,
+          "sd": 3.0550504633038935,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 3,
+          "mean": 5.666666666666667,
+          "sd": 2.309401076758503,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 3,
+          "mean": 2.9566666666666666,
+          "sd": 0.38940124978399,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 3,
+          "mean": 4.333333333333333,
+          "sd": 0.5773502691896257,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 3,
+          "k": 3,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 3,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 3,
+          "mean": 80.66666666666667,
+          "sd": 27.300793639257694,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 3,
+          "mean": 852643.6666666666,
+          "sd": 396771.32533656375,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 3,
+          "mean": 0.9400000000000001,
+          "sd": 0.4172679834351061,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "game-of-life-prose",
+      "workflow": "baseline-oneshot-v1-cc",
+      "model": "fable-5-2-high",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 2,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-04_21-48-17_game-of-life-prose_baseline-oneshot-v1-cc_fable-5-2-high",
+          "started_at": "2026-12-04T21:48:17+00:00",
+          "exit_reason": "setup-error"
+        },
+        {
+          "id": "2026-12-04_21-48-56_game-of-life-prose_baseline-oneshot-v1-cc_fable-5-2-high",
+          "started_at": "2026-12-04T21:48:56+00:00",
+          "exit_reason": "setup-error"
+        },
+        {
+          "id": "2026-12-04_22-07-17_game-of-life-prose_baseline-oneshot-v1-cc_fable-5-2-high",
+          "started_at": "2026-12-04T22:07:17+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-04_22-07-17_game-of-life-prose_baseline-oneshot-v1-cc_fable-5-2-high-2",
+          "started_at": "2026-12-04T22:07:18+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-04_22-08-24_game-of-life-prose_baseline-oneshot-v1-cc_fable-5-2-high",
+          "started_at": "2026-12-04T22:08:24+00:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "code_mass": {
+          "kind": "num",
+          "n": 3,
+          "mean": 191.33333333333334,
+          "sd": 4.618802153517006,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 3,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 3,
+          "mean": 40.333333333333336,
+          "sd": 5.8594652770823155,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 3,
+          "mean": 6.333333333333333,
+          "sd": 0.5773502691896257,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 3,
+          "mean": 4.706666666666667,
+          "sd": 1.295157648061939,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 3,
+          "mean": 10.333333333333334,
+          "sd": 1.5275252316519468,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 3,
+          "mean": 3.6666666666666665,
+          "sd": 0.5773502691896257,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 3,
+          "mean": 2.5566666666666666,
+          "sd": 0.5095422782589619,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 3,
+          "mean": 4,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 3,
+          "k": 3,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 3,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 3,
+          "mean": 46.333333333333336,
+          "sd": 3.511884584284246,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 3,
+          "mean": 425146,
+          "sd": 41887.99097593486,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 3,
+          "mean": 1.44,
+          "sd": 0.22435890889376328,
+          "null_count": 0
+        }
+      }
+    }
+  ]
+}
