@@ -38,32 +38,38 @@ def is_test(path):
     return any(m in p for m in TEST_MARKERS) or "/test/" in p or p.startswith("test/")
 
 
-# Verification tests: written to confirm behaviour the TDD part already built,
+# Validation tests: written to confirm behaviour the TDD part already built,
 # so they are *expected* to arrive green. A test-list workflow puts them after
 # the tests that drive the implementation, and the discipline score stops where
-# they begin — a green arrival there is the plan working, not a `Skip`.
+# they begin — a green arrival there is the plan working, not a `Skip`. The
+# term follows the St. Pauli School of TDD's "finish off with a validation
+# test"; "verification" is taken in this lab by the external acceptance suite
+# (`verification_pct`).
 #
-# Recognised by a container named "verification", never by the leaf name: a
-# TDD test may well be called `test_verification_of_input`. The container is
+# Recognised by a container named "validation", never by the leaf name: a
+# TDD test may well be called `test_validation_of_input`. The container is
 # whatever the stack groups by, and each reporter already writes the full path:
-#   vitest   `src/x.spec.ts > verification > ...`      describe("verification")
-#   pytest   `tests/x.py::TestVerification::test_a`    class TestVerification
-#   JUnit    `[...]/[nested-class:Verification] > a()` @Nested class Verification
-#   cargo    `tests::verification::a`                  mod verification
+#   vitest   `src/x.spec.ts > validation > ...`      describe("validation")
+#   pytest   `tests/x.py::TestValidation::test_a`    class TestValidation
+#   JUnit    `[...]/[nested-class:Validation] > a()` @Nested class Validation
+#   cargo    `tests::validation::a`                  mod validation
+# The container name "verification" is accepted as well: runs of
+# exact-ptdd-v1.2 recorded before the rename (2026-12-08) used it.
 SEGMENT_SPLIT = re.compile(r" > |::|/")
+VALIDATION_CONTAINERS = {"validation", "verification"}
 
 
-def _container_is_verification(seg):
+def _container_is_validation(seg):
     seg = seg.strip("[]").rsplit(":", 1)[-1]        # JUnit `[nested-class:X]`
     seg = re.sub(r"\.\w+$", "", seg)                # file extension
     s = re.sub(r"[\s_-]", "", seg.lower())
     s = re.sub(r"^tests?", "", s)
     s = re.sub(r"tests?$", "", s)
-    return s == "verification"
+    return s in VALIDATION_CONTAINERS
 
 
-def is_verification(name):
-    return any(_container_is_verification(s) for s in SEGMENT_SPLIT.split(name)[:-1])
+def is_validation(name):
+    return any(_container_is_validation(s) for s in SEGMENT_SPLIT.split(name)[:-1])
 
 
 # label -> (symbol, meaning). `ok` marks the four labels that make up a healthy
@@ -79,7 +85,7 @@ LABELS = {
     "Break(c)": ("Break(c)", "implementation change broke compilation of a green suite", False),
     "Both":     ("Both",     "test and implementation changed together — no verified red", False),
     "Skip":     ("Skip",     "test arrived and passed immediately — never red",    False),
-    "Verified": ("Verified", "verification test arrived and passed, as planned",   True),
+    "Validated": ("Validated", "validation test arrived and passed, as planned", True),
     "Drop":     ("Drop",     "tests were removed",                                 False),
     "Break":    ("Break",    "implementation change broke a green suite",          False),
     "Start":    ("Start",    "first invocation",                                   True),
@@ -195,8 +201,8 @@ def classify(prev, cur, state):
         if dropped:
             return commit("Drop", set())
         arrived = (now_passing | now_failing) - state["seen"]
-        if arrived and all(is_verification(n) for n in arrived):
-            return commit("Verified", set())
+        if arrived and all(is_validation(n) for n in arrived):
+            return commit("Validated", set())
         return commit("Skip", set())
 
     # implementation only
@@ -233,16 +239,16 @@ def build(events):
     return rows
 
 
-def verification_cutoff(rows):
-    """Index of the first row at which a verification test arrived, else len.
+def validation_cutoff(rows):
+    """Index of the first row at which a validation test arrived, else len.
 
     Everything before it is the TDD part and is what the discipline score
-    reads. A verification test arriving red cuts here too: it was planned as
-    verification, so its cycle belongs to the verification part and shows up
-    in `verification_red`, not in the score.
+    reads. A validation test arriving red cuts here too: it was planned as
+    validation, so its cycle belongs to the validation part and shows up
+    in `validation_red`, not in the score.
     """
     for i, r in enumerate(rows):
-        if any(is_verification(n) for n in r["arrived"]):
+        if any(is_validation(n) for n in r["arrived"]):
             return i
     return len(rows)
 
@@ -371,19 +377,19 @@ def metrics(rows):
     """The derived metric set. One source, one derivation, no markers.
 
     The cycle metrics and the score read only the TDD part — the rows before
-    the first verification test (`verification_cutoff`). For a workflow without
-    a verification group that is the whole run, so nothing changes for it.
+    the first validation test (`validation_cutoff`). For a workflow without
+    a validation group that is the whole run, so nothing changes for it.
     Run-level facts (`suite_runs`, `opens_red`, `ends_green`) and
-    `refactor_events` read the whole run: a refactor in the verification part
+    `refactor_events` read the whole run: a refactor in the validation part
     is still a refactor.
     """
-    cut = verification_cutoff(rows)
+    cut = validation_cutoff(rows)
     full, rows = rows, rows[:cut]
     after = full[cut:]
-    v_arrived = [n for r in after for n in r["arrived"] if is_verification(n)]
+    v_arrived = [n for r in after for n in r["arrived"] if is_validation(n)]
     v_red = [n for r in after for n in r["arrived"]
-             if is_verification(n) and n in _names(r["ev"], "failed_tests")]
-    tdd_late = [n for r in after for n in r["arrived"] if not is_verification(n)]
+             if is_validation(n) and n in _names(r["ev"], "failed_tests")]
+    tdd_late = [n for r in after for n in r["arrived"] if not is_validation(n)]
 
     counts = {}
     for r in rows:
@@ -462,13 +468,13 @@ def metrics(rows):
         "deviations": deviations,
         "opens_red": full[0]["label"] in ("Red", "Red(c)") if full else None,
         "ends_green": (not suite_failed_of(full[-1]["ev"])) if full else None,
-        # The verification part, after the cutoff. `verification_red` are
-        # tests planned as verification that needed a cycle after all — the
-        # hit rate of the split. `tdd_after_cutoff` are non-verification tests
-        # that arrived only after verification began: TDD work the score does
+        # The validation part, after the cutoff. `validation_red` are
+        # tests planned as validation that needed a cycle after all — the
+        # hit rate of the split. `tdd_after_cutoff` are non-validation tests
+        # that arrived only after validation began: TDD work the score does
         # not see, which is why it is reported rather than dropped.
-        "verification_tests": len(set(v_arrived)),
-        "verification_red": len(set(v_red)),
+        "validation_tests": len(set(v_arrived)),
+        "validation_red": len(set(v_red)),
         "tdd_after_cutoff": len(set(tdd_late)),
         # one number, 0..1, higher = more disciplined. Null when any component
         # is unmeasurable. Always report the three components with it.
@@ -497,9 +503,9 @@ def render(run_dir, rows):
     else:
         out += ["No deviations — every invocation falls in the healthy vocabulary.", ""]
 
-    cut = verification_cutoff(rows)
+    cut = validation_cutoff(rows)
     if cut < len(rows):
-        out += [f"Verification part begins at invocation "
+        out += [f"Validation part begins at invocation "
                 f"{rows[cut]['ev'].get('seq', cut + 1)}. The cycle metrics and "
                 f"`tdd_discipline` read only the invocations before it; the "
                 f"cycle list below shows the whole run.", ""]

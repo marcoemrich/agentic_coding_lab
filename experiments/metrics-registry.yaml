@@ -133,18 +133,18 @@ predictions_total:
   group: TDD discipline
   direction: informative
   description: "Number of predictions the agent made about how a new test would fail."
-verification_tests:
+validation_tests:
   group: TDD discipline
   direction: informative
-  description: "Number of verification tests: tests written after the TDD part to confirm behaviour already built, outside the discipline score."
-verification_red:
+  description: "Number of validation tests: tests written after the TDD part to confirm behaviour already built, outside the discipline score."
+validation_red:
   group: TDD discipline
   direction: informative
-  description: "Verification tests that failed on arrival and needed an implementation change after all."
+  description: "Validation tests that failed on arrival and needed an implementation change after all."
 tdd_after_cutoff:
   group: TDD discipline
   direction: informative
-  description: "Ordinary TDD tests that arrived only after the verification part had begun, unseen by the discipline score."
+  description: "Ordinary TDD tests that arrived only after the validation part had begun, unseen by the discipline score."
 tcr_red_commits:
   group: TDD discipline
   direction: informative

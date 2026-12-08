@@ -29,8 +29,8 @@ outcomes:
   - unit_size_avg
   - lines_of_code
   # Mechanism — does the split happen, and where does the chain end?
-  - verification_tests
-  - verification_red
+  - validation_tests
+  - validation_red
   - tdd_after_cutoff
   # Phase chain. tdd_discipline and skip_events change their measurement
   # window under the treatment; see "Reading the discipline columns".

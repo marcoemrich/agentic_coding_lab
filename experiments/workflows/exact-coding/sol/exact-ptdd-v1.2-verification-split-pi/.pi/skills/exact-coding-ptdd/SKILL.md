@@ -18,20 +18,20 @@ Run one shared workflow: create the complete test list once, then implement one 
 
 ## Sequence
 
-1. Create the complete ordered test list with every future behavior inactive: the driving tests first, the verification tests after them in their `verification` group.
+1. Create the complete ordered test list with every future behavior inactive: the driving tests first, the validation tests after them in their `validation` group.
 2. Predict and run the full suite. Continue only when the inactive list leaves the suite green; correct the list without implementing behavior if it does not.
 3. For exactly one driving behavior at a time, follow `.pi/skills/predictive-tdd/SKILL.md`:
-   - reconsider whether the next driving test will still fail, and move it into the `verification` group before activating it if an earlier generalization already covers it,
+   - reconsider whether the next driving test will still fail, and move it into the `validation` group before activating it if an earlier generalization already covers it,
    - activate exactly one behavior and reach the intended behavioral RED,
    - compare the predicted and actual result without committing or resetting,
    - make the smallest production change and verify GREEN,
    - review production and test code under the Four Rules of Simple Design,
    - perform the domain-responsibility review and mandatory boundary trial,
    - predict and verify each useful refactoring separately, undoing only the attempted refactoring when it fails or does not improve intent.
-4. When every driving test is active and green, activate the verification tests one at a time, as described under "Verification part" in `.pi/skills/predictive-tdd/SKILL.md`.
+4. When every driving test is active and green, activate the validation tests one at a time, as described under "Validation part" in `.pi/skills/predictive-tdd/SKILL.md`.
 5. Continue until every listed behavior is executable and the full suite and all applicable quality gates from the active stack profile pass.
 
-A test already satisfied by an earlier generalization is legitimate evidence, not a gap. If you foresee it before activation, it belongs in the `verification` group. If it surprises you after activation, record the missed prediction. In neither case manufacture a failure or production change.
+A test already satisfied by an earlier generalization is legitimate evidence, not a gap. If you foresee it before activation, it belongs in the `validation` group. If it surprises you after activation, record the missed prediction. In neither case manufacture a failure or production change.
 
 ## Method boundary
 

@@ -12,7 +12,7 @@ Before changing code, read these files completely:
 4. the matching profile under `.pi/skills/exact-coding-ptdd/stacks/`
 5. `prompt.md`
 
-Follow the composed `exact-coding-ptdd` skill when a generic Predictive TDD rule and this workflow differ. In particular, an activated behavior already satisfied by an earlier generalization is verified and recorded as already green; never manufacture a failure. Driving tests come first, verification tests after them; a driving test you expect to pass already is moved into the `verification` group before it is activated.
+Follow the composed `exact-coding-ptdd` skill when a generic Predictive TDD rule and this workflow differ. In particular, an activated behavior already satisfied by an earlier generalization is verified and recorded as already green; never manufacture a failure. Driving tests come first, validation tests after them; a driving test you expect to pass already is moved into the `validation` group before it is activated.
 
 Use the full-suite command and quality gates selected by the stack profile. The run directory is an isolated Git repository only to control the environment against the TCR arm. Do not create method commits, change Git configuration, use hard resets as phase transitions, or operate outside the repository.
 
@@ -49,7 +49,7 @@ Compilation Prediction: <prediction> Correct
 Runtime Prediction: <prediction> Correct
 ```
 
-The prediction lines MUST remain separate and end in `Correct` or `Incorrect`. Emit the block for already-satisfied behaviors too, including every verification test, using the legitimate passing result.
+The prediction lines MUST remain separate and end in `Correct` or `Incorrect`. Emit the block for already-satisfied behaviors too, including every validation test, using the legitimate passing result.
 
 ### GREEN
 

@@ -57,7 +57,7 @@ manually applying the Hybrid-specific steps below:
 python3 .claude/skills/exact-coding-baseline-export/export-sol.py \
   --date "$DATE" \
   --sync-distribution /home/memrich/sync/work/konferenzen_und_talks/exact_coding/exact-coding-exercises \
-  --note "Driving and verification tests are split in the test list (RQ-ptdd-verification-split)" \
+  --note "Driving and validation tests are split in the test list (RQ-ptdd-verification-split)" \
   --note "Adds the Rust/Cargo stack profile"
 ```
 

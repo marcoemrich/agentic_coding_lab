@@ -71,7 +71,7 @@ CSV_COLUMNS = [
     "chain_deviations", "chain_opens_red", "chain_ends_green",
     "tdd_discipline", "tdd_discipline_test_first",
     "tdd_discipline_step", "tdd_discipline_closure",
-    "verification_tests", "verification_red", "tdd_after_cutoff",
+    "validation_tests", "validation_red", "tdd_after_cutoff",
     "tcr_method_commits", "tcr_red_commits", "tcr_green_commits",
     "tcr_refactor_commits",
     "tests_passing", "tests_total", "todos_remaining",
@@ -505,10 +505,11 @@ def metrics_to_row(metrics: dict, run_id: str, cell_model: str = "",
         "tdd_discipline_test_first":  sm.get("tdd_discipline_test_first"),
         "tdd_discipline_step":        sm.get("tdd_discipline_step"),
         "tdd_discipline_closure":     sm.get("tdd_discipline_closure"),
-        # The verification part after the cutoff, where the score stops.
-        # README, "Verification tests and the cutoff".
-        "verification_tests":         sm.get("verification_tests"),
-        "verification_red":           sm.get("verification_red"),
+        # The validation part after the cutoff, where the score stops.
+        # README, "Validation tests and the cutoff". Runs analysed before the
+        # rename (2026-12-08) carry the fields as `verification_*`.
+        "validation_tests":           sm.get("validation_tests", sm.get("verification_tests")),
+        "validation_red":             sm.get("validation_red", sm.get("verification_red")),
         "tdd_after_cutoff":           sm.get("tdd_after_cutoff"),
         "tcr_method_commits":          tcr.get("method_commits"),
         "tcr_red_commits":             tcr.get("red_commits"),

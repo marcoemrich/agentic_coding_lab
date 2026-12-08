@@ -134,7 +134,7 @@ def line_version(source: str) -> str:
 def consumer_stack(text: str) -> str:
     """Reframe the v1.2 group-name rule for a consumer.
 
-    The lab profiles justify the fixed `verification` group name with "the name
+    The lab profiles justify the fixed `validation` group name with "the name
     is how the run is measured" — true in the lab, where tdd-report.py cuts the
     scored chain at that group, and meaningless to a consumer. The name still
     matters there: the method files refer to the group by it.
@@ -147,7 +147,7 @@ def consumer_stack(text: str) -> str:
 
 def consumer_test_list(text: str, hitl_path: str) -> str:
     # v1.6+ has an independent-dimensions cross-check before the summary, and
-    # v1.2 adds the driving/verification split, so the continuation step's
+    # v1.2 adds the driving/validation split, so the continuation step's
     # number varies. Preserve that validated product content; replace only
     # the lab continuation, keeping its step number.
     continuation = re.search(r"^### Step (\d+): Continue the Workflow\n", text, re.M)
@@ -208,13 +208,14 @@ def refactor_delegation(harness: str) -> str:
     }[harness]
 
 
-def has_verification_split(predictive: str) -> bool:
-    return "## Verification part" in predictive
+def has_validation_split(predictive: str) -> bool:
+    # "## Verification part" is the heading before the 2026-12-08 rename.
+    return "## Validation part" in predictive or "## Verification part" in predictive
 
 
 def exact_coding_skill(config: str, hitl_path: str, source: str, domain_boundary: bool,
                        isolated: bool = False, harness: str = "cc",
-                       verification_split: bool = False) -> str:
+                       validation_split: bool = False) -> str:
     boundary_intro = (
         " Refactoring also applies a domain-responsibility review and a mandatory "
         "concrete boundary trial whenever it finds a credible semantic seam."
@@ -245,30 +246,30 @@ def exact_coding_skill(config: str, hitl_path: str, source: str, domain_boundary
         if isolated
         else f"# EXACT Coding — Predictive TDD v{version}"
     )
-    if verification_split:
+    if validation_split:
         list_step = (
             "1. Create the complete ordered test list with every future behavior inactive:\n"
-            "   the driving tests first, the verification tests after them in their\n"
-            "   `verification` group. Then predict and verify that the inactive list\n"
+            "   the driving tests first, the validation tests after them in their\n"
+            "   `validation` group. Then predict and verify that the inactive list\n"
             "   leaves the full suite green."
         )
         cycle_intro = (
             "3. For exactly one driving behavior at a time, follow the Predictive TDD skill:\n"
             "   - reconsider whether the next driving test will still fail, and move it\n"
-            "     into the `verification` group before activating it if an earlier\n"
+            "     into the `validation` group before activating it if an earlier\n"
             "     generalization already covers it,\n"
             "   - activate one behavior and reach behavioral Red,"
         )
         closing = (
-            "4. When every driving test is active and green, activate the verification\n"
+            "4. When every driving test is active and green, activate the validation\n"
             "   tests one at a time, each predicted to pass, as described under\n"
-            "   \"Verification part\" in the Predictive TDD skill.\n"
+            "   \"Validation part\" in the Predictive TDD skill.\n"
             "5. Continue until every listed behavior is executable and all applicable gates\n"
             "   from the active stack profile pass.\n"
             "\n"
             "A test already satisfied by an earlier generalization is legitimate evidence,\n"
             "not a gap. If you foresee it before activation, it belongs in the\n"
-            "`verification` group. If it surprises you after activation, record the missed\n"
+            "`validation` group. If it surprises you after activation, record the missed\n"
             "prediction. In neither case manufacture a failure or production change."
         )
     else:
@@ -288,9 +289,9 @@ def exact_coding_skill(config: str, hitl_path: str, source: str, domain_boundary
             "Confirm it and do not manufacture a failure or production change."
         )
     provenance_validation = "The methodology was validated\non GPT-5.6 SOL with pi."
-    if verification_split:
+    if validation_split:
         provenance_validation += (
-            " The driving/verification split of the test list was measured\n"
+            " The driving/validation split of the test list was measured\n"
             "as non-inferior to that base on GPT-6.1 Sol with pi and on Opus 5.5 with\n"
             "Claude Code."
         )
@@ -463,7 +464,7 @@ V1_VALIDATION = (
 
 
 def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary: bool,
-           verification_split: bool = False, stack_files: tuple[str, ...] = ()) -> str:
+           validation_split: bool = False, stack_files: tuple[str, ...] = ()) -> str:
     version = line_version(source)
     boundary_summary = (
         " It treats domain language as the semantic anchor, tests independently "
@@ -474,15 +475,15 @@ def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary:
     )
     if source == "exact-ptdd-v1-pi":
         validation = V1_VALIDATION
-    elif verification_split:
+    elif validation_split:
         validation = (
             "The base line `exact-ptdd-v1-pi` is " + V1_VALIDATION[0].lower()
-            + V1_VALIDATION[1:] + " The driving/verification split that "
+            + V1_VALIDATION[1:] + " The driving/validation split that "
             f"`{source}` adds was measured against that base in "
             "`RQ-ptdd-verification-split` (n=5 per cell, Claim Office, "
             "TypeScript/Vitest) on GPT-6.1 Sol with pi and Opus 5.5 with Claude "
             "Code: non-inferior on both, with Correctness (external) 1.00 in every "
-            "cell and no verification test ever red. Opus 5.5 pays about 15 % more "
+            "cell and no validation test ever red. Opus 5.5 pays about 15 % more "
             "time and tokens for it; on Sol it ran faster."
         )
     else:
@@ -494,21 +495,21 @@ def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary:
     split_summary = (
         "\n\nThe test list has two parts. **Driving tests** come first and must fail\n"
         "before they are implemented; each failure justifies the next production\n"
-        "change. **Verification tests** follow in a group named `verification`:\n"
+        "change. **Validation tests** follow in a group named `validation`:\n"
         "mostly combinations of rules the driving tests already built, expected to\n"
         "pass on activation. They run only after every driving test is green, each\n"
         "predicted to pass, and stay in the suite as a safety net. Before activating\n"
         "a driving test the workflow asks whether it will still fail and moves it\n"
-        "into the verification group if an earlier generalization already covers it.\n"
+        "into the validation group if an earlier generalization already covers it.\n"
         "This keeps every Red in the driving part meaningful instead of spending\n"
         "cycles on tests that cannot fail for the right reason."
-        if verification_split
+        if validation_split
         else ""
     )
     isolated_split_note = (
-        " They were measured on the base line\nwithout the driving/verification "
+        " They were measured on the base line\nwithout the driving/validation "
         "split; the isolated profile with the split is\nnot measured separately."
-        if verification_split
+        if validation_split
         else ""
     )
     labels = [STACK_LABELS.get(name, name.removesuffix(".md")) for name in stack_files]
@@ -659,13 +660,13 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
         "## Mandatory domain-boundary trial" in predictive
         and "#### Domain responsibility review" in predictive
     )
-    split = has_verification_split(predictive)
+    split = has_validation_split(predictive)
     body = exact_coding_skill(
-        config, hitl_path, source, domain_boundary, harness=harness, verification_split=split
+        config, hitl_path, source, domain_boundary, harness=harness, validation_split=split
     )
     isolated_body = exact_coding_skill(
         config, hitl_path, source, domain_boundary, isolated=True, harness=harness,
-        verification_split=split,
+        validation_split=split,
     )
 
     phase_skills = {
@@ -906,14 +907,14 @@ def run_git(repo: Path, *args: str, capture: bool = False) -> str:
     return result.stdout.strip() if capture else ""
 
 
-def distribution_fill(source: str, verification_split: bool) -> dict[str, str]:
+def distribution_fill(source: str, validation_split: bool) -> dict[str, str]:
     """Version-dependent text for the distribution README section."""
     base_promotion = (
         "The Predictive TDD line was promoted after "
         "`RQ-test-list-dimensions-replication` at n=10 per workflow and platform "
         "cell on Claim Office."
     )
-    if not verification_split:
+    if not validation_split:
         return {
             "{{VERSION}}": line_version(source),
             "{{VERIFICATION_STEP}}": (
@@ -928,24 +929,24 @@ def distribution_fill(source: str, verification_split: bool) -> dict[str, str]:
         "{{VERIFICATION_STEP}}": """
 The test list has two parts. **Driving tests** run through the cycle above, one
 at a time; each must fail first, because that failure is what justifies the
-next production change. **Verification tests** sit after them in a group named
-`verification`: mostly combinations of rules the driving tests already built.
+next production change. **Validation tests** sit after them in a group named
+`validation`: mostly combinations of rules the driving tests already built.
 They are expected to pass on activation, so they cannot drive anything — but
 they protect the result against a later change that breaks a combination or
 drops an entry.
 
 So the workflow keeps them apart. Before activating a driving test it asks
-whether the test will still fail, and moves it into the verification group if
+whether the test will still fail, and moves it into the validation group if
 an earlier generalization already covers it. Once every driving test is green,
-it activates the verification tests one at a time, each predicted to pass. If
+it activates the validation tests one at a time, each predicted to pass. If
 one fails, the split was wrong, and that test gets a full Red-Green-Refactor
 cycle of its own.
 
 A test that passes is never a reason to manufacture a failure — expected in the
-verification group, a recorded missed prediction in the driving part.
+validation group, a recorded missed prediction in the driving part.
 """,
         "{{VERSION_MEASUREMENT}}": """
-#### What the driving/verification split changes
+#### What the driving/validation split changes
 
 v{version} adds the split to that base. Measured against it on Claim Office,
 five runs per cell, TypeScript:
@@ -953,8 +954,8 @@ five runs per cell, TypeScript:
 | What we measured | v1, Opus 5.5 | **v{version}**, Opus 5.5 | v1, GPT-6.1 Sol | **v{version}**, GPT-6.1 Sol |
 |---|---:|---:|---:|---:|
 | Hidden acceptance scenarios passed | 100 % | 100 % | 100 % | 100 % |
-| Verification tests per run | — | 20 | — | 33 |
-| Verification tests that turned out red | — | 0 | — | 0 |
+| Validation tests per run | — | 20 | — | 33 |
+| Validation tests that turned out red | — | 0 | — | 0 |
 | Mutation score (higher is better) | 0.94 | 0.92 | 0.90 | 0.94 |
 | Cognitive complexity, hardest function¹ | 2.4 | 2.2 | 3.0 | 2.2 |
 | Time per task | 15 min | 18 min | 36 min | 27 min |
@@ -971,7 +972,7 @@ The refactor-profile comparison further up was measured on v1 as well; the
 isolated profile with the split is not measured separately.
 """.replace("{version}", line_version(source)),
         "{{PROMOTION_EVIDENCE}}": (
-            base_promotion + " The driving/verification split was promoted after "
+            base_promotion + " The driving/validation split was promoted after "
             "`RQ-ptdd-verification-split` showed it non-inferior to that base."
         ),
     }
@@ -1058,7 +1059,7 @@ def distribution_commit_message(source: str, stamp: str, harness: str, config: s
 
 
 def sync_distribution(snapshot: Path, repo: Path, source: str, stamp: str,
-                      verification_split: bool = False,
+                      validation_split: bool = False,
                       notes: tuple[str, ...] = ()) -> None:
     if not notes:
         raise SystemExit(
@@ -1084,7 +1085,7 @@ def sync_distribution(snapshot: Path, repo: Path, source: str, stamp: str,
         Path(__file__).parent
         / "templates/SOL-DISTRIBUTION-README-SECTION.template.md"
     ).read_text()
-    for placeholder, value in distribution_fill(source, verification_split).items():
+    for placeholder, value in distribution_fill(source, validation_split).items():
         section = section.replace(placeholder, value)
     section = section.replace("{{DATE}}", stamp).replace("{{SOURCE_WORKFLOW}}", source)
     if "{{" in section:
@@ -1228,7 +1229,7 @@ def main() -> int:
     )
     (target / "README.md").write_text(
         readme(source, args.date, harnesses, domain_boundary,
-               verification_split=has_verification_split(predictive),
+               validation_split=has_validation_split(predictive),
                stack_files=tuple(stacks))
     )
     (target / "VERSION").write_text(args.date + "\n")
@@ -1237,7 +1238,7 @@ def main() -> int:
     validate(target, harnesses)
     if args.sync_distribution:
         sync_distribution(target, args.sync_distribution.resolve(), source, args.date,
-                          verification_split=has_verification_split(predictive),
+                          validation_split=has_validation_split(predictive),
                           notes=tuple(args.note))
     print(f"source={source}")
     print(f"target={target}")

@@ -300,13 +300,13 @@ categories:
         description: "The Claude Code port of exact-ptdd-v1.1-refactor-subagent-pi (arm: ptdd). Same
           method and content; only the packaging differs — the isolated refactoring runs as a Claude
           Code Task subagent instead of through the pi subagent extension."}
-      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: branch,     alias: [], note: "Factor-isolated branch: test list split into driving tests and a trailing `verification` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first verification test; driver: RQ-ptdd-verification-split.",
+      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: branch,     alias: [], note: "Factor-isolated branch: test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
         description: "A variant of exact-ptdd-v1 (arm: ptdd) for pi that changes one thing: the test
-          list is split into driving tests and a trailing verification group. Before activation, each
-          driving test is checked again and moved to the verification group if an earlier test already
-          covers it. Verification tests are activated only after every driving test is green, each
+          list is split into driving tests and a trailing validation group. Before activation, each
+          driving test is checked again and moved to the validation group if an earlier test already
+          covers it. Validation tests are activated only after every driving test is green, each
           predicted to pass. The dimensions cross-check and the domain-boundary trial are unchanged."}
-      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: branch,     alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Claude Code port of the driving/verification test-list split.",
+      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: branch,     alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Claude Code port of the driving/validation test-list split.",
         description: "The Claude Code port of exact-ptdd-v1.2-verification-split-pi (arm: ptdd). It
           uses the same method and content as the pi version; only the packaging differs: slash
           commands and rules instead of pi skills."}
