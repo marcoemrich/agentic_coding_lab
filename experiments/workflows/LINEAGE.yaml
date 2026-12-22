@@ -338,7 +338,11 @@ categories:
           it finds appropriate. Tests are not required. There is no test list, no phase structure, no
           refactoring rules and no subagents."}
       baseline-oneshot-v1-oc:                     {arm: oneshot,           version: "1",  harness: oc,     parent: baseline-oneshot-v1-cc,                 status: branch,     alias: [v1-oneshot-oc], port_of: baseline-oneshot-v1-cc}
-      baseline-oneshot-v1-pi:                     {arm: oneshot,           version: "1",  harness: pi,     parent: baseline-oneshot-v1-cc,                 status: branch,     alias: [v1-oneshot-pi], port_of: baseline-oneshot-v1-cc}
+      baseline-oneshot-v1-pi:                     {arm: oneshot,           version: "1",  harness: pi,     parent: baseline-oneshot-v1-cc,                 status: branch,     alias: [v1-oneshot-pi], port_of: baseline-oneshot-v1-cc,
+        description: "The pi port of baseline-oneshot-v1 (arm: oneshot). It gives the same
+          instruction in pi's format: the agent reads the exercise and implements the solution in a
+          single autonomous pass, without TDD. There is no test list, no phase structure, no
+          refactoring rules and no subagents."}
       baseline-iterative-v1-cc:                   {arm: iterative,         version: "1",  harness: cc,     parent: null,                                   status: branch,     alias: [v2-iterative],
         description: "A plan-and-checklist baseline for Claude Code (arm: iterative). The agent
           breaks the exercise into a checklist of discrete steps, works through it one item at a time
