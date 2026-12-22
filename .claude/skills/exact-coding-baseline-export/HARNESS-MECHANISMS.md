@@ -246,7 +246,11 @@ keys:
 }
 ```
 
-No `provider` block, no `instructions` array, **no `permission` block**.
+No `provider` block, no `instructions` array, and **no `permission` block
+beyond `{"task": {"general": "deny"}}`**. The SOL export sets that one rule:
+with OpenCode's built-in `general` subagent available, the agent handed it the
+whole TDD loop in 3 of 5 lab runs (RQ-refactor-subagent-oc-vs-pi F-1.14.4). All
+other permissions stay the consumer's decision.
 Verify after writing:
 
 ```bash
@@ -254,7 +258,7 @@ python3 -c "
 import json;c=json.load(open('\$TARGET/.opencode/opencode.json'))
 assert 'provider' not in c, 'FAIL: lab routing config leaked'
 assert not c.get('instructions'), 'FAIL: AGENTS.md still auto-loaded'
-assert 'permission' not in c, 'FAIL: permission config shipped'"
+assert c.get('permission') in (None, {'task': {'general': 'deny'}}), 'FAIL: permission config shipped'"
 ```
 
 The same caution applies to any harness config that mixes workflow and

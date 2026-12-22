@@ -654,6 +654,10 @@ The Guessing Game and Predictive TDD approach used here is inspired by
 '''
 
 
+# Every other permission stays the consumer's decision.
+OC_PERMISSION = {"task": {"general": "deny"}}
+
+
 def write_harness(target: Path, harness: str, predictive: str, test_list: str, stacks: dict[str, str], stamp: str, source: str, subagent_extension: Path | None = None) -> None:
     names = {"cc": ".claude", "pi": ".pi", "oc": ".opencode", "cursor": ".cursor", "copilot": ".github"}
     config = names[harness]
@@ -705,6 +709,13 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
 
         config_json = {
             "$schema": "https://opencode.ai/config.json",
+            # The one permission this export sets. Left available, the built-in
+            # `general` subagent was handed the whole Red-Green-Refactor loop
+            # in 3 of 5 lab runs (RQ-refactor-subagent-oc-vs-pi F-1.14.4),
+            # which also bypasses the checkpoints. It has to be project-wide:
+            # an agent-scoped rule ends with the command's first turn, and the
+            # workflow continues over many.
+            "permission": dict(OC_PERMISSION),
             "command": {
                 "exact-coding": {
                     "description": "Run EXACT Coding Predictive TDD with inline refactoring.",
@@ -863,6 +874,9 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
                     raise SystemExit(f"OpenCode is missing the {key} command")
                 if "template" not in commands[key]:
                     raise SystemExit(f"OpenCode command {key} has no template")
+            permission = json.loads((target / config / "opencode.json").read_text()).get("permission")
+            if permission != OC_PERMISSION:
+                raise SystemExit(f"OpenCode must deny only the general subagent, got: {permission}")
             if "$ARGUMENTS" not in commands["setup"]["template"]:
                 raise SystemExit("OpenCode setup command does not receive the stack argument")
         else:
@@ -889,7 +903,7 @@ def validate(target: Path, harnesses: tuple[str, ...]) -> None:
     if oc.exists():
         data = json.loads(oc.read_text())
         assert "template" in data["command"]["exact-coding"]
-        assert "provider" not in data and "permission" not in data and "instructions" not in data
+        assert "provider" not in data and "instructions" not in data
 
 
 def copy_entry(source: Path, dest: Path) -> None:

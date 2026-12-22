@@ -1143,7 +1143,7 @@ report immediately, do not claim success.
 import json;c=json.load(open('$TARGET/.opencode/opencode.json'))
 assert 'provider' not in c, 'FAIL: Requesty/Portkey provider block leaked'
 assert not c.get('instructions'), 'FAIL: AGENTS.md still auto-loaded'
-assert 'permission' not in c, 'FAIL: permission config shipped (consumer decides)'
+assert c.get('permission') in (None, {'task': {'general': 'deny'}}), 'FAIL: permission config beyond the general-subagent deny (consumer decides)'
 for n,cmd in c.get('command',{}).items():
     assert 'template' in cmd, f'FAIL: command.{n} has no template (schema-required)'
     assert 'prompt' not in cmd, f'FAIL: command.{n} uses prompt; the field is template'
