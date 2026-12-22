@@ -200,3 +200,9 @@ a 1.4× rather than a 2.8× spread).
 The game-of-life `predictions_correct_rate` for OC (90.5 %, pooled from only 84
 predictions) is lower, but less robust because of the small base population than the
 claim-office values (>340 predictions each, all ~99 %).
+
+## Caveats
+
+**The OpenCode cell cannot be fully audited.** All ten OpenCode runs delegated work to subagents whose
+sessions were never exported, so nobody can say whether those subagents read outside their workspace.
+No access was observed in the recorded part. The runs count. See README, "Runs from before the isolation".

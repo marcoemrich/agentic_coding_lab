@@ -21,11 +21,18 @@ Refuses, deleting nothing, while a batch or batch-retry container runs or when
 Docker cannot be reached -- the same lock as aggregate-by-query.py. Runs only on
 the user's call.
 
+With --ids it deletes exactly the run ids listed in FILE (one per line) instead,
+whatever their exit_reason, and leaves broken runs alone. One id that is not a
+plain, existing run directory with a matching metrics.json refuses the whole
+list. This mode re-aggregates but never commits; --dry-run only reports.
+
 Exit code: 0 when everything was done (also when there was nothing to delete),
-1 when the lock refused or an affected RQ could not be read or re-aggregated.
+1 when the lock or the id check refused or an affected RQ could not be read or
+re-aggregated.
 
 Usage:
   experiments/clean-broken-runs.py
+  experiments/clean-broken-runs.py --ids FILE [--dry-run]
 
 Story: site/docs/stories/done/2026-10-12_06_broken-run-cleanup.md
 """
@@ -52,6 +59,7 @@ agg = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(agg)  # type: ignore[union-attr]
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+RUN_ID_RE = re.compile(r"20\d\d-\d\d-\d\d_\d\d-\d\d-\d\d_[\w.-]+")
 RQ_OUTPUTS = ("runs.csv", "summary.json", "summary.md")
 
 
@@ -209,7 +217,54 @@ def clean(root: Path, reaggregate: Callable[[Path], bool] = run_aggregator) -> i
     return 1 if plan.failed else 0
 
 
+def id_problem(runs_dir: Path, run_id: str) -> str | None:
+    """Why this id must not be deleted, or None when it names one real run."""
+    if not RUN_ID_RE.fullmatch(run_id):
+        return "not a run id"
+    run_dir = runs_dir / run_id
+    if run_dir.is_symlink() or run_dir.resolve().parent != runs_dir.resolve():
+        return "not a directory of its own in the pool"
+    try:
+        metrics = json.loads((run_dir / "metrics.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return "no such run, or no readable metrics.json"
+    return None if f"_{metrics.get('kata')}_" in run_id else "metrics.json names another kata"
+
+
+def clean_ids(root: Path, run_ids: list[str], dry_run: bool,
+              reaggregate: Callable[[Path], bool] = run_aggregator) -> int:
+    """Delete exactly these runs and re-aggregate the RQs that selected them; no commit."""
+    runs_dir = root / "experiments" / "runs"
+    problems = [f"{i}: {why}" for i in run_ids if (why := id_problem(runs_dir, i))]
+    refusal = agg.batch_lock_refusal()
+    for line in [*problems, *([refusal] if refusal else [])]:
+        print(f"ERROR: {line}", file=sys.stderr)
+    if problems or refusal or not run_ids:
+        print("nothing deleted", file=sys.stderr)
+        return 1
+
+    run_dirs = [runs_dir / i for i in dict.fromkeys(run_ids)]
+    metrics = [json.loads((d / "metrics.json").read_text()) for d in run_dirs]
+    plan = plan_reaggregation(research_questions(root / "research"), metrics, root)
+    for run_dir in run_dirs:
+        state = "tracked" if is_tracked(root, run_dir) else "NOT in git"
+        print(f"  {'would delete' if dry_run else 'deleting'} {run_dir.name} ({state})", file=sys.stderr)
+    print(f"  affected: {', '.join(rq_id for _, rq_id in plan.targets) or 'none'}", file=sys.stderr)
+    if dry_run:
+        report(root, [], plan)
+        return 1 if plan.failed else 0
+
+    for run_dir in run_dirs:
+        shutil.rmtree(run_dir)
+    plan.failed += [rq_id for rq_dir, rq_id in plan.targets if not reaggregate(rq_dir)]
+    print(f"deleted {len(run_dirs)} run(s); nothing committed", file=sys.stderr)
+    report(root, [], plan)
+    return 1 if plan.failed else 0
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) in (3, 4) and argv[1] == "--ids" and argv[3:] in ([], ["--dry-run"]):
+        return clean_ids(REPO_ROOT, Path(argv[2]).read_text().split(), dry_run="--dry-run" in argv)
     if len(argv) > 1:
         print(__doc__, file=sys.stderr)
         return 2

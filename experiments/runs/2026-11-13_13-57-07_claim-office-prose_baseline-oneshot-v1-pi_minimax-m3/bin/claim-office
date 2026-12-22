@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# MHPCO claim office command line executable.
+# Reads a JSON scenario from stdin, writes the JSON results to stdout.
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  BASE_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  case "$SOURCE" in
+    /*) ;;
+    *) SOURCE="$BASE_DIR/$SOURCE" ;;
+  esac
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+ROOT="$(cd "$DIR/.." && pwd)"
+
+if [ -f "$ROOT/dist/cli.js" ]; then
+  exec node "$ROOT/dist/cli.js" "$@"
+fi
+
+exec "$ROOT/node_modules/.bin/tsx" "$ROOT/src/cli.ts" "$@"

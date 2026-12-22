@@ -1,0 +1,5 @@
+#!/bin/sh
+# claim-office — reads a scenario JSON document from stdin and writes the
+# results JSON document to stdout.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node --import "$DIR/../node_modules/tsx/dist/loader.mjs" "$DIR/../src/cli.ts" "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Convenience wrapper for the MHPCO claim office CLI.
+exec node "$(dirname "$0")/bin/claim-office.mjs" "$@"

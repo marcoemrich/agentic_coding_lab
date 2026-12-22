@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 #
-# Re-run analyze-run.sh for one or more runs INSIDE the batch container.
+# Re-run analyze-run.sh for one or more runs, one isolated container per run
+# (batch_coordinator.py analyze): no network, no other run, and only this
+# kata's verification suite.
 #
 # Why this exists: analyze-run.sh shells out to the package manager for the
 # verification stage. Running it on the host uses whatever pnpm the host has,
@@ -20,10 +22,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMAGE="${BATCH_IMAGE:-docker-batch:latest}"
-CONTAINER_EXP=/home/experimenter/experiments
 
-usage() { sed -n '2,22p' "$0"; exit 1; }
+usage() { sed -n '2,21p' "$0"; exit 1; }
 [ $# -eq 0 ] && usage
 
 run_names=()
@@ -44,38 +44,16 @@ else
 fi
 
 [ ${#run_names[@]} -eq 0 ] && { echo "Nothing to reanalyze." >&2; exit 1; }
-echo "Reanalyzing ${#run_names[@]} run(s) in $IMAGE"
+echo "Reanalyzing ${#run_names[@]} run(s)"
 
-# One container for the whole set — startup is paid once, not per run.
-docker run --rm \
-    -v "$SCRIPT_DIR/katas:$CONTAINER_EXP/katas:ro" \
-    -v "$SCRIPT_DIR/stacks:$CONTAINER_EXP/stacks:ro" \
-    -v "$SCRIPT_DIR/runs:$CONTAINER_EXP/runs:rw" \
-    -v "$SCRIPT_DIR/analyze-run.sh:$CONTAINER_EXP/analyze-run.sh:ro" \
-    -v "$SCRIPT_DIR/analyze_transcript.py:$CONTAINER_EXP/analyze_transcript.py:ro" \
-    -v "$SCRIPT_DIR/tdd-report.py:$CONTAINER_EXP/tdd-report.py:ro" \
-    -v "$SCRIPT_DIR/rust_tdd.py:$CONTAINER_EXP/rust_tdd.py:ro" \
-    -v "$SCRIPT_DIR/parse_opencode_transcript.py:$CONTAINER_EXP/parse_opencode_transcript.py:ro" \
-    -v "$SCRIPT_DIR/parse_pi_transcript.py:$CONTAINER_EXP/parse_pi_transcript.py:ro" \
-    -v "$SCRIPT_DIR/parse_cursor_transcript.py:$CONTAINER_EXP/parse_cursor_transcript.py:ro" \
-    -v "$SCRIPT_DIR/docker/Dockerfile:$CONTAINER_EXP/docker/Dockerfile:ro" \
-    -w "$CONTAINER_EXP" "$IMAGE" \
-    bash -c '
-        ok=0; failed=0; failed_names=""
-        for r in "$@"; do
-            if [ ! -d "runs/$r" ]; then
-                echo "  SKIP (missing): $r"; failed=$((failed+1)); failed_names="$failed_names $r"; continue
-            fi
-            # A single bad run must not abort the whole set.
-            if ./analyze-run.sh "'"$CONTAINER_EXP"'/runs/$r" >/tmp/re.log 2>&1; then
-                echo "  ok:   $r"; ok=$((ok+1))
-            else
-                echo "  FAIL: $r (exit $?)"; tail -5 /tmp/re.log | sed "s/^/        /"
-                failed=$((failed+1)); failed_names="$failed_names $r"
-            fi
-        done
-        echo "---"
-        echo "reanalyzed: $ok   failed: $failed"
-        [ -n "$failed_names" ] && echo "failed runs:$failed_names"
-        [ "$failed" -eq 0 ]
-    ' _ "${run_names[@]}"
+paths=()
+for name in "${run_names[@]}"; do
+    # A run that has left the pool must not abort the whole set.
+    if [ -f "$SCRIPT_DIR/runs/$name/metrics.json" ]; then
+        paths+=("$SCRIPT_DIR/runs/$name")
+    else
+        echo "  SKIP (missing): $name"
+    fi
+done
+[ ${#paths[@]} -eq 0 ] && { echo "Nothing to reanalyze." >&2; exit 1; }
+exec python3 "$SCRIPT_DIR/batch_coordinator.py" analyze "${paths[@]}"

@@ -361,3 +361,74 @@ def test_an_unparseable_rq_counts_as_failed(lab, capsys):
     assert clean(lab) != 0
     assert run_ids(lab) == ["_archive"]
     assert "1.3-broken-readme" in capsys.readouterr().err
+
+
+# --- exact ids (--ids) ---
+
+LISTED = "2026-01-02_03-04-05_game-of-life-prose_wf-a_m"
+OTHER = "2026-01-02_03-04-06_game-of-life-prose_wf-a_m"
+
+
+def run_path(root, run_id):
+    return root / "experiments" / "runs" / run_id
+
+
+def clean_ids(root, *run_ids, dry_run=False, reaggregate=None):
+    return cleanup.clean_ids(root, list(run_ids), dry_run, reaggregate or Reaggregation())
+
+
+def test_ids_mode_deletes_exactly_the_listed_ok_run_without_a_commit(lab):
+    add_run(lab, LISTED)
+    (run_path(lab, LISTED) / "node_modules").mkdir()
+    add_run(lab, OTHER)
+    add_run(lab, "2026-01-02_03-04-07_game-of-life-prose_wf-a_m", exit_reason="timeout")
+    add_rq(lab, "1-a", "RQ-a")
+    add_rq(lab, "2-b", "RQ-b", workflow="wf-b")
+    commit_all(lab)
+    head = git(lab, "rev-parse", "HEAD")
+    reaggregation = Reaggregation()
+
+    assert clean_ids(lab, LISTED, reaggregate=reaggregation) == 0
+
+    assert not run_path(lab, LISTED).exists()
+    assert len(list(run_path(lab, "").glob("2026*"))) == 2
+    assert reaggregation.calls == ["1-a"]
+    assert git(lab, "rev-parse", "HEAD") == head
+
+
+def test_ids_mode_dry_run_changes_nothing(lab, capsys):
+    add_run(lab, LISTED)
+    add_rq(lab, "1-a", "RQ-a")
+    reaggregation = Reaggregation()
+    assert clean_ids(lab, LISTED, dry_run=True, reaggregate=reaggregation) == 0
+    assert run_path(lab, LISTED).exists()
+    assert reaggregation.calls == []
+    assert "RQ-a" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("bad", [
+    "../../research", "_archive", ".", "2026-01-02_03-04-05_game-of-life-prose_wf-a_m/../x",
+    "2026-01-02_03-04-05_*", "2026-01-02_09-09-09_game-of-life-prose_wf-a_m",
+])
+def test_ids_mode_refuses_the_whole_list_for_one_bad_id(lab, bad):
+    add_run(lab, LISTED)
+    assert clean_ids(lab, LISTED, bad) == 1
+    assert run_path(lab, LISTED).exists()
+
+
+def test_ids_mode_refuses_a_symlink_and_a_mismatched_run(lab):
+    add_run(lab, LISTED)
+    run_path(lab, OTHER).symlink_to(run_path(lab, LISTED))
+    mismatched = "2026-01-02_03-04-05_mars-rover-prose_wf-a_m"
+    add_run(lab, mismatched)
+    assert clean_ids(lab, OTHER) == 1
+    assert clean_ids(lab, mismatched) == 1
+    assert run_path(lab, LISTED).exists()
+    assert run_path(lab, mismatched).exists()
+
+
+def test_ids_mode_refuses_while_a_batch_container_is_running(lab, monkeypatch):
+    add_run(lab, LISTED)
+    monkeypatch.setattr(cleanup.agg, "running_containers", lambda: [("x", "batch")])
+    assert clean_ids(lab, LISTED) == 1
+    assert run_path(lab, LISTED).exists()

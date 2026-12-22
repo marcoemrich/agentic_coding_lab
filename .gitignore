@@ -39,6 +39,8 @@ experiments/runs/**/.analysis-rca.json
 experiments/runs/**/.analysis-lcov.info
 experiments/runs/**/.analysis-mutants/
 experiments/runs/**/cargo-mutants.log
+# Coordinator state: batch lock, staged credentials, live harness output.
+experiments/.batch-state/
 experiments/reanalyze.log
 .claude/scheduled_tasks.lock
 .claude/settings.local.json

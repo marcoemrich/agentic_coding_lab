@@ -91,3 +91,25 @@
   the red-phase command emit the marker in assistant text on CC, then re-run one
   `exact-ptdd-v1.2-verification-split-cc` run and confirm
   `predictions_total ~ 2 * cycles_closed`.
+  Confirmed and narrowed on 2026-12-22 (CLI 2.1.355 gate run): the cause is the
+  number of assistant *text* blocks, and that tracks the model generation.
+  An `opus-5` run emitted 126 text blocks, 69 of them carrying the marker
+  (`predictions_total` 138); the `opus-5-6` run emitted 5, none with the marker
+  (0). The newer model works through tool calls and barely narrates, so the
+  formal block never reaches assistant text — it still predicts, just informally
+  ("Prediction: 13 todo, 0 failed, exit 0" in 4 of its 5 blocks). Measured
+  `predictions_total = 0` on `exact-ptdd-v1-cc` for opus-5-5 (5 of 6 runs),
+  sonnet-5-5 (3 of 5), fable-5-2 (5 of 5) and opus-5-6 (1 of 1), against 0 of 20
+  for opus-5, across CLI 2.1.280 / 2.1.311 / 2.1.355 — so it is not a CLI
+  regression. Consequence: every Predictive-TDD arm on a 5.5-or-newer model
+  currently measures no prediction accuracy at all. Fixing the marker emission
+  is therefore a precondition for any PTDD RQ on current models, not a cleanup.
+
+* Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).
+  It was load-bearing because neither 2.1.290 nor 2.1.311 carried
+  `claude-fable-5-2` in its catalog, which silently capped auto-compact at 200k
+  on a 1M-context model. The 2.1.355 pin does carry it (the binary has
+  `fable_5_2_prompt_bundle` and the Fable 5.2 identity prompt), so the suffix is
+  droppable — but the comment there says to re-verify on the new CLI, and the
+  2.1.355 bump did not do that. Needs one run with the suffix removed, checking
+  that no context-window warning appears and auto-compact is not capped (2026-12-22).

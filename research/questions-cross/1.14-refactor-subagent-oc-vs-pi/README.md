@@ -118,6 +118,11 @@ effort, automatic reasoning summary, low text verbosity. Without
   port now allows only the `refactor` subagent, as on pi, which has no general
   one. The compliant runs of that arm predate the restriction; none of them
   launched another subagent type.
+- **None of the 40 runs was isolated.** All predate the per-run containers and
+  shared a container that mounted the kata prompts, the verification suite and
+  the run pool. `audit_isolation.py`, extended to read OpenCode's subagent
+  sessions, classifies all 40 as `none-observed` (2026-12-23): complete
+  transcripts, no tool call that reached outside the workspace.
 - **Smoke runs excluded.** Four of the five smoke runs of 2026-12-22 are not in
   the pool: they ran before the plugin-preinstall fix (stalls, one
   out-of-memory kill) or before the subagent export was complete.

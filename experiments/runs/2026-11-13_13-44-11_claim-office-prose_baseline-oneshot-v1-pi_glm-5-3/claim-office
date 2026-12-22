@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# MHPCO claim-office executable: reads a JSON scenario from stdin,
+# writes the JSON results to stdout.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$DIR/node_modules/.bin/tsx" "$DIR/src/cli.ts"

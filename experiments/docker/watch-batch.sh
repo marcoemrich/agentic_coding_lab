@@ -165,7 +165,7 @@ render_sharded_snapshot() {
         local tail_lines
         tail_lines=$(echo "$log_text" \
             | sed 's/\x1b\[[0-9;]*m//g' \
-            | grep -E '^[[:space:]]*(\[[0-9]+/[0-9]+\]|OK \([0-9]+s\)|timeout \([0-9]+s\)|Failed:|rate-limited after|transient-api-error after|Running Claude Code|Installing dependencies|Analyzing results|Container )' \
+            | grep -E '^[[:space:]]*(\[[0-9]+/[0-9]+\]|OK \([0-9]+s\)|timeout \([0-9]+s\)|Failed:|rate-limited after|transient-api-error after|Running [a-z]+ |Installing dependencies|Analyzing results|Container )' \
             | tail -n 5)
         shard_last_lines+=("$tail_lines")
     done
@@ -251,7 +251,7 @@ render_sharded_snapshot() {
 }
 
 # Render one snapshot for a (plan_name, container_name_or_empty, log_source) triple.
-# log_source can be a file path or "docker:<container_name>" for live container logs.
+# log_source is the coordinator's log file.
 render_snapshot() {
     local plan_name="$1"
     local container="$2"      # may be empty
@@ -269,12 +269,7 @@ render_snapshot() {
 
     # Read log content depending on source.
     local log_text=""
-    if [[ "$log_source" == docker:* ]]; then
-        local cname="${log_source#docker:}"
-        # --tail caps cost on long-running containers; status counters
-        # ([N/total], OK, Failed) always live near the tail.
-        log_text=$(docker logs --tail 5000 "$cname" 2>&1 || true)
-    elif [ -f "$log_source" ]; then
+    if [ -f "$log_source" ]; then
         log_text=$(cat "$log_source" 2>/dev/null || true)
     fi
 
@@ -377,25 +372,22 @@ render_snapshot() {
     echo "─── last 10 status lines ───────────────────────────"
     echo "$log_text" \
         | sed 's/\x1b\[[0-9;]*m//g' \
-        | grep -E '^[[:space:]]*(\[[0-9]+/[0-9]+\]|OK \([0-9]+s\)|timeout \([0-9]+s\)|Failed:|rate-limited after|transient-api-error after|Running Claude Code|Installing dependencies|Analyzing results|Container )' \
+        | grep -E '^[[:space:]]*(\[[0-9]+/[0-9]+\]|OK \([0-9]+s\)|timeout \([0-9]+s\)|Failed:|rate-limited after|transient-api-error after|Running [a-z]+ |Installing dependencies|Analyzing results|Container )' \
         | tail -n 10
     echo "────────────────────────────────────────────────────"
     echo
 }
 
-# Extract BATCH_PLAN env from a container, strip .json, return plan name.
+# Plan (or shard) name the coordinator put on a worker container.
 plan_from_container() {
     local cname="$1"
-    docker inspect "$cname" --format '{{range .Config.Env}}{{println .}}{{end}}' 2>/dev/null \
-        | grep '^BATCH_PLAN=' | head -1 | cut -d= -f2- | sed 's/\.json$//'
+    docker inspect "$cname" --format '{{index .Config.Labels "lab.plan"}}' 2>/dev/null
 }
 
-container_started_at_epoch() {
-    local cname="$1"
-    local iso
-    iso=$(docker inspect "$cname" --format '{{.State.StartedAt}}' 2>/dev/null || true)
-    [ -z "$iso" ] && { echo 0; return; }
-    date -d "$iso" +%s 2>/dev/null || echo 0
+# When the batch started: the coordinator creates the log at that moment. A
+# worker container is no reference, it lives for one attempt only.
+log_started_at_epoch() {
+    stat -c %W "$1" 2>/dev/null || echo 0
 }
 
 # Last "Plan: <path>" line from batch.log, returns plan name or empty.
@@ -435,12 +427,10 @@ if [ $# -ge 1 ]; then
 
     plan_log=$(log_file_for_plan "$plan")
     if [ -n "$found" ]; then
-        started=$(container_started_at_epoch "$found")
-        render_snapshot "$plan" "$found" "docker:$found" "$started"
+        render_snapshot "$plan" "$found" "$plan_log" "$(log_started_at_epoch "$plan_log")"
     else
         render_snapshot "$plan" "" "$plan_log" ""
     fi
-    echo "Live tail (running): docker logs -f <container>"
     echo "Live tail (file):    tail -f $SCRIPT_DIR/$plan_log"
     exit 0
 fi
@@ -467,11 +457,11 @@ if [ "${#containers[@]}" -gt 0 ]; then
         if [ "$SHARD_COUNT" -gt 0 ]; then
             render_sharded_snapshot "$parent" || true
         else
-            started=$(container_started_at_epoch "$cname")
-            render_snapshot "$plan" "$cname" "docker:$cname" "$started" || true
+            plan_log=$(log_file_for_plan "$plan")
+            render_snapshot "$plan" "$cname" "$plan_log" "$(log_started_at_epoch "$plan_log")" || true
         fi
     done
-    echo "Live tail: docker logs -f <container>"
+    echo "Live tail: tail -f $SCRIPT_DIR/batch.<plan>.log"
     exit 0
 fi
 

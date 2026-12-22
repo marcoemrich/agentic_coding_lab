@@ -111,8 +111,17 @@ COPY cargo-shim.sh /usr/local/bin/cargo
 #   takes npm's `stable` tag instead. Neither version carries claude-fable-5-2
 #   in its catalog, so MODEL_CONFIGS pins the `[1m]` id (see run-batch.sh).
 #   Bumped for RQ-current-models-ptdd; see that RQ for the gate evidence.
+# 2.1.355: required for Opus 5.6 and Sonnet 5.6 — 2.1.311 does not carry either
+#   in its catalog and the API refuses them one generation on, the pattern every
+#   bump above follows ("Update to 2.1.354+ to use Opus 5.6", measured
+#   2026-12-22). This is the first bump that cannot take npm's `stable` tag:
+#   stable was 2.1.352 on that date, below the stated 2.1.354 minimum, and its
+#   binary carries claude-opus-5-5 but no claude-opus-5-6. The pin is therefore
+#   npm's `latest`. Both models ARE in 2.1.355's catalog (opus_5_6_prompt_bundle,
+#   display "Claude Opus 5.6"), so MODEL_CONFIGS uses the bare id as for
+#   opus-5-5 — no `[1m]` workaround as for fable-5-2/sonnet-5-5.
 # Known bad: 2.1.37 (hangs on .claude/agents/), 2.1.126 (needs ~/.claude.json).
-RUN npm install -g @anthropic-ai/claude-code@2.1.311
+RUN npm install -g @anthropic-ai/claude-code@2.1.355
 
 # Install OpenCode CLI (second harness).
 # 1.15.10: verified end-to-end on 2026-05-25 with v1-oneshot-oc +
@@ -163,6 +172,13 @@ RUN mkdir -p \
     && chown -R experimenter:experimenter /home/experimenter \
     && chown -R experimenter:experimenter /usr/local/cargo
 
+# The plugin package OpenCode otherwise installs from inside the agent process;
+# opencode-run.sh copies it into the workspace. Same version as the CLI above.
+RUN mkdir -p /home/experimenter/.local/share/opencode /home/experimenter/.config/opencode \
+    && cd /home/experimenter/.config/opencode \
+    && npm install --no-audit --no-fund @opencode-ai/plugin@1.15.10 \
+    && chown -R experimenter:experimenter /home/experimenter/.local /home/experimenter/.config
+
 # Provision an empty Claude config file. The CLI 2.1.107 logs a noisy
 # "Claude configuration file not found at: /home/experimenter/.claude.json"
 # warning multiple times per run if this is missing (once per subagent
@@ -206,11 +222,15 @@ RUN set -eux; \
     cursor-agent --version
 
 # Pre-cache common dependencies into the default pnpm store
-# (/home/experimenter/.local/share/pnpm/store). At runtime this path is
-# backed by a docker volume so subsequent runs resolve from the store
-# instead of refetching from the network.
+# (/home/experimenter/.local/share/pnpm/store). Runs are prepared without a
+# network, so the caches baked in here are the only source. They are not backed
+# by a volume: a shared writable cache would be a channel between runs.
 WORKDIR /tmp/cache
 COPY --chown=experimenter:experimenter package.cache.json ./package.json
+# The store path is explicit because pnpm otherwise puts its store on the file
+# system of the project, and a run's workspace is a bind mount: the warm store
+# would be ignored and every install would go to the network.
+ENV npm_config_store_dir=/home/experimenter/.local/share/pnpm/store
 RUN pnpm install --prod=false --prefer-offline
 
 # Same idea for the python-pytest stack: warm the uv cache with the pinned
@@ -223,7 +243,29 @@ COPY --chown=experimenter:experimenter python.cache.txt ./requirements-dev.txt
 RUN uv venv /tmp/cache/.venv \
     && uv pip install --python /tmp/cache/.venv/bin/python -r requirements-dev.txt \
     && rm -rf /tmp/cache/.venv
+
+# And for the java-junit-maven stack. A throwaway test makes Maven resolve the
+# Surefire provider as well, which test-compile alone does not. The goals are
+# the ones the test suite, analyze-run.sh and the Java verification suites use;
+# a missing one scores every scenario 0, because evaluation has no network. `stacks` is an
+# additional build context (see docker-compose.yml), so there is no mirrored pom.
+COPY --from=stacks --chown=experimenter:experimenter java-junit-maven/ /tmp/java-cache/
+RUN cd /tmp/java-cache \
+    && mkdir -p src/main/java src/test/java \
+    && echo 'class Warm { int one() { return 1; } }' > src/main/java/Warm.java \
+    && printf '%s\n' 'import org.junit.jupiter.api.*;' \
+        'class WarmTest { @Test void one() { Assertions.assertEquals(1, new Warm().one()); } }' \
+        > src/test/java/WarmTest.java \
+    && mvn -q package dependency:copy-dependencies pmd:pmd \
+    && rm -rf /tmp/java-cache
 WORKDIR /home/experimenter/experiments
+
+# Stryker calls `ps` to end its test runners and dies without it. Last layer on
+# purpose: adding it to the first apt-get would rebuild everything after it.
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends procps \
+    && rm -rf /var/lib/apt/lists/*
+USER experimenter
 
 # Default command
 CMD ["bash"]

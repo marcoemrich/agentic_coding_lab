@@ -1,0 +1,17 @@
+#!/bin/sh
+# MHPCO claim office — the `claim-office` executable.
+# Reads a scenario JSON document from stdin, writes the results JSON to stdout.
+#
+# Resolves symlinks so it works whether invoked directly or via a
+# node_modules/.bin/claim-office link.
+script="$0"
+while [ -h "$script" ]; do
+  dir="$(cd "$(dirname "$script")" && pwd)"
+  script="$(readlink "$script")"
+  case "$script" in
+    /*) ;;
+    *) script="$dir/$script" ;;
+  esac
+done
+dir="$(cd "$(dirname "$script")" && pwd)"
+exec "$dir/node_modules/.bin/tsx" "$dir/src/cli.ts" "$@"

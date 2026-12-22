@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The claim-office executable: reads a scenario from stdin, writes results to stdout.
+set -euo pipefail
+root="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+exec "$root/node_modules/.bin/tsx" "$root/src/cli.ts" "$@"

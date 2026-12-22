@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# claim-office CLI entry point: runs the TypeScript CLI via tsx.
+exec npx tsx "$(dirname "$0")/src/cli.ts"

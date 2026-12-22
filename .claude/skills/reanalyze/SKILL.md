@@ -66,8 +66,8 @@ Run sequentially. On errors in any phase, **stop and ask the user**, do not skip
    ./experiments/reanalyze-in-container.sh --rq "$RQ_DIR"      # every run in runs.csv
    ./experiments/reanalyze-in-container.sh <run_dir> [<run_dir> ...]   # a subset
    ```
-   The wrapper runs `analyze-run.sh` in `docker-batch:latest` with the same mounts the
-   batch uses, and pays container startup once for the whole set. It prints one line per
+   The wrapper runs `analyze-run.sh` exactly as a batch does: one container per run, without
+   network, with only this run and its verification suite mounted. It prints one line per
    run and a final `reanalyzed: N failed: M`; a single failing run does not abort the rest.
 
    **Do not call `./experiments/analyze-run.sh` directly on the host.** The verification
@@ -94,7 +94,7 @@ Run sequentially. On errors in any phase, **stop and ask the user**, do not skip
    Then verify: no cell may show `cost_usd` 0.00 at non-zero `total_tokens`. That combination is
    impossible and means the step did not take.
 5. If `mutation_score` is in the RQ's `outcomes:`, also run
-   `./experiments/compute-mutation-score.py "$RQ_DIR"` (expensive — minutes per run; only for
+   `./experiments/mutation-in-container.sh "$RQ_DIR"` (expensive — minutes per run; only for
    `tests_passing = true`).
 
 ---
