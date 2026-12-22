@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-09_04-01-35_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex
 
-Generated: 2026-12-09T04:23:15+00:00
+Generated: 2026-12-22T16:59:45+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-09T04:23:15+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-09_04-01-35_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex
 
- ✓ src/office.spec.ts  (56 tests) 617ms
+ ✓ src/office.spec.ts  (56 tests) 717ms
 
  Test Files  1 passed (1)
       Tests  56 passed (56)
-   Start at  04:23:15
-   Duration  785ms (transform 44ms, setup 0ms, collect 38ms, tests 617ms, environment 0ms, prepare 43ms)
+   Start at  16:59:45
+   Duration  1.16s (transform 47ms, setup 0ms, collect 41ms, tests 717ms, environment 0ms, prepare 84ms)
 ```
 
 ## Coverage

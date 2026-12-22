@@ -5,12 +5,12 @@
 ## Chain
 
 ```
-Start -> Red(c) -> Red -> Green -> Skip -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Skip -> Red -> Green -> Refactor -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Verify -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Skip -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Verify -> Green -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Refactor
+Start -> Red(c) -> Red -> Green -> Skip -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Skip -> Red -> Green -> Refactor -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Verify -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Skip -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Verify -> Green -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Refactor
 ```
 
 Deviations present: `Skip` ×3 (test arrived and passed immediately — never red)
 
-Verification part begins at invocation 77. The cycle metrics and `tdd_discipline` read only the invocations before it; the cycle list below shows the whole run.
+Validation part begins at invocation 77. The cycle metrics and `tdd_discipline` read only the invocations before it; the cycle list below shows the whole run.
 
 ## Metrics
 
@@ -31,8 +31,8 @@ Verification part begins at invocation 77. The cycle metrics and `tdd_discipline
 | `deviations` | 3 |
 | `opens_red` | False |
 | `ends_green` | True |
-| `verification_tests` | 17 |
-| `verification_red` | 0 |
+| `validation_tests` | 17 |
+| `validation_red` | 0 |
 | `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.921 |
 | `tdd_discipline_test_first` | 0.9 |
@@ -72,7 +72,7 @@ Verification part begins at invocation 77. The cycle metrics and `tdd_discipline
  27. `64–65`  Red -> Green
  28. `66–70`  Red -> Verify -> Green -> Refactor -> Refactor
  29. `71–73`  Red -> Green -> Refactor
- 30. `74–95`  Red -> Green -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Refactor
+ 30. `74–95`  Red -> Green -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Refactor
 
 ## Label counts
 
@@ -81,7 +81,7 @@ Verification part begins at invocation 77. The cycle metrics and `tdd_discipline
 | `Red` | 26 | a new failing test arrived |
 | `Green` | 26 | implementation changed, suite went green |
 | `Refactor` | 19 | implementation changed, suite stayed green |
-| `Verified` | 17 | verification test arrived and passed, as planned |
+| `Validated` | 17 | validation test arrived and passed, as planned |
 | `Skip` | 3 | test arrived and passed immediately — never red |
 | `Verify` | 2 | nothing changed, suite re-run |
 | `Start` | 1 | first invocation |
@@ -167,24 +167,24 @@ Verification part begins at invocation 77. The cycle metrics and `tdd_discipline
 | 74 | Red | fail | 27/1 | `src/claimOffice.spec.ts` |
 | 75 | Green | pass | 28/0 | `src/payout.ts` |
 | 76 | Refactor | pass | 28/0 | `src/payout.ts` |
-| 77 | Verified | pass | 29/0 | `src/claimOffice.spec.ts` |
-| 78 | Verified | pass | 30/0 | `src/claimOffice.spec.ts` |
-| 79 | Verified | pass | 31/0 | `src/claimOffice.spec.ts` |
-| 80 | Verified | pass | 32/0 | `src/claimOffice.spec.ts` |
-| 81 | Verified | pass | 33/0 | `src/claimOffice.spec.ts` |
-| 82 | Verified | pass | 34/0 | `src/claimOffice.spec.ts` |
-| 83 | Verified | pass | 35/0 | `src/claimOffice.spec.ts` |
-| 84 | Verified | pass | 36/0 | `src/claimOffice.spec.ts` |
-| 85 | Verified | pass | 37/0 | `src/claimOffice.spec.ts` |
-| 86 | Verified | pass | 38/0 | `src/claimOffice.spec.ts` |
-| 87 | Verified | pass | 39/0 | `src/claimOffice.spec.ts` |
-| 88 | Verified | pass | 40/0 | `src/claimOffice.spec.ts` |
+| 77 | Validated | pass | 29/0 | `src/claimOffice.spec.ts` |
+| 78 | Validated | pass | 30/0 | `src/claimOffice.spec.ts` |
+| 79 | Validated | pass | 31/0 | `src/claimOffice.spec.ts` |
+| 80 | Validated | pass | 32/0 | `src/claimOffice.spec.ts` |
+| 81 | Validated | pass | 33/0 | `src/claimOffice.spec.ts` |
+| 82 | Validated | pass | 34/0 | `src/claimOffice.spec.ts` |
+| 83 | Validated | pass | 35/0 | `src/claimOffice.spec.ts` |
+| 84 | Validated | pass | 36/0 | `src/claimOffice.spec.ts` |
+| 85 | Validated | pass | 37/0 | `src/claimOffice.spec.ts` |
+| 86 | Validated | pass | 38/0 | `src/claimOffice.spec.ts` |
+| 87 | Validated | pass | 39/0 | `src/claimOffice.spec.ts` |
+| 88 | Validated | pass | 40/0 | `src/claimOffice.spec.ts` |
 | 89 | Refactor | pass | 40/0 | `src/payout.ts` |
-| 90 | Verified | pass | 41/0 | `src/claimOffice.spec.ts` |
-| 91 | Verified | pass | 42/0 | `src/claimOffice.spec.ts` |
-| 92 | Verified | pass | 43/0 | `src/claimOffice.spec.ts` |
-| 93 | Verified | pass | 44/0 | `src/claimOffice.spec.ts` |
-| 94 | Verified | pass | 45/0 | `src/claimOffice.spec.ts` |
+| 90 | Validated | pass | 41/0 | `src/claimOffice.spec.ts` |
+| 91 | Validated | pass | 42/0 | `src/claimOffice.spec.ts` |
+| 92 | Validated | pass | 43/0 | `src/claimOffice.spec.ts` |
+| 93 | Validated | pass | 44/0 | `src/claimOffice.spec.ts` |
+| 94 | Validated | pass | 45/0 | `src/claimOffice.spec.ts` |
 | 95 | Refactor | pass | 45/0 | `src/cli.ts` |
 
 Final suite state: **pass**.

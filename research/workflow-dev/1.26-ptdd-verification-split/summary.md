@@ -1,8 +1,8 @@
 # RQ-ptdd-verification-split — Aggregation
 
-_Does splitting the PTDD v1 test list into driving tests and a trailing verification group keep Correctness, safety net and code quality at least at the v1 level on Opus 5.5 and GPT-6.1 Sol, while making the phase-chain discipline readable for a test-list workflow?_
+_Does splitting the PTDD v1 test list into driving tests and a trailing validation group keep Correctness, safety net and code quality at least at the v1 level on Opus 5.5 and GPT-6.1 Sol, while making the phase-chain discipline readable for a test-list workflow?_
 
-Generated: 2026-12-22T16:53:46Z
+Generated: 2026-12-22T17:02:52Z
 
 Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
@@ -49,27 +49,27 @@ Cells declared: 4 · matched runs: 22 · min_replicates: 5
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   0.94 | 0.05 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   5 |      1 |   0.92 | 0.03 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |   0.91 | 0.03 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   0.93 | 0.04 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   5 |      1 |   0.94 | 0.02 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   0.94 | 0.02 |
 
 ### mutants_total
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |  124   | 4.9  |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   5 |      1 |  124.8 | 2.59 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |  113   | 3.81 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   5 |      1 |  112.2 | 3.63 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 | 124    | 4.9  |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 | 124.33 | 2.58 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 | 113    | 3.81 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 | 113.33 | 4.27 |
 
 ### mutants_survived
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |    7.8 | 6.3  |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   5 |      1 |   10   | 4.06 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |    8.2 | 5.26 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   5 |      1 |    6.6 | 2.41 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   7.8  | 6.3  |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  10.67 | 3.98 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   8.2  | 5.26 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   6.33 | 2.25 |
 
 ### code_mass
 
@@ -136,29 +136,29 @@ Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
 ### validation_tests
 
-| kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |     sd |
-|:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-------:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   0 |      5 | nan    | nan    |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  19.5  |   3.27 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   0 |      5 | nan    | nan    |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |  33.83 |   3.37 |
+| kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
+|:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   0    | 0    |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  19.5  | 3.27 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   0    | 0    |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |  33.83 | 3.37 |
 
 ### validation_red
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   0 |      5 |    nan |  nan |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |      0 |    0 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |      0 |    0 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   0 |      5 |    nan |  nan |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |      0 |    0 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |      0 |    0 |
 
 ### tdd_after_cutoff
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   0 |      5 |    nan |  nan |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |      0 |    0 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |      0 |    0 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   0 |      5 |    nan |  nan |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |      0 |    0 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |      0 |    0 |
 
 ### red_batch_max
@@ -247,6 +247,6 @@ Cells declared: 4 · matched runs: 22 · min_replicates: 5
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   9.79 | 0.49 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   5 |      1 |  11.3  | 0.78 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  11.31 | 0.69 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   1.47 | 0.58 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   1.28 | 0.66 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   1.55 | 0.21 |

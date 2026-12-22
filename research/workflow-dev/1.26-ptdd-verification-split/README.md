@@ -1,6 +1,6 @@
 ---
 id: RQ-ptdd-verification-split
-question: "Does splitting the PTDD v1 test list into driving tests and a trailing verification group keep Correctness, safety net and code quality at least at the v1 level on Opus 5.5 and GPT-6.1 Sol, while making the phase-chain discipline readable for a test-list workflow?"
+question: "Does splitting the PTDD v1 test list into driving tests and a trailing validation group keep Correctness, safety net and code quality at least at the v1 level on Opus 5.5 and GPT-6.1 Sol, while making the phase-chain discipline readable for a test-list workflow?"
 factors:
   model_x_workflow:
     - {model: opus-5-5-no-thinking, workflow: exact-ptdd-v1-cc}
@@ -48,7 +48,7 @@ outcomes:
 min_replicates: 5
 ---
 
-# RQ-ptdd-verification-split: Driving and verification tests in PTDD v1
+# RQ-ptdd-verification-split: Driving and validation tests in PTDD v1
 
 ## Question
 
@@ -63,12 +63,12 @@ control cells here carry 22–25 skips per run.
 
 `exact-ptdd-v1.2-verification-split-*` makes the distinction explicit in the
 workflow itself. The test list separates **driving tests**, expected to fail
-first, from **verification tests**, expected to pass once their parts exist, and
-places the latter in a group named `verification` after all driving tests. Each
+first, from **validation tests**, expected to pass once their parts exist, and
+places the latter in a group named `validation` after all driving tests. Each
 driving test is re-examined before activation and may still be moved there. The
-verification tests run only after every driving test is green, each with the
+validation tests run only after every driving test is green, each with the
 prediction that it passes. `tdd-report.py` ends the scored TDD part of the chain
-at the first verification test.
+at the first validation test.
 
 The question is primarily one of **non-inferiority**: the workflow is being
 developed further, and the split is only worth keeping if Correctness, the
@@ -120,25 +120,25 @@ token levels are not causal comparisons.
    surviving mutants than the control spread is a regression.
 3. **Code quality:** Code Mass (APP), Smell Total, `cognitive_max`,
    `cognitive_avg`, `mccabe_max`, `unit_size_avg`, Production LoC.
-4. **Mechanism:** `verification_tests > 0` in every treatment run;
-   `verification_red` (verification tests that needed a cycle after all — the
+4. **Mechanism:** `validation_tests > 0` in every treatment run;
+   `validation_red` (validation tests that needed a cycle after all — the
    miss rate of the split); `tdd_after_cutoff` (driving work done after
-   verification began — the score does not see it).
+   validation began — the score does not see it).
 5. **Cost:** duration, tokens, list-price comparison value.
 
 ## Reading the discipline columns
 
 `tdd_discipline`, `skip_events` and `cycles_closed` read only the part of the
-chain before the first verification test in the treatment, but the whole chain
+chain before the first validation test in the treatment, but the whole chain
 in the control. A higher treatment score therefore partly reflects the shorter
-window, by design. Read it together with `verification_tests`,
-`verification_red` and `tdd_after_cutoff`, never alone. Both arms are test-list
+window, by design. Read it together with `validation_tests`,
+`validation_red` and `tdd_after_cutoff`, never alone. Both arms are test-list
 workflows, so the columns stay within one architecture group.
 
 `red_batch_max` and `refactor_events` read the whole run in both arms and are
 directly comparable.
 
-A treatment run with `verification_tests == 0` either did not split or named the
+A treatment run with `validation_tests == 0` either did not split or named the
 group differently (`experiments/workflows/MARKERS.md`). Inspect its test file
 before aggregation: with a visibly split file it is a naming failure, and its
 chain then reads exactly like v1.
@@ -161,13 +161,13 @@ of that run stand.
 - **H2 — the split thins the safety net.** The agent drops or never writes
   combination tests it now labels as "expected to pass"; `tests_total` falls or
   `mutants_survived` rises.
-- **H3 — the split misjudges.** Many verification tests arrive red
-  (`verification_red` high), or driving work continues after the cutoff
+- **H3 — the split misjudges.** Many validation tests arrive red
+  (`validation_red` high), or driving work continues after the cutoff
   (`tdd_after_cutoff > 0`); the window the score reads is then not the TDD part.
 - **H4 — overhead without product effect.** Re-examining each driving test adds
   turns and cost while every product metric stays flat.
 - **H5 — model-dependent.** One model follows the split and the other does not
-  (e.g. `verification_tests == 0` on one platform).
+  (e.g. `validation_tests == 0` on one platform).
 
 ## Interpretation rules
 
@@ -183,6 +183,6 @@ of that run stand.
 Keep the split as the next PTDD version only if, on both platforms, Correctness
 holds at the control level, `tests_total` and the mutation pair are not worse
 than the control spread, no code-quality metric degrades beyond it, and every
-treatment run shows a working split (`verification_tests > 0`). A moderate cost
+treatment run shows a working split (`validation_tests > 0`). A moderate cost
 increase is acceptable for a readable discipline measure; a quality or
 safety-net regression is not. Otherwise v1 remains the maintained line.

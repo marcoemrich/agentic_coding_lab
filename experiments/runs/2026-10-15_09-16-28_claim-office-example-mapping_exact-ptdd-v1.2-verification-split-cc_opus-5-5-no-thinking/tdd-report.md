@@ -5,12 +5,12 @@
 ## Chain
 
 ```
-Start -> Red(c) -> Red -> Green -> Refactor -> Red -> Green -> Skip -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Refactor -> Red -> Green? -> Green -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Skip -> Red -> Green -> Refactor -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Refactor -> Red -> Verify -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Verify -> Skip -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verify -> Refactor
+Start -> Red(c) -> Red -> Green -> Refactor -> Red -> Green -> Skip -> Refactor -> Red -> Green -> Red -> Green -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Refactor -> Red -> Green? -> Green -> Refactor -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Skip -> Red -> Green -> Refactor -> Refactor -> Red -> Green -> Red -> Green -> Refactor -> Refactor -> Red -> Verify -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Refactor -> Red -> Green -> Verify -> Skip -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Verify -> Refactor
 ```
 
 Deviations present: `Green?` ×1 (implementation changed, still failing), `Skip` ×3 (test arrived and passed immediately — never red)
 
-Verification part begins at invocation 83. The cycle metrics and `tdd_discipline` read only the invocations before it; the cycle list below shows the whole run.
+Validation part begins at invocation 83. The cycle metrics and `tdd_discipline` read only the invocations before it; the cycle list below shows the whole run.
 
 ## Metrics
 
@@ -31,8 +31,8 @@ Verification part begins at invocation 83. The cycle metrics and `tdd_discipline
 | `deviations` | 3 |
 | `opens_red` | False |
 | `ends_green` | True |
-| `verification_tests` | 25 |
-| `verification_red` | 0 |
+| `validation_tests` | 25 |
+| `validation_red` | 0 |
 | `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.921 |
 | `tdd_discipline_test_first` | 0.9 |
@@ -72,7 +72,7 @@ Verification part begins at invocation 83. The cycle metrics and `tdd_discipline
  27. `72–74`  Red -> Green -> Refactor
  28. `75–77`  Red -> Green -> Refactor
  29. `78–80`  Red -> Green -> Verify
- 30. `81–109`  Skip -> Refactor -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verified -> Verify -> Refactor  ← never closed
+ 30. `81–109`  Skip -> Refactor -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Validated -> Verify -> Refactor  ← never closed
 
 ## Label counts
 
@@ -80,7 +80,7 @@ Verification part begins at invocation 83. The cycle metrics and `tdd_discipline
 |---|---:|---|
 | `Red` | 26 | a new failing test arrived |
 | `Green` | 26 | implementation changed, suite went green |
-| `Verified` | 25 | verification test arrived and passed, as planned |
+| `Validated` | 25 | validation test arrived and passed, as planned |
 | `Refactor` | 23 | implementation changed, suite stayed green |
 | `Skip` | 3 | test arrived and passed immediately — never red |
 | `Verify` | 3 | nothing changed, suite re-run |
@@ -174,31 +174,31 @@ Verification part begins at invocation 83. The cycle metrics and `tdd_discipline
 | 80 | Verify | pass | 26/0 | — |
 | 81 | Skip | pass | 27/0 | `src/claim-office.spec.ts` |
 | 82 | Refactor | pass | 27/0 | `src/cli.ts` |
-| 83 | Verified | pass | 28/0 | `src/claim-office.spec.ts` |
-| 84 | Verified | pass | 29/0 | `src/claim-office.spec.ts` |
-| 85 | Verified | pass | 30/0 | `src/claim-office.spec.ts` |
-| 86 | Verified | pass | 31/0 | `src/claim-office.spec.ts` |
-| 87 | Verified | pass | 32/0 | `src/claim-office.spec.ts` |
-| 88 | Verified | pass | 33/0 | `src/claim-office.spec.ts` |
-| 89 | Verified | pass | 34/0 | `src/claim-office.spec.ts` |
-| 90 | Verified | pass | 35/0 | `src/claim-office.spec.ts` |
-| 91 | Verified | pass | 36/0 | `src/claim-office.spec.ts` |
-| 92 | Verified | pass | 37/0 | `src/claim-office.spec.ts` |
-| 93 | Verified | pass | 38/0 | `src/claim-office.spec.ts` |
-| 94 | Verified | pass | 39/0 | `src/claim-office.spec.ts` |
-| 95 | Verified | pass | 40/0 | `src/claim-office.spec.ts` |
-| 96 | Verified | pass | 41/0 | `src/claim-office.spec.ts` |
-| 97 | Verified | pass | 42/0 | `src/claim-office.spec.ts` |
-| 98 | Verified | pass | 43/0 | `src/claim-office.spec.ts` |
-| 99 | Verified | pass | 44/0 | `src/claim-office.spec.ts` |
-| 100 | Verified | pass | 45/0 | `src/claim-office.spec.ts` |
-| 101 | Verified | pass | 46/0 | `src/claim-office.spec.ts` |
-| 102 | Verified | pass | 47/0 | `src/claim-office.spec.ts` |
-| 103 | Verified | pass | 48/0 | `src/claim-office.spec.ts` |
-| 104 | Verified | pass | 49/0 | `src/claim-office.spec.ts` |
-| 105 | Verified | pass | 50/0 | `src/claim-office.spec.ts` |
-| 106 | Verified | pass | 51/0 | `src/claim-office.spec.ts` |
-| 107 | Verified | pass | 52/0 | `src/claim-office.spec.ts` |
+| 83 | Validated | pass | 28/0 | `src/claim-office.spec.ts` |
+| 84 | Validated | pass | 29/0 | `src/claim-office.spec.ts` |
+| 85 | Validated | pass | 30/0 | `src/claim-office.spec.ts` |
+| 86 | Validated | pass | 31/0 | `src/claim-office.spec.ts` |
+| 87 | Validated | pass | 32/0 | `src/claim-office.spec.ts` |
+| 88 | Validated | pass | 33/0 | `src/claim-office.spec.ts` |
+| 89 | Validated | pass | 34/0 | `src/claim-office.spec.ts` |
+| 90 | Validated | pass | 35/0 | `src/claim-office.spec.ts` |
+| 91 | Validated | pass | 36/0 | `src/claim-office.spec.ts` |
+| 92 | Validated | pass | 37/0 | `src/claim-office.spec.ts` |
+| 93 | Validated | pass | 38/0 | `src/claim-office.spec.ts` |
+| 94 | Validated | pass | 39/0 | `src/claim-office.spec.ts` |
+| 95 | Validated | pass | 40/0 | `src/claim-office.spec.ts` |
+| 96 | Validated | pass | 41/0 | `src/claim-office.spec.ts` |
+| 97 | Validated | pass | 42/0 | `src/claim-office.spec.ts` |
+| 98 | Validated | pass | 43/0 | `src/claim-office.spec.ts` |
+| 99 | Validated | pass | 44/0 | `src/claim-office.spec.ts` |
+| 100 | Validated | pass | 45/0 | `src/claim-office.spec.ts` |
+| 101 | Validated | pass | 46/0 | `src/claim-office.spec.ts` |
+| 102 | Validated | pass | 47/0 | `src/claim-office.spec.ts` |
+| 103 | Validated | pass | 48/0 | `src/claim-office.spec.ts` |
+| 104 | Validated | pass | 49/0 | `src/claim-office.spec.ts` |
+| 105 | Validated | pass | 50/0 | `src/claim-office.spec.ts` |
+| 106 | Validated | pass | 51/0 | `src/claim-office.spec.ts` |
+| 107 | Validated | pass | 52/0 | `src/claim-office.spec.ts` |
 | 108 | Verify | pass | 52/0 | — |
 | 109 | Refactor | pass | 52/0 | `src/cli.ts` |
 
