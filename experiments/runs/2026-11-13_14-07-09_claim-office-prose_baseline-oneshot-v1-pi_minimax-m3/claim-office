@@ -1,6 +1,0 @@
-#!/bin/sh
-# `claim-office` — MHPCO policy management CLI.
-#
-# Reads a JSON scenario from stdin, writes the JSON result document to
-# stdout. Usage: claim-office < scenario.json
-exec npx --no-install tsx "$(dirname "$0")/src/cli.ts" "$@"

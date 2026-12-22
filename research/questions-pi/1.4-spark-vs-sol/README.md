@@ -77,14 +77,13 @@ RQ-1.16's workflow finding the more portable one.
 
 The RQ opened with two Spark smoke runs in the `exact-sol-v1.1-subagent-pi` cell
 (2026-08-17), which established that the newly wired route produces usable runs at all.
-All four cells are now filled to n=5; see `findings.md` for the results and
+The Sol cells hold n=5, the Spark cells n=4; see `findings.md` for the results and
 `summary.md` for the per-cell pivots.
 
 ## Caveats
 
 **Prediction marker counts are unreliable on Spark.** Spark's `predictions_total`
-does not scale with `cycle_count` the way Sol's does — it logs 82 and 77 predictions
-against Sol's 68 and 76 while running partly fewer cycles. Whether Spark emits the
+does not scale with `cycle_count` the way Sol's does. Whether Spark emits the
 `(Compilation|Runtime) Prediction: ... (Correct|Incorrect)` lines at a different rate
 or the pi parser picks them up inconsistently on this route is **unresolved**. Until
 it is, `predictions_total` must not be compared across models — only

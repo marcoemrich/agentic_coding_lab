@@ -265,17 +265,12 @@
       "workflow": "exact-sol-v1-pi",
       "model": "gpt-5-3-codex-spark",
       "counts": {
-        "runs": 5,
+        "runs": 4,
         "timeouts": 0,
         "infra": 0,
         "provider_refusals": 0
       },
       "runs": [
-        {
-          "id": "2026-08-17_00-37-28_sphinx-score-example-mapping_basic-sol-tdd-pi_gpt-5-3-codex-spark",
-          "started_at": "2026-08-17T00:37:28+00:00",
-          "exit_reason": "ok"
-        },
         {
           "id": "2026-08-17_00-37-28_sphinx-score-example-mapping_basic-sol-tdd-pi_gpt-5-3-codex-spark-2",
           "started_at": "2026-08-17T00:37:28+00:00",
@@ -300,92 +295,92 @@
       "outcomes": {
         "verification_pct": {
           "kind": "num",
-          "n": 5,
-          "mean": 0.775,
-          "sd": 0.05590169943749474,
+          "n": 4,
+          "mean": 0.765625,
+          "sd": 0.05983919423477113,
           "null_count": 0
         },
         "tests_passing": {
           "kind": "bool",
-          "n": 5,
-          "k": 5,
+          "n": 4,
+          "k": 4,
           "null_count": 0
         },
         "cognitive_max": {
           "kind": "num",
-          "n": 5,
-          "mean": 3.4,
-          "sd": 1.6733200530681511,
+          "n": 4,
+          "mean": 3.5,
+          "sd": 1.9148542155126762,
           "null_count": 0
         },
         "cognitive_avg": {
           "kind": "num",
-          "n": 5,
-          "mean": 3.3,
-          "sd": 1.6431676725154984,
+          "n": 4,
+          "mean": 3.375,
+          "sd": 1.8874586088176875,
           "null_count": 0
         },
         "mccabe_max": {
           "kind": "num",
-          "n": 5,
-          "mean": 4.2,
-          "sd": 1.6431676725154984,
+          "n": 4,
+          "mean": 4.25,
+          "sd": 1.8929694486000912,
           "null_count": 0
         },
         "longest_function": {
           "kind": "num",
-          "n": 5,
-          "mean": 22.8,
-          "sd": 2.16794833886788,
+          "n": 4,
+          "mean": 22.5,
+          "sd": 2.3804761428476167,
           "null_count": 0
         },
         "avg_loc_per_function": {
           "kind": "num",
-          "n": 5,
-          "mean": 19.166,
-          "sd": 6.41484840039108,
+          "n": 4,
+          "mean": 17.9575,
+          "sd": 6.7179281280267755,
           "null_count": 0
         },
         "smell_total": {
           "kind": "num",
-          "n": 5,
-          "mean": 1,
-          "sd": 2.23606797749979,
+          "n": 4,
+          "mean": 1.25,
+          "sd": 2.5,
           "null_count": 0
         },
         "code_mass": {
           "kind": "num",
-          "n": 5,
-          "mean": 159.6,
-          "sd": 22.7442300375282,
+          "n": 4,
+          "mean": 157,
+          "sd": 25.390286856722724,
           "null_count": 0
         },
         "predictions_correct_rate": {
           "kind": "rate",
-          "n": 5,
-          "k": 66,
-          "t": 82,
+          "n": 4,
+          "k": 46,
+          "t": 58,
           "null_count": 0
         },
         "duration_seconds": {
           "kind": "num",
-          "n": 5,
-          "mean": 320.6,
-          "sd": 96.4717575251949,
+          "n": 4,
+          "mean": 312,
+          "sd": 109.1604323919615,
           "null_count": 0
         },
         "total_tokens": {
           "kind": "num",
-          "n": 5,
-          "mean": 5112735,
-          "sd": 3401887.2102799793,
+          "n": 4,
+          "mean": 4257954.5,
+          "sd": 3249530.853434128,
           "null_count": 0
         },
         "cost_usd": {
           "kind": "num",
-          "n": 5,
-          "mean": 1.56348,
-          "sd": 0.8873545469540346,
+          "n": 4,
+          "mean": 1.35345,
+          "sd": 0.8693561506463657,
           "null_count": 0
         }
       }
@@ -395,7 +390,7 @@
       "workflow": "exact-sol-v1.1-subagent-pi",
       "model": "gpt-5-3-codex-spark",
       "counts": {
-        "runs": 5,
+        "runs": 4,
         "timeouts": 0,
         "infra": 0,
         "provider_refusals": 0
@@ -403,11 +398,6 @@
       "runs": [
         {
           "id": "2026-08-17_00-17-09_sphinx-score-example-mapping_basic-sol-tdd-subagent-pi_gpt-5-3-codex-spark",
-          "started_at": "2026-08-17T00:17:09+00:00",
-          "exit_reason": "ok"
-        },
-        {
-          "id": "2026-08-17_00-17-09_sphinx-score-example-mapping_basic-sol-tdd-subagent-pi_gpt-5-3-codex-spark-2",
           "started_at": "2026-08-17T00:17:09+00:00",
           "exit_reason": "ok"
         },
@@ -430,92 +420,92 @@
       "outcomes": {
         "verification_pct": {
           "kind": "num",
-          "n": 5,
-          "mean": 0.8375,
-          "sd": 0.14388580541526672,
+          "n": 4,
+          "mean": 0.796875,
+          "sd": 0.1288470508005519,
           "null_count": 0
         },
         "tests_passing": {
           "kind": "bool",
-          "n": 5,
-          "k": 5,
+          "n": 4,
+          "k": 4,
           "null_count": 0
         },
         "cognitive_max": {
           "kind": "num",
-          "n": 5,
-          "mean": 4.2,
-          "sd": 2.7748873851023217,
+          "n": 4,
+          "mean": 3.75,
+          "sd": 2.9860788111948193,
           "null_count": 0
         },
         "cognitive_avg": {
           "kind": "num",
-          "n": 5,
-          "mean": 3.734,
-          "sd": 3.0852520156382686,
+          "n": 4,
+          "mean": 3.1675,
+          "sd": 3.2484188461465373,
           "null_count": 0
         },
         "mccabe_max": {
           "kind": "num",
-          "n": 5,
-          "mean": 4.4,
-          "sd": 2.3021728866442674,
+          "n": 4,
+          "mean": 4.25,
+          "sd": 2.6299556396765835,
           "null_count": 0
         },
         "longest_function": {
           "kind": "num",
-          "n": 5,
-          "mean": 21.2,
-          "sd": 8.043631020876083,
+          "n": 4,
+          "mean": 19.25,
+          "sd": 7.804912982645397,
           "null_count": 0
         },
         "avg_loc_per_function": {
           "kind": "num",
-          "n": 5,
-          "mean": 19.3,
-          "sd": 9.243916918709298,
+          "n": 4,
+          "mean": 16.875,
+          "sd": 8.644603326160587,
           "null_count": 0
         },
         "smell_total": {
           "kind": "num",
-          "n": 5,
-          "mean": 0.4,
-          "sd": 0.8944271909999159,
+          "n": 4,
+          "mean": 0,
+          "sd": 0.0,
           "null_count": 0
         },
         "code_mass": {
           "kind": "num",
-          "n": 5,
-          "mean": 151.8,
-          "sd": 22.785960589801782,
+          "n": 4,
+          "mean": 154.5,
+          "sd": 25.37058664411737,
           "null_count": 0
         },
         "predictions_correct_rate": {
           "kind": "rate",
-          "n": 5,
-          "k": 62,
-          "t": 77,
+          "n": 4,
+          "k": 45,
+          "t": 60,
           "null_count": 0
         },
         "duration_seconds": {
           "kind": "num",
-          "n": 5,
-          "mean": 630.2,
-          "sd": 211.61687078302617,
+          "n": 4,
+          "mean": 654,
+          "sd": 236.50088090040313,
           "null_count": 0
         },
         "total_tokens": {
           "kind": "num",
-          "n": 5,
-          "mean": 6212748.4,
-          "sd": 3847318.0898488625,
+          "n": 4,
+          "mean": 7096769,
+          "sd": 3811280.515934507,
           "null_count": 0
         },
         "cost_usd": {
           "kind": "num",
-          "n": 5,
-          "mean": 2.6066,
-          "sd": 1.6881849691310487,
+          "n": 4,
+          "mean": 2.930425,
+          "sd": 1.7609298062387382,
           "null_count": 0
         }
       }

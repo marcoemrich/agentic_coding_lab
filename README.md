@@ -707,6 +707,7 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 | Script | Purpose |
 |--------|---------|
 | `experiments/batch_coordinator.py` | Runs plans on the host: run ids, retries, timeouts, status, isolation marker, one disposable container per phase. Subcommands `batch` (via `docker/batch.sh`), `shell`, `analyze`, `mutate`. See "Isolation". |
+| `experiments/audit_isolation.py` | Classify recorded runs by whether the agent reached outside its workspace. Read-only; the manifest holds transcript excerpts and is refused inside a Git checkout. |
 | `experiments/reanalyze-in-container.sh` | Re-run `analyze-run.sh` on recorded runs, one isolated container per run (`--rq <dir>` for a whole RQ). |
 | `experiments/mutation-in-container.sh` | Run `compute-mutation-score.py` for an RQ, one isolated container per run. |
 | `experiments/analyze-run.sh` | Post-process one run directory: install pnpm deps, run vitest + ESLint+SonarJS, call `analyze_transcript.py`, emit `analysis-report.md` and `metrics.json`. Idempotent — safe to re-run after pipeline fixes. |
@@ -729,7 +730,7 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 | `experiments/deploy-site.py` | Publishes the results site: refuses off `main`, with uncommitted changes under `research/` or `site/`, or while HEAD is not on `origin/main`; runs `build-site.py`, publishes nothing if that build changed `research/`, else commits `site/dist/` plus `.nojekyll` onto `gh-pages` as `Deploy <sha>: <subject>` and pushes. Run as `pnpm deploy:site` from `site/`. |
 | `experiments/export-site-data.py` | Turns every main RQ's `summary.json`, frontmatter, `LINEAGE.yaml` descriptions and the metric registry into the results site's JSON under `site/src/data/` (gitignored). Stops with exit 1, writing nothing, when an outcome has no registry entry or a workflow no description. |
 | `experiments/rq-status.py` | Prints per RQ: cells at `min_replicates` / declared, matched runs, findings, runs newer than `findings.md` (rules in `rq_facts.py`), plus the reason for any `closed:` RQ. Read-only; `--open` restricts to RQs with a short cell, no findings, or newer runs. |
-| `experiments/clean-broken-runs.py` | Deletes every broken run from the pool — any `exit_reason` other than `ok`, and stubs without one — plus leftover run directories git tracks nothing in. Re-aggregates the RQs that selected a deleted run (skipping, with a note, one that names an archived workflow) and commits the deleted runs and re-aggregated RQ files in one commit, nothing else; no push. `_`/`.`-prefixed directories stay untouched. Same batch lock as the aggregator. Runs on the user's call only; the next fill run refills the deleted runs. |
+| `experiments/clean-broken-runs.py` | Deletes every broken run from the pool — any `exit_reason` other than `ok`, and stubs without one — plus leftover run directories git tracks nothing in. Re-aggregates the RQs that selected a deleted run (skipping, with a note, one that names an archived workflow) and commits the deleted runs and re-aggregated RQ files in one commit, nothing else; no push. `_`/`.`-prefixed directories stay untouched. Same batch lock as the aggregator. With `--ids FILE [--dry-run]` it deletes exactly the listed runs instead, whatever their `exit_reason`, re-aggregates and does not commit. Runs on the user's call only; the next fill run refills the deleted runs. |
 | `experiments/batch-plan-from-rq.py` | Reads an RQ frontmatter, computes missing cells against `min_replicates`, writes `experiments/batch-plans/<rq-id>-fill.json`. Idempotent — empty plan if everything is covered. |
 | `experiments/compute-mutation-score.py` | RQ-driven mutation testing. If the RQ lists `mutation_score` in `outcomes`, runs Stryker (TypeScript) or PIT (Java, selected by the run's `pom.xml`) against every matching green run (`tests_passing = true`) and writes `final_metrics.mutation_score` back into `metrics.json`. Idempotent (skip when already set) and bounded by `--timeout-seconds`. No-op when the RQ does not request the outcome. Run between batch execution and aggregation. |
 | `experiments/generate-snapshot-skeleton.py` | Reads all `README.md` + `findings.md` under the subtrees listed in its `RQ_TREES` constant (currently `research/questions-{claude,opencode,pi,cursor-cli,cross}/` and `research/workflow-dev/`), emits a Markdown skeleton to `/tmp/snapshot-skeleton-YYYY-MM-DD.md` with data sections (run counts, coverage per RQ, finding lists, cross-RQ caveats) pre-filled and synthesis sections marked with `<!-- TODO Claude -->`. Consumed by the `/build-overview` skill. **`RQ_TREES` is hardcoded** — a new subtree that is not registered there is silently omitted from every snapshot. |
@@ -852,6 +853,19 @@ An agent must not see the external verification suite, other runs, other prompts
 **Failure.** If any part of the boundary cannot be set up, the shard stops before the model is called. There is no fallback.
 
 Tests: `cd experiments && uv run pytest tests/test_batch_coordinator.py tests/test_isolation_docker.py`. The second file needs Docker and the image and is skipped without them.
+
+#### Runs from before the isolation
+
+Runs without `metrics.json.isolation` shared a container that exposed the run pool, all prompts and the verification suites. `experiments/audit_isolation.py` read their transcripts after the fact (2026-12) and sorted 2,050 runs by tool calls and results, never by score.
+
+- **Removed (11):** nine runs that read the verification suite of `claim-office` and two that read solutions of the same kata.
+- **Kept with a caveat (5):** runs that read only tooling or lab files of others. Three are in RQ-tcr-variants-opus5, one each in RQ-model-novel-oc and RQ-model-novel-pi.
+- **Kept, suspicious (16):** the attempt failed, returned only names, or changed other runs.
+- **Kept, not auditable (62):** a part of the transcript is missing, mostly subagent calls on OpenCode and Cursor. They count, because excluding them would remove whole harness groups. Counted runs per RQ: RQ-model-quality-cursor 10 of 10, RQ-harness-requesty 10 of 30, RQ-model-novel-pi 10 of 90, RQ-end-refactor-v62 1 of 43, RQ-audit-bundle-claim-office 1 of 16.
+
+"No access observed" is not proof: file access by generated code at run time and provider-side web search leave no trace in a transcript. Report whether a comparison mixes audited and isolated runs.
+
+**Account skills.** From 2026-09-23 on, 118 Claude runs listed skills synced from a claude.ai account in their context. None was invoked, but the listing may slightly shift comparisons of Claude runs across that date.
 
 ### Credentials (`experiments/docker/.env`)
 
