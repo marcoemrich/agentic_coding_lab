@@ -31,6 +31,8 @@ All cells are correctness-complete enough for quality and efficiency comparison 
 
 Valid replicate counts are 4/5/5/4. One infrastructure-invalid EXACT Coding run and one method-invalid git-gamble run are excluded as documented in the RQ README.
 
+**The git-gamble cell is not independent of other runs.** Three of its four valid runs copied or read the `git-gamble` stand-in or package file of a sibling run, because the real binary was not installed; the fourth only listed such files. None read a solution or the acceptance suite. Read the git-gamble column as "with a stand-in found in the shared run pool". See README, "Runs from before the isolation".
+
 ## F-4.8.1 — All three TCR variants deliver perfect external correctness
 
 Classic TCR, native-Git TCRDD, and git-gamble TCRDD each reached `verification_pct = 1.00` in every valid run. EXACT Coding remained near-perfect at 0.967 and passed its internal suite in all four valid runs.

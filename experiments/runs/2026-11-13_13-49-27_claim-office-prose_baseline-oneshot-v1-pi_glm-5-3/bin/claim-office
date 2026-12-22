@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# MHPCO claim-office executable — runs the TypeScript CLI via tsx.
+exec npx tsx "$(dirname "$0")/../src/cli.ts" "$@"

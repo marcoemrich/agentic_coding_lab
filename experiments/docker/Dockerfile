@@ -206,11 +206,15 @@ RUN set -eux; \
     cursor-agent --version
 
 # Pre-cache common dependencies into the default pnpm store
-# (/home/experimenter/.local/share/pnpm/store). At runtime this path is
-# backed by a docker volume so subsequent runs resolve from the store
-# instead of refetching from the network.
+# (/home/experimenter/.local/share/pnpm/store). Runs are prepared without a
+# network, so the caches baked in here are the only source. They are not backed
+# by a volume: a shared writable cache would be a channel between runs.
 WORKDIR /tmp/cache
 COPY --chown=experimenter:experimenter package.cache.json ./package.json
+# The store path is explicit because pnpm otherwise puts its store on the file
+# system of the project, and a run's workspace is a bind mount: the warm store
+# would be ignored and every install would go to the network.
+ENV npm_config_store_dir=/home/experimenter/.local/share/pnpm/store
 RUN pnpm install --prod=false --prefer-offline
 
 # Same idea for the python-pytest stack: warm the uv cache with the pinned
@@ -223,7 +227,29 @@ COPY --chown=experimenter:experimenter python.cache.txt ./requirements-dev.txt
 RUN uv venv /tmp/cache/.venv \
     && uv pip install --python /tmp/cache/.venv/bin/python -r requirements-dev.txt \
     && rm -rf /tmp/cache/.venv
+
+# And for the java-junit-maven stack. A throwaway test makes Maven resolve the
+# Surefire provider as well, which test-compile alone does not. The goals are
+# the ones the test suite, analyze-run.sh and the Java verification suites use;
+# a missing one scores every scenario 0, because evaluation has no network. `stacks` is an
+# additional build context (see docker-compose.yml), so there is no mirrored pom.
+COPY --from=stacks --chown=experimenter:experimenter java-junit-maven/ /tmp/java-cache/
+RUN cd /tmp/java-cache \
+    && mkdir -p src/main/java src/test/java \
+    && echo 'class Warm { int one() { return 1; } }' > src/main/java/Warm.java \
+    && printf '%s\n' 'import org.junit.jupiter.api.*;' \
+        'class WarmTest { @Test void one() { Assertions.assertEquals(1, new Warm().one()); } }' \
+        > src/test/java/WarmTest.java \
+    && mvn -q package dependency:copy-dependencies pmd:pmd \
+    && rm -rf /tmp/java-cache
 WORKDIR /home/experimenter/experiments
+
+# Stryker calls `ps` to end its test runners and dies without it. Last layer on
+# purpose: adding it to the first apt-get would rebuild everything after it.
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends procps \
+    && rm -rf /var/lib/apt/lists/*
+USER experimenter
 
 # Default command
 CMD ["bash"]

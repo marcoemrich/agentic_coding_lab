@@ -96,15 +96,15 @@ cells at min_replicates: <full>/<declared> · findings: <n> · runs newer than f
 1. **Pre-check**:
    - `docker ps --filter name=docker-batch-run --format '{{.Names}}'` — if a container is running: STOP and ask the user whether the existing batch should finish first.
    - If `experiments/docker/batch.log` from an earlier run exists and is >0 bytes: ask the user whether to back it up as `experiments/docker/batch.<plan>.log` (`mv`, no deletion).
-2. **User confirmation** before start: "Start batch `rq-{n}-fill` with Y runs in the background? Expected wallclock ≈ Y × 6 min ≈ Z min." (6 min/run per memory, smart-subset experience.) For Portkey RQs (flag from phase 1.7), append: "via Portkey gateway (auto-detected)".
+2. **User confirmation** before start: "Start batch `rq-{n}-fill` with Y runs in the background? Expected wallclock ≈ Y × 6 min ≈ Z min." (6 min/run per memory, smart-subset experience.)
 3. Start with `--detach` (backgrounds the batch and disowns the process so the terminal can be closed safely):
    ```bash
    cd experiments/docker && ./batch.sh rq-{n}-fill --detach
    ```
-   Portkey routing is **auto-detected** by `batch.sh`: it scans the plan JSON for `-portkey` model names and sets `CLAUDE_CONFIG_DIR=~/.claude.portkey` automatically. No manual env-var override needed. Sharding is on by default (5 shards, round-robin); override with `--shards N` when a plan is small or should run in one container:
+   Credentials and routes are chosen per run by the coordinator. Sharding is on by default (5 shards, round-robin); override with `--shards N` when a plan is small or should run sequentially:
    ```bash
    cd experiments/docker && ./batch.sh rq-{n}-fill --shards 10 --detach   # large fill
-   cd experiments/docker && ./batch.sh rq-{n}-fill --shards 1 --detach    # single container
+   cd experiments/docker && ./batch.sh rq-{n}-fill --shards 1 --detach    # sequential
    ```
 4. After a few seconds, determine the container name via `docker ps --filter name=docker-batch-run --format '{{.Names}}'` and report it to the user.
 
@@ -119,7 +119,7 @@ cells at min_replicates: <full>/<declared> · findings: <n> · runs newer than f
 2. Termination conditions:
    - `Container STOPPED` AND counter = `[total/total]` → success, continue to phase 5.
    - `Container STOPPED` AND counter < total → resume (phase 4b).
-   - User signals abort → `docker stop <container>` → resume (phase 4b).
+   - User signals abort → `kill <coordinator pid>` (printed at start; it removes its containers) → resume (phase 4b).
 3. **Important**: Take memory patterns seriously:
    - `\b429\b` with `claude_exit != 0` = real rate limit; backup-warning with `backup.<ms>.json` (which can incidentally contain `429`) is to be IGNORED.
    - "Claude configuration file not found at: …" at container start is harmless.
@@ -181,7 +181,7 @@ cells at min_replicates: <full>/<declared> · findings: <n> · runs newer than f
 1. **Pipeline sanity check before aggregating** — pipeline bugs masquerade as research findings. Spot-check 2–3 of the matched runs (covering the workflow × model cells most central to the RQ) for divergence between `run.log` and `metrics.json`:
    - In `run.log` the agent typically reports a final test status (e.g. "All N tests pass", "experiment-done.txt written"). Compare this against `final_metrics.tests_passing` in `metrics.json`. If the agent reports green but `tests_passing` is `false`, that's a pipeline issue, not a workflow effect.
    - Grep `analysis-report.md` for known infrastructure failure patterns: `IGNORED_BUILDS`, `approve-builds`, `corepack`, `ENOENT`, `Cannot find module`, `tsc.*error`. These typically come from container/tooling drift (e.g. pnpm version bumps, missing deps), not from agent code.
-   - For CLI-katas (`<basename>-verification/` exists): check `cli_built` in `metrics.json`. If `cli_built: false` for a run whose `src/cli.ts` exists and runs manually (`pnpm exec tsx src/cli.ts < scenario.input.json`), the verification stage misfired — re-run `analyze-run.sh <run_dir>` on the host (with absolute path).
+   - For CLI-katas (`<basename>-verification/` exists): check `cli_built` in `metrics.json`. If `cli_built: false` for a run whose `src/cli.ts` exists and runs manually (`pnpm exec tsx src/cli.ts < scenario.input.json`), the verification stage misfired — re-run `experiments/reanalyze-in-container.sh <run_dir>`.
    - If any of these checks fail: stop, report the suspected pipeline bug to the user, do NOT aggregate. Fixing buggy data after a finding has been drawn from it is much more expensive than spending two minutes on the spot-check.
 2. **Post-processing before aggregation** — some metrics are not filled by `analyze-run.sh` and must be computed separately. Skipping a step here does not error; it silently produces a zero or a null that reads like a research result.
    - **`cost_usd` — always, for any RQ whose `outcomes` contain it.** pi/Requesty runs land with `cost_usd = 0` because Requesty reports no inline cost (`usage: null`); the value comes from token × list price. Run it before aggregating:
@@ -193,7 +193,7 @@ cells at min_replicates: <full>/<declared> · findings: <n> · runs newer than f
      **Ordering caveat — this step reads `runs.csv`, which phase 5.3 writes.** On an RQ that was just filled (or that you reached with 0 missing runs), `runs.csv` still describes the *previous* run set, so the script costs a subset and reports success for it. The script now refuses a stale csv and tells you to aggregate first; if you hit that, run `aggregate-by-query.py` once, then this script, then `aggregate-by-query.py` again so the fresh costs reach `summary.md`. Two verifications afterwards, not one: no cell may show $0.00 at non-zero `total_tokens` (impossible combination), **and** every cell present in the coverage table must also appear in the `cost_usd` pivot. A cell missing from that pivot entirely is the more common failure and reads like "metric not applicable" rather than like an error.
    - **`mutation_score` — only when it appears in `outcomes:`.** Expensive (minutes per run), opt-in per RQ, and only computed for `tests_passing = true`:
      ```
-     experiments/compute-mutation-score.py "$RQ_DIR"
+     experiments/mutation-in-container.sh "$RQ_DIR"
      ```
 3. Invoke:
    ```

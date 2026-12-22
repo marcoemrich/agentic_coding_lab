@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# claim-office CLI: reads a JSON scenario from stdin, writes JSON results to stdout.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec npx --prefix "$SCRIPT_DIR" tsx "$SCRIPT_DIR/src/cli.ts"

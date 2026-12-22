@@ -114,6 +114,10 @@ quality are independent axes.
 
 ## Caveats
 
+**None of the ten runs can be fully audited.** Cursor records only the prose of its subagents, not their
+tool calls, so nobody can say whether they read outside the workspace. No access was observed in the
+recorded part. The runs count. See README, "Runs from before the isolation".
+
 - **Opus cell missing** — the RQ is 2 of 3 cells. No cross-harness Anthropic
   anchor (H1) and no Opus/Composer comparison (H2) until after 2026-08-02.
 - **Wide within-cell variance.** Composer's `cognitive_max` spans 2–12 across
