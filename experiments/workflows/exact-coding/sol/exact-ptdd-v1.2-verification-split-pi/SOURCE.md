@@ -9,3 +9,5 @@ The group name is a measurement contract: `tdd-report.py` ends the TDD part of t
 Predictions, dimensions cross-check, stack profiles, domain-boundary trial, narrow undo, lab markers, and autonomy remain unchanged.
 
 Validation status: unmeasured before smoke and fill runs.
+
+The term *validation test* follows the St. Pauli School of TDD (Steven Collins, https://nextjournal.com/lomin/st-pauli-school-of-tdd): "finish off with a validation test". The mechanics differ: there it closes each cycle after a stub is replaced, here the validation tests form one block after all driving tests. The reference is deliberately kept out of the agent-facing prompts, where an added line would change the treatment. The workflow slug keeps `verification-split` as a historical identifier; until 2026-12-08 the group was named `verification`, which the lab already uses for the external acceptance suite (`verification_pct`).

@@ -60,6 +60,9 @@ def replace_once(text: str, old: str, new: str, label: str) -> str:
     return text.replace(old, new)
 
 
+ST_PAULI_NOTE = ('\n\nThe term *validation test* comes from the St. Pauli School of TDD (Steven\nCollins), whose cycle ends with "finish off with a validation test". There it\ncloses each cycle once a stub has been replaced; here the validation tests form\none block after all driving tests.')
+
+
 def consumer_predictive(text: str, hitl_path: str) -> str:
     """Add the HITL checkpoints without removing the phase markers.
 
@@ -78,6 +81,14 @@ def consumer_predictive(text: str, hitl_path: str) -> str:
     changes is the *framing*: the consumer is told what a marker makes visible,
     never that a pipeline counts it.
     """
+    split_intro = (
+        "and it stays in the suite to protect that behavior against later changes."
+    )
+    if split_intro in text:
+        # Provenance of the term, for the human reader of the consumer skill.
+        # Kept out of the lab prompt: an added line there changes the treatment.
+        text = replace_once(text, split_intro, split_intro + ST_PAULI_NOTE,
+                            "validation-test provenance")
     text = replace_once(
         text,
         "Predictions and phases are read mechanically from your output text. Emit these markers verbatim.",
@@ -944,6 +955,12 @@ cycle of its own.
 
 A test that passes is never a reason to manufacture a failure — expected in the
 validation group, a recorded missed prediction in the driving part.
+
+The term *validation test* follows the St. Pauli School of TDD (Steven Collins:
+https://nextjournal.com/lomin/st-pauli-school-of-tdd), whose cycle ends with
+"finish off with a validation test". There the validation test closes each cycle
+after a stub has been replaced; EXACT Coding collects them in one block after the
+driving tests.
 """,
         "{{VERSION_MEASUREMENT}}": """
 #### What the driving/validation split changes
