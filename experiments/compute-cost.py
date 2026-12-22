@@ -245,6 +245,10 @@ def compute_cost(tokens: dict, model: str) -> float | None:
     p_in, p_out, p_cr, p_cw = PRICES[model]
     inp = int(tokens.get("input") or 0)
     out = int(tokens.get("output") or 0)
+    # OpenCode reports reasoning apart from output (output = total output minus
+    # reasoning); it is billed at the output rate. The pi and CC parsers leave it
+    # inside output and report 0 or nothing here.
+    out += int(tokens.get("reasoning") or 0)
     cr = int(tokens.get("cache_read") or 0)
     # CC writes 'cache_creation', OC/pi write 'cache_write'. Accept either.
     cw = int(tokens.get("cache_write") or tokens.get("cache_creation") or 0)

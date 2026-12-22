@@ -11,8 +11,16 @@ existing aggregation pipeline picks up tokens, TDD-cycle counts,
 refactoring counts, and prediction outcomes without a separate
 aggregator fork.
 
+Subagents run in child sessions whose tokens the parent export does not
+include. run-batch.sh writes those exports as a JSON array to
+transcript-opencode-subagents.json; their usage is added to total_tokens.
+Runs from before 2026-12-22 have no such file, and the sessions died with
+their container: for them total_tokens is a main-session lower bound, visible
+as subagent_sessions.counted < subagent_sessions.expected.
+
 Fields emitted:
   - total_tokens.{input, output, reasoning, cache_read, cache_write, total}
+  - subagent_sessions.{expected, counted}
   - context_utilization_pct      (None for OC — no documented context-cap signal)
   - cycle_count                  (count of `red` skill invocations)
   - phase_summary.averages.{red,green,refactor}.avg_duration_seconds
@@ -152,6 +160,52 @@ def _walk_parts(messages: list) -> tuple[dict[str, list[float]], list[str]]:
     return durations, text_blocks
 
 
+def _session_tokens(export: dict) -> dict[str, int]:
+    """Token usage of one exported session, in our field names."""
+    tokens = (export.get("info") or {}).get("tokens") or {}
+    cache = tokens.get("cache") or {}
+    return {
+        "input": int(tokens.get("input") or 0),
+        "output": int(tokens.get("output") or 0),
+        "reasoning": int(tokens.get("reasoning") or 0),
+        "cache_read": int(cache.get("read") or 0),
+        "cache_write": int(cache.get("write") or 0),
+    }
+
+
+def _child_session_ids(messages: list) -> set[str]:
+    """Session ids of all subagents the main session launched."""
+    ids = set()
+    for message in messages or []:
+        for part in message.get("parts") or []:
+            if _is_task_part(part):
+                metadata = (part.get("state") or {}).get("metadata") or {}
+                if metadata.get("sessionId"):
+                    ids.add(metadata["sessionId"])
+    return ids
+
+
+def _load_children(run_path: Path) -> list[dict]:
+    """Exported subagent sessions; empty when the run has none on disk."""
+    src = run_path / "transcript-opencode-subagents.json"
+    if not src.exists():
+        return []
+    try:
+        return json.loads(src.read_text())
+    except (json.JSONDecodeError, OSError) as exc:
+        print(f"parse_opencode_transcript: cannot read {src}: {exc}", file=sys.stderr)
+        return []
+
+
+def _session_duration_seconds(info: dict) -> float:
+    """Wall-clock span of a session; subagent calls block, so it covers them."""
+    time_block = info.get("time") or {}
+    created, updated = time_block.get("created"), time_block.get("updated")
+    if isinstance(created, (int, float)) and isinstance(updated, (int, float)):
+        return max(0.0, (updated - created) / 1000.0)
+    return 0.0
+
+
 def _avg(xs: list[float]) -> float:
     return round(sum(xs) / len(xs), 2) if xs else 0.0
 
@@ -171,23 +225,18 @@ def main(run_dir: str) -> int:
 
     info = export.get("info") or {}
     messages = export.get("messages") or []
-    tokens = info.get("tokens") or {}
-    cache = tokens.get("cache") or {}
-    time_block = info.get("time") or {}
 
-    input_t = int(tokens.get("input") or 0)
-    output_t = int(tokens.get("output") or 0)
-    reasoning_t = int(tokens.get("reasoning") or 0)
-    cache_read_t = int(cache.get("read") or 0)
-    cache_write_t = int(cache.get("write") or 0)
-    total_t = input_t + output_t + reasoning_t + cache_read_t + cache_write_t
-
-    created_ms = time_block.get("created")
-    updated_ms = time_block.get("updated")
-    if isinstance(created_ms, (int, float)) and isinstance(updated_ms, (int, float)):
-        session_duration = max(0.0, (updated_ms - created_ms) / 1000.0)
-    else:
-        session_duration = 0.0
+    # Subagents can launch subagents: the expected set spans all levels.
+    exported = {(c.get("info") or {}).get("id"): c for c in _load_children(run_path)}
+    expected_children = _child_session_ids(messages)
+    for child in exported.values():
+        expected_children |= _child_session_ids(child.get("messages") or [])
+    children = {sid: c for sid, c in exported.items() if sid in expected_children}
+    totals = _session_tokens(export)
+    for child in children.values():
+        for key, value in _session_tokens(child).items():
+            totals[key] += value
+    totals["total"] = sum(totals.values())
 
     skill_durations, assistant_blocks = _walk_parts(messages)
     skill_counts = {name: len(skill_durations[name]) for name in TDD_SKILLS}
@@ -206,13 +255,10 @@ def main(run_dir: str) -> int:
         "source": "opencode",
         "session_id": info.get("id"),
         "model": (info.get("model") or {}).get("id"),
-        "total_tokens": {
-            "input": input_t,
-            "output": output_t,
-            "reasoning": reasoning_t,
-            "cache_read": cache_read_t,
-            "cache_write": cache_write_t,
-            "total": total_t,
+        "total_tokens": totals,
+        "subagent_sessions": {
+            "expected": len(expected_children),
+            "counted": len(children),
         },
         "context_utilization_pct": None,
         "cycle_count": cycle_count,
@@ -227,7 +273,7 @@ def main(run_dir: str) -> int:
         },
         "predictions_correct": predictions_correct,
         "predictions_total": predictions_total,
-        "session_duration_seconds": round(session_duration, 2),
+        "session_duration_seconds": round(_session_duration_seconds(info), 2),
         "cost_usd": info.get("cost"),
         "skill_invocations": skill_counts,
     }
@@ -238,7 +284,7 @@ def main(run_dir: str) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2:  # noqa: PLR2004 -- program name plus run dir
         print("usage: parse_opencode_transcript.py <run_dir>", file=sys.stderr)
         sys.exit(2)
     sys.exit(main(sys.argv[1]))

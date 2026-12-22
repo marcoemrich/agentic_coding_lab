@@ -291,6 +291,9 @@ categories:
         description: "The Claude Code port of exact-ptdd-v1 (arm: ptdd). Same method and content as
           the pi version; only the harness packaging differs — slash commands and rules instead of pi
           skills."}
+      exact-ptdd-v1-oc:                              {arm: ptdd,           version: "1",     harness: oc,     parent: exact-ptdd-v1-pi,                     status: trunk,      alias: [], port_of: exact-ptdd-v1-pi, note: "OpenCode port of the universal Predictive-TDD default; inline refactoring, task tool denied.",
+        description: "The OpenCode port of exact-ptdd-v1 (arm: ptdd). Same method and content as the
+          pi version; only the harness packaging differs."}
       exact-ptdd-v1.1-refactor-subagent-pi:           {arm: ptdd,           version: "1.1",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: branch,     alias: [], note: "Factor-isolated branch: only the per-cycle Four-Rules and domain-boundary refactor runs in an isolated subagent; driver: RQ-ptdd-refactor-subagent-cross-model.",
         description: "A variant of exact-ptdd-v1 (arm: ptdd) that changes one thing: the Refactor
           phase runs in an isolated refactoring subagent with a fresh context, while test list, Red
@@ -300,6 +303,10 @@ categories:
         description: "The Claude Code port of exact-ptdd-v1.1-refactor-subagent-pi (arm: ptdd). Same
           method and content; only the packaging differs — the isolated refactoring runs as a Claude
           Code Task subagent instead of through the pi subagent extension."}
+      exact-ptdd-v1.1-refactor-subagent-oc:           {arm: ptdd,           version: "1.1",   harness: oc,     parent: exact-ptdd-v1.1-refactor-subagent-pi, status: branch,     alias: [], port_of: exact-ptdd-v1.1-refactor-subagent-pi, note: "OpenCode port of the isolated refactor treatment; built-in task subagent instead of the pi-subagent extension.",
+        description: "The OpenCode port of exact-ptdd-v1.1-refactor-subagent-pi (arm: ptdd). Same
+          method and content; only the packaging differs: the isolated refactoring runs through
+          OpenCode's built-in task tool instead of the pi subagent extension."}
       exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: branch,     alias: [], note: "Factor-isolated branch: test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
         description: "A variant of exact-ptdd-v1 (arm: ptdd) for pi that changes one thing: the test
           list is split into driving tests and a trailing validation group. Before activation, each

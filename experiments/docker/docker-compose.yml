@@ -47,6 +47,8 @@ services:
       # happened: see pi-config/README.md and RQ-model-quality-pi F-1.8.
       - ${PI_CONFIG_DIR:-./pi-config}/agents:/home/experimenter/.pi/agents:ro
       - ${PI_CONFIG_DIR:-./pi-config}/agent/agents:/home/experimenter/.pi/agent/agents:ro
+      # OpenCode login for the OpenAI subscription; see opencode-auth/README.md.
+      - ./opencode-auth:/home/experimenter/.opencode-auth:rw
 
       # Persistent dependency caches shared across runs.
       - pnpm-store:/home/experimenter/.local/share/pnpm/store:rw
@@ -133,6 +135,8 @@ services:
       # happened: see pi-config/README.md and RQ-model-quality-pi F-1.8.
       - ${PI_CONFIG_DIR:-./pi-config}/agents:/home/experimenter/.pi/agents:ro
       - ${PI_CONFIG_DIR:-./pi-config}/agent/agents:/home/experimenter/.pi/agent/agents:ro
+      # OpenCode login for the OpenAI subscription; see opencode-auth/README.md.
+      - ./opencode-auth:/home/experimenter/.opencode-auth:rw
 
       # Persistent dependency caches shared across runs.
       - pnpm-store:/home/experimenter/.local/share/pnpm/store:rw
@@ -231,6 +235,8 @@ services:
       # happened: see pi-config/README.md and RQ-model-quality-pi F-1.8.
       - ${PI_CONFIG_DIR:-./pi-config}/agents:/home/experimenter/.pi/agents:ro
       - ${PI_CONFIG_DIR:-./pi-config}/agent/agents:/home/experimenter/.pi/agent/agents:ro
+      # OpenCode login for the OpenAI subscription; see opencode-auth/README.md.
+      - ./opencode-auth:/home/experimenter/.opencode-auth:rw
 
       # Persistent pnpm store shared across runs (avoids re-downloading deps)
       - pnpm-store:/home/experimenter/.local/share/pnpm/store:rw

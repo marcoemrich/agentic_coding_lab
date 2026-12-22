@@ -1252,6 +1252,12 @@ EOF
                 # models.json), OC has no way to omit the parameter entirely —
                 # hence the pinned value rather than a suppression.
                 gpt-5-6-sol|gpt-5-6-sol-no-thinking)  oc_model="requesty/azure/gpt-5.6-sol@swedencentral" ;;
+                # OpenAI subscription, the route pi reaches as openai-codex.
+                # Needs opencode-auth/auth.json (see opencode-auth/README.md)
+                # and the model entry in the workflow's opencode.json: OpenCode
+                # 1.15.10 does not list gpt-6.1-sol, and it drops reasoningEffort
+                # from the request unless the entry sets forceReasoning.
+                gpt-6-1-sol-codex) oc_model="openai/gpt-6.1-sol" ;;
                 gemini-2-5-pro)    oc_model="portkey/@vertex-ai/gemini-2.5-pro" ;;
                 gemini-3-5-flash)  oc_model="portkey/@vertex-eu-global/gemini-3.5-flash" ;;
                 kimi-k2-6)         oc_model="portkey/@openrouter-eval/moonshotai/kimi-k2.6" ;;
@@ -1273,6 +1279,29 @@ EOF
                    oc_model="" ;;
             esac
             if [ -n "$oc_model" ]; then
+                # Symlink, not a direct mount: a single-file mount would make
+                # Docker create the data directory as root and OpenCode could
+                # not create its session DB. Token refreshes follow the link
+                # and persist on the host.
+                if [ -f /home/experimenter/.opencode-auth/auth.json ]; then
+                    mkdir -p /home/experimenter/.local/share/opencode
+                    ln -sfn /home/experimenter/.opencode-auth/auth.json \
+                        /home/experimenter/.local/share/opencode/auth.json
+                fi
+                # Preinstall the plugin package OpenCode wants in its global config
+                # dir and in the project's .opencode/. Otherwise it installs both
+                # in the background with an npm embedded in the agent process:
+                # the event loop stalls for minutes and memory climbs to several
+                # GB. Measured 2026-12-22: 1-4 GB and one OOM kill at the 4G cap
+                # without this, 340 MB with it.
+                oc_config_dir=/home/experimenter/.config/opencode
+                if [ ! -d "$oc_config_dir/node_modules/@opencode-ai/plugin" ]; then
+                    mkdir -p "$oc_config_dir"
+                    (cd "$oc_config_dir" && npm install --no-audit --no-fund --silent \
+                        "@opencode-ai/plugin@$harness_version") || \
+                        echo -e "  ${YELLOW}Preinstalling the OpenCode plugin package failed; the run may stall or run out of memory${NC}"
+                fi
+                cp -r "$oc_config_dir"/{node_modules,package.json,package-lock.json} "$run_dir/.opencode/" 2>/dev/null || true
                 # Continuation pressure: some models (Gemini 2.5 Pro
                 # observed 2026-05-25) interpret a passing test run as a
                 # natural conversation endpoint and stop autonomously
@@ -1280,11 +1309,33 @@ EOF
                 # experiment-done.txt" keeps them in the loop.
                 # opencode run streams verbose tool/event output; keep it
                 # in $run_log only to avoid flooding the batch shard log.
-                (cd "$run_dir" && timeout --signal=TERM --kill-after=30s "$CLAUDE_TIMEOUT_SECONDS" \
+                oc_start_marker=$(mktemp)
+                sleep 1
+                (cd "$run_dir" && exec timeout --signal=TERM --kill-after=30s "$CLAUDE_TIMEOUT_SECONDS" \
                     opencode run --model "$oc_model" --dangerously-skip-permissions \
                     "Read prompt.md and complete the exercise following the workflow rules. Continue autonomously through ALL tests in the test list until you have written experiment-done.txt with the single word DONE. Do NOT stop after a single passing test or cycle — keep going until every test is implemented.") \
-                    > "$run_log" 2>&1
+                    > "$run_log" 2>&1 &
+                oc_pid=$!
+                # On an exhausted subscription window OpenCode retries silently
+                # until our timeout and reports it only in its own log. Stop it
+                # and hand the retry to the backoff loop above.
+                oc_limit_hit="false"
+                while kill -0 "$oc_pid" 2>/dev/null; do
+                    if find /home/experimenter/.local/share/opencode/log -name '*.log' -newer "$oc_start_marker" \
+                        -exec grep -hE '^ERROR .*usage_limit_reached' {} + 2>/dev/null | grep -q .; then
+                        oc_limit_hit="true"
+                        kill -TERM "$oc_pid" 2>/dev/null
+                        break
+                    fi
+                    sleep 5
+                done
+                wait "$oc_pid"
                 claude_exit=$?
+                rm -f "$oc_start_marker"
+                if [ "$oc_limit_hit" = "true" ]; then
+                    echo "OpenAI subscription usage limit reached" >> "$run_log"
+                    claude_exit=1
+                fi
             fi
         elif [ "$harness" = "cursor" ]; then
             # Lab-variant model name → cursor-agent --model format. Verified
@@ -1390,10 +1441,10 @@ EOF
                 #   "Error: Portkey Error: Invalid API Key. Error Code: 03"
                 # A key/route that is wrong now is wrong for every later
                 # run too: setup error, the shard stops.
-                if grep -qE "Error: .*(Invalid API Key|Portkey Error)" "$run_log" 2>/dev/null; then
+                if sed 's/\x1b\[[0-9;]*m//g' "$run_log" | grep -qE "^Error: .*(Invalid API Key|Portkey Error|Unauthorized|Token refresh failed|authentication token has expired)" 2>/dev/null; then
                     setup_error="true"
                     echo -e "  ${RED}Setup error (provider auth) — not retryable; this shard stops after this run.${NC}"
-                    grep -oE "Error: .*(Invalid API Key|Portkey Error)[^\n]{0,80}" "$run_log" 2>/dev/null | head -1 | sed 's/^/    /'
+                    sed 's/\x1b\[[0-9;]*m//g' "$run_log" | grep -oE "^Error: .*(Invalid API Key|Portkey Error|Unauthorized|Token refresh failed|authentication token has expired).{0,80}" | head -1 | sed 's/^/    /'
                 fi
             elif [ "$harness" = "claude" ]; then
                 # Trimmed log content (whitespace stripped). On a healthy
@@ -1448,6 +1499,29 @@ EOF
         if [ -n "$oc_session_id" ]; then
             (cd "$run_dir" && opencode export "$oc_session_id" > "$run_dir/transcript-opencode.json" 2>/dev/null) || \
                 echo -e "  ${YELLOW}opencode export $oc_session_id failed${NC}"
+            # Every task (subagent) call runs in a child session of its own, and
+            # the parent export carries only the parent's tokens. Export the
+            # children too, or a delegating workflow is under-counted by its
+            # whole subagent share.
+            # Subagents can launch subagents, so follow each exported session.
+            # Export to files, never into a pipe: opencode exits before a pipe
+            # is drained and cuts the JSON off after 64 KB.
+            oc_child_dir=$(mktemp -d)
+            oc_task_sessions='.messages[]?.parts[]? | select(.tool == "task") | .state.metadata.sessionId // empty'
+            mapfile -t oc_queue < <(jq -r "$oc_task_sessions" "$run_dir/transcript-opencode.json" 2>/dev/null)
+            while [ "${#oc_queue[@]}" -gt 0 ]; do
+                oc_child="${oc_queue[0]}"
+                oc_queue=("${oc_queue[@]:1}")
+                [ -e "$oc_child_dir/$oc_child.json" ] && continue
+                (cd "$run_dir" && opencode export "$oc_child" > "$oc_child_dir/$oc_child.json" 2>/dev/null) || \
+                    echo -e "  ${YELLOW}opencode export $oc_child (subagent) failed${NC}"
+                mapfile -t -O "${#oc_queue[@]}" oc_queue < <(jq -r "$oc_task_sessions" "$oc_child_dir/$oc_child.json" 2>/dev/null)
+            done
+            if ls "$oc_child_dir"/*.json >/dev/null 2>&1; then
+                jq -s '.' "$oc_child_dir"/*.json > "$run_dir/transcript-opencode-subagents.json" || \
+                    echo -e "  ${YELLOW}collecting OpenCode subagent sessions failed${NC}"
+            fi
+            rm -rf "$oc_child_dir"
         else
             echo -e "  ${YELLOW}No OpenCode session found to export${NC}"
         fi
