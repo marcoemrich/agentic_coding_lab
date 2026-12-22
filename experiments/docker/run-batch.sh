@@ -38,6 +38,11 @@ MODEL_CONFIGS=(
     # The cell is still called `-no-thinking` so it aggregates against the
     # existing opus-5-no-thinking cells; the difference is documented as a caveat
     # in RQ-opus55-current-workflow, not defined away.
+    # opus-5-6: native like opus-5-5, same bare-id/OAuth-bypass route and the
+    # same nominal `-no-thinking` caveat. Needs CC >= 2.1.354 (pin is 2.1.355);
+    # on 2.1.311 the API refuses the model outright.
+    "opus-5-6|claude-opus-5-6|true"
+    "opus-5-6-no-thinking|claude-opus-5-6|false"
     "opus-5-5|claude-opus-5-5|true"
     "opus-5-5-no-thinking|claude-opus-5-5|false"
     "opus-5|claude-opus-5|true"
@@ -59,14 +64,17 @@ MODEL_CONFIGS=(
     "fable-5-1-no-thinking|claude-fable-5-1|false"
     # fable-5-2: native like the other Fable cells (bare claude-* -> OAuth
     # bypass, subscription). Gated behind CLI 2.1.290 as a hard API 400
-    # ("version 2.1.290 or newer is required"); the lab pin is 2.1.311.
+    # ("version 2.1.290 or newer is required"); the lab pin is 2.1.355.
     #
     # THE `[1m]` SUFFIX IS LOAD-BEARING, as on sonnet-5-5: measured 2026-11-12,
     # neither 2.1.290 nor 2.1.311 carries claude-fable-5-2 in its catalog, so
     # without the suffix the CLI assumes a 200k context window and caps
     # auto-compact there on a 1M-context model. With the suffix the warning and
     # the cap are gone. Drop it only after a CLI bump whose catalog lists the
-    # model, and re-verify there.
+    # model, and re-verify there. The 2.1.355 pin DOES carry it (its binary has
+    # fable_5_2_prompt_bundle and the Fable 5.2 identity prompt), so the suffix
+    # is now droppable in principle — left in place because that needs its own
+    # verification run, which the 2.1.355 bump did not do.
     #
     # The `-no-thinking` label is nominal, as on opus-5-5/sonnet-5-5 — Fable
     # thinks adaptively and does not accept thinking.type "disabled" at all;

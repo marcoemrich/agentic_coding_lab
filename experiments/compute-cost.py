@@ -56,6 +56,13 @@ PRICES = {
     # opus-5-5 comparison read total_tokens first.
     "opus-5-5":         (4.00,  20.00, 0.20, 5.00),
     "opus-5-5-no-thinking": (4.00, 20.00, 0.20, 5.00),
+    # opus-5-6: native (claude-opus-5-6 via OAuth bypass), same list price as
+    # Opus 5.5 — 4.00/20.00/0.20/5.00, i.e. the same 0.05x cache_read
+    # multiplier, so the "read total_tokens first" caveat above applies
+    # unchanged to every opus-5 vs. opus-5-6 comparison (retrieved
+    # 2026-12-22 from the CLI's model-cost catalog).
+    "opus-5-6":         (4.00,  20.00, 0.20, 5.00),
+    "opus-5-6-no-thinking": (4.00, 20.00, 0.20, 5.00),
     # fable-5 / fable-5-1: native (bare claude-fable-* via OAuth bypass), real
     # Anthropic list price 10.00/50.00/*/12.50 (5m cache write). cache_read
     # separates the two: Fable 5 uses the standard 0.1x multiplier (1.00),

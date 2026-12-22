@@ -1,0 +1,213 @@
+{
+  "wall_clock_seconds": 889.43,
+  "total_tokens": {
+    "input": 229975,
+    "output": 109500,
+    "cache_read": 7525608,
+    "cache_creation": 826854,
+    "total": 8691937
+  },
+  "context_utilization_pct": 41,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 81686,
+  "cost_usd": null,
+  "message_count": 48,
+  "tool_calls": {
+    "Bash": 7,
+    "Agent": 17,
+    "SendMessage": 1
+  },
+  "skill_invocations": {},
+  "task_invocations": {
+    "test-list": 1,
+    "red": 10,
+    "green": 3,
+    "refactor": 3
+  },
+  "cycle_count": 10,
+  "predictions_correct": 22,
+  "predictions_total": 24,
+  "model_versions": [
+    "claude-opus-5"
+  ],
+  "subagent_token_total": 5755871,
+  "main_context_tokens": {
+    "input": 17616,
+    "output": 22606,
+    "cache_read": 2736570,
+    "cache_creation": 159274,
+    "total": 2936066
+  },
+  "subagent_tokens": {
+    "input": 212359,
+    "output": 86894,
+    "cache_read": 4789038,
+    "cache_creation": 667580
+  },
+  "phases": [
+    {
+      "phase": "test-list",
+      "tokens": 201379,
+      "duration_seconds": 22.68,
+      "transcript": "agent-a63c17934058ad100.jsonl",
+      "start_ts": "2026-12-22T21:33:00.554000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 482089,
+      "duration_seconds": 27.74,
+      "transcript": "agent-a52f01dfc6ef8433e.jsonl",
+      "start_ts": "2026-12-22T21:33:27.238000+00:00"
+    },
+    {
+      "phase": "green",
+      "tokens": 197821,
+      "duration_seconds": 15.58,
+      "transcript": "agent-ae0e4a13553b6e7dc.jsonl",
+      "start_ts": "2026-12-22T21:33:57.958000+00:00"
+    },
+    {
+      "phase": "refactor",
+      "tokens": 438645,
+      "duration_seconds": 56.82,
+      "transcript": "agent-a6e187eabfaa0701e.jsonl",
+      "start_ts": "2026-12-22T21:34:16.554000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 265652,
+      "duration_seconds": 25.76,
+      "transcript": "agent-aec3cf685eba6ec0d.jsonl",
+      "start_ts": "2026-12-22T21:35:17.195000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 268485,
+      "duration_seconds": 26.72,
+      "transcript": "agent-adf1377a222a285e8.jsonl",
+      "start_ts": "2026-12-22T21:35:48.451000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 620150,
+      "duration_seconds": 132.98,
+      "transcript": "agent-a035fc7bcd22b1ec5.jsonl",
+      "start_ts": "2026-12-22T21:36:19.558000+00:00"
+    },
+    {
+      "phase": "green",
+      "tokens": 421222,
+      "duration_seconds": 40.88,
+      "transcript": "agent-a1ab7c37225dc21fe.jsonl",
+      "start_ts": "2026-12-22T21:36:49.740000+00:00"
+    },
+    {
+      "phase": "green",
+      "tokens": 203746,
+      "duration_seconds": 29.28,
+      "transcript": "agent-a7f966835397fb2e2.jsonl",
+      "start_ts": "2026-12-22T21:39:47.097000+00:00"
+    },
+    {
+      "phase": "refactor",
+      "tokens": 407632,
+      "duration_seconds": 65.91,
+      "transcript": "agent-a100d946dbf2dadae.jsonl",
+      "start_ts": "2026-12-22T21:40:21.632000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 273699,
+      "duration_seconds": 28.82,
+      "transcript": "agent-a342802a7588ee3fa.jsonl",
+      "start_ts": "2026-12-22T21:41:34.191000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 280303,
+      "duration_seconds": 47.14,
+      "transcript": "agent-a204eba3e15d91834.jsonl",
+      "start_ts": "2026-12-22T21:42:10.273000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 344680,
+      "duration_seconds": 37.26,
+      "transcript": "agent-a6dbe5ae027e7c622.jsonl",
+      "start_ts": "2026-12-22T21:43:12.878000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 344850,
+      "duration_seconds": 36.75,
+      "transcript": "agent-a1d545f82075bdecc.jsonl",
+      "start_ts": "2026-12-22T21:43:55.584000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 277014,
+      "duration_seconds": 39.88,
+      "transcript": "agent-a292f6a0c19e52c55.jsonl",
+      "start_ts": "2026-12-22T21:44:37.335000+00:00"
+    },
+    {
+      "phase": "red",
+      "tokens": 275733,
+      "duration_seconds": 42.12,
+      "transcript": "agent-abb897a2fd4da23d2.jsonl",
+      "start_ts": "2026-12-22T21:45:22.450000+00:00"
+    },
+    {
+      "phase": "refactor",
+      "tokens": 452771,
+      "duration_seconds": 62.14,
+      "transcript": "agent-ac8f85323aaafdf80.jsonl",
+      "start_ts": "2026-12-22T21:46:10.688000+00:00"
+    }
+  ],
+  "phase_source": "subagents",
+  "phase_summary": {
+    "by_phase": {
+      "test-list": {
+        "count": 1,
+        "tokens": 201379,
+        "duration_seconds": 22.68
+      },
+      "red": {
+        "count": 10,
+        "tokens": 3432655,
+        "duration_seconds": 445.17
+      },
+      "green": {
+        "count": 3,
+        "tokens": 822789,
+        "duration_seconds": 85.74
+      },
+      "refactor": {
+        "count": 3,
+        "tokens": 1299048,
+        "duration_seconds": 184.87
+      }
+    },
+    "averages": {
+      "test-list": {
+        "avg_tokens": 201379.0,
+        "avg_duration_seconds": 22.68
+      },
+      "red": {
+        "avg_tokens": 343265.5,
+        "avg_duration_seconds": 44.52
+      },
+      "green": {
+        "avg_tokens": 274263.0,
+        "avg_duration_seconds": 28.58
+      },
+      "refactor": {
+        "avg_tokens": 433016.0,
+        "avg_duration_seconds": 61.62
+      }
+    },
+    "refactorings_applied": 3,
+    "tests_passed_immediately": 8
+  }
+}

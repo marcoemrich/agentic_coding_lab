@@ -111,8 +111,17 @@ COPY cargo-shim.sh /usr/local/bin/cargo
 #   takes npm's `stable` tag instead. Neither version carries claude-fable-5-2
 #   in its catalog, so MODEL_CONFIGS pins the `[1m]` id (see run-batch.sh).
 #   Bumped for RQ-current-models-ptdd; see that RQ for the gate evidence.
+# 2.1.355: required for Opus 5.6 and Sonnet 5.6 — 2.1.311 does not carry either
+#   in its catalog and the API refuses them one generation on, the pattern every
+#   bump above follows ("Update to 2.1.354+ to use Opus 5.6", measured
+#   2026-12-22). This is the first bump that cannot take npm's `stable` tag:
+#   stable was 2.1.352 on that date, below the stated 2.1.354 minimum, and its
+#   binary carries claude-opus-5-5 but no claude-opus-5-6. The pin is therefore
+#   npm's `latest`. Both models ARE in 2.1.355's catalog (opus_5_6_prompt_bundle,
+#   display "Claude Opus 5.6"), so MODEL_CONFIGS uses the bare id as for
+#   opus-5-5 — no `[1m]` workaround as for fable-5-2/sonnet-5-5.
 # Known bad: 2.1.37 (hangs on .claude/agents/), 2.1.126 (needs ~/.claude.json).
-RUN npm install -g @anthropic-ai/claude-code@2.1.311
+RUN npm install -g @anthropic-ai/claude-code@2.1.355
 
 # Install OpenCode CLI (second harness).
 # 1.15.10: verified end-to-end on 2026-05-25 with v1-oneshot-oc +
