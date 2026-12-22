@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const tsx = fileURLToPath(new URL('../node_modules/.bin/tsx', import.meta.url));
+const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
+
+const { status, error } = spawnSync(tsx, [cli, ...process.argv.slice(2)], { stdio: 'inherit' });
+if (error) {
+  process.stderr.write(`claim-office: ${error.message}\n`);
+}
+process.exit(status ?? 1);

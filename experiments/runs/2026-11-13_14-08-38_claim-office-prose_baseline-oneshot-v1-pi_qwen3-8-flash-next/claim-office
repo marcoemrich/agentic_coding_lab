@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# MHPCO claim-office CLI.
+# Reads a JSON scenario from stdin, writes JSON results to stdout.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Run the TypeScript source directly through the local tsx runner.
+# tsx transpiles on the fly, so no build step or node type definitions needed.
+if [ -x "$DIR/node_modules/.bin/tsx" ]; then
+  exec "$DIR/node_modules/.bin/tsx" "$DIR/src/cli.ts" "$@"
+fi
+if [ -f "$DIR/dist/cli.js" ]; then
+  exec node "$DIR/dist/cli.js" "$@"
+fi
+exec node --import tsx "$DIR/src/cli.ts" "$@"

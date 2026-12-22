@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# claim-office — MHPCO policy management CLI.
+# Reads a JSON scenario from stdin, writes JSON results to stdout.
+exec npx tsx "$(dirname "$0")/src/cli.ts"

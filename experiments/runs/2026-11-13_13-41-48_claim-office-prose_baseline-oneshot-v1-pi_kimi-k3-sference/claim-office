@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# claim-office executable: runs the CLI entry point with tsx.
+exec npx tsx "$(dirname "$0")/src/cli.ts" "$@"

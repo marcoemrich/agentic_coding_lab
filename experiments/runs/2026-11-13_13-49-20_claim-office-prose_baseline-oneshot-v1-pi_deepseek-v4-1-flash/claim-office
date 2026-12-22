@@ -1,0 +1,5 @@
+#!/bin/sh
+# `claim-office` executable: reads a JSON scenario from stdin and writes the
+# JSON results to stdout. Delegates to the TypeScript entry point.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$ROOT/node_modules/.bin/tsx" "$ROOT/src/cli.ts"

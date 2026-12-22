@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# MHPCO claim office: reads a scenario as JSON from stdin, writes the results as JSON to stdout.
+set -euo pipefail
+root="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+exec "$root/node_modules/.bin/tsx" "$root/src/cli.ts" "$@"
