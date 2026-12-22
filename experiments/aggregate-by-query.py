@@ -35,6 +35,7 @@ Usage:
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import re
 import statistics
@@ -857,11 +858,11 @@ def write_summary(md_path: Path, fm: dict, cells: list[dict], document: dict) ->
 # The lock is absolute, and checked only from main(): compute-mutation-score.py
 # imports this file inside a batch container, where there is no Docker.
 
-# Compose services whose containers write runs. They start via `docker compose
-# --profile batch run --rm batch` and carry no fixed name, so they are
-# recognised by their service label. The interactive `experiment` service does
-# not block.
+# Service labels of containers that write runs: `lab.service` on the workers of
+# batch_coordinator.py, the compose label on batches from before 2026-12.
 BATCH_SERVICES = ("batch", "batch-retry")
+# Held by batch_coordinator.py.
+BATCH_LOCK = Path(__file__).resolve().parent / ".batch-state" / "batch.lock"
 
 
 class DockerUnreachable(RuntimeError):
@@ -873,7 +874,7 @@ def running_containers() -> list[tuple[str, str]]:
     try:
         result = subprocess.run(
             ["docker", "ps", "--format",
-             '{{.Names}}\t{{.Label "com.docker.compose.service"}}'],
+             '{{.Names}}\t{{.Label "com.docker.compose.service"}}{{.Label "lab.service"}}'],
             capture_output=True, text=True, check=False)
     except OSError as e:
         raise DockerUnreachable(str(e)) from e
@@ -887,8 +888,26 @@ def running_batch_containers() -> list[str]:
     return [name for name, service in running_containers() if service in BATCH_SERVICES]
 
 
+def coordinator_holds_lock() -> bool:
+    """Is a batch_coordinator.py process alive?
+
+    It holds this lock for the whole batch, also during a backoff or between
+    two runs, when no container exists for running_containers() to see.
+    """
+    try:
+        with BATCH_LOCK.open() as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except FileNotFoundError:
+        return False
+    except BlockingIOError:
+        return True
+    return False
+
+
 def batch_lock_refusal() -> str | None:
     """Why the aggregation may not run now, or None when it may."""
+    if coordinator_holds_lock():
+        return "a batch coordinator is running; aggregate once it is done."
     try:
         batch = running_batch_containers()
     except DockerUnreachable as e:

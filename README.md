@@ -399,7 +399,8 @@ Design decisions, architecture and the story log: [`site/docs/`](site/docs/READM
 │   ├── runs/                             # Recorded experiment results (flat pool)
 │   ├── batch-plans/                      # JSON batch specs (auto-generated per RQ)
 │   ├── docker/                           # Containerized batch execution
-│   ├── record-run.sh                     # Run a single experiment interactively
+│   ├── batch_coordinator.py              # Runs plans: one isolated container per attempt
+│   ├── isolated_container.py             # The isolation boundary: mounts, network, teardown
 │   ├── analyze-run.sh                    # Generate analysis-report.md + metrics.json for a run
 │   ├── reanalyze-all-runs.sh             # Backfill metrics across every existing run
 │   ├── aggregate-by-query.py             # RQ frontmatter → runs.csv + summary.md + summary.json
@@ -605,21 +606,20 @@ After each run, `analyze-run.sh` automatically detects the `<basename>-verificat
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI installed
 - Anthropic API key (or compatible provider)
 
-### Run a single experiment locally
+### Look inside a worker
 
 ```bash
-cd experiments
-./record-run.sh
+./experiments/batch_coordinator.py shell claim-office-prose baseline-oneshot-v1-pi qwen3-8
 ```
 
-This interactively prompts you to select a kata, workflow, and model, then launches Claude Code to execute the task. Results are saved to `experiments/runs/<timestamp>_<kata>_<workflow>_<model>/`.
+This opens a shell in exactly the environment an agent gets. The workspace is deleted afterwards. Recorded runs always go through a batch plan; `--shards 1` runs a plan sequentially.
 
 ### Run a batch via Docker
 
 ```bash
 cd experiments/docker
-cp .env.example .env          # add your API key
-docker compose build
+cp .env.example .env          # add your credentials
+docker compose --profile batch build
 ```
 
 Then either run an existing batch plan or generate one for a research question:
@@ -706,9 +706,11 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 
 | Script | Purpose |
 |--------|---------|
-| `experiments/record-run.sh` | Interactive: pick kata + workflow + model, launch Claude Code locally, record everything into `experiments/runs/<id>/`. Used for ad-hoc single runs outside Docker. |
+| `experiments/batch_coordinator.py` | Runs plans on the host: run ids, retries, timeouts, status, isolation marker, one disposable container per phase. Subcommands `batch` (via `docker/batch.sh`), `shell`, `analyze`, `mutate`. See "Isolation". |
+| `experiments/reanalyze-in-container.sh` | Re-run `analyze-run.sh` on recorded runs, one isolated container per run (`--rq <dir>` for a whole RQ). |
+| `experiments/mutation-in-container.sh` | Run `compute-mutation-score.py` for an RQ, one isolated container per run. |
 | `experiments/analyze-run.sh` | Post-process one run directory: install pnpm deps, run vitest + ESLint+SonarJS, call `analyze_transcript.py`, emit `analysis-report.md` and `metrics.json`. Idempotent — safe to re-run after pipeline fixes. |
-| `experiments/reanalyze-all-runs.sh` | Backfill metrics for every existing run after `analyze-run.sh` is extended (e.g. new fields like `mccabe_*` / `cognitive_*`). Iterates over every `runs/<run>/`, runs `pnpm install` against the shared `runs/.pnpm-store` for any run missing `node_modules/`, and re-invokes `analyze-run.sh`. Output to `experiments/reanalyze.log` (gitignored). |
+| `experiments/reanalyze-all-runs.sh` | Backfill metrics for every existing run after `analyze-run.sh` is extended, each run in its own isolated container. |
 | `experiments/analyze_transcript.py` | Parse `transcript.jsonl` (+ `transcript-subagents/`) for TDD-cycle metrics: phase inference, prediction accuracy, refactorings applied, token totals, context-window utilization. Writes `transcript-metrics.json`. Used for **Claude Code** runs. |
 | `experiments/parse_pi_transcript.py` | Parse `transcript-pi.jsonl` for the same TDD-cycle metrics. Used for **pi** runs, where skills are auto-loaded documents (not tool calls) and cycle counting relies on text markers (`## Red` headers) in assistant output instead of `Skill` tool invocations. Writes `transcript-metrics.json`. |
 | `experiments/parse_opencode_transcript.py` | Parse OpenCode session exports into `transcript-metrics.json`. Used for **OpenCode** runs. |
@@ -722,7 +724,7 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 
 | Script | Purpose |
 |--------|---------|
-| `experiments/aggregate-by-query.py` | Reads an RQ frontmatter, selects matching runs from the pool, writes `runs.csv`, `summary.md` and `summary.json` into the RQ directory, each only when its content changed (`summary.md`'s `Generated:` line aside), rows sorted by `run_id`. Skips and reports runs without an `exit_reason`. Refuses (exit 1, nothing written) while a `batch` or `batch-retry` container runs or when Docker is unreachable. The canonical aggregator. |
+| `experiments/aggregate-by-query.py` | Reads an RQ frontmatter, selects matching runs from the pool, writes `runs.csv`, `summary.md` and `summary.json` into the RQ directory, each only when its content changed (`summary.md`'s `Generated:` line aside), rows sorted by `run_id`. Skips and reports runs without an `exit_reason`. Refuses (exit 1, nothing written) while a batch coordinator or worker runs or when Docker is unreachable. The canonical aggregator. |
 | `experiments/build-site.py` | Builds the results site: re-aggregates every RQ, runs `export-site-data.py` and the Astro build, prints each step's duration and a final `git diff --stat` over `research/`. Stops at the first failing step; refuses while a batch runs. Run as `pnpm build:site` from `site/`. |
 | `experiments/deploy-site.py` | Publishes the results site: refuses off `main`, with uncommitted changes under `research/` or `site/`, or while HEAD is not on `origin/main`; runs `build-site.py`, publishes nothing if that build changed `research/`, else commits `site/dist/` plus `.nojekyll` onto `gh-pages` as `Deploy <sha>: <subject>` and pushes. Run as `pnpm deploy:site` from `site/`. |
 | `experiments/export-site-data.py` | Turns every main RQ's `summary.json`, frontmatter, `LINEAGE.yaml` descriptions and the metric registry into the results site's JSON under `site/src/data/` (gitignored). Stops with exit 1, writing nothing, when an outcome has no registry entry or a workflow no description. |
@@ -736,8 +738,10 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 
 | Script | Purpose |
 |--------|---------|
-| `docker/batch.sh` | Convenience wrapper around `docker compose --profile batch run --rm batch`. Accepts a plan name or path: `./batch.sh rq-3-fill` or `./batch.sh /abs/path/plan.json`. Tees output to `batch.<plan>.log`. Supports `--shards N` for parallel runs (round-robin split, default 5; 5–10 are routine — memory is not the constraint, a container uses ~170 MiB against the 4 GB compose cap, and API rate limits are already retried) and `--detach` for background execution. |
-| `docker/run-batch.sh` | The *inside-container* entrypoint invoked by `batch.sh`. Reads the plan, executes each `(kata, workflow, model)` triple via Claude Code, calls `analyze-run.sh`, copies transcripts. Not normally invoked directly. |
+| `docker/batch.sh` | Starts a batch: pre-flight checks, then `batch_coordinator.py`. Accepts a plan name or path: `./batch.sh rq-3-fill` or `./batch.sh /abs/path/plan.json`. Logs to `batch.<plan>[.shardN].log`. `--shards N` sets the number of parallel runs (default 5; 5–10 are routine — memory is not the constraint, and API rate limits are already retried), `--detach` returns immediately. |
+| `docker/run-batch.sh` | Model tables (`MODEL_CONFIGS`, per-harness route maps) and the harness command lines. The coordinator calls it on the host; it runs nothing itself. |
+| `docker/egress_proxy.py` | The only exit of a worker's network: passes TLS connections to the allowed host names. |
+| `docker/workspace-git.sh` | Creates a run's own Git repository and exports its history. |
 | `docker/list-plans.sh` | Print every `experiments/batch-plans/*.json` with name, description, and run count. Useful before kicking off a batch. |
 | `docker/resume-plan.sh` | Compute remaining work for a plan: subtract triples already present in `experiments/runs/` from the original plan, write `/tmp/<plan>-resume.json`. Useful after a crashed/cancelled batch. |
 | `docker/watch-batch.sh` | Status snapshot of running or recently finished batches. Auto-detects all `docker-batch-run-*` containers; falls back to the last entry in `batch.log` if none running. Reports per-cell progress, ETAs, and tail of `run.log`. Pass a plan name to scope to one batch. |
@@ -764,7 +768,7 @@ All scripts are designed to be run from the repo root unless noted otherwise. `.
 **Re-derive metrics for a single run after a pipeline fix:**
 
 ```bash
-./experiments/analyze-run.sh experiments/runs/2026-05-04_*_exact-subagents-v1-cc_opus-4-7
+./experiments/reanalyze-in-container.sh experiments/runs/2026-05-04_*_exact-subagents-v1-cc_opus-4-7
 ```
 
 ## Docker Setup
@@ -779,14 +783,10 @@ cd experiments/docker
 # Copy and edit environment file
 cp .env.example .env
 
-# Set your user/group IDs (fixes volume permissions)
-echo "USER_ID=$(id -u)" >> .env
-echo "GROUP_ID=$(id -g)" >> .env
-
-# Edit .env with your API credentials (direct or Portkey)
+# Edit .env: only the credentials of the routes you use
 
 # Build
-docker compose build
+docker compose --profile batch build
 ```
 
 ### Running
@@ -818,70 +818,52 @@ Plan file schema:
 
 ### Per-run hardening
 
-Each run is wrapped with a 90-minute timeout (override via `CLAUDE_TIMEOUT_SECONDS=...`). Stdout/stderr is captured to `runs/<run>/run.log`. Transient API errors (rate limits, 429, overloaded, API 500, dropped connections) are retried with backoff up to 5 times; if they persist, the run is recorded with `exit_reason = "rate-limited"` or `"transient-api-error"` and the batch continues. A provider refusal (safeguard flag) is retried twice without backoff, then recorded as `"provider-refusal"`. A setup error (model not found or inaccessible, CLI too old for the model) is not retried: the run is recorded as `"setup-error"` and the shard stops. Each `metrics.json` gets a `run_status` block with `exit_code`, `exit_reason`, and `rate_limited`.
+Each run is wrapped with a 2-hour timeout (override via `CLAUDE_TIMEOUT_SECONDS=...`). Stdout/stderr is captured to `runs/<run>/run.log`. Transient API errors (rate limits, 429, overloaded, API 500, dropped connections) are retried with backoff up to 5 times; if they persist, the run is recorded with `exit_reason = "rate-limited"` or `"transient-api-error"` and the batch continues. A provider refusal (safeguard flag) is retried twice without backoff, then recorded as `"provider-refusal"`. A setup error (model not found or inaccessible, CLI too old for the model) is not retried: the run is recorded as `"setup-error"` and the shard stops. Each `metrics.json` gets a `run_status` block with `exit_code`, `exit_reason`, and `rate_limited`.
 
 ### Container details
 
 - **Base image**: `node:22-slim`
 - **Tools**: Node.js 22, pnpm, TypeScript, Vitest, Claude Code CLI, jq, git
-- **Resource limits**: 2 CPUs, 4 GB memory (override in `docker-compose.yml` if needed)
-- **Security**: non-root user (`experimenter`), read-only mounts for katas/workflows, API key mounted securely
+- **Resource limits**: 2 CPUs, 4 GB memory per container (`isolated_container.py`)
+- **Security**: non-root user (`experimenter`), all capabilities dropped, no Docker socket
 
-### Volume mounts
+### Isolation
 
-| Host path | Container path | Mode |
-|-----------|----------------|------|
-| `../katas` | `/home/experimenter/experiments/katas` | ro |
-| `../workflows` | `/home/experimenter/experiments/workflows` | ro |
-| `../runs` | `/home/experimenter/experiments/runs` | rw |
-| `~/.anthropic/api_key` | `/home/experimenter/.anthropic/api_key` | ro |
-| `~/.claude` | `/home/experimenter/.claude` | rw |
+An agent must not see the external verification suite, other runs, other prompts and workflows, or earlier sessions. Until 2026-12 a batch container mounted all of them, and some agents used them. Now `batch_coordinator.py` runs on the host and starts one disposable container per phase:
 
-### Environment variables
+| Phase | Sees besides the run's workspace | Network |
+|-------|----------------------------------|---------|
+| prepare | the stack's `install.sh`, `workspace-git.sh` | none |
+| agent (each attempt, and the `cli.ts` nudge) | its own fresh harness profile with one credential, `rust_tdd.py` | provider and package registries |
+| export | `workspace-git.sh` | none |
+| analyze | analysis scripts, `stacks/`, this kata's verification suite | none |
+| mutate (opt-in) | mutation scripts, the RQ's `README.md` | package registries |
 
-**Direct Anthropic API**
+**Workspace.** It is rebuilt from the lab's inputs before every attempt, so a retry starts clean. Dependency caches are baked into the image; writes to them stay in the container.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ANTHROPIC_API_KEY` | API key for Claude | (required) |
-| `ANTHROPIC_API_KEY_FILE` | Path to file with API key | `~/.anthropic/api_key` |
-| `CLAUDE_CONFIG_DIR` | Claude config directory | `~/.claude` |
-| `CLAUDE_TIMEOUT_SECONDS` | Per-run wallclock budget | `5400` (90 min) |
+**Network.** The repository, including the suites, is public, so mounts alone would not hide them. A worker sits on its own internal Docker network without a gateway. Allowed host names point to a proxy that checks the TLS server name and passes the connection through. Web search that runs on the provider's side bypasses this: it is removed from Claude Code's tools, and cursor-cli is blocked because switching it off there is not verified.
 
-**Portkey gateway (or other proxy)**
+**Status.** Exit code, exit reason, duration and the isolation marker come from the coordinator and are written after the container is gone. It never follows links an agent left behind.
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `ANTHROPIC_BASE_URL` | Proxy URL | `https://api.portkey.ai` |
-| `ANTHROPIC_AUTH_TOKEN` | Auth token (can be dummy for Portkey) | `dummy` |
-| `ANTHROPIC_CUSTOM_HEADERS` | Custom headers for proxy | `x-portkey-api-key: your-key` |
+**Marker.** `metrics.json.isolation` holds `version`, `image`, `network_hosts` and `oracle_references`. Runs without it predate the boundary; the date proves nothing.
 
-**Container user (volume permissions)**
+**Known limits.** The code an agent wrote runs during analysis, in a container that contains the verification suite. The agent is gone by then and never saw that path; `oracle_references` lists sources that mention it. An agent can read its own provider credential. Container escapes and deliberate tunnelling through an allowed host are outside the threat model.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `USER_ID` | Container user UID (run `id -u`) | `1000` |
-| `GROUP_ID` | Container user GID (run `id -g`) | `1000` |
+**Failure.** If any part of the boundary cannot be set up, the shard stops before the model is called. There is no fallback.
 
-### Troubleshooting
+Tests: `cd experiments && uv run pytest tests/test_batch_coordinator.py tests/test_isolation_docker.py`. The second file needs Docker and the image and is skipped without them.
 
-**API key issues**
+### Credentials (`experiments/docker/.env`)
 
-```bash
-docker compose run --rm experiment cat /home/experimenter/.anthropic/api_key
-```
+| Variable | Used for |
+|----------|----------|
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Code with native `claude-*` models. Create it with `claude setup-token`. |
+| `REQUESTY_API_KEY` | pi, OpenCode and gateway Claude Code through Requesty |
+| `ANTHROPIC_BASE_URL` | Gateway address for Claude Code models with a provider prefix |
 
-**Permission errors**
+The Codex route uses the login in `pi-config/agent/auth.json`. The coordinator refreshes it under a lock when it would not outlive a run; workers receive the access token only.
 
-The container user must match your host user. Ensure `USER_ID` and `GROUP_ID` in `.env` match your system:
-
-```bash
-id -u  # USER_ID
-id -g  # GROUP_ID
-docker compose build --no-cache
-# Or fix existing runs directory:
-sudo chown -R $(id -u):$(id -g) ../runs
-```
+The container user has UID 1000; the host user that runs batches needs the same UID.
 
 ## Metrics
 
@@ -1039,7 +1021,7 @@ which means shipping a jar.
 Two Java specifics worth knowing before touching that stack. The listener needs
 `junit-platform-launcher` as a test dependency — Surefire supplies the launcher
 at runtime but not to the test compiler — pinned to the version pre-warmed in
-the `maven-repo` volume, because an uncached version makes every Java run
+the image, because an uncached version makes every Java run
 attempt a network fetch and fail offline. And it lives under `src/test/java/lab/`
 rather than outside the test source root, because the clean placement needs
 `build-helper-maven-plugin`, which is not in that cache; `analyze-run.sh`
