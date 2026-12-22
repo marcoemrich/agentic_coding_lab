@@ -103,9 +103,9 @@ on it.
 ### OpenCode: the `general` subagent is off
 
 `.opencode/opencode.json` denies OpenCode's built-in `general` subagent in this
-project. With it available, the agent sometimes hands over the whole
-Red-Green-Refactor loop, and your checkpoints go with it. No other permission is
-set. Remove the `permission` entry if you need that subagent for other work.
+project. With it available, the agent handed it the whole Red-Green-Refactor
+loop in 3 of 5 lab runs. The loop and its checkpoints belong in your main
+conversation. No other permission is set. Remove the `permission` entry if you need that subagent for other work.
 
 ### Manual phase control: `red`, `green`, `refactor`
 

@@ -711,8 +711,8 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
             "$schema": "https://opencode.ai/config.json",
             # The one permission this export sets. Left available, the built-in
             # `general` subagent was handed the whole Red-Green-Refactor loop
-            # in 3 of 5 lab runs (RQ-refactor-subagent-oc-vs-pi F-1.14.4),
-            # which also bypasses the checkpoints. It has to be project-wide:
+            # in 3 of 5 lab runs (RQ-refactor-subagent-oc-vs-pi F-1.14.4). The
+            # loop and its checkpoints belong in the main conversation. It has to be project-wide:
             # an agent-scoped rule ends with the command's first turn, and the
             # workflow continues over many.
             "permission": dict(OC_PERMISSION),
