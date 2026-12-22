@@ -12,9 +12,14 @@ Requesty vertex tariff $5.50/$27.50/$0.55/$6.25 per 1M). This makes the
 cost comparison **uniformly measured** for the first time — no more method mix
 between inline CC/OC and estimated pi. The price: the earlier premise "CC/OC
 carry the actually billed amount" no longer holds; all numbers are a
-list-price baseline, not billed. Tokens incl. `cache_read` are captured
-correctly for all three (cache genuinely applies: claim-office `cache_read`
-CC ~53M, OC ~47M, pi lower on average because pi draws fewer tokens overall).
+list-price baseline, not billed. Cache reads genuinely apply on all three.
+
+**The OpenCode tokens and costs are lower bounds, marked `≥`.** OpenCode runs
+every subagent in a session of its own, and only the main session of these runs
+was exported. The refactor subagents, 3–4 calls per run on game-of-life and
+18–40 on claim-office, are missing from the OC columns, while CC and pi include
+theirs. The sessions were lost with their containers and cannot be
+reconstructed. Quality, correctness and duration are not affected.
 
 ## Overview
 
@@ -27,8 +32,8 @@ core cost metric `cost_usd` (lower = better), per harness × kata.
 |---|---:|---:|---:|
 | `verification_pct` (higher) | 0.93 | 0.88 | **0.99** 🏆 |
 | `tests_passing` rate (higher) | **100 %** 🏆 | **100 %** 🏆 | **100 %** 🏆 |
-| `cost_usd` $ (lower) | 41.09 | 22.30 | **14.43** 🏆 |
-| `total_tokens` (lower) | 54.7 M | 34.1 M | **13.8 M** 🏆 |
+| `cost_usd` $ (lower) | 41.09 | ≥ 22.30 | **14.43** 🏆 |
+| `total_tokens` (lower) | 54.7 M | ≥ 34.1 M | **13.8 M** 🏆 |
 | `duration_seconds` (lower) | 3149 | 2393 | **1884** 🏆 |
 | `code_mass` (lower) | 862.8 | 920.6 | **782.0** 🏆 |
 | `cognitive_max` (lower) | **3.0** 🏆 | 4.6 | 3.6 |
@@ -42,8 +47,8 @@ core cost metric `cost_usd` (lower = better), per harness × kata.
 | Metric (direction) | CC | OC | pi |
 |---|---:|---:|---:|
 | `verification_pct` (higher) | **1.0** 🏆 | **1.0** 🏆 | **1.0** 🏆 |
-| `cost_usd` $ (lower) | 5.53 | 1.99 | **1.78** 🏆 |
-| `total_tokens` (lower) | 5.21 M | 1.96 M | **1.07 M** 🏆 |
+| `cost_usd` $ (lower) | 5.53 | ≥ 1.99 | **1.78** 🏆 |
+| `total_tokens` (lower) | 5.21 M | ≥ 1.96 M | **1.07 M** 🏆 |
 | `cognitive_max` (lower) | **5.0** 🏆 | 12.6 | 11.0 |
 | `mccabe_max` (lower) | **4.6** 🏆 | 8.8 | 8.0 |
 | `longest_function` (lower) | **11.6** 🏆 | 21.8 | 17.8 |
@@ -94,17 +99,20 @@ implementations.
 
 ## F-1.2 — pi is the cheapest and fastest harness, by a factor of 2.8 on the expensive kata
 
-Under uniform token×price measurement, `cost_usd` ranks on both katas
-**pi < OC < CC**. The ordering is identical on cost, tokens and wallclock — the three
-axes do not trade off against each other here.
+Under uniform token×price measurement, pi has the lowest `cost_usd` on both katas,
+and it also draws the fewest tokens and finishes first. That holds although the OC
+figures are lower bounds: they already exceed pi's. **Whether OC is cheaper than CC is
+open** — the missing subagent sessions can only raise the OC figure towards CC's, by an
+unknown amount. On wallclock, which is complete for all three, the order is
+pi < OC < CC.
 
 | Kata | Metric | CC | OC | pi |
 |---|---|---:|---:|---:|
-| claim-office | `cost_usd` $ | 41.09 | 22.30 | **14.43** |
-| claim-office | `total_tokens` | 54.7 M | 34.1 M | **13.8 M** |
+| claim-office | `cost_usd` $ | 41.09 | ≥ 22.30 | **14.43** |
+| claim-office | `total_tokens` | 54.7 M | ≥ 34.1 M | **13.8 M** |
 | claim-office | `duration_seconds` | 3149 | 2393 | **1884** |
-| game-of-life | `cost_usd` $ | 5.53 | 1.99 | **1.78** |
-| game-of-life | `total_tokens` | 5.21 M | 1.96 M | **1.07 M** |
+| game-of-life | `cost_usd` $ | 5.53 | ≥ 1.99 | **1.78** |
+| game-of-life | `total_tokens` | 5.21 M | ≥ 1.96 M | **1.07 M** |
 | game-of-life | `duration_seconds` | 719 | 350 | **326** |
 
 The spread is widest on the expensive kata: on claim-office CC costs 2.8× pi
@@ -112,11 +120,8 @@ The spread is widest on the expensive kata: on claim-office CC costs 2.8× pi
 cost gap is 3.1× and the token gap 4.9× — CC's overhead is proportionally larger on
 the small kata, and on the corrected figures it no longer narrows there.
 
-The CC column rose on 2026-09-30 and the OC and pi columns did not, which is a
-measurement correction rather than a harness change. `analyze_transcript.py` omitted
-subagent tokens until then, while `parse_pi_transcript.py` had always added them, so
-this RQ's headline factor was **understated**: the harness gap is larger than the
-2.3× originally published, not smaller. See
+The CC and pi columns include their subagent tokens, the OC column does not. How much
+subagent sessions weigh is documented for CC in
 [RQ-old-vs-new-exact-line-opus55 F-4.12.5](../../questions-claude/4.12-old-vs-new-exact-line-opus55/findings.md).
 
 Since all three arms run the same model on the same Requesty route and tariff, this is
