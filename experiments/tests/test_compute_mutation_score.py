@@ -8,6 +8,7 @@ field distinguished it from a suite that genuinely kills nothing.
 from __future__ import annotations
 
 import json
+import os
 
 from conftest import load_script
 
@@ -340,3 +341,14 @@ def test_a_red_suite_is_never_eligible():
         {"final_metrics": {"tests_passing": False}}, force=False)
     assert run_it is False
     assert "tests_passing" in reason
+
+
+# --- measurement environment ---------------------------------------------
+
+def test_measurement_keeps_reporter_and_npm_notices_out_of_the_suites(monkeypatch):
+    """An npm update notice on stderr failed a CLI test that asserts empty stderr."""
+    for name in ("TDD_REPORTER_OFF", "NPM_CONFIG_UPDATE_NOTIFIER"):
+        monkeypatch.delenv(name, raising=False)
+    cms.prepare_environment()
+    assert os.environ["TDD_REPORTER_OFF"] == "1"
+    assert os.environ["NPM_CONFIG_UPDATE_NOTIFIER"] == "false"

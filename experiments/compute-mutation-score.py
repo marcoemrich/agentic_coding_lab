@@ -1056,13 +1056,20 @@ def backfill_from_reports(rq_id: str, matched: list) -> int:
     return 0
 
 
-def main(argv: list[str]) -> int:
+def prepare_environment() -> None:
+    """Set what every engine below inherits through os.environ.copy()."""
     # Mutation testing runs the suite once per mutant — hundreds of
     # invocations. The stack's TDD event reporter must stay out of all of them,
     # or tdd-events.jsonl stops describing the agent's exercise and starts
-    # describing ours. Set once here: every engine below inherits the
-    # environment through os.environ.copy().
+    # describing ours.
     os.environ["TDD_REPORTER_OFF"] = "1"
+    # npm announces new versions on stderr, which fails CLI tests that rightly
+    # assert an empty stderr and leaves the run without a score.
+    os.environ["NPM_CONFIG_UPDATE_NOTIFIER"] = "false"
+
+
+def main(argv: list[str]) -> int:
+    prepare_environment()
 
     parser = argparse.ArgumentParser(
         description=__doc__,

@@ -41,7 +41,7 @@ def check_out_pages_branch(worktree: Path) -> None:
     """gh-pages as origin has it, or a new orphan branch on the first deploy."""
     if git("ls-remote", "--heads", "origin", PAGES_BRANCH):
         git("fetch", "-q", "origin", PAGES_BRANCH, cwd=worktree)
-        git("checkout", "-q", "-B", PAGES_BRANCH, "FETCH_HEAD", cwd=worktree)
+        git("checkout", "-qf", "-B", PAGES_BRANCH, "FETCH_HEAD", cwd=worktree)
     else:
         git("checkout", "-q", "--orphan", PAGES_BRANCH, cwd=worktree)
 
@@ -50,7 +50,8 @@ def publish(message: str) -> None:
     """Commit dist/ plus .nojekyll onto gh-pages in a temporary worktree and push it."""
     with tempfile.TemporaryDirectory() as tmp:
         worktree = Path(tmp) / PAGES_BRANCH
-        git("worktree", "add", "--detach", str(worktree))
+        # --no-checkout: main's run pool would not fit a small /tmp, and nothing reads it.
+        git("worktree", "add", "--detach", "--no-checkout", str(worktree))
         try:
             check_out_pages_branch(worktree)
             git("rm", "-rfq", "--ignore-unmatch", ".", cwd=worktree)

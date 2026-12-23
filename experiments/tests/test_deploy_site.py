@@ -5,6 +5,7 @@ the build is a command the tests replace with a shell one-liner.
 """
 import shutil
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -144,6 +145,21 @@ def test_a_second_deploy_appends_a_commit(lab):
     assert deploy_a_new_commit(lab, "Mark the sorted column") == 0
     assert git(lab.origin, "rev-list", "--count", "gh-pages") == "2"
     assert git(lab.origin, "rev-parse", "gh-pages~1") == first
+
+
+def test_never_checks_main_out_into_the_temporary_worktree(lab, monkeypatch):
+    """main holds thousands of run files; writing them to a small /tmp made the deploy fail."""
+    original, seen = deploy.git, []
+
+    def spy(*args, cwd=None):
+        result = original(*args, cwd=cwd)
+        if args[:2] == ("worktree", "add"):
+            seen.extend(p.name for p in Path(args[-1]).iterdir())
+        return result
+    monkeypatch.setattr(deploy, "git", spy)
+    assert deploy.main() == 0
+    assert deploy_a_new_commit(lab, "Mark the sorted column") == 0
+    assert set(seen) == {".git"}
 
 
 def test_a_deploy_drops_files_no_longer_in_dist(lab):
