@@ -1,0 +1,120 @@
+{
+  "kata": "claim-office-prose",
+  "workflow": "baseline-oneshot-v1-pi",
+  "model": "deepseek-v4-1-flash",
+  "stack": "typescript-vitest",
+  "cli_model": "pi-only",
+  "harness_version": "0.81.1",
+  "thinking": false,
+  "started_at": "2026-12-23T00:41:25+01:00",
+  "ended_at": "2026-12-23T00:42:55+01:00",
+  "duration_seconds": 89,
+  "batch_run": true,
+  "plan_file": "rq-oneshot-models-isolated-fill.shard4.json",
+  "run_status": {
+    "exit_code": 0,
+    "exit_reason": "ok",
+    "rate_limited": false
+  },
+  "tcr": {
+    "initial_commit": "a0ce85065f137fcebf6e5f7156494cb10afcf043",
+    "final_commit": "a0ce85065f137fcebf6e5f7156494cb10afcf043",
+    "commits_total": 1,
+    "method_commits": 0,
+    "red_commits": 0,
+    "green_commits": 0,
+    "refactor_commits": 0
+  },
+  "isolation": {
+    "version": 1,
+    "image": "sha256:dfbb94583a37bd8fe6b453556f45e09a1cc96c981e9d5bf37d3847d9b14a4d35",
+    "network_hosts": [
+      "router.eu.requesty.ai",
+      "registry.npmjs.org"
+    ],
+    "oracle_references": []
+  },
+  "final_metrics": {
+    "lines_of_code": 309,
+    "test_lines": 76,
+    "tests_total": 4,
+    "todos_remaining": 0,
+    "code_mass": 747,
+    "tests_passing": true,
+    "verification_total": 15,
+    "verification_passed": 4,
+    "verification_pct": 0.2667,
+    "cli_built": true,
+    "mccabe_max": 6,
+    "mccabe_avg": 2.26,
+    "mccabe_high_count": 0,
+    "cognitive_max": 15,
+    "cognitive_avg": 3.27,
+    "cognitive_high_count": 1,
+    "cost_usd": 0.0428,
+    "mutation_score": 0.8264462809917356,
+    "mutants_total": 121,
+    "mutants_survived": 21,
+    "mutants_no_coverage": 5,
+    "mutation_unmeasurable_reason": null
+  },
+  "coverage": {
+    "statements_pct": 84,
+    "branches_pct": 88
+  },
+  "code_smells": {
+    "total": 14,
+    "complexity": 3,
+    "duplication": 0,
+    "magic_numbers": 11,
+    "code_quality": 0
+  },
+  "clean_code": {
+    "loc": 257,
+    "functions": 15,
+    "longest_function": 32,
+    "avg_loc_per_function": 8.87,
+    "median_loc_per_function": 6,
+    "imports": 4
+  },
+  "unit_quality": {
+    "units": 15,
+    "size_max": 32,
+    "size_avg": 8.87,
+    "size_median": 6
+  },
+  "summary_metrics": {
+    "total_tokens": 130751,
+    "context_utilization_pct": 0,
+    "predictions_correct": 0,
+    "predictions_total": 0,
+    "subagent_token_total": 0,
+    "chain_suite_runs": 3,
+    "cycles_total": 2,
+    "cycles_closed": 0,
+    "test_first_rate": 0,
+    "red_batch_size": null,
+    "red_batch_max": null,
+    "red_batch_unmeasurable": 0,
+    "green_batch_size": null,
+    "refactor_events": 1,
+    "skip_events": 0,
+    "refactor_per_cycle": null,
+    "green_attempts": null,
+    "chain_deviations": 1,
+    "chain_opens_red": false,
+    "chain_ends_green": true,
+    "tdd_discipline": null,
+    "tdd_discipline_test_first": 0,
+    "tdd_discipline_step": null,
+    "tdd_discipline_closure": 0,
+    "validation_tests": 0,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0,
+    "avg_cycle_seconds": 0,
+    "avg_red_seconds": 0,
+    "avg_green_seconds": 0,
+    "avg_refactor_seconds": 0
+  },
+  "analyze_status": "ok"
+}

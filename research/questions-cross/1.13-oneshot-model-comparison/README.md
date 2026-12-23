@@ -74,6 +74,7 @@ outcomes:
   - total_tokens
   - cost_usd
 min_replicates: 5
+closed: "gap accepted — qwen3-8 holds 4 of 5 runs; Requesty no longer offers tensorx/qwen3.8"
 ---
 
 # RQ-oneshot-models: Current models without a workflow
@@ -182,6 +183,19 @@ criteria of `RQ-current-models-ptdd` do not transfer. A cell that produces no
 it is what that model does without scaffolding. No cell is removed for a weak
 outcome. Only an infrastructure failure (timeout, provider refusal, routing
 error) is replaced, by the usual `is_replicate()` rule.
+
+## Isolation and the qwen3-8 gap
+
+Runs of 2026-12-23 (five `deepseek-v4-1-flash`, two `minimax-m3`, one
+`qwen3-8-flash-next`) ran in the per-run isolation and carry
+`metrics.json.isolation`. All others predate it and were audited from their
+transcripts afterwards; see the top-level README, "Runs from before the
+isolation". Runs that had read the acceptance suite are not in the pool.
+
+`qwen3-8` stays at four replicates. Its refill on 2026-12-23 ended as
+`empty-run`: Requesty answered 404 for `tensorx/qwen3.8`, and its catalogue
+lists no other route to the model. A different provider would be a different
+route and therefore its own cell.
 
 ## Hypotheses
 

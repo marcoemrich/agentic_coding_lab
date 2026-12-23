@@ -794,23 +794,31 @@
         },
         "mutation_score": {
           "kind": "num",
-          "n": 0,
-          "null_count": 5
+          "n": 5,
+          "mean": 0.9478213939554145,
+          "sd": 0.031397227567286815,
+          "null_count": 0
         },
         "mutants_total": {
           "kind": "num",
-          "n": 0,
-          "null_count": 5
+          "n": 5,
+          "mean": 99,
+          "sd": 3.082207001484488,
+          "null_count": 0
         },
         "mutants_survived": {
           "kind": "num",
-          "n": 0,
-          "null_count": 5
+          "n": 5,
+          "mean": 5.2,
+          "sd": 3.1144823004794873,
+          "null_count": 0
         },
         "mutants_no_coverage": {
           "kind": "num",
-          "n": 0,
-          "null_count": 5
+          "n": 5,
+          "mean": 0.4,
+          "sd": 0.5477225575051661,
+          "null_count": 0
         },
         "duration_seconds": {
           "kind": "num",
@@ -829,8 +837,8 @@
         "cost_usd": {
           "kind": "num",
           "n": 5,
-          "mean": 0,
-          "sd": 0.0,
+          "mean": 0.07478,
+          "sd": 0.001541752249876743,
           "null_count": 0
         }
       }
@@ -1461,131 +1469,204 @@
       "workflow": "baseline-oneshot-v1-pi",
       "model": "deepseek-v4-1-flash",
       "counts": {
-        "runs": 0,
+        "runs": 5,
         "timeouts": 0,
         "infra": 0,
         "provider_refusals": 0
       },
-      "runs": [],
+      "runs": [
+        {
+          "id": "2026-12-23_00-41-25_claim-office-prose_baseline-oneshot-v1-pi_deepseek-v4-1-flash",
+          "started_at": "2026-12-23T00:41:25+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-41-25_claim-office-prose_baseline-oneshot-v1-pi_deepseek-v4-1-flash-2",
+          "started_at": "2026-12-23T00:41:25+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-41-25_claim-office-prose_baseline-oneshot-v1-pi_deepseek-v4-1-flash-3",
+          "started_at": "2026-12-23T00:41:25+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-41-25_claim-office-prose_baseline-oneshot-v1-pi_deepseek-v4-1-flash-4",
+          "started_at": "2026-12-23T00:41:25+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-41-25_claim-office-prose_baseline-oneshot-v1-pi_deepseek-v4-1-flash-5",
+          "started_at": "2026-12-23T00:41:25+01:00",
+          "exit_reason": "ok"
+        }
+      ],
       "outcomes": {
         "verification_pct": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 0.2667,
+          "sd": 0.0,
           "null_count": 0
         },
         "verification_passed": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 4,
+          "sd": 0.0,
           "null_count": 0
         },
         "verification_total": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 15,
+          "sd": 0.0,
           "null_count": 0
         },
         "tests_passing": {
-          "kind": "num",
-          "n": 0,
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
           "null_count": 0
         },
         "production_loc": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 256.4,
+          "sd": 17.544229820656135,
           "null_count": 0
         },
         "code_mass": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 731,
+          "sd": 68.8730716608458,
           "null_count": 0
         },
         "smell_total": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 7.4,
+          "sd": 6.841052550594828,
           "null_count": 0
         },
         "cognitive_max": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 7.6,
+          "sd": 4.722287581247038,
           "null_count": 0
         },
         "cognitive_avg": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 2.4939999999999998,
+          "sd": 0.675892003207613,
           "null_count": 0
         },
         "mccabe_max": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 5.8,
+          "sd": 0.8366600265340756,
           "null_count": 0
         },
         "longest_function": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 26,
+          "sd": 9.027735042633894,
           "null_count": 0
         },
         "unit_count": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 18.4,
+          "sd": 5.639148871948674,
           "null_count": 0
         },
         "unit_size_max": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 26,
+          "sd": 9.027735042633894,
           "null_count": 0
         },
         "unit_size_avg": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 8.145999999999999,
+          "sd": 2.241401347371773,
           "null_count": 0
         },
         "unit_size_median": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 5.9,
+          "sd": 0.8944271909999159,
           "null_count": 0
         },
         "tests_total": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 6,
+          "sd": 2.1213203435596424,
           "null_count": 0
         },
         "test_lines": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 104.2,
+          "sd": 22.58760722166029,
           "null_count": 0
         },
         "mutation_score": {
           "kind": "num",
-          "n": 0,
-          "null_count": 0
+          "n": 4,
+          "mean": 0.8499480396935375,
+          "sd": 0.02117939703797189,
+          "null_count": 1
         },
         "mutants_total": {
           "kind": "num",
-          "n": 0,
-          "null_count": 0
+          "n": 4,
+          "mean": 130.75,
+          "sd": 8.180260794538684,
+          "null_count": 1
         },
         "mutants_survived": {
           "kind": "num",
-          "n": 0,
-          "null_count": 0
+          "n": 4,
+          "mean": 19.5,
+          "sd": 1.7320508075688772,
+          "null_count": 1
         },
         "mutants_no_coverage": {
           "kind": "num",
-          "n": 0,
-          "null_count": 0
+          "n": 4,
+          "mean": 3.5,
+          "sd": 1.7320508075688772,
+          "null_count": 1
         },
         "duration_seconds": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 92.2,
+          "sd": 19.53714411064217,
           "null_count": 0
         },
         "total_tokens": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 127907.2,
+          "sd": 27053.31284149873,
           "null_count": 0
         },
         "cost_usd": {
           "kind": "num",
-          "n": 0,
+          "n": 5,
+          "mean": 0.04378,
+          "sd": 0.008071988602568761,
           "null_count": 0
         }
       }
@@ -1595,7 +1676,7 @@
       "workflow": "baseline-oneshot-v1-pi",
       "model": "minimax-m3",
       "counts": {
-        "runs": 3,
+        "runs": 5,
         "timeouts": 0,
         "infra": 0,
         "provider_refusals": 0
@@ -1615,174 +1696,184 @@
           "id": "2026-11-13_14-02-23_claim-office-prose_baseline-oneshot-v1-pi_minimax-m3",
           "started_at": "2026-11-13T14:02:24+00:00",
           "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-42-50_claim-office-prose_baseline-oneshot-v1-pi_minimax-m3",
+          "started_at": "2026-12-23T00:42:51+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-43-17_claim-office-prose_baseline-oneshot-v1-pi_minimax-m3",
+          "started_at": "2026-12-23T00:43:17+01:00",
+          "exit_reason": "ok"
         }
       ],
       "outcomes": {
         "verification_pct": {
           "kind": "num",
-          "n": 3,
-          "mean": 0.2889,
-          "sd": 0.03845152792802907,
+          "n": 5,
+          "mean": 0.28002,
+          "sd": 0.029784425460297196,
           "null_count": 0
         },
         "verification_passed": {
           "kind": "num",
-          "n": 3,
-          "mean": 4.333333333333333,
-          "sd": 0.5773502691896257,
+          "n": 5,
+          "mean": 4.2,
+          "sd": 0.4472135954999579,
           "null_count": 0
         },
         "verification_total": {
           "kind": "num",
-          "n": 3,
+          "n": 5,
           "mean": 15,
           "sd": 0.0,
           "null_count": 0
         },
         "tests_passing": {
           "kind": "bool",
-          "n": 3,
-          "k": 3,
+          "n": 5,
+          "k": 5,
           "null_count": 0
         },
         "production_loc": {
           "kind": "num",
-          "n": 3,
-          "mean": 362.6666666666667,
-          "sd": 42.5715084690845,
+          "n": 5,
+          "mean": 323.4,
+          "sd": 62.25190760129363,
           "null_count": 0
         },
         "code_mass": {
           "kind": "num",
-          "n": 3,
-          "mean": 1097,
-          "sd": 183.85864135253476,
+          "n": 5,
+          "mean": 966.2,
+          "sd": 229.3320736399512,
           "null_count": 0
         },
         "smell_total": {
           "kind": "num",
-          "n": 3,
+          "n": 5,
           "mean": 0,
           "sd": 0.0,
           "null_count": 0
         },
         "cognitive_max": {
           "kind": "num",
-          "n": 3,
-          "mean": 4.333333333333333,
-          "sd": 1.5275252316519468,
+          "n": 5,
+          "mean": 5,
+          "sd": 1.5811388300841898,
           "null_count": 0
         },
         "cognitive_avg": {
           "kind": "num",
-          "n": 3,
-          "mean": 1.7833333333333334,
-          "sd": 0.4010403138505323,
+          "n": 5,
+          "mean": 1.938,
+          "sd": 0.35646879246295887,
           "null_count": 0
         },
         "mccabe_max": {
           "kind": "num",
-          "n": 3,
-          "mean": 5.333333333333333,
-          "sd": 0.5773502691896257,
+          "n": 5,
+          "mean": 5.2,
+          "sd": 0.4472135954999579,
           "null_count": 0
         },
         "longest_function": {
           "kind": "num",
-          "n": 3,
-          "mean": 30,
-          "sd": 7.0,
+          "n": 5,
+          "mean": 27.6,
+          "sd": 6.107372593840988,
           "null_count": 0
         },
         "unit_count": {
           "kind": "num",
-          "n": 3,
-          "mean": 24.333333333333332,
-          "sd": 6.6583281184793925,
+          "n": 5,
+          "mean": 22.4,
+          "sd": 5.504543577809154,
           "null_count": 0
         },
         "unit_size_max": {
           "kind": "num",
-          "n": 3,
-          "mean": 30,
-          "sd": 7.0,
+          "n": 5,
+          "mean": 27.6,
+          "sd": 6.107372593840988,
           "null_count": 0
         },
         "unit_size_avg": {
           "kind": "num",
-          "n": 3,
-          "mean": 8.543333333333333,
-          "sd": 1.8593099078242268,
+          "n": 5,
+          "mean": 8.26,
+          "sd": 1.3757361665668315,
           "null_count": 0
         },
         "unit_size_median": {
           "kind": "num",
-          "n": 3,
-          "mean": 5.333333333333333,
-          "sd": 2.0816659994661326,
+          "n": 5,
+          "mean": 4.9,
+          "sd": 1.6733200530681511,
           "null_count": 0
         },
         "tests_total": {
           "kind": "num",
-          "n": 3,
-          "mean": 40.333333333333336,
-          "sd": 5.131601439446884,
+          "n": 5,
+          "mean": 29.2,
+          "sd": 15.865055940651454,
           "null_count": 0
         },
         "test_lines": {
           "kind": "num",
-          "n": 3,
-          "mean": 408,
-          "sd": 87.10912696153027,
+          "n": 5,
+          "mean": 329.8,
+          "sd": 126.64991117249156,
           "null_count": 0
         },
         "mutation_score": {
           "kind": "num",
-          "n": 3,
-          "mean": 0.8456527961272687,
-          "sd": 0.061947388626325726,
+          "n": 5,
+          "mean": 0.8713949060863693,
+          "sd": 0.05634697002670319,
           "null_count": 0
         },
         "mutants_total": {
           "kind": "num",
-          "n": 3,
-          "mean": 210.33333333333334,
-          "sd": 87.27160668472497,
+          "n": 5,
+          "mean": 175,
+          "sd": 78.46655338422862,
           "null_count": 0
         },
         "mutants_survived": {
           "kind": "num",
-          "n": 3,
-          "mean": 36,
-          "sd": 29.46183972531247,
+          "n": 5,
+          "mean": 26,
+          "sd": 24.939927826679853,
           "null_count": 0
         },
         "mutants_no_coverage": {
           "kind": "num",
-          "n": 3,
-          "mean": 9.666666666666666,
-          "sd": 12.503332889007368,
+          "n": 5,
+          "mean": 6.4,
+          "sd": 9.91463564635635,
           "null_count": 0
         },
         "duration_seconds": {
           "kind": "num",
-          "n": 3,
-          "mean": 425,
-          "sd": 214.9720912118594,
+          "n": 5,
+          "mean": 306,
+          "sd": 223.04595938953926,
           "null_count": 0
         },
         "total_tokens": {
           "kind": "num",
-          "n": 3,
-          "mean": 1382067.3333333333,
-          "sd": 237184.66945469586,
+          "n": 5,
+          "mean": 1411725.6,
+          "sd": 477849.04888447776,
           "null_count": 0
         },
         "cost_usd": {
           "kind": "num",
-          "n": 3,
-          "mean": 0.18983333333333333,
-          "sd": 0.022448682218191202,
+          "n": 5,
+          "mean": 0.20152,
+          "sd": 0.05837351282902204,
           "null_count": 0
         }
       }
@@ -1792,9 +1883,9 @@
       "workflow": "baseline-oneshot-v1-pi",
       "model": "qwen3-8",
       "counts": {
-        "runs": 4,
+        "runs": 5,
         "timeouts": 0,
-        "infra": 0,
+        "infra": 1,
         "provider_refusals": 0
       },
       "runs": [
@@ -1817,6 +1908,11 @@
           "id": "2026-11-13_14-14-13_claim-office-prose_baseline-oneshot-v1-pi_qwen3-8",
           "started_at": "2026-11-13T14:14:14+00:00",
           "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-43-43_claim-office-prose_baseline-oneshot-v1-pi_qwen3-8",
+          "started_at": "2026-12-23T00:43:43+01:00",
+          "exit_reason": "empty-run"
         }
       ],
       "outcomes": {
@@ -1994,7 +2090,7 @@
       "workflow": "baseline-oneshot-v1-pi",
       "model": "qwen3-8-flash-next",
       "counts": {
-        "runs": 5,
+        "runs": 6,
         "timeouts": 1,
         "infra": 0,
         "provider_refusals": 0
@@ -2024,174 +2120,179 @@
           "id": "2026-11-13_14-16-20_claim-office-prose_baseline-oneshot-v1-pi_qwen3-8-flash-next",
           "started_at": "2026-11-13T14:16:21+00:00",
           "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_00-43-24_claim-office-prose_baseline-oneshot-v1-pi_qwen3-8-flash-next",
+          "started_at": "2026-12-23T00:43:24+01:00",
+          "exit_reason": "ok"
         }
       ],
       "outcomes": {
         "verification_pct": {
           "kind": "num",
-          "n": 4,
+          "n": 5,
           "mean": 0.2667,
           "sd": 0.0,
           "null_count": 0
         },
         "verification_passed": {
           "kind": "num",
-          "n": 4,
+          "n": 5,
           "mean": 4,
           "sd": 0.0,
           "null_count": 0
         },
         "verification_total": {
           "kind": "num",
-          "n": 4,
+          "n": 5,
           "mean": 15,
           "sd": 0.0,
           "null_count": 0
         },
         "tests_passing": {
           "kind": "bool",
-          "n": 4,
-          "k": 4,
+          "n": 5,
+          "k": 5,
           "null_count": 0
         },
         "production_loc": {
           "kind": "num",
-          "n": 4,
-          "mean": 273.75,
-          "sd": 61.99663969388448,
+          "n": 5,
+          "mean": 282.4,
+          "sd": 57.06838003658418,
           "null_count": 0
         },
         "code_mass": {
           "kind": "num",
-          "n": 4,
-          "mean": 897.25,
-          "sd": 157.96914255638663,
+          "n": 5,
+          "mean": 864.6,
+          "sd": 155.0670822579699,
           "null_count": 0
         },
         "smell_total": {
           "kind": "num",
-          "n": 4,
+          "n": 5,
           "mean": 0,
           "sd": 0.0,
           "null_count": 0
         },
         "cognitive_max": {
           "kind": "num",
-          "n": 4,
-          "mean": 7.25,
-          "sd": 0.9574271077563381,
+          "n": 5,
+          "mean": 7,
+          "sd": 1.0,
           "null_count": 0
         },
         "cognitive_avg": {
           "kind": "num",
-          "n": 4,
-          "mean": 2.5475,
-          "sd": 0.123659478676997,
+          "n": 5,
+          "mean": 2.396,
+          "sd": 0.3552886150723099,
           "null_count": 0
         },
         "mccabe_max": {
           "kind": "num",
-          "n": 4,
-          "mean": 5.5,
-          "sd": 0.5773502691896257,
+          "n": 5,
+          "mean": 5.4,
+          "sd": 0.5477225575051661,
           "null_count": 0
         },
         "longest_function": {
           "kind": "num",
-          "n": 4,
-          "mean": 24,
-          "sd": 4.96655480858378,
+          "n": 5,
+          "mean": 22.4,
+          "sd": 5.594640292279746,
           "null_count": 0
         },
         "unit_count": {
           "kind": "num",
-          "n": 4,
-          "mean": 16.25,
-          "sd": 2.9860788111948193,
+          "n": 5,
+          "mean": 17.4,
+          "sd": 3.646916505762094,
           "null_count": 0
         },
         "unit_size_max": {
           "kind": "num",
-          "n": 4,
-          "mean": 24,
-          "sd": 4.96655480858378,
+          "n": 5,
+          "mean": 22.4,
+          "sd": 5.594640292279746,
           "null_count": 0
         },
         "unit_size_avg": {
           "kind": "num",
-          "n": 4,
-          "mean": 7.57,
-          "sd": 1.3009739941033924,
+          "n": 5,
+          "mean": 7.228000000000001,
+          "sd": 1.3616974700718218,
           "null_count": 0
         },
         "unit_size_median": {
           "kind": "num",
-          "n": 4,
-          "mean": 5.625,
-          "sd": 1.796988221070652,
+          "n": 5,
+          "mean": 5.5,
+          "sd": 1.5811388300841898,
           "null_count": 0
         },
         "tests_total": {
           "kind": "num",
-          "n": 4,
-          "mean": 44,
-          "sd": 13.114877048604,
+          "n": 5,
+          "mean": 44.8,
+          "sd": 11.497825881443848,
           "null_count": 0
         },
         "test_lines": {
           "kind": "num",
-          "n": 4,
-          "mean": 468.25,
-          "sd": 124.06550689051329,
+          "n": 5,
+          "mean": 498.8,
+          "sd": 127.32124724491196,
           "null_count": 0
         },
         "mutation_score": {
           "kind": "num",
-          "n": 4,
-          "mean": 0.9157798909747343,
-          "sd": 0.02424700285510969,
+          "n": 5,
+          "mean": 0.9280085281644029,
+          "sd": 0.034476596383263974,
           "null_count": 0
         },
         "mutants_total": {
           "kind": "num",
-          "n": 4,
-          "mean": 144,
-          "sd": 17.568911937472585,
+          "n": 5,
+          "mean": 141.2,
+          "sd": 16.452963258939103,
           "null_count": 0
         },
         "mutants_survived": {
           "kind": "num",
-          "n": 4,
-          "mean": 12,
-          "sd": 3.4641016151377544,
+          "n": 5,
+          "mean": 10.2,
+          "sd": 5.019960159204453,
           "null_count": 0
         },
         "mutants_no_coverage": {
           "kind": "num",
-          "n": 4,
-          "mean": 4.5,
-          "sd": 3.109126351029605,
+          "n": 5,
+          "mean": 3.6,
+          "sd": 3.361547262794322,
           "null_count": 0
         },
         "duration_seconds": {
           "kind": "num",
-          "n": 4,
-          "mean": 1206.5,
-          "sd": 329.63262378998024,
+          "n": 5,
+          "mean": 995.6,
+          "sd": 551.2597391429924,
           "null_count": 0
         },
         "total_tokens": {
           "kind": "num",
-          "n": 4,
-          "mean": 1492024.75,
-          "sd": 960809.0549536451,
+          "n": 5,
+          "mean": 1456577.4,
+          "sd": 835851.7231966445,
           "null_count": 0
         },
         "cost_usd": {
           "kind": "num",
-          "n": 4,
-          "mean": 0.098925,
-          "sd": 0.05374150320438262,
+          "n": 5,
+          "mean": 0.1036,
+          "sd": 0.04770104820651219,
           "null_count": 0
         }
       }

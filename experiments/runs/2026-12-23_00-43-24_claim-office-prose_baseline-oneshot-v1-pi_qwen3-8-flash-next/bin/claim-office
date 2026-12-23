@@ -1,0 +1,6 @@
+#!/bin/sh
+# claim-office — MHPCO claim office CLI.
+# Reads a scenario JSON document from stdin, writes results JSON to stdout.
+set -e
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$DIR/../node_modules/tsx/dist/cli.mjs" "$DIR/../src/cli.ts" "$@"

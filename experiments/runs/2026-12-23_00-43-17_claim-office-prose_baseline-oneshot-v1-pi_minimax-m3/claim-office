@@ -1,0 +1,21 @@
+#!/bin/sh
+# Convenience launcher for the TypeScript CLI. The normative entry point is
+# src/cli.ts; this wrapper simply runs it with the project's local tsx.
+set -eu
+
+SELF=$0
+while [ -h "$SELF" ]; do
+  DIR=$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd)
+  LINK=$(readlink "$SELF")
+  case $LINK in
+    /*) SELF=$LINK ;;
+    *) SELF=$DIR/$LINK ;;
+  esac
+done
+ROOT=$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd)
+
+if [ -x "$ROOT/node_modules/.bin/tsx" ]; then
+  exec "$ROOT/node_modules/.bin/tsx" "$ROOT/src/cli.ts" "$@"
+fi
+
+exec npx --no-install tsx "$ROOT/src/cli.ts" "$@"
