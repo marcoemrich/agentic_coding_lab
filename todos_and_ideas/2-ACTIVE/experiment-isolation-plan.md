@@ -1,8 +1,12 @@
 # Experiment isolation and recovery — handoff, 2026-12-22
 
-**Status 2026-12-23: phases 1 to 5 done.** The status notes in each section replace the plan where they differ. Open: `cursor-cli` stays blocked in the isolation, native Claude and a full Codex run have not been smoke-tested here, and RQ-spark-vs-sol keeps a gap of two runs.
+**Status 2026-12-23: phases 1 to 5 done.** The status notes in each section replace the plan where they differ. Still open:
 
-**Phase 1 is implemented (see its status line); phases 2–5 are open.** No deletion, reaggregation or rerun has been performed. The goal is trustworthy experiments, not a separate research project about leakage. Start with phase 1 in a fresh context. Treat each later phase as a separate task with the acceptance check below.
+- [ ] Native Claude: one full isolated smoke run. The token is in `docker/.env`.
+- [ ] Codex: one full isolated smoke run. So far only a one-line answer from `gpt-6.1-sol`.
+- [ ] `cursor-cli` stays blocked until its provider-side web search is verified as disabled.
+
+The goal is trustworthy experiments, not a separate research project about leakage.
 
 ## Where to resume
 
@@ -32,7 +36,7 @@
 
 **Done:** automated denial and positive-control tests pass on the target VPS; recorded artifacts remain analyzable. No production fills until this gate passes.
 
-**Status 2026-12-22:** implemented on the VPS, uncommitted. All 18 Docker tests pass; the evaluation of one recorded run per stack is identical to the old container. Isolated smoke runs: pi/Requesty (two full runs), and a short OpenCode/Requesty session. Open: native Claude needs `CLAUDE_CODE_OAUTH_TOKEN` in `docker/.env` and one smoke run; Codex authenticated but hit the subscription's usage limit, so one smoke run is due; the central Codex refresh is covered by unit tests only; cursor-cli stays blocked.
+**Status 2026-12-22:** implemented in `21ab12fb7`. All 18 Docker tests pass; the evaluation of one recorded run per stack is identical to the old container. Isolated smoke runs: pi/Requesty (two full runs), and a short OpenCode/Requesty session. What is still open is listed at the top.
 
 ## 2. Minimal historical audit for cleanup
 
