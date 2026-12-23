@@ -15,7 +15,7 @@ The framework runs controlled experiments across four dimensions:
 - **Workflow variants** — from simple one-shot generation ("vibe coding") to structured TDD with specialized agents per phase
 - **Model configurations** — Opus 4.7, Sonnet 4.6, Haiku 4.5, with and without extended thinking
 - **Coding katas** — standardized tasks, known (game-of-life, mars-rover) and novel (claim-office, claim-office-lite); see [Katas](#katas)
-- **Prompt styles** — prose, example-mapping, user-story
+- **Prompt styles** — prose, example-mapping, user-story, detailed-spec
 
 Each experiment produces measurable metrics: token usage, code complexity, code smells, test coverage, TDD cycle discipline, and more.
 
@@ -190,25 +190,25 @@ For methodological symmetry:
 
 | Workflow | Permitted prompt styles | Rationale |
 |---|---|---|
-| baseline-oneshot-v1-cc, baseline-iterative-v1-cc | only **prose** | Concrete examples in the prompt nudge the agent toward starting with tests, which contaminates the non-TDD condition — the whole point of v1/v2 is to observe what happens when the agent is *not* steered into test-first. |
-| baseline-inline-tdd-v1-cc, exact-subagents-v1-cc, exact-single-context-v1-cc | **prose, example-mapping, user-story** | Examples serve as natural test cases — for TDD workflows this is the ideal task shape. |
+| baseline-oneshot-v1-cc, baseline-iterative-v1-cc | **prose, detailed-spec** | Both state rules without worked examples. Concrete examples in the prompt nudge the agent toward starting with tests, which contaminates the non-TDD condition — the whole point of v1/v2 is to observe what happens when the agent is *not* steered into test-first. |
+| baseline-inline-tdd-v1-cc, exact-subagents-v1-cc, exact-single-context-v1-cc | **prose, example-mapping, user-story, detailed-spec** | Examples serve as natural test cases — for TDD workflows this is the ideal task shape. |
 
 Consequences for RQ design:
 
-- **Workflow as factor**: Factor is named `workflow_x_prompt` and is a paired list of `{workflow, prompt}` tuples. Default pairing: v1/v2 → prose, v3/v4/v5 → example-mapping (the so-called "fair" comparison).
+- **Workflow as factor**: Factor is named `workflow_x_prompt` and is a paired list of `{workflow, prompt}` tuples. Default pairing: v1/v2 → prose, v3/v4/v5 → example-mapping (the so-called "fair" comparison). Where the workflow effect itself is the question, give all arms `detailed-spec`: `prose` leaves the deciding rules of claim-office open, so the default pairing varies the information in the prompt together with the workflow.
 - **Workflow as control**: `controls.workflow` and `controls.prompt` are set together, respecting the constraint.
 
-#### Code-quality signal limited to game-of-life and mars-rover
+#### Katas that carry a code-quality signal
 
 From the re-evaluation of an earlier 235-run study, three constraints are stable:
 
 1. **Classic katas live in training data** (string-calculator, pixel-art-scaler, etc.). Models solve them too trivially — `smell_total = 0` consistently.
 2. **Pixel-art-scaler is not usable as a novel-kata sanity check** (no workflow or model differentiation).
-3. **Code-quality signal is only visible on game-of-life and mars-rover.** Statements about `smell_total`, `longest_function`, etc. must be based on these katas — cross-kata averages over trivial katas dilute the signal.
+3. **Of the katas in that study, only game-of-life and mars-rover show a code-quality signal.** claim-office was added later and carries one as well. Statements about `smell_total`, `longest_function`, etc. must be based on these three katas (or `claim-office-lite`, below) — cross-kata averages over trivial katas dilute the signal.
 
-**Consequence for RQs**: All current RQs use `kata_base: game-of-life` as the default. mars-rover stays available for cross-kata validation once enough replicates exist. Generalizability claims about arbitrary katas are 🚫 not testable with the current design.
+**Consequence for RQs**: Code-quality RQs use `game-of-life` or `claim-office`. mars-rover stays available for cross-kata validation once enough replicates exist. Generalizability claims about arbitrary katas are 🚫 not testable with the current design.
 
-**New novel kata**: `claim-office` was added as a fresh, non-classic kata with enough complexity to differentiate workflows and models. It is not in training data and ships with an external acceptance suite (see [CLI katas](#cli-katas-with-external-acceptance-suite)), so correctness is measured from the outside via `verification_pct`. Once enough replicates land, it becomes the second carrier of the code-quality signal alongside game-of-life.
+**New novel kata**: `claim-office` was added as a fresh, non-classic kata with enough complexity to differentiate workflows and models. It is not in training data and ships with an external acceptance suite (see [CLI katas](#cli-katas-with-external-acceptance-suite)), so correctness is measured from the outside via `verification_pct`. It serves both purposes: correctness and code quality.
 
 **Reduced variant `claim-office-lite`**: a derived kata with the same `quote` rules but `claim` stripped of cap-tracking and multi-claim chains (10 scenarios instead of 15, all 6 ambiguities preserved). Discriminability test 2026-05-21 (7 workflows × 2 replicates × example-mapping × opus-4-7-portkey-no-thinking) showed it differentiates workflows on **code-quality metrics** (`cognitive_max` 3–21, `mccabe_max` 4–15) and **wallclock** (3 min to 88 min) — usable as a faster code-quality kata alongside game-of-life. Not usable for correctness research: with example-mapping `verification_pct` saturates at 9–10/10 for all workflows; with prose it collapses to 2–4/10 without workflow separation. For correctness use the full `claim-office`.
 
@@ -566,7 +566,9 @@ The `-no-thinking` suffix convention carries over to the pi harness (`run-batch.
 
 ## Katas
 
-Katas live under `experiments/katas/<basename>-<prompt-style>/prompt.md`. The directory name typically ends with one of `-prose`, `-user-story`, or `-example-mapping` (the prompt style); the part before is the **basename**.
+Katas live under `experiments/katas/<basename>-<prompt-style>/prompt.md`. The directory name typically ends with one of `-prose`, `-user-story`, `-example-mapping`, or `-detailed-spec` (the prompt style); the part before is the **basename**.
+
+`detailed-spec` settles the ambiguities that example-mapping settles through examples, but as rules only: no worked input/output pairs and no prescribed calculation steps or code structure. It exists for claim-office.
 
 Currently maintained kata families, grouped by training-data exposure:
 
@@ -575,10 +577,10 @@ Currently maintained kata families, grouped by training-data exposure:
 - **mars-rover** — secondary code-quality kata, all three prompt styles (mostly prose runs so far)
 
 **Novel katas** (custom-built for this lab, not in training data; ship with external acceptance suite, see [CLI katas](#cli-katas-with-external-acceptance-suite)):
-- **claim-office** — full version with `quote` + `claim` (incl. cap-tracking and multi-claim chains), 15 verification scenarios. Primary correctness kata via `verification_pct`.
-- **claim-office-lite** — reduced derivative: `quote` rules unchanged, `claim` without cap/multi-claim, 10 scenarios. All 6 ambiguities preserved. Use for **code-quality** research (~3× faster than full claim-office); **not** for correctness (saturates on example-mapping, collapses on prose). See [Methodology constraints](#code-quality-signal-limited-to-game-of-life-and-mars-rover) for details.
+- **claim-office** — full version with `quote` + `claim` (incl. cap-tracking and multi-claim chains), 15 verification scenarios. Primary correctness kata via `verification_pct`, and a code-quality kata.
+- **claim-office-lite** — reduced derivative: `quote` rules unchanged, `claim` without cap/multi-claim, 10 scenarios. All 6 ambiguities preserved. Use for **code-quality** research (~3× faster than full claim-office); **not** for correctness (saturates on example-mapping, collapses on prose). See [Methodology constraints](#katas-that-carry-a-code-quality-signal) for details.
 
-Older classic katas (string-calculator, pixel-art-scaler, diamond) were dropped because training-data contamination collapses the code-quality signal — see [Methodology constraints](#code-quality-signal-limited-to-game-of-life-and-mars-rover).
+Older classic katas (string-calculator, pixel-art-scaler, diamond) were dropped because training-data contamination collapses the code-quality signal — see [Methodology constraints](#katas-that-carry-a-code-quality-signal).
 
 For deeper guidance on building good katas (ambiguity construction, ruling strategies, test-suite distribution, anti-patterns), see [`kata-construction.md`](https://github.com/marcoemrich/kata-builder/blob/main/kata-construction.md) in the sister repo [kata-builder](https://github.com/marcoemrich/kata-builder).
 
@@ -1303,7 +1305,7 @@ Create `experiments/katas/<kata-name>/prompt.md` with:
 - Expected file paths
 - Constraints
 
-The directory name typically ends with one of `-prose`, `-user-story`, or `-example-mapping` (the prompt style); the part before is the **basename**. For CLI katas with an external acceptance suite, see [CLI katas with external acceptance suite](#cli-katas-with-external-acceptance-suite). For deeper kata-design guidance, see [`kata-construction.md`](https://github.com/marcoemrich/kata-builder/blob/main/kata-construction.md) in the sister repo [kata-builder](https://github.com/marcoemrich/kata-builder).
+The directory name typically ends with one of `-prose`, `-user-story`, `-example-mapping`, or `-detailed-spec` (the prompt style); the part before is the **basename**. For CLI katas with an external acceptance suite, see [CLI katas with external acceptance suite](#cli-katas-with-external-acceptance-suite). For deeper kata-design guidance, see [`kata-construction.md`](https://github.com/marcoemrich/kata-builder/blob/main/kata-construction.md) in the sister repo [kata-builder](https://github.com/marcoemrich/kata-builder).
 
 ### New workflow variant
 

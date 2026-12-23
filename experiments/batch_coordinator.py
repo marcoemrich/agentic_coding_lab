@@ -588,7 +588,7 @@ def collect_claude_transcript(profile: Path, run_dir: Path) -> bool:
 
 def verification_dir(kata: str) -> Path | None:
     """The external suite analyze-run.sh looks for. Same name rule as there."""
-    for suffix in ("-prose", "-user-story", "-example-mapping"):
+    for suffix in ("-prose", "-user-story", "-example-mapping", "-detailed-spec"):
         kata = kata.removesuffix(suffix)
     path = KATAS_DIR / f"{kata}-verification"
     return path if (path / "runner.json").is_file() else None

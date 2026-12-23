@@ -46,7 +46,8 @@ For one-off analyses (`analyze-run.sh`), debugging, or spot-checks: call scripts
 
 ```
 experiments/
-  katas/            Coding tasks; each has 3 prompt variants (-prose, -user-story, -example-mapping)
+  katas/            Coding tasks; each has 3 prompt variants (-prose, -user-story, -example-mapping);
+                    claim-office also has -detailed-spec
   workflows/        TDD agent architectures, ordered by category: exact-coding/{opus,sol}/,
                     baselines/, external/, _archive/. LINEAGE.yaml is the source for arm,
                     version, lineage, status and former names; read MARKERS.md before editing
@@ -306,10 +307,11 @@ Full model table: README section "Model Configurations" and `MODEL_CONFIGS` in `
 - **Current state:** Active RQs split by harness family — `research/questions-{claude,opencode,pi,cursor-cli}/` (per-harness model/prompt/TDD effects), `research/questions-cross/` (cross-harness comparisons), `research/workflow-dev/` (workflow-evolution chain) and `research/kata-dev/` (kata validation). Published reports live in `research/reports/`.
 - **No RQ status field.** Whether an RQ needs work is read off the data: `experiments/rq-status.py` shows per RQ the cells at `min_replicates`, the findings count, and runs newer than `findings.md` (rules: `experiments/rq_facts.py`). "What is still open?" → `experiments/rq-status.py --open`. Runs newer than the findings mean a sister RQ filled a shared cell — reanalyze that RQ. The only hand-set field is `closed: "<reason>"` for an RQ that ends without full data (abandoned, deprecated, accepted replicate gap) — set it only on the user's decision.
 - **Constraint order** when user names an early constraint (model pinning, routing, tool availability): plan-context first → RQ schema → reuse-check. Do not reverse.
-- `baseline-oneshot-*` / `baseline-iterative-*`: only `prose` prompt style. All other arms
+- `baseline-oneshot-*` / `baseline-iterative-*`: only the example-free styles `prose` and
+  `detailed-spec`, never `example-mapping`. All other arms
   (`baseline-inline-tdd-*`, `exact-subagents-*`, `exact-single-context-*`, `exact-hybrid-*`,
-  `exact-green-refactor-*`, `exact-sol-*`): all three styles allowed.
-- Kata assignment: `claim-office` → correctness (`verification_pct`), `game-of-life`/`mars-rover` → code quality.
+  `exact-green-refactor-*`, `exact-sol-*`): all styles allowed.
+- Kata assignment: `claim-office` → correctness (`verification_pct`) and code quality, `game-of-life`/`mars-rover` → code quality.
 - Never mix control values into a controlled RQ — opens it as uncontrolled factor. Open a new RQ instead.
 - **Exception: `controls.model: {any: [...]}`** for routing variants of the same underlying model (e.g. Portkey + Direct API of `opus-4-7-no-thinking`). OR-match — all listed values count toward the same cell, first entry is the canonical **cell label**. Use only when routing is assumed not to affect the outcome; document as caveat in the RQ README. **Do not** use `any:` for different models — that would silently smear the model factor.
   - For **fill runs** the label is chosen per harness, not from the first entry: `batch-plan-from-rq.py` picks the alternative that the target harness's case-map in `run-batch.sh` actually knows (pi wants bare `opus-4-8`, cursor wants `opus-cursor`) and reports each swap on stderr. So a cross-harness `any:` list should contain a spelling for every harness the RQ covers.

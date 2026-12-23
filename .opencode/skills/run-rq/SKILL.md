@@ -32,7 +32,7 @@ End-to-end orchestration for advancing a single research question (RQ) in this l
   ```
   On no match → ask the user. On multiple → take the first and inform the user. Pass `"$RQ_DIR"` to all scripts below (they accept any path and write outputs to the dir).
 - Mandatory frontmatter fields: `id, question, factors, controls, outcomes, min_replicates, status`.
-- Methodology constraint: `baseline-oneshot-*` / `baseline-iterative-*` only with `prompt: prose`; every other arm with all three styles. If `factors.workflow_x_prompt` exists, no additional `factors.workflow` / `controls.workflow` is allowed.
+- Methodology constraint: `baseline-oneshot-*` / `baseline-iterative-*` only with `prompt: prose` or `prompt: detailed-spec`; every other arm with all styles. If `factors.workflow_x_prompt` exists, no additional `factors.workflow` / `controls.workflow` is allowed.
 - Active katas: `game-of-life`, `mars-rover`, `claim-office`. `controls.kata_base` must be from this set.
 - Model IDs are **lab-variant IDs** (`opus-4-7`, `opus-4-7-no-thinking`, `opus-4-6-portkey`, `opus-4-6-portkey-no-thinking`, `sonnet-4-6`, `sonnet-4-6-no-thinking`, `sonnet-4-6-portkey`, `sonnet-4-6-portkey-no-thinking`, `haiku-4-5`, `haiku-4-5-no-thinking`, `haiku-4-5-portkey`, `haiku-4-5-portkey-no-thinking`). The `-portkey` suffix marks models routed via the Portkey gateway.
 - Aggregation is query-based: ALL runs in `experiments/runs/` matching the selector query count — regardless of which batch produced them.
@@ -51,7 +51,7 @@ Run sequentially. On errors in any phase, **stop and ask the user**, do not skip
 3. Parse the frontmatter block (between the first two `---` lines). Check mandatory fields: `id, question, factors, controls, outcomes, min_replicates, status`. Missing fields → abort phase, inform user.
 4. Check methodology constraints:
    - If `factors.workflow_x_prompt` is set: no additional `factors.workflow` and no `controls.workflow` may be set.
-   - In every `workflow_x_prompt` entry: if `workflow ∈ {baseline-oneshot-v1-cc, baseline-iterative-v1-cc}`, then `prompt == prose` is required.
+   - In every `workflow_x_prompt` entry: if `workflow ∈ {baseline-oneshot-v1-cc, baseline-iterative-v1-cc}`, then `prompt ∈ {prose, detailed-spec}` is required.
    - `controls.kata_base ∈ {game-of-life, mars-rover}`.
    - Model values (in `controls.model` and/or `factors.model`) must appear in the lab-variant table.
 5. Read `findings.md` (needed in phase 6 as the existing baseline).

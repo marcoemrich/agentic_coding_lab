@@ -399,7 +399,7 @@ def match_runs(
 # CSV emission
 # -----------------------------------------------------------------------
 
-PROMPT_STYLES = ("example-mapping", "user-story", "prose")
+PROMPT_STYLES = ("example-mapping", "user-story", "prose", "detailed-spec")
 
 
 def _prompt_style(kata: str) -> str:

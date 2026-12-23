@@ -26,18 +26,6 @@
   cross-harness options (APM, rulesync, Vercel skills, pi packages).
   See [exact-coding-distribution-research.md](exact-coding-distribution-research.md) (2026-11-01).
 
-* One-shot against TDD workflows on an unambiguous spec (later, 2026-12-23).
-  RQ-oneshot-models cannot show what a workflow is worth on claim-office: the prose
-  prompt leaves the deciding rules open and all eleven models land at 0.24–0.31
-  (F-1.13.1, F-1.13.2).
-  - Resolve the ambiguities in a very detailed prose spec, a new kata variant, and
-    run one-shot and TDD workflows on that same prompt.
-  - Not with example mapping: once examples are given, models turn them into tests
-    in some form, so the run is no longer one-shot vibe coding. This is the reason
-    behind the README rule "one-shot only with prose"; the rule stays.
-  - The spec must state rules without worked input/output pairs, or it brings the
-    same bias back.
-
 ## Use Architecture Concepts
 
 * Quality Attributes

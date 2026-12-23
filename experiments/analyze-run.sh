@@ -1523,7 +1523,7 @@ EOF
         local verification_pct="null"
 
         local kata_basename="$kata"
-        for suffix in -prose -user-story -example-mapping; do
+        for suffix in -prose -user-story -example-mapping -detailed-spec; do
             if [[ "$kata_basename" == *"$suffix" ]]; then
                 kata_basename="${kata_basename%$suffix}"
                 break
