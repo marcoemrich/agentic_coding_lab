@@ -41,3 +41,5 @@ Reanalyze-Skill
   - https://www.skill.fish/skill/tcr-practice-test-commit-revert
 * Claim Office reduced for workshop use (`claim-office-lite`)
 * Lab switched to English throughout (RQ corpus, glossary, docs, skills, code comments, todos); German kata-design and workshop material moved to the sister repo kata-builder
+* Every run in its own isolated container, audit of 2,050 historical runs, 11 contaminated runs removed and
+  RQ-oneshot-models refilled. See [experiment-isolation-plan.md](experiment-isolation-plan.md) (2026-12-23).
