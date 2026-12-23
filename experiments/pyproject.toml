@@ -43,6 +43,9 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# A full run leaves about 1.5 GB in tmp_path. Keep it only for failed tests;
+# tests/conftest.py decides where it goes.
+tmp_path_retention_policy = "failed"
 
 [tool.ruff]
 target-version = "py311"
