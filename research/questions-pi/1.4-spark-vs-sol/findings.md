@@ -174,7 +174,8 @@ third fewer tokens.
 ## Caveats
 
 **The Spark cells hold four replicates, one below `min_replicates`.** Two Spark runs that
-read solutions of other runs are not part of the data. All remaining runs predate the per-run
+read solutions of other runs are not part of the data, and they cannot be replaced: on
+2026-12-23 the backend refused `gpt-5.3-codex-spark` for ChatGPT accounts. All remaining runs predate the per-run
 isolation and were only audited afterwards; see README, "Runs from before the isolation".
 
 **Single kata.** All 18 runs are `sphinx-score-example-mapping`. sphinx-score is an

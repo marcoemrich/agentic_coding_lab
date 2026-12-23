@@ -56,14 +56,13 @@ of at least 0.90, which no cell reaches.
 | `gemini-4-argon` | 11.8 ± 3.6 | 295 | 0.85 | 151.0 | 22.4 |
 | `kimi-k3-sference` | 30.4 ± 6.3 | 309 | 0.90 | 129.0 | 12.6 |
 | `glm-5-3` | 34.2 ± 8.8 | 438 | 0.92 | 138.4 | 10.4 |
-| `deepseek-v4-1-flash` | 6.0 ± 2.1 | 104 | 0.85 | 130.8 | 19.5 |
+| `deepseek-v4-1-flash` | 6.0 ± 2.1 | 104 | 0.84 | 131.4 | 20.6 |
 | `minimax-m3` | 29.2 ± 15.9 | 330 | 0.87 | 175.0 | 26.0 |
 | `qwen3-8` | 38.0 ± 13.0 | 497 | 0.88 | 156.5 | 19.5 |
 | `qwen3-8-flash-next` | 44.8 ± 11.5 | 499 | 0.93 | 141.2 | 10.2 |
 
 Read Mutation Score with the mutant counts: the populations differ by a factor of
-2.7. `deepseek-v4-1-flash` has n=4 here; in the fifth run an `npm` update notice on
-stderr failed a test inside the mutation run only.
+2.7.
 
 ### Cost
 

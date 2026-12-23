@@ -2,7 +2,7 @@
 
 _On the OpenAI subscription route, how does GPT-5.3 Codex Spark compare to GPT-5.6 Sol on the two native Sol workflows — does the smaller, cheaper-tier model hold correctness and code quality, or does it only look competitive because the workflow carries it?_
 
-Generated: 2026-12-22T15:37:45Z
+Generated: 2026-12-23T02:48:04Z
 
 Cells declared: 4 · matched runs: 18 · min_replicates: 5
 

@@ -36,6 +36,7 @@ outcomes:
   - duration_seconds
   - total_tokens
 min_replicates: 5
+closed: "gap accepted — both Spark cells hold 4 of 5 runs; OpenAI no longer serves gpt-5.3-codex-spark to ChatGPT accounts"
 ---
 
 # RQ-spark-vs-sol: Does Spark Hold Against Sol on the Native Sol Workflows?
@@ -77,7 +78,9 @@ RQ-1.16's workflow finding the more portable one.
 
 The RQ opened with two Spark smoke runs in the `exact-sol-v1.1-subagent-pi` cell
 (2026-08-17), which established that the newly wired route produces usable runs at all.
-The Sol cells hold n=5, the Spark cells n=4; see `findings.md` for the results and
+The Sol cells hold n=5, the Spark cells n=4. The gap cannot be filled: on 2026-12-23 the
+Codex backend answered "model is not supported when using Codex with a ChatGPT account"
+for `gpt-5.3-codex-spark`, while `gpt-6.1-sol` worked on the same login. See `findings.md` for the results and
 `summary.md` for the per-cell pivots.
 
 ## Caveats

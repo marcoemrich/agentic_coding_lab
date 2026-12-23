@@ -1,5 +1,7 @@
 # Experiment isolation and recovery — handoff, 2026-12-22
 
+**Status 2026-12-23: phases 1 to 5 done.** The status notes in each section replace the plan where they differ. Open: `cursor-cli` stays blocked in the isolation, native Claude and a full Codex run have not been smoke-tested here, and RQ-spark-vs-sol keeps a gap of two runs.
+
 **Phase 1 is implemented (see its status line); phases 2–5 are open.** No deletion, reaggregation or rerun has been performed. The goal is trustworthy experiments, not a separate research project about leakage. Start with phase 1 in a fresh context. Treat each later phase as a separate task with the acceptance check below.
 
 ## Where to resume
@@ -34,30 +36,43 @@
 
 ## 2. Minimal historical audit for cleanup
 
-- [ ] Inventory all available run IDs and transcripts, not only perfect scores or `ok` runs. Parse actual tool calls and paired results for Claude (including subagents), pi, OpenCode and Cursor. Deduplicate repeated stream events. Handle relative paths, shell variables, broad directory searches and verification invoked by the agent. Distinguish the agent phase from legitimate post-run analysis.
-- [ ] Produce a local manifest: run ID, classification, reason, evidence location and isolation version if present. Separate confirmed reads/use, suspicious or failed attempts, no observed access, and missing/incomplete evidence. Never infer contamination solely from scores, mentions in prompts or a missing log. Do not publish raw transcripts or credentials. Test against the known cases below and negative fixtures. No deeper leakage study needed.
+- [x] Inventory all available run IDs and transcripts, not only perfect scores or `ok` runs. Parse actual tool calls and paired results for Claude (including subagents), pi, OpenCode and Cursor. Deduplicate repeated stream events. Handle relative paths, shell variables, broad directory searches and verification invoked by the agent. Distinguish the agent phase from legitimate post-run analysis.
+- [x] Produce a local manifest: run ID, classification, reason, evidence location and isolation version if present. Separate confirmed reads/use, suspicious or failed attempts, no observed access, and missing/incomplete evidence. Never infer contamination solely from scores, mentions in prompts or a missing log. Do not publish raw transcripts or credentials. Test against the known cases below and negative fixtures. No deeper leakage study needed.
 
 **Done:** coverage and blind spots are explicit; the deletion list is based on exact IDs, not matching model names or scores.
 
+**Status 2026-12-22:** done with `experiments/audit_isolation.py`. Of 2,050 runs: 16 confirmed, 16 suspicious, 62 not auditable, 1,956 without observed access. The manifest is local on the VPS in `~/experiment-audit/`.
+
 ## 3. Identify affected RQs before removing data
 
-- [ ] Resolve RQs by frontmatter `id` across all research subtrees. Use the actual selector logic and `plan_reaggregation()` in `experiments/clean-broken-runs.py` as a reference. Cross-check existing `runs.csv` membership separately. A run can affect multiple RQs, and unaggregated runs can match with no CSV entry.
-- [ ] Report affected RQ IDs, cells, valid counts before/after removal, outstanding replicates and any findings/reports/site results requiring review. Check `RQ-current-models-ptdd` independently; sharing an old mount configuration is not proof of access. Keep uncertain evidence separate. Deduplicate planned work across shared cells.
+- [x] Resolve RQs by frontmatter `id` across all research subtrees. Use the actual selector logic and `plan_reaggregation()` in `experiments/clean-broken-runs.py` as a reference. Cross-check existing `runs.csv` membership separately. A run can affect multiple RQs, and unaggregated runs can match with no CSV entry.
+- [x] Report affected RQ IDs, cells, valid counts before/after removal, outstanding replicates and any findings/reports/site results requiring review. Check `RQ-current-models-ptdd` independently; sharing an old mount configuration is not proof of access. Keep uncertain evidence separate. Deduplicate planned work across shared cells.
 
 **Done:** the impact map survives deletion and identifies which outputs would become stale.
 
+**Status 2026-12-22:** done. Affected: RQ-oneshot-models (9 runs) and RQ-spark-vs-sol (2). RQ-current-models-ptdd has no confirmed run. Map: `~/experiment-audit/impact.md`.
+
 ## 4. Apply the data policy and document the method
 
-- [ ] The user authorized removing the nine confirmed runs listed below, not wholesale deletion of old, failed or unauditable runs. First dry-run the exact list, verify IDs and paths against the pool, and check for active batches. Ask before extending the list or deciding how to treat unknowns. Keep no separate research dataset of contaminated solutions.
-- [ ] **Do not run `clean-broken-runs.py` as-is:** it targets unrelated failures and misses these `ok` runs. Reuse its safeguards in an explicit-ID cleanup mode: reject traversal, symlinks, mismatched IDs and unexpected targets; remove tracked, untracked and ignored contents only inside approved run directories. Verify no stubs remain. Reconcile VPS-only valid runs before committing aggregates so published rows have corresponding data. Keep unrelated changes out of the commit. Removal from the pool does not rewrite Git history.
-- [ ] Reaggregate impacted RQs on the host with no active batch. Verify selectors, status and changed rows. Use `/reanalyze` or `/run-rq` for any findings changes, with user review. Document isolation version, limitations of historical data and rules for comparability in the methodology. Do not silently mix old unverified runs and isolated runs or assume changing the selector is harmless. Decide which comparisons require complete isolated reruns before phase 5. No automatic publishing.
+- [x] The user authorized removing the nine confirmed runs listed below, not wholesale deletion of old, failed or unauditable runs. First dry-run the exact list, verify IDs and paths against the pool, and check for active batches. Ask before extending the list or deciding how to treat unknowns. Keep no separate research dataset of contaminated solutions.
+- [x] **Do not run `clean-broken-runs.py` as-is:** it targets unrelated failures and misses these `ok` runs. Reuse its safeguards in an explicit-ID cleanup mode: reject traversal, symlinks, mismatched IDs and unexpected targets; remove tracked, untracked and ignored contents only inside approved run directories. Verify no stubs remain. Reconcile VPS-only valid runs before committing aggregates so published rows have corresponding data. Keep unrelated changes out of the commit. Removal from the pool does not rewrite Git history.
+- [x] Reaggregate impacted RQs on the host with no active batch. Verify selectors, status and changed rows. Use `/reanalyze` or `/run-rq` for any findings changes, with user review. Document isolation version, limitations of historical data and rules for comparability in the methodology. Do not silently mix old unverified runs and isolated runs or assume changing the selector is harmless. Decide which comparisons require complete isolated reruns before phase 5. No automatic publishing.
 
 **Done:** approved IDs are absent from the pool and active aggregates, unrelated runs are intact, and eligibility rules for replacement runs are explicit.
 
+**Status 2026-12-22:** done. Eleven runs deleted: the nine below plus two approved after the audit, both of which had read solutions of the same kata. `clean-broken-runs.py --ids FILE` is the explicit-ID mode. Runs with other or unprovable access stay and are labelled; README, "Runs from before the isolation".
+
+```text
+2026-08-17_00-17-09_sphinx-score-example-mapping_basic-sol-tdd-subagent-pi_gpt-5-3-codex-spark-2
+2026-08-17_00-37-28_sphinx-score-example-mapping_basic-sol-tdd-pi_gpt-5-3-codex-spark
+```
+
 ## 5. Refill and verify
 
-- [ ] Use `/run-rq` and `batch-plan-from-rq.py <rq-dir> --dry-run` on the VPS. For `RQ-oneshot-models`, if only the nine confirmed runs are removed and all other `ok` runs remain eligible, expect 46/55 and a deficit of 5 DeepSeek, 2 MiniMax, 1 Qwen 3.8 and 1 Qwen Flash Next. This is a cross-check, not a hard-coded plan. Recalculate for shared cells and any stricter isolation policy. Obtain approval for cost and execution.
-- [ ] Run isolated replacements, verify the isolation marker and `run_status.exit_reason`, inspect sample transcripts, compute opt-in mutation metrics for passing suites, then aggregate on the host after batches finish. Review changed findings via the skills. Confirm `rq-status.py`, CSV membership and reproducibility from committed data. No automatic retry of failed cells or site deployment.
+- [x] Use `/run-rq` and `batch-plan-from-rq.py <rq-dir> --dry-run` on the VPS. For `RQ-oneshot-models`, if only the nine confirmed runs are removed and all other `ok` runs remain eligible, expect 46/55 and a deficit of 5 DeepSeek, 2 MiniMax, 1 Qwen 3.8 and 1 Qwen Flash Next. This is a cross-check, not a hard-coded plan. Recalculate for shared cells and any stricter isolation policy. Obtain approval for cost and execution.
+- [x] Run isolated replacements, verify the isolation marker and `run_status.exit_reason`, inspect sample transcripts, compute opt-in mutation metrics for passing suites, then aggregate on the host after batches finish. Review changed findings via the skills. Confirm `rq-status.py`, CSV membership and reproducibility from committed data. No automatic retry of failed cells or site deployment.
+
+**Status 2026-12-23:** RQ-oneshot-models is filled with eight isolated runs, has findings and is closed; `qwen3-8` stays at 4 of 5 because Requesty dropped the model. The two Spark runs cannot be replaced: OpenAI no longer serves `gpt-5.3-codex-spark` to ChatGPT accounts. The central Codex refresh worked in practice, and `gpt-6.1-sol` answered from an isolated container.
 
 ## Confirmed removal list (nine exact run IDs)
 
