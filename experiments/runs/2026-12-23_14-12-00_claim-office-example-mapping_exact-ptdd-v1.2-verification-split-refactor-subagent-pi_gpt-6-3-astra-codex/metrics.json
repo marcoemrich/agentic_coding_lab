@@ -1,0 +1,120 @@
+{
+  "kata": "claim-office-example-mapping",
+  "workflow": "exact-ptdd-v1.2-verification-split-refactor-subagent-pi",
+  "model": "gpt-6-3-astra-codex",
+  "stack": "typescript-vitest",
+  "cli_model": "pi-only",
+  "harness_version": "0.81.1",
+  "thinking": false,
+  "started_at": "2026-12-23T14:12:01+01:00",
+  "ended_at": "2026-12-23T14:50:54+01:00",
+  "duration_seconds": 2333,
+  "batch_run": true,
+  "plan_file": "ptdd-v12-4-per-sub.shard1.json",
+  "run_status": {
+    "exit_code": 0,
+    "exit_reason": "ok",
+    "rate_limited": false
+  },
+  "tcr": {
+    "initial_commit": "8d2a815eb00a046d093c54a9edea1dbfa7186689",
+    "final_commit": "8d2a815eb00a046d093c54a9edea1dbfa7186689",
+    "commits_total": 1,
+    "method_commits": 0,
+    "red_commits": 0,
+    "green_commits": 0,
+    "refactor_commits": 0
+  },
+  "isolation": {
+    "version": 1,
+    "image": "sha256:dfbb94583a37bd8fe6b453556f45e09a1cc96c981e9d5bf37d3847d9b14a4d35",
+    "network_hosts": [
+      "chatgpt.com",
+      "registry.npmjs.org"
+    ],
+    "oracle_references": []
+  },
+  "final_metrics": {
+    "lines_of_code": 128,
+    "test_lines": 130,
+    "tests_total": 38,
+    "todos_remaining": 0,
+    "code_mass": 501,
+    "tests_passing": true,
+    "verification_total": 15,
+    "verification_passed": 15,
+    "verification_pct": 1,
+    "cli_built": true,
+    "mccabe_max": 4,
+    "mccabe_avg": 1.9,
+    "mccabe_high_count": 0,
+    "cognitive_max": 3,
+    "cognitive_avg": 1.55,
+    "cognitive_high_count": 0,
+    "cost_usd": 14.0311,
+    "mutation_score": null,
+    "mutants_total": null,
+    "mutants_survived": null,
+    "mutants_no_coverage": null,
+    "mutation_unmeasurable_reason": "not measurable: nothing matches the mutate glob — the implementation sits in src/cli.ts, which is excluded as the CLI adapter"
+  },
+  "coverage": {
+    "statements_pct": 0,
+    "branches_pct": 0
+  },
+  "code_smells": {
+    "total": 0,
+    "complexity": 0,
+    "duplication": 0,
+    "magic_numbers": 0,
+    "code_quality": 0
+  },
+  "clean_code": {
+    "loc": 108,
+    "functions": 15,
+    "longest_function": 9,
+    "avg_loc_per_function": 5.47,
+    "median_loc_per_function": 5,
+    "imports": 1
+  },
+  "unit_quality": {
+    "units": 15,
+    "size_max": 9,
+    "size_avg": 5.47,
+    "size_median": 5
+  },
+  "summary_metrics": {
+    "total_tokens": 7996346,
+    "context_utilization_pct": 0,
+    "predictions_correct": 76,
+    "predictions_total": 76,
+    "subagent_token_total": 0,
+    "chain_suite_runs": 117,
+    "cycles_total": 19,
+    "cycles_closed": 17,
+    "test_first_rate": 0.944,
+    "red_batch_size": 1,
+    "red_batch_max": 1,
+    "red_batch_unmeasurable": 0,
+    "green_batch_size": 1,
+    "refactor_events": 20,
+    "skip_events": 0,
+    "refactor_per_cycle": 1.176,
+    "green_attempts": 0.059,
+    "chain_deviations": 1,
+    "chain_opens_red": false,
+    "chain_ends_green": true,
+    "tdd_discipline": 0.945,
+    "tdd_discipline_test_first": 0.944,
+    "tdd_discipline_step": 1,
+    "tdd_discipline_closure": 0.895,
+    "validation_tests": 20,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0,
+    "avg_cycle_seconds": 0,
+    "avg_red_seconds": 0,
+    "avg_green_seconds": 0,
+    "avg_refactor_seconds": 0
+  },
+  "analyze_status": "ok"
+}

@@ -1,0 +1,120 @@
+{
+  "kata": "claim-office-example-mapping",
+  "workflow": "exact-ptdd-v1.2-verification-split-pi",
+  "model": "gpt-6-3-astra-codex",
+  "stack": "typescript-vitest",
+  "cli_model": "pi-only",
+  "harness_version": "0.81.1",
+  "thinking": false,
+  "started_at": "2026-12-23T13:12:28+01:00",
+  "ended_at": "2026-12-23T13:34:51+01:00",
+  "duration_seconds": 1343,
+  "batch_run": true,
+  "plan_file": "ptdd-v12-4-per-sub.shard1.json",
+  "run_status": {
+    "exit_code": 0,
+    "exit_reason": "ok",
+    "rate_limited": false
+  },
+  "tcr": {
+    "initial_commit": "4c6380ff8d6482cf4129f124bec6b5e7e3a54d7d",
+    "final_commit": "4c6380ff8d6482cf4129f124bec6b5e7e3a54d7d",
+    "commits_total": 1,
+    "method_commits": 0,
+    "red_commits": 0,
+    "green_commits": 0,
+    "refactor_commits": 0
+  },
+  "isolation": {
+    "version": 1,
+    "image": "sha256:dfbb94583a37bd8fe6b453556f45e09a1cc96c981e9d5bf37d3847d9b14a4d35",
+    "network_hosts": [
+      "chatgpt.com",
+      "registry.npmjs.org"
+    ],
+    "oracle_references": []
+  },
+  "final_metrics": {
+    "lines_of_code": 169,
+    "test_lines": 215,
+    "tests_total": 45,
+    "todos_remaining": 0,
+    "code_mass": 610,
+    "tests_passing": true,
+    "verification_total": 15,
+    "verification_passed": 15,
+    "verification_pct": 1,
+    "cli_built": true,
+    "mccabe_max": 4,
+    "mccabe_avg": 2.14,
+    "mccabe_high_count": 0,
+    "cognitive_max": 2,
+    "cognitive_avg": 1.36,
+    "cognitive_high_count": 0,
+    "cost_usd": 7.5326,
+    "mutation_score": 0.911504424778761,
+    "mutants_total": 113,
+    "mutants_survived": 10,
+    "mutants_no_coverage": 3,
+    "mutation_unmeasurable_reason": null
+  },
+  "coverage": {
+    "statements_pct": 94,
+    "branches_pct": 92
+  },
+  "code_smells": {
+    "total": 0,
+    "complexity": 0,
+    "duplication": 0,
+    "magic_numbers": 0,
+    "code_quality": 0
+  },
+  "clean_code": {
+    "loc": 143,
+    "functions": 18,
+    "longest_function": 14,
+    "avg_loc_per_function": 6.22,
+    "median_loc_per_function": 5,
+    "imports": 7
+  },
+  "unit_quality": {
+    "units": 18,
+    "size_max": 14,
+    "size_avg": 6.22,
+    "size_median": 5
+  },
+  "summary_metrics": {
+    "total_tokens": 6975127,
+    "context_utilization_pct": 0,
+    "predictions_correct": 90,
+    "predictions_total": 90,
+    "subagent_token_total": 0,
+    "chain_suite_runs": 102,
+    "cycles_total": 28,
+    "cycles_closed": 23,
+    "test_first_rate": 0.852,
+    "red_batch_size": 1,
+    "red_batch_max": 1,
+    "red_batch_unmeasurable": 0,
+    "green_batch_size": 1,
+    "refactor_events": 24,
+    "skip_events": 1,
+    "refactor_per_cycle": 1.043,
+    "green_attempts": 0,
+    "chain_deviations": 4,
+    "chain_opens_red": false,
+    "chain_ends_green": true,
+    "tdd_discipline": 0.888,
+    "tdd_discipline_test_first": 0.852,
+    "tdd_discipline_step": 1,
+    "tdd_discipline_closure": 0.821,
+    "validation_tests": 19,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0,
+    "avg_cycle_seconds": 0,
+    "avg_red_seconds": 0,
+    "avg_green_seconds": 0,
+    "avg_refactor_seconds": 0
+  },
+  "analyze_status": "ok"
+}

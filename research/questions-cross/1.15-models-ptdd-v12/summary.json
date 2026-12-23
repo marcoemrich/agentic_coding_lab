@@ -1,0 +1,1084 @@
+{
+  "cells": [
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-pi",
+      "model": "gpt-6-3-astra-codex",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-23_11-36-58_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex",
+          "started_at": "2026-12-23T11:36:58+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex",
+          "started_at": "2026-12-23T13:12:28+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex-2",
+          "started_at": "2026-12-23T13:12:28+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex-3",
+          "started_at": "2026-12-23T13:12:28+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex-4",
+          "started_at": "2026-12-23T13:12:28+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 42,
+          "sd": 3.6742346141747673,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.8902810891005094,
+          "sd": 0.021017578262029494,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 110.6,
+          "sd": 7.05691150575094,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 5,
+          "mean": 12.2,
+          "sd": 2.9495762407505253,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 582.4,
+          "sd": 27.573538039214338,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 127.6,
+          "sd": 10.188228501560024,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15.4,
+          "sd": 2.073644135332772,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 6.394,
+          "sd": 0.21720957621615117,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2.4,
+          "sd": 0.8944271909999159,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.362,
+          "sd": 0.21718655575334309,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3.6,
+          "sd": 0.8944271909999159,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 13.8,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "validation_tests": {
+          "kind": "num",
+          "n": 5,
+          "mean": 19.8,
+          "sd": 2.280350850198276,
+          "null_count": 0
+        },
+        "validation_red": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 19.4,
+          "sd": 3.0495901363953815,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 21,
+          "sd": 3.24037034920393,
+          "null_count": 0
+        },
+        "tdd_discipline": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.8836,
+          "sd": 0.06072314221118665,
+          "null_count": 0
+        },
+        "predictions_correct_rate": {
+          "kind": "rate",
+          "n": 5,
+          "k": 420,
+          "t": 420,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1154.6,
+          "sd": 183.8648960514214,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5710947,
+          "sd": 1118320.6775238933,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 6.3704,
+          "sd": 1.0036378156486534,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-pi",
+      "model": "gpt-6-2-sol-codex",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-23_14-08-07_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-2-sol-codex",
+          "started_at": "2026-12-23T14:08:07+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_14-08-24_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-2-sol-codex",
+          "started_at": "2026-12-23T14:08:24+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_14-10-20_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-2-sol-codex",
+          "started_at": "2026-12-23T14:10:20+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_14-27-45_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-2-sol-codex",
+          "started_at": "2026-12-23T14:27:46+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_14-51-28_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-2-sol-codex",
+          "started_at": "2026-12-23T14:51:29+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 47.2,
+          "sd": 4.266145801540309,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.9186247955233635,
+          "sd": 0.02877513603170552,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 109.6,
+          "sd": 8.324662155306966,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 5,
+          "mean": 9,
+          "sd": 3.4641016151377544,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 575.8,
+          "sd": 41.03291361821629,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 124.8,
+          "sd": 21.79908254950194,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 14,
+          "sd": 2.9154759474226504,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.614,
+          "sd": 0.49384208002153884,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3.2,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.92,
+          "sd": 0.1521512405470294,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 14.2,
+          "sd": 1.0954451150103321,
+          "null_count": 0
+        },
+        "validation_tests": {
+          "kind": "num",
+          "n": 5,
+          "mean": 25.2,
+          "sd": 2.280350850198276,
+          "null_count": 0
+        },
+        "validation_red": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 4,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 1
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 14.4,
+          "sd": 9.044335243676011,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 14.8,
+          "sd": 4.147288270665544,
+          "null_count": 0
+        },
+        "tdd_discipline": {
+          "kind": "num",
+          "n": 4,
+          "mean": 0.885,
+          "sd": 0.08220705565825842,
+          "null_count": 1
+        },
+        "predictions_correct_rate": {
+          "kind": "rate",
+          "n": 5,
+          "k": 192,
+          "t": 192,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1006.4,
+          "sd": 263.4915558419283,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2945684.6,
+          "sd": 2588395.639094283,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.9139200000000001,
+          "sd": 0.5607660046757471,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-pi",
+      "model": "gpt-6-1-sol-codex",
+      "counts": {
+        "runs": 6,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-10-06_03-14-06_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex",
+          "started_at": "2026-10-06T03:14:07+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-06_04-24-45_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex",
+          "started_at": "2026-10-06T04:24:47+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-06_04-24-45_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex-2",
+          "started_at": "2026-10-06T04:24:47+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-06_04-24-45_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex-3",
+          "started_at": "2026-10-06T04:24:47+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-06_04-24-45_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex-4",
+          "started_at": "2026-10-06T04:24:47+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-09_04-01-35_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-1-sol-codex",
+          "started_at": "2026-12-09T04:01:36+00:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 6,
+          "k": 6,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 54.833333333333336,
+          "sd": 2.3166067138525404,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0.9440949005519661,
+          "sd": 0.019791337609273128,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 113.33333333333333,
+          "sd": 4.273952113286562,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 6,
+          "mean": 6.333333333333333,
+          "sd": 2.250925735484551,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 6,
+          "mean": 514.8333333333334,
+          "sd": 26.392549453712626,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 6,
+          "mean": 121.33333333333333,
+          "sd": 7.788880963698615,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 6,
+          "mean": 16.5,
+          "sd": 1.378404875209022,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 6,
+          "mean": 4.7316666666666665,
+          "sd": 0.3032105978798673,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 2.3333333333333335,
+          "sd": 0.5163977794943223,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1.3633333333333333,
+          "sd": 0.104626319187223,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 3.1666666666666665,
+          "sd": 0.408248290463863,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 6,
+          "mean": 12.833333333333334,
+          "sd": 0.752772652709081,
+          "null_count": 0
+        },
+        "validation_tests": {
+          "kind": "num",
+          "n": 6,
+          "mean": 33.833333333333336,
+          "sd": 3.3714487489307423,
+          "null_count": 0
+        },
+        "validation_red": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 6,
+          "mean": 18.5,
+          "sd": 3.2710854467592254,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 6,
+          "mean": 17.666666666666668,
+          "sd": 1.2110601416389966,
+          "null_count": 0
+        },
+        "tdd_discipline": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0.897,
+          "sd": 0.03679673898594823,
+          "null_count": 0
+        },
+        "predictions_correct_rate": {
+          "kind": "rate",
+          "n": 6,
+          "k": 652,
+          "t": 658,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1576,
+          "sd": 684.0505829249764,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 6,
+          "mean": 9758650.333333334,
+          "sd": 1089284.8433732411,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1.5460666666666667,
+          "sd": 0.21428807401875322,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:12:26+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking-2",
+          "started_at": "2026-12-23T13:12:26+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking-3",
+          "started_at": "2026-12-23T13:12:26+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking-4",
+          "started_at": "2026-12-23T13:12:26+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-30-23_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:30:23+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 56.4,
+          "sd": 2.4083189157584592,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.9661241030602773,
+          "sd": 0.035597486034927336,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 116.6,
+          "sd": 2.792848008753788,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4,
+          "sd": 4.242640687119285,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 586.6,
+          "sd": 32.65424934062947,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 182.4,
+          "sd": 13.296616110875728,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 17,
+          "sd": 3.0,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.406,
+          "sd": 0.4846441993875507,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.6199999999999999,
+          "sd": 0.2877498913987632,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 13.2,
+          "sd": 2.280350850198276,
+          "null_count": 0
+        },
+        "validation_tests": {
+          "kind": "num",
+          "n": 5,
+          "mean": 25,
+          "sd": 2.1213203435596424,
+          "null_count": 0
+        },
+        "validation_red": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 28.6,
+          "sd": 3.4351128074635335,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15.2,
+          "sd": 3.5637059362410923,
+          "null_count": 0
+        },
+        "tdd_discipline": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.9032,
+          "sd": 0.05266592826486588,
+          "null_count": 0
+        },
+        "predictions_correct_rate": {
+          "kind": "rate",
+          "n": 2,
+          "k": 42,
+          "t": 42,
+          "null_count": 3
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1097.2,
+          "sd": 96.00104166101532,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 22595784.6,
+          "sd": 2844613.153608993,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 8.65212,
+          "sd": 0.7741706381670642,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-cc",
+      "model": "opus-5-5-no-thinking",
+      "counts": {
+        "runs": 6,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-10-15_08-58-09_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking",
+          "started_at": "2026-10-15T08:58:09+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-15_08-58-09_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking-2",
+          "started_at": "2026-10-15T08:58:09+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-15_08-58-09_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking-3",
+          "started_at": "2026-10-15T08:58:09+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-15_09-16-28_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking",
+          "started_at": "2026-10-15T09:16:29+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-10-15_09-17-14_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking",
+          "started_at": "2026-10-15T09:17:14+00:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-08_18-55-32_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-5-no-thinking",
+          "started_at": "2026-12-08T18:55:32+00:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 6,
+          "k": 6,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 47,
+          "sd": 2.8284271247461903,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0.9142318749086178,
+          "sd": 0.03235074693757617,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 124.33333333333333,
+          "sd": 2.581988897471611,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 6,
+          "mean": 10.666666666666666,
+          "sd": 3.9832984656772417,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 6,
+          "mean": 628.6666666666666,
+          "sd": 43.16788930057464,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 6,
+          "mean": 182.83333333333334,
+          "sd": 13.242608000944024,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 6,
+          "mean": 22.166666666666668,
+          "sd": 2.714160398109638,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 6,
+          "mean": 4.751666666666667,
+          "sd": 0.5052689053035686,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 2.3333333333333335,
+          "sd": 0.5163977794943223,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1.4233333333333333,
+          "sd": 0.20165977949672234,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 3.3333333333333335,
+          "sd": 0.5163977794943223,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 6,
+          "mean": 13,
+          "sd": 2.8284271247461903,
+          "null_count": 0
+        },
+        "validation_tests": {
+          "kind": "num",
+          "n": 6,
+          "mean": 19.5,
+          "sd": 3.2710854467592254,
+          "null_count": 0
+        },
+        "validation_red": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 6,
+          "mean": 26,
+          "sd": 0.6324555320336759,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 6,
+          "mean": 18.833333333333332,
+          "sd": 2.786873995477131,
+          "null_count": 0
+        },
+        "tdd_discipline": {
+          "kind": "num",
+          "n": 6,
+          "mean": 0.9353333333333333,
+          "sd": 0.026371702005495684,
+          "null_count": 0
+        },
+        "predictions_correct_rate": {
+          "kind": "rate",
+          "n": 1,
+          "k": 6,
+          "t": 6,
+          "null_count": 5
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 6,
+          "mean": 1053.1666666666667,
+          "sd": 87.28669238014845,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 6,
+          "mean": 28572936.666666668,
+          "sd": 2260364.042600631,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 6,
+          "mean": 11.311166666666667,
+          "sd": 0.6942780960585371,
+          "null_count": 0
+        }
+      }
+    }
+  ]
+}

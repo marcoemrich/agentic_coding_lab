@@ -227,6 +227,9 @@ PRICES = {
     # Astra's >272k tariff step (2x input/cache, 1.5x output) is deliberately NOT
     # modelled -- same reason as for Sol: otherwise the cell would be priced
     # differently from the Requesty cells it is compared against.
+    # GPT-6.3 Astra: OpenAI model docs, verified 2026-12-23.
+    # Flat short-context list prices, as for the other subscription models.
+    "gpt-6-3-astra-codex": (8.00, 40.00, 0.40, 0.0),
     "gpt-6-astra-codex": (10.00, 50.00, 1.00, 0.0),   # openai-codex/gpt-6-astra
     "gpt-6-astra-codex-no-thinking": (10.00, 50.00, 1.00, 0.0),
     # GPT-6 Sol, launch 2026-09-22: $2 / $10 / $0.20 cached (OpenAI launch,
@@ -236,6 +239,7 @@ PRICES = {
     # GPT-6.1 Sol: $2 / $10 like 6 Sol, but cached input drops to $0.10 (5 %
     # of input, against 10 % for 6 Sol) -- OpenAI model docs, verified
     # 2026-10-05. >272k tariff step not modelled, as for Sol/Astra.
+    "gpt-6-2-sol-codex": (2.00, 10.00, 0.10, 0.0),   # openai-codex/gpt-6.2-sol
     "gpt-6-1-sol-codex": (2.00, 10.00, 0.10, 0.0),   # openai-codex/gpt-6.1-sol
     "gpt-5-3-codex-spark": (1.75, 14.00, 0.175, 0.0),  # openai-codex/gpt-5.3-codex-spark
     # Retariffed 2026-10-23, same catalogue reading as gpt-5-6-sol above.

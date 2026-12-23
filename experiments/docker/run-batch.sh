@@ -203,6 +203,7 @@ MODEL_CONFIGS=(
     # modelled: flat-rate subscription, and the models.json entry ships
     # without a `cost` block for that reason.
     "gpt-6-astra-codex|pi-only|false"
+    "gpt-6-3-astra-codex|pi-only|false"
     # Same subscription route (provider openai-codex), fourth model: GPT-6
     # Sol, successor of gpt-5-6-sol. Codex route only for now; the `-codex`
     # suffix keeps the route explicit, so a later Requesty id can sit next
@@ -214,6 +215,7 @@ MODEL_CONFIGS=(
     # The upstream id carries a dot (`gpt-6.1-sol`); the lab id uses a dash
     # like every other version number here.
     "gpt-6-1-sol-codex|pi-only|false"
+    "gpt-6-2-sol-codex|pi-only|false"
     "gpt-5-6-terra|pi-only|false"
     "glm-5-2|pi-only|false"
     "kimi-k2-7|pi-only|false"
@@ -400,9 +402,11 @@ resolve_pi() {
         gpt-5-3-codex-spark)           pi_model="openai-codex/gpt-5.3-codex-spark" ;;
         gpt-5-6-sol-codex-no-thinking) pi_model="openai-codex/gpt-5.6-sol" ;;
         gpt-6-astra-codex)             pi_model="openai-codex/gpt-6-astra" ;;
+        gpt-6-3-astra-codex)           pi_model="openai-codex/gpt-6.3-astra" ;;
         gpt-6-astra-codex-no-thinking) pi_model="openai-codex/gpt-6-astra" ;;
         gpt-6-sol-codex)               pi_model="openai-codex/gpt-6-sol" ;;
         gpt-6-1-sol-codex)             pi_model="openai-codex/gpt-6.1-sol" ;;
+        gpt-6-2-sol-codex)             pi_model="openai-codex/gpt-6.2-sol" ;;
         # 2x2 matrix arms. The route id is identical to its base arm --
         # the reasoning difference lives in the pi-config profile, not
         # in the model string (a made-up model id is rejected upstream:

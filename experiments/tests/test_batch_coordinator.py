@@ -14,6 +14,17 @@ import isolated_container as iso
 agg = load_script("aggregate-by-query")
 
 
+def test_reserved_shards_do_not_switch_harness(tmp_path):
+    jobs = [coord.Job("kata", "workflow", str(i), "stack", harness, tmp_path)
+            for i, harness in enumerate(["pi"] * 23 + ["claude"] * 14)]
+    assert coord.shard_parts(jobs, 8) == [jobs[i::8] for i in range(8)]
+    parts = coord.shard_parts(jobs, 8, by_harness=True)
+    assert [{job.harness for job in part} for part in parts] == [{"pi"}] * 4 + [{"claude"}] * 4
+    assert sorted(job.model for part in parts for job in part) == sorted(job.model for job in jobs)
+    with pytest.raises(coord.SetupProblem, match="divisible"):
+        coord.shard_parts(jobs, 7, by_harness=True)
+
+
 # --------------------------------------------------------------------------
 # Failure classification
 # --------------------------------------------------------------------------

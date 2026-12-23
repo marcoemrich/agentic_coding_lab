@@ -61,10 +61,19 @@ on the same basis as the Requesty cells they are compared against.
 | lab-variant | pi route | Input | Output | Cache Read | Cache Write |
 |---|---|---:|---:|---:|---:|
 | gpt-5-6-sol-codex | `openai-codex/gpt-5.6-sol` | $5.00 | $30.00 | $0.50 | $6.25 |
+| gpt-6-3-astra-codex | `openai-codex/gpt-6.3-astra` | $8.00 | $40.00 | $0.40 | $10.00 |
 | gpt-6-astra-codex | `openai-codex/gpt-6-astra` | $10.00 | $50.00 | $1.00 | $12.50 |
 | gpt-6-sol-codex | `openai-codex/gpt-6-sol` | $2.00 | $10.00 | $0.20 | $0 |
+| gpt-6-2-sol-codex | `openai-codex/gpt-6.2-sol` | $2.00 | $10.00 | $0.10 | $0 |
 | gpt-6-1-sol-codex | `openai-codex/gpt-6.1-sol` | $2.00 | $10.00 | $0.10 | $0 |
 | gpt-5-3-codex-spark | `openai-codex/gpt-5.3-codex-spark` | $1.75 | $14.00 | $0.175 | $0 |
+
+GPT-6.2 Sol: pi's OpenAI model catalog (`gpt-6.2-sol`, 2026-12-23), short-context rates. As for GPT-6.1 Sol, no separate cache writes are charged on this route.
+
+GPT-6.3 Astra (added 2026-12-23): [OpenAI model docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
+The API supports 1,050,000 context tokens and 128,000 output tokens; the lab
+keeps the short-context 272,000-token cap, as for the other Codex entries.
+Reasoning cannot be disabled. Codex-route availability still requires an isolated smoke run.
 
 Sources (each independently cross-checked, 2026-09-05): Astra —
 [OpenAI API-Docs](https://developers.openai.com/api/docs/models/gpt-6-astra),

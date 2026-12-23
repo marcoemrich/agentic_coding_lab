@@ -915,12 +915,23 @@ def load_jobs(entries: list[dict]) -> list[Job]:
     return jobs
 
 
-def make_shards(jobs: list[Job], stem: str, count: int, batch: Batch) -> list[Shard]:
-    """Round-robin split. Each shard gets a log and, for watch-batch.sh, a plan file."""
+def shard_parts(jobs: list[Job], count: int, *, by_harness: bool = False) -> list[list[Job]]:
+    """Optionally reserve an equal share of the total shard budget per harness."""
+    groups: dict[str, list[Job]] = {}
+    for job in jobs:
+        groups.setdefault(job.harness if by_harness else "all", []).append(job)
+    width, remainder = divmod(count, len(groups))
+    if remainder:
+        raise SetupProblem("--shards must be divisible by the number of harnesses")
+    return [group[i::width] for group in groups.values() for i in range(min(width, len(group)))]
+
+
+def make_shards(parts: list[list[Job]], stem: str, batch: Batch) -> list[Shard]:
+    """Each shard gets a log and, for watch-batch.sh, a plan file."""
     shards = []
-    for index in range(min(count, len(jobs))):
+    count = len(parts)
+    for index, part in enumerate(parts):
         name = stem if count == 1 else f"{stem}.shard{index + 1}"
-        part = jobs[index::count]
         if count > 1:
             write_json(EXPERIMENTS_DIR / "batch-plans" / f"{name}.json", {
                 "name": f"{stem} (shard {index + 1}/{count})",
@@ -938,7 +949,9 @@ def make_shards(jobs: list[Job], stem: str, count: int, batch: Batch) -> list[Sh
 
 def command_batch(args) -> int:
     plan_file = Path(args.plan).resolve()
-    jobs = load_jobs(json.loads(plan_file.read_text()).get("runs") or [])
+    plan = json.loads(plan_file.read_text())
+    jobs = load_jobs(plan.get("runs") or [])
+    parts = shard_parts(jobs, args.shards, by_harness=plan.get("shard_by_harness", False))
     owner = uuid.uuid4().hex
     with batch_lock():
         batch = Batch(owner, iso.image_id(), harness_versions(jobs, owner))
@@ -951,7 +964,7 @@ def command_batch(args) -> int:
         for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
             signal.signal(signum, interrupt)
 
-        shards = make_shards(jobs, plan_file.stem, args.shards, batch)
+        shards = make_shards(parts, plan_file.stem, batch)
         threads = [threading.Thread(target=shard.run, name=shard.plan) for shard in shards]
         try:
             for thread in threads:

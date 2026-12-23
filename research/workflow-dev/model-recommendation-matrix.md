@@ -8,6 +8,28 @@ an improvement on opus-4-7 is not automatically one on opus-4-6.
 Full finding (table, samples, mechanism):
 `research/questions/3.1-workflow-model-interaction/findings.md` (RQ-workflow-model, F-workflow-model.1/F-workflow-model.2).
 
+## Claim Office on PTDD v1.2 — GPT-6.1/6.2 Sol, GPT-6.3 Astra and Opus 5.5/5.6
+
+**Use shared context by default on all five model–harness pairs.** All 52 runs
+pass both suites. For this TypeScript task with Example Mapping, choose by goal:
+
+| Goal | Shared-context choice | Evidence per run |
+|---|---|---|
+| Lowest API list price | GPT-6.2 Sol on pi | $0.91, 16.8 min, Mutation Score 91.9% (9.0 survivors / 109.6 mutants) |
+| Highest observed Mutation Score | Opus 5.6 on Claude Code, thinking disabled | 96.6% (4.0 survivors / 116.6 mutants), $8.65, 18.3 min |
+| Lowest Code Mass (APP) | GPT-6.1 Sol on pi | 514.8, $1.55, 26.3 min; historical control |
+
+GPT-6.3 Astra on pi does not justify its price premium over Sol 6.2 on these
+outcomes. Its isolated profile reduces Code Mass (APP), but three of five
+implementations cannot be mutation-tested under the CLI exclusion. On Opus 5.6,
+isolation reduces `cognitive_max` and `mccabe_max` but increases Production LoC
+by 49% and list price by a factor of 2.83. Across all five pairs, isolation takes
+1.86–2.17 times as long. These are small samples on one kata, not a general
+model ranking. Shared Sol 6.1 and Opus 5.5 lack isolation metadata.
+
+Sources: [RQ-models-ptdd-v12](../questions-cross/1.15-models-ptdd-v12/findings.md)
+and [RQ-ptdd-v12-refactor](1.27-ptdd-v12-refactor/findings.md).
+
 ## Recommendation opus-4-6 / opus-4-7 (Correctness (external) on novel kata, `claim-office-example-mapping`)
 
 | Model | recommended workflow | verification_pct (n) | Rationale |
@@ -112,14 +134,14 @@ CLI 2.1.280, n=5 per cell (RQ-opus55-current-workflow):
 
 **The shared-context profile stays the default**, on both models. The
 comparison above is between the parent v1 and its isolated-refactor branch
-v1.1; the exported isolated profile combines that refactor isolation with the
-v1.2 validation split, a combination that is not measured. Every quality
+v1.1. For the exported combination with the v1.2 validation split, see
+[RQ-ptdd-v12-refactor](1.27-ptdd-v12-refactor/findings.md). In the v1 comparison, every quality
 difference above sits inside the standard deviations, while wall-clock and
 list-price cost both rise by a factor of 2.9. Isolation is not a correctness
 upgrade on this kata either: on Opus 5.5 one of five runs ends at 0.80, and on
 Opus 5 the isolated arm hits the two-hour budget in 2 of 5 runs (F-2.4.7).
 
-Take `exact-ptdd-v1.1-refactor-subagent-cc` when the fresh-eyes property is
+Take `exact-ptdd-v1.2-verification-split-refactor-subagent-cc` when the fresh-eyes property is
 what is actually wanted: a long session whose cycle history has grown noisy, or
 a judgement that should be made without the memory of how the code got there.
 

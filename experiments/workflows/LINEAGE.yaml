@@ -281,13 +281,13 @@ categories:
         description: "The Claude Code port of exact-sol-v1.6-test-list-dimensions-pi (arm: sol). It
           uses the same method and content as the pi version; only the packaging differs: slash
           commands and rules instead of pi skills."}
-      exact-ptdd-v1-pi:                              {arm: ptdd,           version: "1",     harness: pi,     parent: exact-sol-v1.6-test-list-dimensions-pi, status: trunk,      alias: [], note: "Canonical universal EXACT Coding Predictive-TDD default. Content-identical to the validated v1.6 source; new stable product name for future versioned development.",
+      exact-ptdd-v1-pi:                              {arm: ptdd,           version: "1",     harness: pi,     parent: exact-sol-v1.6-test-list-dimensions-pi, status: superseded, alias: [], note: "Original Predictive-TDD baseline, replaced by v1.2 with the validation split.",
         description: "An EXACT Coding workflow for the pi harness. Arm: Predictive TDD (ptdd). It
           starts with a complete, inactive test list derived from the specification and cross-checked
           against its independent dimensions, then works through it one test at a time in predictive
           Red–Green–Refactor cycles. Refactoring applies the Four Rules of Simple Design plus a
           mandatory domain-boundary trial. Everything runs in one shared context, without subagents."}
-      exact-ptdd-v1-cc:                              {arm: ptdd,           version: "1",     harness: cc,     parent: exact-ptdd-v1-pi,                     status: trunk,      alias: [], port_of: exact-ptdd-v1-pi, note: "Claude Code port of the universal Predictive-TDD default; content from the validated exact-sol-v1.6-test-list-dimensions-cc source.",
+      exact-ptdd-v1-cc:                              {arm: ptdd,           version: "1",     harness: cc,     parent: exact-ptdd-v1-pi,                     status: superseded, alias: [], port_of: exact-ptdd-v1-pi, note: "Original Claude Code baseline, replaced by v1.2.",
         description: "The Claude Code port of exact-ptdd-v1 (arm: ptdd). Same method and content as
           the pi version; only the harness packaging differs — slash commands and rules instead of pi
           skills."}
@@ -307,13 +307,15 @@ categories:
         description: "The OpenCode port of exact-ptdd-v1.1-refactor-subagent-pi (arm: ptdd). Same
           method and content; only the packaging differs: the isolated refactoring runs through
           OpenCode's built-in task tool instead of the pi subagent extension."}
-      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: branch,     alias: [], note: "Factor-isolated branch: test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
+      exact-ptdd-v1.2-verification-split-refactor-subagent-pi: {arm: ptdd, version: "1.2", harness: pi, parent: exact-ptdd-v1.2-verification-split-pi, status: branch, alias: [], description: "Optional v1.2 profile on pi: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
+      exact-ptdd-v1.2-verification-split-refactor-subagent-cc: {arm: ptdd, version: "1.2", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: branch, alias: [], port_of: exact-ptdd-v1.2-verification-split-refactor-subagent-pi, description: "Optional v1.2 profile on Claude Code: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
+      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: trunk,      alias: [], note: "Current default: test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
         description: "A variant of exact-ptdd-v1 (arm: ptdd) for pi that changes one thing: the test
           list is split into driving tests and a trailing validation group. Before activation, each
           driving test is checked again and moved to the validation group if an earlier test already
           covers it. Validation tests are activated only after every driving test is green, each
           predicted to pass. The dimensions cross-check and the domain-boundary trial are unchanged."}
-      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: branch,     alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Claude Code port of the driving/validation test-list split.",
+      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: trunk,      alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Current Claude Code default with the driving/validation test-list split.",
         description: "The Claude Code port of exact-ptdd-v1.2-verification-split-pi (arm: ptdd). It
           uses the same method and content as the pi version; only the packaging differs: slash
           commands and rules instead of pi skills."}
