@@ -2,8 +2,8 @@
 
 **Status 2026-12-23: phases 1 to 5 done.** The status notes in each section replace the plan where they differ. Still open:
 
-- [ ] Native Claude: one full isolated smoke run. The token is in `docker/.env`.
-- [ ] Codex: one full isolated smoke run. So far only a one-line answer from `gpt-6.1-sol`.
+- [x] Native Claude: two full isolated runs of 2026-12-22 on CLI 2.1.355 (`opus-5-6-no-thinking` and the subagents arm on `opus-5-no-thinking`), both `ok`, no outside access, no account skills listed.
+- [x] Codex: one full isolated run of 2026-12-23 (`gpt-6-1-sol-codex` with refactor subagents on mars-rover), `ok`, no outside access, subagent calls recorded.
 - [ ] `cursor-cli` stays blocked until its provider-side web search is verified as disabled.
 
 The goal is trustworthy experiments, not a separate research project about leakage.
