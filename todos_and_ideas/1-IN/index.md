@@ -36,6 +36,10 @@
   - Next, the RQs with a high share of affected runs whose findings cite these metrics:
     RQ dirs workflow-dev/1.20, 1.19, 1.17, 1.8, 1.7, questions-opencode/1.1,
     questions-claude/2.3, 2.1, 4.9, 4.5, questions-pi/1.6, 1.2.
+  - First: RQ dirs questions-cross/1.10 (published) and workflow-dev/1.25. Their Opus 5 cells
+    already mix both measurements, and their findings still quote the old length values.
+    44 runs are left, shared with questions-claude/4.10, 4.11, questions-cross/1.6 and
+    questions-pi/1.7, 1.8, 1.10.
   - Any other RQ that shares runs mixes both measurements on their next
     aggregation. Check `length_source` before reading their length columns.
   - Runs without `node_modules` need a reinstall first, or stay on the old counter.

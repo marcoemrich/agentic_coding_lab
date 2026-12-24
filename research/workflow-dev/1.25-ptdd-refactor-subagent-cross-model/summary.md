@@ -2,7 +2,7 @@
 
 _Does isolating only the per-cycle Refactor phase improve PTDD v1 product structure enough to justify its context cost on native Opus and GPT-5.6 SOL/pi?_
 
-Generated: 2026-10-19T08:16:10Z
+Generated: 2026-12-24T04:13:11Z
 
 Cells declared: 4 · matched runs: 44 · min_replicates: 5
 
@@ -39,8 +39,8 @@ Cells declared: 4 · matched runs: 44 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |   5.82 | 0.78 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |   4.69 | 0.36 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |   5.86 | 0.77 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |   4.97 | 0.44 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-5-6-sol-codex  |  15 |      0 |   6.14 | 1.09 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-5-6-sol-codex  |   5 |      0 |   4.21 | 0.4  |
 
@@ -48,8 +48,8 @@ Cells declared: 4 · matched runs: 44 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |   4.63 | 1.16 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |   3.22 | 0.36 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |   4.7  | 1.15 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |   3.33 | 0.43 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-5-6-sol-codex  |  15 |      0 |   5    | 1.66 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-5-6-sol-codex  |   5 |      0 |   3    | 0    |
 
@@ -58,7 +58,7 @@ Cells declared: 4 · matched runs: 44 · min_replicates: 5
 | kata                         | cell_workflow                        | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |  17.93 | 4.93 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |  14.11 | 3.06 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |  17.22 | 7.19 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-5-6-sol-codex  |  15 |      0 |  17.8  | 2.93 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-5-6-sol-codex  |   5 |      0 |  15.8  | 3.56 |
 
@@ -66,10 +66,10 @@ Cells declared: 4 · matched runs: 44 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |  25.87 | 4.03 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |  39    | 5.7  |
-| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-5-6-sol-codex  |  15 |      0 |  14.6  | 4.5  |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-5-6-sol-codex  |   5 |      0 |  32.2  | 4.66 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-no-thinking |  15 |      0 |   26.6 | 4.34 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-no-thinking |   9 |      0 |   40   | 3.87 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-5-6-sol-codex  |  15 |      0 |   14.6 | 4.5  |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-5-6-sol-codex  |   5 |      0 |   32.2 | 4.66 |
 
 ### cognitive_max
 

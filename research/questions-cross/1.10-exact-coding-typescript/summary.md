@@ -2,7 +2,7 @@
 
 _On TypeScript with Vitest, how do inline TDD, shared-context EXACT Coding Predictive TDD, and EXACT Coding with an isolated Refactor subagent compare on correctness and code quality for GPT-5.6 SOL and Opus 5?_
 
-Generated: 2026-10-19T08:16:08Z
+Generated: 2026-12-24T04:13:04Z
 
 Cells declared: 6 · matched runs: 59 · min_replicates: 5
 
@@ -144,12 +144,12 @@ Cells declared: 6 · matched runs: 59 · min_replicates: 5
 
 | kata                         | cell_workflow                         | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi | gpt-5-6-sol-codex  |   5 |      0 |  16.4  | 4.83 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-5-6-sol-codex  |  15 |      0 |  14.6  | 4.5  |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi  | gpt-5-6-sol-codex  |   5 |      0 |  32.2  | 4.66 |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |  16.2  | 1.62 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |  25.87 | 4.03 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |  39    | 5.7  |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi | gpt-5-6-sol-codex  |   5 |      0 |   16.4 | 4.83 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-5-6-sol-codex  |  15 |      0 |   14.6 | 4.5  |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi  | gpt-5-6-sol-codex  |   5 |      0 |   32.2 | 4.66 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |   16.2 | 1.69 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |   26.6 | 4.34 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |   40   | 3.87 |
 
 ### unit_size_max
 
@@ -160,7 +160,7 @@ Cells declared: 6 · matched runs: 59 · min_replicates: 5
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi  | gpt-5-6-sol-codex  |   5 |      0 |  15.8  | 3.56 |
 | claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |  24.3  | 4.14 |
 | claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |  17.93 | 4.93 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |  14.11 | 3.06 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |  17.22 | 7.19 |
 
 ### unit_size_avg
 
@@ -169,9 +169,9 @@ Cells declared: 6 · matched runs: 59 · min_replicates: 5
 | claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi | gpt-5-6-sol-codex  |   5 |      0 |   7.29 | 1.23 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-5-6-sol-codex  |  15 |      0 |   6.14 | 1.09 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi  | gpt-5-6-sol-codex  |   5 |      0 |   4.21 | 0.4  |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |   7.8  | 0.78 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |   5.82 | 0.78 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |   4.69 | 0.36 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |   8.04 | 1.03 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |   5.86 | 0.77 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |   4.97 | 0.44 |
 
 ### unit_size_median
 
@@ -180,9 +180,9 @@ Cells declared: 6 · matched runs: 59 · min_replicates: 5
 | claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi | gpt-5-6-sol-codex  |   5 |      0 |   6.7  | 2.54 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-5-6-sol-codex  |  15 |      0 |   5    | 1.66 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi  | gpt-5-6-sol-codex  |   5 |      0 |   3    | 0    |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |   5.45 | 0.96 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |   4.63 | 1.16 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |   3.22 | 0.36 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking |  10 |      0 |   5.75 | 1.48 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking |  15 |      0 |   4.7  | 1.15 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking |   9 |      0 |   3.33 | 0.43 |
 
 ### predictions_correct_rate
 
