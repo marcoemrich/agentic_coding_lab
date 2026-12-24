@@ -2,7 +2,7 @@
 
 _On the OpenAI subscription route, does subordinating APP mass to the Four Rules recover the decomposition that the unsubordinated brief suppresses — and does adding pre/post measurement improve the result further, at what cost in duration as the measurement moves from the model to deterministic tools?_
 
-Generated: 2026-10-12T10:46:45Z
+Generated: 2026-12-24T05:09:59Z
 
 Cells declared: 5 · matched runs: 25 · min_replicates: 5
 
@@ -22,28 +22,28 @@ Cells declared: 5 · matched runs: 25 · min_replicates: 5
 
 | kata                         | cell_workflow                       | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |   7.42 | 1.04 |
-| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |   6.72 | 0.34 |
-| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |   7.12 | 1.1  |
-| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |   7.88 | 1.12 |
-| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |   7.11 | 0.81 |
+| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |   9.97 | 1.55 |
+| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |   8.97 | 1.81 |
+| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |   9.25 | 1.55 |
+| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |   9.56 | 1.31 |
+| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |   8.9  | 0.98 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                       | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |    4.5 | 0.87 |
-| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |    5.8 | 0.84 |
-| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |    5.3 | 0.97 |
-| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |    6.4 | 1.34 |
-| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |    6   | 1.46 |
+| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |    9.9 | 2.04 |
+| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |    8.1 | 2.07 |
+| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |    8.1 | 2.3  |
+| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |    8.4 | 1.52 |
+| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |    8.6 | 1.19 |
 
 ### longest_function
 
 | kata                         | cell_workflow                       | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------|:------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |   20.8 | 2.39 |
-| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |   15.8 | 2.39 |
+| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |   16   | 2    |
 | claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |   18   | 3.08 |
 | claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |   18.2 | 2.77 |
 | claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |   16.2 | 3.03 |
@@ -102,11 +102,11 @@ Cells declared: 5 · matched runs: 25 · min_replicates: 5
 
 | kata                         | cell_workflow                       | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |    8.4 | 2.3  |
-| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |   11   | 1.58 |
-| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |   10.2 | 1.79 |
-| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |    9.2 | 1.79 |
-| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |    8.6 | 1.95 |
+| claim-office-example-mapping | exact-sol-v1-pi                     | gpt-5-6-sol-codex |   5 |      0 |    6.8 | 1.92 |
+| claim-office-example-mapping | exact-sol-v1.2-app-pi               | gpt-5-6-sol-codex |   5 |      0 |    9.4 | 2.51 |
+| claim-office-example-mapping | exact-sol-v1.2.1-measured-model-pi  | gpt-5-6-sol-codex |   5 |      0 |    8.6 | 1.82 |
+| claim-office-example-mapping | exact-sol-v1.2.2-measured-eslint-pi | gpt-5-6-sol-codex |   5 |      0 |    8   | 1.58 |
+| claim-office-example-mapping | exact-sol-v1.2.3-measured-tool-pi   | gpt-5-6-sol-codex |   5 |      0 |    7.2 | 1.3  |
 
 ### production_loc
 

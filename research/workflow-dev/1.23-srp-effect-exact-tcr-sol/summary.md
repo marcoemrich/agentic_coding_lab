@@ -2,7 +2,7 @@
 
 _How does the same domain-boundary refactoring trial interact with SOL Predictive TDD versus EXACT TCR, and can a subordinate APP review lower Code Mass in the strongest TCR trial arm without erasing its decomposition, correctness, discipline, or efficiency?_
 
-Generated: 2026-12-24T04:39:28Z
+Generated: 2026-12-24T05:10:00Z
 
 Cells declared: 14 · matched runs: 71 · min_replicates: 5
 
@@ -69,39 +69,39 @@ Cells declared: 14 · matched runs: 71 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   6.62 | 0.81 |
+| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   6.49 | 0.67 |
 | claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   9.3  | 1.4  |
-| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.56 | 1.24 |
-| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6.61 | 1.81 |
-| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   7.54 | 2.42 |
+| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.64 | 1.17 |
+| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   7.49 | 1.51 |
+| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   8.51 | 1.96 |
 | claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |  10.73 | 1.73 |
-| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   7.11 | 1.29 |
-| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   8.58 | 0.7  |
-| game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   6.78 | 1.26 |
-| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   7.03 | 0.68 |
-| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.63 | 1.8  |
-| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.67 | 0.69 |
-| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.19 | 0.84 |
-| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.54 | 0.67 |
+| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   7.56 | 0.55 |
+| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |  10.53 | 2.12 |
+| game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   6.67 | 1.2  |
+| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   9.3  | 0.47 |
+| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6.14 | 1.39 |
+| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6.38 | 0.79 |
+| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.14 | 0.81 |
+| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.87 | 0.72 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   4.2  | 1.64 |
+| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   4    | 2    |
 | claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   8.6  | 1.98 |
-| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.2  | 1.48 |
-| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6    | 2.67 |
-| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   6.67 | 4.41 |
+| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.4  | 1.14 |
+| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6.6  | 2.43 |
+| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   7.92 | 4.25 |
 | claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |  10.1  | 1.39 |
-| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   6.3  | 1.92 |
-| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   7.7  | 0.67 |
+| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   6.7  | 1.79 |
+| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   9.9  | 2.36 |
 | game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   5.1  | 2.07 |
-| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   6    | 1.73 |
-| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.6  | 1.39 |
-| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.7  | 0.67 |
-| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   3.7  | 1.2  |
-| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   4.5  | 0.71 |
+| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   8.2  | 0.84 |
+| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.9  | 1.19 |
+| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.4  | 0.89 |
+| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   3.9  | 0.89 |
+| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   4.8  | 0.84 |
 
 ### longest_function
 
@@ -111,14 +111,14 @@ Cells declared: 14 · matched runs: 71 · min_replicates: 5
 | claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   16.2 | 1.3  |
 | game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   12   | 2.83 |
 | claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   15.8 | 2.77 |
-| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   14.5 | 4.59 |
+| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   16.5 | 3.02 |
 | claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   19.6 | 5.98 |
-| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   12.4 | 3.13 |
+| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   13   | 2.55 |
 | claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   17.2 | 2.59 |
 | game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   13.6 | 2.51 |
 | claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   17.2 | 2.17 |
-| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   10.8 | 4.32 |
-| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   14.2 | 2.59 |
+| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   12.6 | 3.21 |
+| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   14.6 | 2.07 |
 | game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   10.2 | 2.86 |
 | claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   13.4 | 3.51 |
 
@@ -126,20 +126,20 @@ Cells declared: 14 · matched runs: 71 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |    4.2 | 1.3  |
-| claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |    8.4 | 2.07 |
-| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    6.4 | 0.89 |
-| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   13   | 2.24 |
-| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |    3   | 0.63 |
-| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |    6.8 | 1.3  |
-| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |    4.2 | 0.84 |
-| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |    6.8 | 1.64 |
-| game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |    4.6 | 1.52 |
-| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |    8.8 | 0.45 |
-| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    5.8 | 1.64 |
-| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   15.4 | 0.89 |
-| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |    5.8 | 1.48 |
-| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   14.8 | 2.59 |
+| game-of-life-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   4.2  | 1.3  |
+| claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   8.4  | 2.07 |
+| game-of-life-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   6.6  | 0.89 |
+| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |  11.6  | 2.7  |
+| game-of-life-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   6 |      0 |   2.83 | 0.75 |
+| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   6.8  | 1.3  |
+| game-of-life-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   4    | 0.71 |
+| claim-office-example-mapping | exact-tcr-v1.1-srp-pi                   | gpt-5-6-sol-codex |   5 |      0 |   6    | 1.87 |
+| game-of-life-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   4.6  | 1.52 |
+| claim-office-example-mapping | exact-tcr-v1.2-domain-responsibility-pi | gpt-5-6-sol-codex |   5 |      0 |   7.2  | 0.84 |
+| game-of-life-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.4  | 1.34 |
+| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi | gpt-5-6-sol-codex |   5 |      0 |  14.6  | 2.19 |
+| game-of-life-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.8  | 1.48 |
+| claim-office-example-mapping | exact-tcr-v1.4-domain-boundary-app-pi   | gpt-5-6-sol-codex |   5 |      0 |  14.2  | 3.11 |
 
 ### cognitive_max
 

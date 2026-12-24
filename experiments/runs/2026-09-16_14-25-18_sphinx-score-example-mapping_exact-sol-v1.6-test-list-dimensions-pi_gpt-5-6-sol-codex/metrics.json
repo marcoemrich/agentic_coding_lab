@@ -59,8 +59,9 @@
     "functions": 5,
     "longest_function": 7,
     "avg_loc_per_function": 4.8,
-    "median_loc_per_function": 5,
-    "imports": 2
+    "median_loc_per_function": 5.0,
+    "imports": 2,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 2087662,
@@ -81,5 +82,11 @@
     "legacy_test_cases_total": 13,
     "legacy_tests_passed_immediately": 0
   },
-  "analyze_status": "ok"
+  "analyze_status": "ok",
+  "unit_quality": {
+    "units": 5,
+    "size_max": 7,
+    "size_avg": 4.8,
+    "size_median": 5.0
+  }
 }

@@ -2,7 +2,7 @@
 
 _Does the interaction finding from RQ-pep-emoji-v6.1 (pep+emoji reduction: anti-additivity for refactorings_applied, saturation for tests_passed_immediately, correctness invariant) also hold on a more complex kata with genuine ambiguities?_
 
-Generated: 2026-10-12T10:46:48Z
+Generated: 2026-12-24T05:10:02Z
 
 Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
@@ -57,10 +57,10 @@ Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |   7 |      0 |  18.14 | 5.11 |
-| claim-office-example-mapping | exact-hybrid-v2.1-no-pep-cc          | opus-4-7-portkey-no-thinking |   5 |      0 |  17.4  | 6.66 |
-| claim-office-example-mapping | exact-hybrid-v2.2-no-emoji-cc        | opus-4-7-portkey-no-thinking |   5 |      0 |  12.8  | 8.04 |
-| claim-office-example-mapping | exact-hybrid-v2.3-no-pep-no-emoji-cc | opus-4-7-portkey-no-thinking |   5 |      0 |  13.2  | 1.79 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |   7 |      0 |  18.86 | 4.3  |
+| claim-office-example-mapping | exact-hybrid-v2.1-no-pep-cc          | opus-4-7-portkey-no-thinking |   5 |      0 |  19.6  | 7.44 |
+| claim-office-example-mapping | exact-hybrid-v2.2-no-emoji-cc        | opus-4-7-portkey-no-thinking |   5 |      0 |  14    | 8.86 |
+| claim-office-example-mapping | exact-hybrid-v2.3-no-pep-no-emoji-cc | opus-4-7-portkey-no-thinking |   5 |      0 |  16.6  | 3.78 |
 
 ### cognitive_max
 

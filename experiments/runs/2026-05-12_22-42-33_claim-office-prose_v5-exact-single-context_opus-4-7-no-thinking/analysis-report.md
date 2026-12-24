@@ -69,7 +69,7 @@ Generated: 2026-06-02T08:12:27+02:00
 | LOC (non-blank) | 190 |
 | Functions | 12 |
 | Longest Function | 22 lines |
-| Avg LOC/Function | 7.83 |
+| Avg LOC/Function | 9.17 |
 | Median LOC/Function | 7.00 |
 | Imports | 1 |
 

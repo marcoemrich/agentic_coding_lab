@@ -88,10 +88,10 @@ Error: Claim references 2 "sword" damages but only 1 are insured
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 255 |
-| Functions | 18 |
-| Longest Function | 23 lines |
-| Avg LOC/Function | 4.67 |
-| Median LOC/Function | 3.00 |
+| Functions | 17 |
+| Longest Function | 65 lines |
+| Avg LOC/Function | 12.59 |
+| Median LOC/Function | 6.00 |
 | Imports | 5 |
 
 ## Code Smells

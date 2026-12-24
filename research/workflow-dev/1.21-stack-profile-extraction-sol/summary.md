@@ -2,7 +2,7 @@
 
 _Can all remaining TypeScript/Vitest-specific instructions be moved from the Sol-originated Predictive TDD orchestration and test-list skill into its existing stack profile without changing correctness, TDD discipline, refactoring behaviour, code quality or cost?_
 
-Generated: 2026-10-12T10:46:47Z
+Generated: 2026-12-24T05:10:00Z
 
 Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
@@ -48,10 +48,10 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                   | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   7.44 | 1.59 |
-| claim-office-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   7.42 | 1.04 |
-| game-of-life-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   6.63 | 1.41 |
-| claim-office-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   7.69 | 1.42 |
+| game-of-life-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   7.39 | 1.66 |
+| claim-office-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   9.97 | 1.55 |
+| game-of-life-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   7.13 | 0.77 |
+| claim-office-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |  10.08 | 1.67 |
 
 ### longest_function
 
@@ -59,7 +59,7 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 |:-----------------------------|:--------------------------------|:------------------|----:|-------:|-------:|-----:|
 | game-of-life-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   14   | 4.95 |
 | claim-office-example-mapping | exact-sol-v1-pi                 | gpt-5-6-sol-codex |   5 |      0 |   20.8 | 2.39 |
-| game-of-life-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   13   | 4    |
+| game-of-life-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   13.8 | 3.03 |
 | claim-office-example-mapping | exact-sol-v1.3-stack-profile-pi | gpt-5-6-sol-codex |   5 |      0 |   17   | 2.83 |
 
 ### cognitive_max

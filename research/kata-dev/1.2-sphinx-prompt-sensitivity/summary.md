@@ -2,7 +2,7 @@
 
 _Does sphinx-score carry an example-mapping effect — do the pinned examples move correctness relative to the bare prose prompt, and does it do so more sharply than claim-office?_
 
-Generated: 2026-10-12T10:46:25Z
+Generated: 2026-12-24T05:09:46Z
 
 Cells declared: 4 · matched runs: 24 · min_replicates: 6
 
@@ -84,19 +84,19 @@ Cells declared: 4 · matched runs: 24 · min_replicates: 6
 
 | kata                         | cell_workflow                | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   5.83 | 1.94 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   7    | 1.55 |
 | sphinx-score-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   6.33 | 1.03 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  13.83 | 3.19 |
-| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  11.83 | 2.79 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  18.33 | 3.67 |
+| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  17.67 | 4.18 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.54 | 1.11 |
-| sphinx-score-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.28 | 0.85 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.19 | 0.23 |
-| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.09 | 0.23 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.12 | 0.67 |
+| sphinx-score-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.17 | 0.81 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.91 | 0.55 |
+| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.62 | 0.59 |
 
 ### functions
 
@@ -104,8 +104,8 @@ Cells declared: 4 · matched runs: 24 · min_replicates: 6
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
 | sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   6.5  | 1.64 |
 | sphinx-score-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   6    | 1.41 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  38    | 5.51 |
-| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  29.33 | 2.94 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  41.5  | 3.78 |
+| claim-office-prose           | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  32.17 | 5.88 |
 
 ### cognitive_max
 

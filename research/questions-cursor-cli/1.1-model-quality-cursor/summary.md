@@ -2,7 +2,7 @@
 
 _How do the models reachable via the cursor-cli harness (Opus 4.8 medium, Composer 2.5, Grok 4.5 medium) differ in code quality and TDD discipline on game-of-life-example-mapping?_
 
-Generated: 2026-10-12T16:44:05Z
+Generated: 2026-12-24T05:09:54Z
 
 Cells declared: 3 · matched runs: 10 · min_replicates: 5
 
@@ -61,7 +61,7 @@ Cells declared: 3 · matched runs: 10 · min_replicates: 5
 | kata                         | cell_workflow                               | cell_model      |   n |   null |   mean |     sd |
 |:-----------------------------|:--------------------------------------------|:----------------|----:|-------:|-------:|-------:|
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | opus-cursor     |   0 |      0 |  nan   | nan    |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |   25.4 |   6.73 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |   26   |   5.48 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | grok-cursor     |   5 |      0 |   21.8 |   1.64 |
 
 ### avg_loc_per_function
@@ -69,7 +69,7 @@ Cells declared: 3 · matched runs: 10 · min_replicates: 5
 | kata                         | cell_workflow                               | cell_model      |   n |   null |   mean |     sd |
 |:-----------------------------|:--------------------------------------------|:----------------|----:|-------:|-------:|-------:|
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | opus-cursor     |   0 |      0 | nan    | nan    |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |   7.39 |   2.02 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |   9.17 |   2.18 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | grok-cursor     |   5 |      0 |  11    |   1.49 |
 
 ### median_loc_per_function
@@ -77,7 +77,7 @@ Cells declared: 3 · matched runs: 10 · min_replicates: 5
 | kata                         | cell_workflow                               | cell_model      |   n |   null |   mean |     sd |
 |:-----------------------------|:--------------------------------------------|:----------------|----:|-------:|-------:|-------:|
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | opus-cursor     |   0 |      0 |  nan   | nan    |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |    3.3 |   0.27 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | composer-cursor |   5 |      0 |    5.1 |   2.58 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-cursor | grok-cursor     |   5 |      0 |    8.2 |   3.63 |
 
 ### lines_of_code

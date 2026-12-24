@@ -68,10 +68,10 @@ Unknown item type: broomstick
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 301 |
-| Functions | 19 |
-| Longest Function | 27 lines |
-| Avg LOC/Function | 6.42 |
-| Median LOC/Function | 2.00 |
+| Functions | 18 |
+| Longest Function | 48 lines |
+| Avg LOC/Function | 12.17 |
+| Median LOC/Function | 7.00 |
 | Imports | 2 |
 
 ## Code Smells

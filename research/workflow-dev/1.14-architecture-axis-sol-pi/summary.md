@@ -2,7 +2,7 @@
 
 _Does the TDD architecture axis (subagents-v2 isolated subagents / single-context-v2 single context / hybrid-v2 hybrid) rank the same way on gpt-5-6-sol as it does on opus-4-7 — and does any architecture, including the current hybrid-v6 generation, beat structureless TDD (inline-tdd-v1) on Sol?_
 
-Generated: 2026-10-23T00:54:28Z
+Generated: 2026-12-24T05:09:58Z
 
 Cells declared: 10 · matched runs: 50 · min_replicates: 5
 
@@ -121,11 +121,11 @@ Cells declared: 10 · matched runs: 50 · min_replicates: 5
 | game-of-life-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol  |   5 |      0 |   15.6 |  4.62 |
 | claim-office-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |   43.4 | 10.11 |
 | game-of-life-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |   22   |  4.3  |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |   23   |  1.41 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |   24.8 |  4.76 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |   20.6 |  3.21 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |   23   |  5.29 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |   34   |  5.15 |
 | game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |   20.8 |  3.9  |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |   21.2 |  5.07 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |   26   |  4.42 |
 | game-of-life-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |   19.8 |  2.95 |
 
 ### smell_total
@@ -162,16 +162,16 @@ Cells declared: 10 · matched runs: 50 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model   |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:-------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol  |   5 |      0 |   8.01 | 1.81 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol  |   5 |      0 |   8.66 | 2.68 |
-| claim-office-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |   6.96 | 1    |
-| game-of-life-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |  12.83 | 3.44 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |  10.48 | 2.87 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |  13.07 | 7.29 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |  10.72 | 2.37 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |  15.9  | 7.96 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |  11.05 | 3.07 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |  10.8  | 1.6  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol  |   5 |      0 |  10.67 | 2.78 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol  |   5 |      0 |   8.51 | 2.61 |
+| claim-office-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |   9.91 | 2.01 |
+| game-of-life-example-mapping | exact-subagents-v2-testlist-fix-pi      | gpt-5-6-sol  |   5 |      0 |  12.77 | 3.55 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |  13.91 | 5.16 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-pi | gpt-5-6-sol  |   5 |      0 |  12.77 | 7.43 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |  18.56 | 3.46 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-pi         | gpt-5-6-sol  |   5 |      0 |  15.6  | 8.23 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |  19.9  | 5.35 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-pi            | gpt-5-6-sol  |   5 |      0 |  10.4  | 1.47 |
 
 ### predictions_correct_rate
 

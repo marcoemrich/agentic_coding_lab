@@ -2,7 +2,7 @@
 
 _How do five models reachable via the OpenCode harness (Opus 4.7 via Portkey + four non-Anthropic models from the Portkey catalog) differ in code quality and TDD discipline on game-of-life-example-mapping with the exact-single-context-v2-testlist-fix-oc workflow?_
 
-Generated: 2026-10-19T08:16:09Z
+Generated: 2026-12-24T05:09:54Z
 
 Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
@@ -78,34 +78,34 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model                 |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:---------------------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   18.6 |  3.58 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   20.4 |  6.31 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | kimi-k2-6                  |   5 |      0 |   15.2 | 12.66 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |   19.8 |  9.09 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |   18.6 | 12.88 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |   15.2 | 11.32 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |   24.6 | 10.21 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |   44.6 | 16.82 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |   27   |  2.83 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |   20.8 |  4.15 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model                 |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:---------------------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   7.59 |  1.76 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   8.52 |  1.79 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | kimi-k2-6                  |   5 |      0 |   9.9  |  6.09 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |  10.05 |  3.06 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |  15.63 | 14    |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |  12.52 | 11.63 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |  12    |  3.19 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |  11.57 |  3.56 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |  26.38 | 10.32 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |  16.62 |  7.75 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |  11.85 |  3.19 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model                 |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:---------------------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |    3.3 |  0.97 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |    3.4 |  0.89 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | kimi-k2-6                  |   5 |      0 |    8.3 |  6.44 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |    8.5 |  1.73 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |   14.9 | 14.32 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |   11.8 | 12.11 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |   11.6 |  3.73 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |    8.8 |  1.64 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |   23.3 | 13.78 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |   13.1 | 10.93 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |   11.5 |  3.67 |
 
 ### lines_of_code
 

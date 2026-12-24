@@ -64,9 +64,9 @@ $ vitest run
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 47 |
-| Functions | 3 |
-| Longest Function | 10 lines |
-| Avg LOC/Function | 6 |
+| Functions | 30 |
+| Longest Function | 11 lines |
+| Avg LOC/Function | 5.17 |
 | Imports | 2 |
 
 ## Code Smells

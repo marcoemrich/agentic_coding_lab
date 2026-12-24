@@ -2,7 +2,7 @@
 
 _Does the prompt style (prose/user-story/example-mapping) influence correctness and code quality on a training-known kata (Game of Life) — and is this effect model-dependent?_
 
-Generated: 2026-10-15T08:19:15Z
+Generated: 2026-12-24T05:09:46Z
 
 Cells declared: 9 · matched runs: 45 · min_replicates: 5
 
@@ -126,13 +126,13 @@ Cells declared: 9 · matched runs: 45 · min_replicates: 5
 |:---------------------------------|:---------------------------|:-------------------------------|----:|-------:|-------:|------:|
 | game-of-life-cli-prose           | exact-single-context-v1-cc | opus-4-6-portkey-no-thinking   |   5 |      0 |   23.4 |  2.51 |
 | game-of-life-cli-prose           | exact-single-context-v1-cc | sonnet-4-6-portkey-no-thinking |   5 |      0 |   21.8 |  3.77 |
-| game-of-life-cli-prose           | exact-single-context-v1-cc | haiku-4-5-portkey-no-thinking  |   5 |      0 |    5.6 |  5.03 |
+| game-of-life-cli-prose           | exact-single-context-v1-cc | haiku-4-5-portkey-no-thinking  |   5 |      0 |   10   | 14.27 |
 | game-of-life-cli-user-story      | exact-single-context-v1-cc | opus-4-6-portkey-no-thinking   |   5 |      0 |   24.2 |  2.17 |
-| game-of-life-cli-user-story      | exact-single-context-v1-cc | sonnet-4-6-portkey-no-thinking |   5 |      0 |   19   |  8.12 |
+| game-of-life-cli-user-story      | exact-single-context-v1-cc | sonnet-4-6-portkey-no-thinking |   5 |      0 |   26.4 |  3.58 |
 | game-of-life-cli-user-story      | exact-single-context-v1-cc | haiku-4-5-portkey-no-thinking  |   5 |      0 |    1.6 |  2.19 |
-| game-of-life-cli-example-mapping | exact-single-context-v1-cc | opus-4-6-portkey-no-thinking   |   5 |      0 |   20   |  8    |
-| game-of-life-cli-example-mapping | exact-single-context-v1-cc | sonnet-4-6-portkey-no-thinking |   5 |      0 |   19.4 |  4.72 |
-| game-of-life-cli-example-mapping | exact-single-context-v1-cc | haiku-4-5-portkey-no-thinking  |   5 |      0 |   16.8 | 14.53 |
+| game-of-life-cli-example-mapping | exact-single-context-v1-cc | opus-4-6-portkey-no-thinking   |   5 |      0 |   24   |  3.74 |
+| game-of-life-cli-example-mapping | exact-single-context-v1-cc | sonnet-4-6-portkey-no-thinking |   5 |      0 |   21.8 |  2.59 |
+| game-of-life-cli-example-mapping | exact-single-context-v1-cc | haiku-4-5-portkey-no-thinking  |   5 |      0 |   30   | 18.21 |
 
 ### production_loc
 

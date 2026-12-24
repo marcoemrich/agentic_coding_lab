@@ -105,7 +105,7 @@ AssertionError: expected [ [ +0, +0 ], [ +0, 1 ], …(3) ] to deeply equal [ Arr
 | LOC (non-blank) | 47 |
 | Functions | 5 |
 | Longest Function | 37 lines |
-| Avg LOC/Function | 11 |
+| Avg LOC/Function | 11.80 |
 | Imports | 0 |
 
 ## Code Smells

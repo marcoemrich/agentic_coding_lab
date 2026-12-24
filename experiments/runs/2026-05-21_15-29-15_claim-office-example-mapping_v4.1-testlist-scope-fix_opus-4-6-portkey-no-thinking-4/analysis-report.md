@@ -107,9 +107,9 @@ Node.js v22.22.2
 |--------|-------|
 | LOC (non-blank) | 133 |
 | Functions | 3 |
-| Longest Function | 18 lines |
-| Avg LOC/Function | 7.33 |
-| Median LOC/Function | 2.00 |
+| Longest Function | 53 lines |
+| Avg LOC/Function | 41.00 |
+| Median LOC/Function | 52.00 |
 | Imports | 1 |
 
 ## Code Smells

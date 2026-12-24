@@ -2,7 +2,7 @@
 
 _How strongly do the available models (Sonnet 4.6, Opus 4.6, Opus 4.7, Opus 4.8, Fable 5 — each with/without thinking) differ in code quality on a training-known kata under the strongest workflow?_
 
-Generated: 2026-10-12T10:46:27Z
+Generated: 2026-12-24T05:09:46Z
 
 Cells declared: 12 · matched runs: 44 · min_replicates: 3
 
@@ -61,20 +61,20 @@ Cells declared: 12 · matched runs: 44 · min_replicates: 3
 
 ### longest_function
 
-| kata                         | cell_workflow         | cell_model                   |   n |   null |   mean |   sd |
-|:-----------------------------|:----------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-subagents-v1-cc | fable-5                      |   3 |      0 |   8.33 | 2.08 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | fable-5-no-thinking          |   3 |      0 |   6.67 | 2.52 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-5                       |   3 |      0 |   6.33 | 0.58 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-5-no-thinking           |   3 |      0 |   5.33 | 1.15 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-8                     |   3 |      0 |   4.33 | 4.04 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-8-no-thinking         |   4 |      0 |  11.5  | 0.58 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-7                     |   3 |      0 |   7    | 7    |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-7-no-thinking         |  10 |      0 |   8.1  | 4.04 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-6-portkey             |   3 |      0 |  19.33 | 6.11 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-6-portkey-no-thinking |   3 |      0 |  18.67 | 7.51 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | sonnet-4-6                   |   3 |      0 |  21.67 | 9.81 |
-| game-of-life-example-mapping | exact-subagents-v1-cc | sonnet-4-6-no-thinking       |   3 |      0 |  15    | 7.81 |
+| kata                         | cell_workflow         | cell_model                   |   n |   null |   mean |    sd |
+|:-----------------------------|:----------------------|:-----------------------------|----:|-------:|-------:|------:|
+| game-of-life-example-mapping | exact-subagents-v1-cc | fable-5                      |   3 |      0 |   8.33 |  2.08 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | fable-5-no-thinking          |   3 |      0 |  11    |  5.29 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-5                       |   3 |      0 |   7.67 |  2.08 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-5-no-thinking           |   3 |      0 |  10    |  0    |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-8                     |   3 |      0 |  22.33 | 12.58 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-8-no-thinking         |   4 |      0 |  14.25 |  5.19 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-7                     |   3 |      0 |  17    |  2    |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-7-no-thinking         |  10 |      0 |  14.1  |  7.26 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-6-portkey             |   3 |      0 |  19.33 |  6.11 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | opus-4-6-portkey-no-thinking |   3 |      0 |  18.67 |  7.51 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | sonnet-4-6                   |   3 |      0 |  21.67 |  9.81 |
+| game-of-life-example-mapping | exact-subagents-v1-cc | sonnet-4-6-no-thinking       |   3 |      0 |  15    |  7.81 |
 
 ### production_loc
 

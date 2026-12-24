@@ -2,7 +2,7 @@
 
 _How do the current commercial and open-weight coding models differ in correctness and code quality on claim-office when they are given no workflow at all — one prompt, no TDD, no phase structure — each model reached over its own native route?_
 
-Generated: 2026-12-23T02:45:00Z
+Generated: 2026-12-24T05:09:52Z
 
 Cells declared: 11 · matched runs: 59 · min_replicates: 5
 
@@ -188,7 +188,7 @@ Cells declared: 11 · matched runs: 59 · min_replicates: 5
 
 | kata               | cell_workflow          | cell_model             |   n |   null |   mean |    sd |
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|------:|
-| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |  12.4  |  2.88 |
+| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |  12.6  |  2.7  |
 | claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |  20.6  |  3.36 |
 | claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |  25.4  |  6.35 |
 | claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |  19.4  |  1.82 |
@@ -197,30 +197,30 @@ Cells declared: 11 · matched runs: 59 · min_replicates: 5
 | claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |  28.6  |  5.18 |
 | claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |  26    |  9.03 |
 | claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |  27.6  |  6.11 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  34.25 | 18.12 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  40.25 | 12.18 |
 | claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |  22.4  |  5.59 |
 
 ### unit_count
 
 | kata               | cell_workflow          | cell_model             |   n |   null |   mean |   sd |
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   36.4 | 7.23 |
-| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   11.6 | 1.52 |
+| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   43.8 | 5.93 |
+| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   14.6 | 0.55 |
 | claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |    7.4 | 1.82 |
-| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |    8.4 | 1.14 |
-| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |   15.8 | 2.77 |
-| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |   11.6 | 2.19 |
-| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |   15.2 | 4.02 |
-| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   18.4 | 5.64 |
-| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |   22.4 | 5.5  |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |   13.5 | 6.14 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |   17.4 | 3.65 |
+| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |    8.2 | 1.3  |
+| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |   14.6 | 2.7  |
+| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |   13.2 | 2.28 |
+| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |   15.6 | 3.78 |
+| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   17.4 | 6.02 |
+| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |   22.2 | 5.07 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |   15   | 4.97 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |   17.2 | 3.83 |
 
 ### unit_size_max
 
 | kata               | cell_workflow          | cell_model             |   n |   null |   mean |    sd |
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|------:|
-| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |  12.4  |  2.88 |
+| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |  12.6  |  2.7  |
 | claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |  20.6  |  3.36 |
 | claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |  25.4  |  6.35 |
 | claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |  19.4  |  1.82 |
@@ -229,40 +229,40 @@ Cells declared: 11 · matched runs: 59 · min_replicates: 5
 | claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |  28.6  |  5.18 |
 | claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |  26    |  9.03 |
 | claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |  27.6  |  6.11 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  34.25 | 18.12 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  40.25 | 12.18 |
 | claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |  22.4  |  5.59 |
 
 ### unit_size_avg
 
 | kata               | cell_workflow          | cell_model             |   n |   null |   mean |   sd |
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   5.91 | 0.72 |
-| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   6.82 | 0.85 |
-| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   9.99 | 2.59 |
-| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   8.2  | 0.85 |
-| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |   9.48 | 1.41 |
-| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |   9.75 | 1.9  |
-| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |   7.94 | 1.14 |
-| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   8.15 | 2.24 |
-| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |   8.26 | 1.38 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  10.45 | 2.84 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |   7.23 | 1.36 |
+| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   5.83 | 0.67 |
+| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   6.45 | 0.76 |
+| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |  10.43 | 2.08 |
+| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   8.45 | 0.92 |
+| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |  11.67 | 1.84 |
+| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |  10.95 | 1.78 |
+| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |   8.99 | 1.2  |
+| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |  10.04 | 3.26 |
+| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |   9.03 | 1.04 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |  12    | 3.87 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |   8.43 | 1.93 |
 
 ### unit_size_median
 
 | kata               | cell_workflow          | cell_model             |   n |   null |   mean |   sd |
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |    5.6 | 1.29 |
-| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |    4.2 | 0.91 |
-| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |    6   | 2.21 |
-| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |    6.3 | 0.84 |
-| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |    7.8 | 2.51 |
-| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |    7.3 | 1.99 |
-| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |    4.6 | 1.82 |
-| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |    5.9 | 0.89 |
-| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |    4.9 | 1.67 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |    8.5 | 1.78 |
-| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |    5.5 | 1.58 |
+| claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   5.6  | 1.14 |
+| claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   4.6  | 1.14 |
+| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   7.3  | 1.4  |
+| claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   6.5  | 0.5  |
+| claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |  10.2  | 2.95 |
+| claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |   8.4  | 1.88 |
+| claim-office-prose | baseline-oneshot-v1-pi | glm-5-3                |   5 |      0 |   5.4  | 1.71 |
+| claim-office-prose | baseline-oneshot-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   6.8  | 1.35 |
+| claim-office-prose | baseline-oneshot-v1-pi | minimax-m3             |   5 |      0 |   6    | 1.22 |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8                |   4 |      0 |   8.62 | 1.8  |
+| claim-office-prose | baseline-oneshot-v1-pi | qwen3-8-flash-next     |   5 |      0 |   7.3  | 2.93 |
 
 ### tests_total
 

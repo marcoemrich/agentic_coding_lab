@@ -2,7 +2,7 @@
 
 _How does switching harness (Claude Code vs OpenCode vs pi) affect correctness, code quality, TDD discipline and cost when model (opus-4-8 via Requesty), workflow intention and prompt style are held constant?_
 
-Generated: 2026-10-12T10:46:34Z
+Generated: 2026-12-24T05:09:52Z
 
 Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
@@ -100,12 +100,12 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow              | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:---------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-requesty |   5 |      0 |   15   | 5.87 |
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-requesty |   5 |      0 |   11.6 | 1.52 |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-oc | opus-4-8-requesty |   5 |      0 |   18.4 | 6.99 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-requesty |   5 |      0 |   22   | 7.97 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-requesty |   5 |      0 |   13.4 | 3.97 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-oc | opus-4-8-requesty |   5 |      0 |   24   | 9.19 |
 | game-of-life-example-mapping | exact-hybrid-v4-cleaned-oc | opus-4-8-requesty |   5 |      0 |   21.8 | 3.96 |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-pi | opus-4-8-requesty |   5 |      0 |   22   | 4.12 |
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-pi | opus-4-8-requesty |   5 |      0 |   17.8 | 8.41 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-pi | opus-4-8-requesty |   5 |      0 |   25.2 | 1.1  |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-pi | opus-4-8-requesty |   5 |      0 |   21.4 | 1.52 |
 
 ### lines_of_code
 

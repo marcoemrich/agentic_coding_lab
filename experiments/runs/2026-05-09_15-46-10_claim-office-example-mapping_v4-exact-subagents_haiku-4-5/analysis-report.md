@@ -253,9 +253,9 @@ AssertionError: expected 50 to be +0 // Object.is equality
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 135 |
-| Functions | 16 |
+| Functions | 15 |
 | Longest Function | 29 lines |
-| Avg LOC/Function | 7.56 |
+| Avg LOC/Function | 8.13 |
 | Median LOC/Function | 5.00 |
 | Imports | 0 |
 

@@ -48,9 +48,10 @@
     "loc": 20,
     "functions": 1,
     "longest_function": 16,
-    "avg_loc_per_function": 16,
-    "median_loc_per_function": 16,
-    "imports": 0
+    "avg_loc_per_function": 16.0,
+    "median_loc_per_function": 16.0,
+    "imports": 0,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 712625,
@@ -65,5 +66,11 @@
     "legacy_refactorings_applied": 3,
     "legacy_tests_passed_immediately": 0
   },
-  "analyze_status": "ok"
+  "analyze_status": "ok",
+  "unit_quality": {
+    "units": 1,
+    "size_max": 16,
+    "size_avg": 16.0,
+    "size_median": 16.0
+  }
 }

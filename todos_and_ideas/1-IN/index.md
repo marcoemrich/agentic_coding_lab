@@ -26,27 +26,17 @@
   cross-harness options (APM, rulesync, Vercel skills, pi packages).
   See [exact-coding-distribution-research.md](exact-coding-distribution-research.md) (2026-11-01).
 
-* Re-analyze older TypeScript runs with the ESLint function lengths (2026-12-24).
-  The old brace counter reported `longest_function` too low in an estimated 220 of 1,945
-  TS runs, and skewed `functions`, `avg_loc_per_function` and `median_loc_per_function`.
-  On the new measurement (`clean_code.length_source`): RQ-tdd-vs-vibe-opus56,
-  RQ-models-ptdd-v12, RQ-ptdd-v12-refactor, RQ-ptdd-verification-split,
-  RQ-opus55-current-workflow, RQ-old-vs-new-exact-line-opus55, RQ-tdd-workflow-comparison-opus55,
-  RQ-current-models-ptdd, RQ-refactor-subagent-oc-vs-pi, RQ-workflow-axis-gpt61-sol,
-  RQ-exact-coding-typescript, RQ-ptdd-refactor-subagent-cross-model, RQ-tcr-variants-sol,
-  RQ-gpt6-sol-vs-gpt56-sol, RQ-inline-refactor-operationalization-opus-native and the three
-  RQ-test-list-dimensions-{opus-native,sol-pi,replication}.
-  - Next, the RQs with a high share of affected runs whose findings cite these metrics:
-    RQ dirs workflow-dev/1.20, 1.19, 1.17, 1.8, 1.7, questions-opencode/1.1,
-    questions-claude/2.3, 2.1, 4.9, 4.5, questions-pi/1.6, 1.2.
-  - First: RQ dirs questions-claude/4.9 and questions-pi/1.11 (both published), workflow-dev/1.23
-    and 1.24. Some of their cells already mix both measurements, and their findings still quote
-    the old length values. 99 runs are left there; doing them pulls in questions-claude/2.3 and
-    4.5, workflow-dev/1.19 and 1.20.
-  - Any other RQ that shares runs mixes both measurements on their next
-    aggregation. Check `length_source` before reading their length columns.
-  - Runs without `node_modules` need a reinstall first, or stay on the old counter.
-  - The Python detector closes a function at a nested `def` in the same way; check it too.
+* Update the findings that still quote function lengths of the old brace counter (2026-12-24).
+  All TypeScript runs with functions now carry ESLint lengths (`clean_code.length_source`), and
+  all RQs are aggregated on them. 40 `findings.md` still show old values in about 470 table
+  cells; prose and trophies need a check too.
+  - Published, by number of stale cells: questions-pi/1.6, questions-claude/4.6, 4.5,
+    questions-pi/1.11, questions-claude/2.3, questions-opencode/1.1, 1.2, questions-claude/4.8,
+    questions-pi/1.9, 1.5, questions-claude/4.1, 4.9, 4.7, questions-cross/1.2,
+    questions-cursor-cli/1.1, questions-claude/2.1, 5.1.
+  - Not published: kata-dev/1.2, 1.3 and workflow-dev/1.1-1.3, 1.5-1.9, 1.11, 1.13-1.24.
+* The Python detector for function lengths closes a function at a nested `def`, as the old
+  TypeScript brace counter did; check it.
 
 ## Use Architecture Concepts
 

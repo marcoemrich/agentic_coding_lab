@@ -42,9 +42,10 @@
     "loc": 175,
     "functions": 1,
     "longest_function": 256,
-    "avg_loc_per_function": 256,
-    "median_loc_per_function": 256,
-    "imports": 2
+    "avg_loc_per_function": 256.0,
+    "median_loc_per_function": 256.0,
+    "imports": 2,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 10963623,
@@ -64,5 +65,11 @@
     "exit_code": 0,
     "exit_reason": "ok",
     "rate_limited": false
+  },
+  "unit_quality": {
+    "units": 1,
+    "size_max": 256,
+    "size_avg": 256.0,
+    "size_median": 256.0
   }
 }

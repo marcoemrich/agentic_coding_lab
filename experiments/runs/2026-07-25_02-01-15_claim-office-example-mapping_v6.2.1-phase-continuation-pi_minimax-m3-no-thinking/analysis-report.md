@@ -89,10 +89,10 @@ AssertionError: expected 'npm warn Unknown env config "npm-glob…' to be '' // 
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 318 |
-| Functions | 18 |
-| Longest Function | 20 lines |
-| Avg LOC/Function | 5.72 |
-| Median LOC/Function | 5.00 |
+| Functions | 16 |
+| Longest Function | 21 lines |
+| Avg LOC/Function | 9.25 |
+| Median LOC/Function | 7.50 |
 | Imports | 3 |
 
 ## Code Smells

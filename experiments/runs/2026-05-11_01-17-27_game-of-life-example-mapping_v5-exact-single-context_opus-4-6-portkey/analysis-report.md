@@ -66,8 +66,8 @@ $ vitest run
 | LOC (non-blank) | 23 |
 | Functions | 3 |
 | Longest Function | 24 lines |
-| Avg LOC/Function | 9.00 |
-| Median LOC/Function | 2.00 |
+| Avg LOC/Function | 8.67 |
+| Median LOC/Function | 1.00 |
 | Imports | 0 |
 
 ## Code Smells

@@ -2,7 +2,7 @@
 
 _On native Opus 5, how does the current SOL Predictive-TDD workflow compare with the default EXACT Coding workflow on correctness, decomposition, development behavior, and efficiency?_
 
-Generated: 2026-12-24T04:39:22Z
+Generated: 2026-12-24T05:09:51Z
 
 Cells declared: 2 · matched runs: 28 · min_replicates: 5
 
@@ -34,21 +34,21 @@ Cells declared: 2 · matched runs: 28 · min_replicates: 5
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   5.92 | 0.77 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |   3.81 | 0.64 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |   5.12 | 0.82 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   4.95 | 1.12 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |   2    | 0    |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |   3.28 | 1.14 |
 
 ### longest_function
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |  18.7  | 5.38 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |  16.22 | 5.78 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc           | opus-5-no-thinking |  18 |      0 |  22.78 | 7.95 |
 
 ### cognitive_max
 

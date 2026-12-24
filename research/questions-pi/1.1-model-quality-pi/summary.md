@@ -2,7 +2,7 @@
 
 _How do the models reachable via the pi harness (Requesty routing) differ in code quality and TDD discipline on game-of-life-example-mapping with the exact-hybrid-v4.2-phase-continuation-pi workflow?_
 
-Generated: 2026-10-23T00:54:29Z
+Generated: 2026-12-24T05:09:55Z
 
 Cells declared: 12 · matched runs: 60 · min_replicates: 5
 
@@ -114,16 +114,16 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model       |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:-----------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |   17.4 |  5.5  |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |    5.8 |  3.63 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |   22.6 |  8.32 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |   13.4 |  4.28 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5         |   5 |      0 |   19.6 |  5.68 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol      |   5 |      0 |   21.2 |  2.17 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra    |   5 |      0 |   23.2 |  5.36 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-1          |   5 |      0 |   27.2 |  3.35 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |   22.6 |  7.6  |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |   21.6 |  6.77 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference |   5 |      0 |   15   |  8.43 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |   15   |  8.28 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |   26.8 |  1.79 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |   27   |  6.96 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference |   5 |      0 |   19.2 |  5.76 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |   17.2 |  4.6  |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro  |   5 |      0 |   25.4 |  7.33 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | qwen3-235b       |   5 |      0 |   46.6 | 13.58 |
 
@@ -131,33 +131,33 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model       |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:-----------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |   6.89 |  1.69 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |   2.62 |  0.62 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5         |   5 |      0 |   7.94 |  1.69 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol      |   5 |      0 |  13.7  |  5.29 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra    |   5 |      0 |  12.17 |  3.82 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |   8.03 |  1.81 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |   4.28 |  0.64 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5         |   5 |      0 |   8.44 |  2.13 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol      |   5 |      0 |  13.3  |  5.51 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra    |   5 |      0 |  11.8  |  3.91 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-1          |   5 |      0 |  10.58 |  2.35 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |  10.27 |  3.85 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |   8.52 |  2.46 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference |   5 |      0 |   7.11 |  3.89 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |   5.56 |  2.29 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro  |   5 |      0 |  14.31 | 11.75 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |  11.25 |  1.48 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |  11.58 |  4.49 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference |   5 |      0 |   8.11 |  2.83 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |   6.54 |  0.96 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro  |   5 |      0 |  14.2  | 11.82 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | qwen3-235b       |   5 |      0 |  34.5  | 19.36 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model       |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:-----------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |    2.7 |  1.3  |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |    2   |  0    |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5         |   5 |      0 |    5   |  1.37 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol      |   5 |      0 |   13.7 |  5.29 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra    |   5 |      0 |   11.3 |  5.56 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8         |   5 |      0 |    3.4 |  1.95 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty  |   5 |      0 |    2.3 |  0.67 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5         |   5 |      0 |    6   |  2.24 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol      |   5 |      0 |   13.3 |  5.51 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra    |   5 |      0 |   10.8 |  5.9  |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-1          |   5 |      0 |    4.8 |  1.44 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |    6.3 |  5.12 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |    3.4 |  0.42 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2          |   5 |      0 |    7   |  4.49 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7        |   5 |      0 |    7   |  4.62 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference |   5 |      0 |    4.9 |  3.85 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |    3.2 |  1.79 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3       |   5 |      0 |    3.6 |  1.47 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro  |   5 |      0 |   10.5 | 13.92 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | qwen3-235b       |   5 |      0 |   33.3 | 20.49 |
 

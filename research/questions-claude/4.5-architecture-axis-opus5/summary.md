@@ -2,7 +2,7 @@
 
 _Does the TDD architecture axis (inline-tdd-v1 structureless / single-context-v2 single context / hybrid-v2 hybrid / hybrid-v6 current generation) still rank the same way on opus-5 as it does on opus-4-7 — and does the decomposition metric change the answer?_
 
-Generated: 2026-10-12T10:46:31Z
+Generated: 2026-12-24T05:09:50Z
 
 Cells declared: 16 · matched runs: 111 · min_replicates: 5
 
@@ -33,43 +33,43 @@ Cells declared: 16 · matched runs: 111 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |   8.9  | 1.65 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |   5 |      0 |  13.07 | 2.95 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |   6.48 | 2.16 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |  10 |      0 |  16.52 | 4.55 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |   5.89 | 0.78 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   6 |      0 |  10.03 | 2.25 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |   4.12 | 1.12 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   9.58 | 1.77 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |  18 |      0 |   3.81 | 0.64 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |   7 |      0 |   5.75 | 1.56 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |   6 |      0 |   4.23 | 1.19 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |  10 |      0 |   6.56 | 2.67 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |   3.19 | 0.23 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |   3.67 | 0.52 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |   3.46 | 1    |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |   3.62 | 1.27 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |  11.19 | 1.71 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |   5 |      0 |  16.82 | 1.96 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |   7.71 | 1.63 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |  10 |      0 |  16.35 | 4.6  |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |   6.21 | 1.36 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   6 |      0 |  11.74 | 3.04 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |   5.33 | 1.55 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   9.42 | 1.57 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |  18 |      0 |   5.12 | 0.82 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |   7 |      0 |   6.38 | 1.62 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |   6 |      0 |   5.51 | 0.69 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |  10 |      0 |   6.71 | 2.01 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |   4.91 | 0.55 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |   4.17 | 0.66 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |   4.04 | 1.17 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |   4.59 | 1.26 |
 
 ### longest_function
 
 | kata                         | cell_workflow                           | cell_model           |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:---------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |  24.33 |  2.8  |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |   5 |      0 |  51.6  | 17.16 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |  14.5  |  5.01 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |  29    |  4.6  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |   5 |      0 |  62.6  | 20.18 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-5-no-thinking   |   6 |      0 |  18.5  |  5.01 |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-cc               | opus-4-7-no-thinking |  10 |      0 |  32.5  |  5.84 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |  18.6  |  6.69 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   6 |      0 |  32.67 | 10.19 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |   8    |  1.41 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |  19.8  |  6.65 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   6 |      0 |  34.17 | 11.05 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking   |   5 |      0 |  11.6  |  4.67 |
 | game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |  20.8  |  4.44 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |  18 |      0 |  16.22 |  5.78 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |   7 |      0 |  18.14 |  5.11 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |   6 |      0 |  10.17 |  3.31 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |  10 |      0 |  14.2  |  6.25 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |  13.83 |  3.19 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |  12    |  3    |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |   7.5  |  1.87 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |   8.4  |  2.88 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |  18 |      0 |  22.78 |  7.95 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |   7 |      0 |  18.86 |  4.3  |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking   |   6 |      0 |  14    |  3.58 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-no-thinking |  10 |      0 |  16.4  |  4.3  |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |  18.33 |  3.67 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |  13.6  |  4.1  |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking   |   6 |      0 |  10.33 |  3.33 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-4-7-no-thinking |   5 |      0 |  10.6  |  2.7  |
 
 ### cognitive_max
 

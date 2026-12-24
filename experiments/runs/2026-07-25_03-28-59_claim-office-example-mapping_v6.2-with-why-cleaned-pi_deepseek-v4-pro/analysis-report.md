@@ -69,8 +69,8 @@ Generated: 2026-07-25T20:33:43+02:00
 | LOC (non-blank) | 167 |
 | Functions | 5 |
 | Longest Function | 63 lines |
-| Avg LOC/Function | 15.00 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 32.40 |
+| Median LOC/Function | 28.00 |
 | Imports | 1 |
 
 ## Code Smells

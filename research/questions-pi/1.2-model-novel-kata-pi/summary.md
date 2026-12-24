@@ -2,7 +2,7 @@
 
 _How do the models reachable via the pi harness (Requesty routing) differ in correctness and TDD discipline on claim-office-example-mapping with the exact-hybrid-v4-cleaned-pi workflow?_
 
-Generated: 2026-10-23T02:10:27Z
+Generated: 2026-12-24T05:09:56Z
 
 Cells declared: 18 · matched runs: 90 · min_replicates: 5
 
@@ -173,24 +173,24 @@ Cells declared: 18 · matched runs: 90 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model                  |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:----------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8                    |   5 |      0 |   22   |  4.12 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8-no-thinking        |   5 |      0 |   18.2 |  5.89 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty             |   5 |      0 |   12.8 |  2.49 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty-no-thinking |   5 |      0 |    9.2 |  1.1  |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5                    |   5 |      0 |   20.6 | 10.41 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5-no-thinking        |   5 |      0 |   21.2 |  6.69 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7                   |   5 |      0 |   19.4 |  2.7  |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7-no-thinking       |   5 |      0 |   22.4 |  4.98 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8                    |   5 |      0 |   25.2 |  1.1  |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8-no-thinking        |   5 |      0 |   21.4 |  4.67 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty             |   5 |      0 |   21.8 |  8.53 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-5-requesty-no-thinking |   5 |      0 |   20   |  3.54 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5                    |   5 |      0 |   26   |  6.78 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | sonnet-5-no-thinking        |   5 |      0 |   33   | 18.84 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7                   |   5 |      0 |   22.2 |  2.95 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k2-7-no-thinking       |   5 |      0 |   22.6 |  4.83 |
 | claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3                  |   5 |      0 |   34.6 | 14.66 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3-no-thinking      |   5 |      0 |   28.8 |  5.36 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | minimax-m3-no-thinking      |   5 |      0 |   29.2 |  4.92 |
 | claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro             |   5 |      0 |   57   | 25.17 |
 | claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | deepseek-v4-pro-no-thinking |   5 |      0 |   77.6 | 36    |
 | claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | qwen3-235b                  |   5 |      0 |   33   | 28.04 |
 | claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | qwen3-235b-no-thinking      |   5 |      0 |   33.2 | 27.22 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2                     |   5 |      0 |   24   |  6.04 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference            |   5 |      0 |   21.4 |  5.32 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol                 |   5 |      0 |   24   |  7.42 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra               |   5 |      0 |   18.2 |  1.92 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | glm-5-2                     |   5 |      0 |   25.4 |  4.93 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | kimi-k3-sference            |   5 |      0 |   24.8 |  6.98 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol                 |   5 |      0 |   35   |  6.36 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-terra               |   5 |      0 |   21.4 |  5.64 |
 
 ### lines_of_code
 

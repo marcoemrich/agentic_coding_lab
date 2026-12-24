@@ -2,7 +2,7 @@
 
 _Are the effects of the pep and emoji reductions on the hybrid-v2 base additive (two independent channels) or jointly carried (a single 'prompt scaffolding' mechanism)?_
 
-Generated: 2026-10-12T10:46:48Z
+Generated: 2026-12-24T05:10:02Z
 
 Cells declared: 4 · matched runs: 25 · min_replicates: 5
 
@@ -39,10 +39,10 @@ Cells declared: 4 · matched runs: 25 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |  10 |      0 |   14.2 | 6.25 |
-| game-of-life-example-mapping | exact-hybrid-v2.1-no-pep-cc          | opus-4-7-portkey-no-thinking |   5 |      0 |   13.2 | 9.73 |
-| game-of-life-example-mapping | exact-hybrid-v2.2-no-emoji-cc        | opus-4-7-portkey-no-thinking |   5 |      0 |   11.4 | 4.34 |
-| game-of-life-example-mapping | exact-hybrid-v2.3-no-pep-no-emoji-cc | opus-4-7-portkey-no-thinking |   5 |      0 |   16.2 | 3.27 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |  10 |      0 |   16.4 | 4.3  |
+| game-of-life-example-mapping | exact-hybrid-v2.1-no-pep-cc          | opus-4-7-portkey-no-thinking |   5 |      0 |   17.2 | 6.22 |
+| game-of-life-example-mapping | exact-hybrid-v2.2-no-emoji-cc        | opus-4-7-portkey-no-thinking |   5 |      0 |   15.4 | 4.98 |
+| game-of-life-example-mapping | exact-hybrid-v2.3-no-pep-no-emoji-cc | opus-4-7-portkey-no-thinking |   5 |      0 |   17.6 | 3.05 |
 
 ### cognitive_max
 

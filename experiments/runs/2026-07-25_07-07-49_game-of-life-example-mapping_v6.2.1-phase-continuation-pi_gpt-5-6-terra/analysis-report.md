@@ -55,8 +55,8 @@ sh: 1: vitest: not found
 | LOC (non-blank) | 28 |
 | Functions | 2 |
 | Longest Function | 23 lines |
-| Avg LOC/Function | 12.50 |
-| Median LOC/Function | 12.50 |
+| Avg LOC/Function | 12.00 |
+| Median LOC/Function | 12.00 |
 | Imports | 0 |
 
 ## Code Smells

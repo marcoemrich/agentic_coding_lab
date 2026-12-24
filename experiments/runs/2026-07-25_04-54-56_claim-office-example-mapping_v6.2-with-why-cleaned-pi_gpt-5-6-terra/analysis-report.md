@@ -53,10 +53,10 @@ sh: 1: vitest: not found
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 93 |
-| Functions | 7 |
+| Functions | 6 |
 | Longest Function | 19 lines |
-| Avg LOC/Function | 9.14 |
-| Median LOC/Function | 6.00 |
+| Avg LOC/Function | 11.50 |
+| Median LOC/Function | 11.50 |
 | Imports | 1 |
 
 ## Code Smells

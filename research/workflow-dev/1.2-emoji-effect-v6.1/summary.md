@@ -2,7 +2,7 @@
 
 _Do decoration emojis (✅ ❌ 🔴 🟢 🔄 📋 🚨 ⚠️) in the workflow prompts (skills + refactor agent + rules/tdd.md) on the hybrid-v2 base have a measurable effect on code quality or TDD discipline?_
 
-Generated: 2026-10-12T10:46:46Z
+Generated: 2026-12-24T05:10:00Z
 
 Cells declared: 2 · matched runs: 10 · min_replicates: 5
 
@@ -33,8 +33,8 @@ Cells declared: 2 · matched runs: 10 · min_replicates: 5
 
 | kata                         | cell_workflow                   | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   15   | 8.72 |
-| game-of-life-example-mapping | exact-hybrid-v2.2-no-emoji-cc   | opus-4-7-no-thinking |   5 |      0 |   11.4 | 4.34 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   18   | 4.85 |
+| game-of-life-example-mapping | exact-hybrid-v2.2-no-emoji-cc   | opus-4-7-no-thinking |   5 |      0 |   15.4 | 4.98 |
 
 ### cognitive_max
 

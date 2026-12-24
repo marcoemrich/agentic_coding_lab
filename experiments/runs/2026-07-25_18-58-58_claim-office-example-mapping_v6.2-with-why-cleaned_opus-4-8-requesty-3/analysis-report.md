@@ -70,7 +70,7 @@ Damage amount cannot be negative: -200
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 156 |
-| Functions | 32 |
+| Functions | 34 |
 | Longest Function | 13 lines |
 | Avg LOC/Function | 3.50 |
 | Median LOC/Function | 2.00 |

@@ -2,7 +2,7 @@
 
 _On the OpenAI subscription route, does a refactor brief that optimises APP mass (hybrid-v4.2) decompose worse than one governed by the Four Rules of Simple Design alone (basic-sol-tdd) — at constant model, harness, kata and prompt style?_
 
-Generated: 2026-10-12T10:46:45Z
+Generated: 2026-12-24T05:09:59Z
 
 Cells declared: 3 · matched runs: 15 · min_replicates: 5
 
@@ -18,27 +18,27 @@ Cells declared: 3 · matched runs: 15 · min_replicates: 5
 
 ### avg_loc_per_function
 
-| kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
-|:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |   8.45 | 2.41 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   7.42 | 1.04 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |   9.52 | 5.69 |
+| kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |    sd |
+|:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|------:|
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |   9.88 |  3.43 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   9.97 |  1.55 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |  23.41 | 13.7  |
 
 ### median_loc_per_function
 
-| kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
-|:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |    6.1 | 1.82 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |    4.5 | 0.87 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |    6   | 3.67 |
+| kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |    sd |
+|:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|------:|
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |    6.6 |  2.38 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |    9.9 |  2.04 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |   22.7 | 14.67 |
 
 ### longest_function
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |   27   | 11.34 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex |   5 |      0 |   30.2 | 18.43 |
 | claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   20.8 |  2.39 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |   24   | 13.17 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex |   5 |      0 |   44.6 | 21.1  |
 
 ### code_mass
 

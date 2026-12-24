@@ -48,10 +48,11 @@
   "clean_code": {
     "loc": 198,
     "functions": 25,
-    "longest_function": 16,
-    "avg_loc_per_function": 4.48,
+    "longest_function": 35,
+    "avg_loc_per_function": 6.12,
     "imports": 1,
-    "median_loc_per_function": 2
+    "median_loc_per_function": 2.0,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 35578968,
@@ -67,5 +68,11 @@
     "legacy_refactorings_applied": 14,
     "legacy_tests_passed_immediately": 27
   },
-  "analyze_status": "ok"
+  "analyze_status": "ok",
+  "unit_quality": {
+    "units": 25,
+    "size_max": 35,
+    "size_avg": 6.12,
+    "size_median": 2.0
+  }
 }

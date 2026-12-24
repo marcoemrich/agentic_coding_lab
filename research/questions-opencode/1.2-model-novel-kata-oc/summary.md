@@ -2,7 +2,7 @@
 
 _How do five models reachable via the OpenCode harness differ in correctness and TDD discipline on claim-office-example-mapping with the exact-single-context-v2-testlist-fix-oc workflow?_
 
-Generated: 2026-10-19T08:16:09Z
+Generated: 2026-12-24T05:09:54Z
 
 Cells declared: 8 · matched runs: 40 · min_replicates: 5
 
@@ -103,14 +103,14 @@ Cells declared: 8 · matched runs: 40 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model                 |   n |   null |   mean |     sd |
 |:-----------------------------|:----------------------------------------|:---------------------------|----:|-------:|-------:|-------:|
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   25.4 |   3.36 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | kimi-k2-6                  |   5 |      0 |   54.4 |  21.62 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | minimax-m2-7               |   5 |      0 |   30   |  21.7  |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |   98.4 |  72.94 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | opus-4-7-portkey           |   5 |      0 |   29.4 |   6.02 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | kimi-k2-6                  |   5 |      0 |   67   |   7.71 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | minimax-m2-7               |   5 |      0 |   31.2 |  22.61 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | gemini-3-5-flash           |   5 |      0 |  116.6 |  77.39 |
 | claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | glm-5-1                    |   5 |      0 |   28.8 |   6.22 |
 | claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | mistral-medium-3-5         |   5 |      0 |  122.8 | 116.43 |
 | claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-flash-requesty |   5 |      0 |   15.6 |  11.72 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |   34.6 |  27.85 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-oc | deepseek-v4-pro-requesty   |   5 |      0 |   36   |  26.97 |
 
 ### lines_of_code
 

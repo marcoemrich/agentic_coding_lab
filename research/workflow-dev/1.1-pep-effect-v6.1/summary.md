@@ -2,7 +2,7 @@
 
 _Do psychological justifications ('pep talks') in the Red and Green skill prompts on the hybrid-v2 base deliver a measurable code quality or TDD discipline advantage over purely operational instructions?_
 
-Generated: 2026-10-12T10:46:42Z
+Generated: 2026-12-24T05:09:57Z
 
 Cells declared: 2 · matched runs: 10 · min_replicates: 5
 
@@ -33,8 +33,8 @@ Cells declared: 2 · matched runs: 10 · min_replicates: 5
 
 | kata                         | cell_workflow                   | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   15   | 8.72 |
-| game-of-life-example-mapping | exact-hybrid-v2.1-no-pep-cc     | opus-4-7-no-thinking |   5 |      0 |   13.2 | 9.73 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-no-thinking |   5 |      0 |   18   | 4.85 |
+| game-of-life-example-mapping | exact-hybrid-v2.1-no-pep-cc     | opus-4-7-no-thinking |   5 |      0 |   17.2 | 6.22 |
 
 ### cognitive_max
 

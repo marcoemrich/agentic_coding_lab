@@ -2,7 +2,7 @@
 
 _Can all remaining TypeScript/Vitest-specific instructions be moved from the Opus/Hybrid workflow core, phase commands and refactor agent into its existing stack profile without changing correctness, TDD discipline, refactoring behaviour, code quality or cost?_
 
-Generated: 2026-10-12T10:46:46Z
+Generated: 2026-12-24T05:10:00Z
 
 Cells declared: 4 · matched runs: 34 · min_replicates: 5
 
@@ -48,19 +48,19 @@ Cells declared: 4 · matched runs: 34 · min_replicates: 5
 
 | kata                         | cell_workflow                      | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |   6 |      0 |   4.23 | 1.19 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |  18 |      0 |   3.81 | 0.64 |
-| game-of-life-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |   4.13 | 2.06 |
-| claim-office-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |   4.45 | 2.61 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |   6 |      0 |   5.51 | 0.69 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |  18 |      0 |   5.12 | 0.82 |
+| game-of-life-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |   6.02 | 1.22 |
+| claim-office-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |   6.74 | 4.37 |
 
 ### longest_function
 
 | kata                         | cell_workflow                      | cell_model         |   n |   null |   mean |    sd |
 |:-----------------------------|:-----------------------------------|:-------------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |   6 |      0 |  10.17 |  3.31 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |  18 |      0 |  16.22 |  5.78 |
-| game-of-life-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |   7.4  |  4.1  |
-| claim-office-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |  19.6  | 13.13 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |   6 |      0 |  14    |  3.58 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc    | opus-5-no-thinking |  18 |      0 |  22.78 |  7.95 |
+| game-of-life-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |  15    |  5.24 |
+| claim-office-example-mapping | exact-hybrid-v2.9-stack-profile-cc | opus-5-no-thinking |   5 |      0 |  25.8  | 17.58 |
 
 ### cognitive_max
 

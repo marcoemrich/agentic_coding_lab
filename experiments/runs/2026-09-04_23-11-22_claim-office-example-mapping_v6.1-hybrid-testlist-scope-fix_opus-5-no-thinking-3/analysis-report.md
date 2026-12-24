@@ -69,9 +69,9 @@ unknown item type: broomstick
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 326 |
-| Functions | 38 |
-| Longest Function | 12 lines |
-| Avg LOC/Function | 2.87 |
+| Functions | 46 |
+| Longest Function | 27 lines |
+| Avg LOC/Function | 4.39 |
 | Median LOC/Function | 2.00 |
 | Imports | 1 |
 

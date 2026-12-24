@@ -2,7 +2,7 @@
 
 _Does the code-quality profile of Opus (opus-4-8) differ between the Claude Code and the pi harness, each with and without thinking, at a constant workflow generation (hybrid-v4)?_
 
-Generated: 2026-10-12T10:46:35Z
+Generated: 2026-12-24T05:09:53Z
 
 Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
@@ -57,19 +57,19 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-requesty    |   5 |      0 |   11.6 | 1.52 |
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-no-thinking |   5 |      0 |   11.8 | 6.5  |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8             |   5 |      0 |   17.4 | 5.5  |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-requesty    |   5 |      0 |   13.4 | 3.97 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-no-thinking |   5 |      0 |   16.2 | 5.59 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8             |   5 |      0 |   22.6 | 8.32 |
 | game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8-no-thinking |   5 |      0 |   17.8 | 5.31 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-requesty    |   5 |      0 |   5.44 | 1.43 |
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-no-thinking |   5 |      0 |   4.89 | 2.06 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8             |   5 |      0 |   6.89 | 1.69 |
-| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8-no-thinking |   5 |      0 |   8.19 | 2.01 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-requesty    |   5 |      0 |   5.78 | 1.25 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc              | opus-4-8-no-thinking |   5 |      0 |   5.61 | 1.23 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8             |   5 |      0 |   8.03 | 1.81 |
+| game-of-life-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | opus-4-8-no-thinking |   5 |      0 |   8.2  | 1.9  |
 
 ### lines_of_code
 

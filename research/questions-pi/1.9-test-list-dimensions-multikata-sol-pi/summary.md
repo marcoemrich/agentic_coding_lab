@@ -2,7 +2,7 @@
 
 _Across Game of Life and Sphinx Score on GPT-5.6 SOL/pi, does the v1.6 independent-dimensions test-list cross-check justify its overhead relative to the v1.5 SOL default?_
 
-Generated: 2026-10-12T10:46:42Z
+Generated: 2026-12-24T05:09:57Z
 
 Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
@@ -57,36 +57,36 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.55 | 1.07 |
-| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.71 | 0.5  |
-| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |   5.91 | 1.35 |
+| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   5.9  | 1    |
+| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   4.91 | 0.31 |
+| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |   6.24 | 1.04 |
 | sphinx-score-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |   5.34 | 0.73 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    4.2 | 0.84 |
-| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    4.6 | 1.14 |
-| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    4.7 | 0.97 |
+| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    4.6 | 1.52 |
+| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    5.2 | 0.84 |
+| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    4.8 | 0.84 |
 | sphinx-score-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    5.2 | 0.84 |
 
 ### longest_function
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   10.8 | 1.92 |
-| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    7.2 | 1.64 |
-| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |   11.8 | 3.9  |
+| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |   11.4 | 1.14 |
+| sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    7.4 | 1.52 |
+| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |   12.6 | 3.29 |
 | sphinx-score-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    8.2 | 1.3  |
 
 ### functions
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    6.4 | 0.89 |
+| game-of-life-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    6.2 | 0.45 |
 | sphinx-score-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |   5 |      0 |    4.8 | 0.45 |
-| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    5.8 | 1.3  |
+| game-of-life-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    5.6 | 1.34 |
 | sphinx-score-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |   5 |      0 |    4.6 | 0.55 |
 
 ### cognitive_max

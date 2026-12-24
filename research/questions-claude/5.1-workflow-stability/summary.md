@@ -2,7 +2,7 @@
 
 _How stable are code quality and TDD discipline per workflow across replicates, and under which conditions is n=3 a sufficient replicate count?_
 
-Generated: 2026-10-15T08:19:14Z
+Generated: 2026-12-24T05:09:51Z
 
 Cells declared: 6 · matched runs: 59 · min_replicates: 10
 
@@ -48,9 +48,9 @@ Cells declared: 6 · matched runs: 59 · min_replicates: 10
 | game-of-life-prose           | baseline-oneshot-v1-cc     | opus-4-7-no-thinking |  10 |      0 |  31.7  | 3.3  |
 | game-of-life-prose           | baseline-iterative-v1-cc   | opus-4-7-no-thinking |  10 |      0 |  32.1  | 4.61 |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-7-no-thinking |  10 |      0 |  32.5  | 5.84 |
-| game-of-life-example-mapping | exact-subagents-v1-cc      | opus-4-7-no-thinking |  10 |      0 |   8.1  | 4.04 |
-| game-of-life-example-mapping | exact-single-context-v1-cc | opus-4-7-no-thinking |   9 |      0 |  17.11 | 9.77 |
-| game-of-life-example-mapping | exact-hybrid-v1-cc         | opus-4-7-no-thinking |  10 |      0 |  13.1  | 5.97 |
+| game-of-life-example-mapping | exact-subagents-v1-cc      | opus-4-7-no-thinking |  10 |      0 |  14.1  | 7.26 |
+| game-of-life-example-mapping | exact-single-context-v1-cc | opus-4-7-no-thinking |   9 |      0 |  24.78 | 6.14 |
+| game-of-life-example-mapping | exact-hybrid-v1-cc         | opus-4-7-no-thinking |  10 |      0 |  17.9  | 3.84 |
 
 ### mccabe_max
 

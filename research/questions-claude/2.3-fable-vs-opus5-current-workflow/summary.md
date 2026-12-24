@@ -2,7 +2,7 @@
 
 _How do Fable 5, Fable 5.1, Opus 5 and Sonnet 5 (each no-thinking, on the Claude Max subscription) differ in correctness and code quality on the novel claim-office kata under the current exact-coding baseline workflow?_
 
-Generated: 2026-10-12T10:46:27Z
+Generated: 2026-12-24T05:09:47Z
 
 Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
@@ -48,19 +48,19 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                   | cell_model                  | cell_harness   |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------|:----------------------------|:---------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-5-no-thinking          | 2.1.267        |   5 |      0 |   3.45 | 0.64 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-no-thinking         | 2.1.267        |   5 |      0 |   4.79 | 0.75 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-1-no-thinking       | 2.1.267        |   5 |      0 |   3.63 | 0.43 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | sonnet-5-native-no-thinking | 2.1.267        |   5 |      0 |   6.5  | 1.39 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-5-no-thinking          | 2.1.267        |   5 |      0 |   4.73 | 0.35 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-no-thinking         | 2.1.267        |   5 |      0 |   8.62 | 1.41 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-1-no-thinking       | 2.1.267        |   5 |      0 |   4.07 | 0.83 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | sonnet-5-native-no-thinking | 2.1.267        |   5 |      0 |   8.66 | 2.05 |
 
 ### longest_function
 
-| kata                         | cell_workflow                   | cell_model                  | cell_harness   |   n |   null |   mean |    sd |
-|:-----------------------------|:--------------------------------|:----------------------------|:---------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-5-no-thinking          | 2.1.267        |   5 |      0 |   13.6 |  6.62 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-no-thinking         | 2.1.267        |   5 |      0 |   17.6 |  3.21 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-1-no-thinking       | 2.1.267        |   5 |      0 |   14.4 |  2.61 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | sonnet-5-native-no-thinking | 2.1.267        |   5 |      0 |   26.2 | 11.86 |
+| kata                         | cell_workflow                   | cell_model                  | cell_harness   |   n |   null |   mean |   sd |
+|:-----------------------------|:--------------------------------|:----------------------------|:---------------|----:|-------:|-------:|-----:|
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-5-no-thinking          | 2.1.267        |   5 |      0 |   21.6 | 9.13 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-no-thinking         | 2.1.267        |   5 |      0 |   31.2 | 6.22 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | fable-5-1-no-thinking       | 2.1.267        |   5 |      0 |   16.2 | 3.03 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | sonnet-5-native-no-thinking | 2.1.267        |   5 |      0 |   27.8 | 9.6  |
 
 ### cognitive_max
 

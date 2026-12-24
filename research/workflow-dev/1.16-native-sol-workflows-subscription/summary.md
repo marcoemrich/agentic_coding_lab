@@ -2,7 +2,7 @@
 
 _On the OpenAI subscription route, does a workflow line written natively for Sol (basic-sol-tdd, Predictive TDD) beat structureless TDD (inline-tdd-v1) — the floor that no Opus-derived architecture clears on this model?_
 
-Generated: 2026-10-12T10:46:45Z
+Generated: 2026-12-24T05:09:59Z
 
 Cells declared: 9 · matched runs: 45 · min_replicates: 5
 
@@ -68,14 +68,14 @@ Cells declared: 9 · matched runs: 45 · min_replicates: 5
 
 | kata                         | cell_workflow              | cell_model        |   n |   null |   mean |    sd |
 |:-----------------------------|:---------------------------|:------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   27   | 11.34 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   11.2 |  1.3  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   30.2 | 18.43 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   11.6 |  1.14 |
 | sphinx-score-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   15.4 |  3.05 |
 | claim-office-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   20.8 |  2.39 |
 | game-of-life-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   14   |  4.95 |
 | sphinx-score-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   13.2 |  2.39 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   18.4 |  3.65 |
-| game-of-life-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   12.8 |  2.86 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   19.2 |  4.66 |
+| game-of-life-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   13.4 |  2.07 |
 | sphinx-score-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   16.2 |  5.63 |
 
 ### smell_total
@@ -96,14 +96,14 @@ Cells declared: 9 · matched runs: 45 · min_replicates: 5
 
 | kata                         | cell_workflow              | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:---------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   8.45 | 2.41 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   6.75 | 1.4  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   9.88 | 3.43 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |   7.12 | 1.21 |
 | sphinx-score-example-mapping | baseline-inline-tdd-v1-pi  | gpt-5-6-sol-codex |   5 |      0 |  14.5  | 3.32 |
-| claim-office-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   7.42 | 1.04 |
-| game-of-life-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   7.44 | 1.59 |
+| claim-office-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   9.97 | 1.55 |
+| game-of-life-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |   7.39 | 1.66 |
 | sphinx-score-example-mapping | exact-sol-v1-pi            | gpt-5-6-sol-codex |   5 |      0 |  13.2  | 2.39 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   7.75 | 1.2  |
-| game-of-life-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   7.01 | 1.24 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   9.88 | 1.96 |
+| game-of-life-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |   7.61 | 0.57 |
 | sphinx-score-example-mapping | exact-sol-v1.1-subagent-pi | gpt-5-6-sol-codex |   5 |      0 |  15.9  | 6.25 |
 
 ### verification_pct

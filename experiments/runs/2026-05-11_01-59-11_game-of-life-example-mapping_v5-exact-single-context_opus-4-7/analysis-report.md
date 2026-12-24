@@ -68,7 +68,7 @@ pnpm: Command failed with exit code 1: /usr/local/bin/node /home/experimenter/.c
 | LOC (non-blank) | 37 |
 | Functions | 5 |
 | Longest Function | 12 lines |
-| Avg LOC/Function | 7.40 |
+| Avg LOC/Function | 7.20 |
 | Median LOC/Function | 9.00 |
 | Imports | 0 |
 

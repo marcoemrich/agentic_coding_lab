@@ -2,7 +2,7 @@
 
 _Do why blocks (causal justifications alongside MUSTs) on the hybrid-v2 base carry a measurable TDD discipline or correctness advantage over purely imperative instructions — with PEP fully retained?_
 
-Generated: 2026-10-12T10:46:49Z
+Generated: 2026-12-24T05:10:02Z
 
 Cells declared: 2 · matched runs: 15 · min_replicates: 8
 
@@ -54,8 +54,8 @@ Cells declared: 2 · matched runs: 15 · min_replicates: 8
 
 | kata                         | cell_workflow                   | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   7 |      0 |  18.14 | 5.11 |
-| claim-office-example-mapping | exact-hybrid-v3-with-why-cc     | opus-4-7-portkey-no-thinking |   8 |      0 |  13.25 | 1.58 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   7 |      0 |  18.86 | 4.3  |
+| claim-office-example-mapping | exact-hybrid-v3-with-why-cc     | opus-4-7-portkey-no-thinking |   8 |      0 |  13.5  | 1.69 |
 
 ### cognitive_max
 

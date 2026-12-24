@@ -296,7 +296,7 @@ AssertionError: expected { payout: 177, remainingCap: 1823 } to deeply equal { p
 | LOC (non-blank) | 176 |
 | Functions | 15 |
 | Longest Function | 23 lines |
-| Avg LOC/Function | 7.27 |
+| Avg LOC/Function | 7.33 |
 | Median LOC/Function | 5.00 |
 | Imports | 1 |
 

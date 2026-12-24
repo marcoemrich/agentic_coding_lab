@@ -74,9 +74,9 @@ npm warn Unknown env config "_jsr-registry". This will stop working in the next 
 |--------|-------|
 | LOC (non-blank) | 183 |
 | Functions | 17 |
-| Longest Function | 14 lines |
-| Avg LOC/Function | 6.35 |
-| Median LOC/Function | 6.00 |
+| Longest Function | 18 lines |
+| Avg LOC/Function | 7.76 |
+| Median LOC/Function | 7.00 |
 | Imports | 1 |
 
 ## Code Smells

@@ -2,7 +2,7 @@
 
 _Does the audit bundle (rationale additions + red-phase hardening) reproduce, on the exact-hybrid-v4-cleaned-cc base, the effects measured in the archived RQ-audit against v6.5-lean (discipline gain, variance shrink, token/wallclock surcharge while preserving correctness)?_
 
-Generated: 2026-10-12T10:46:50Z
+Generated: 2026-12-24T05:10:03Z
 
 Cells declared: 2 · matched runs: 20 · min_replicates: 10
 
@@ -40,8 +40,8 @@ Cells declared: 2 · matched runs: 20 · min_replicates: 10
 
 | kata                         | cell_workflow                     | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc        | opus-4-7-portkey-no-thinking |  10 |      0 |   12.2 | 6.89 |
-| game-of-life-example-mapping | exact-hybrid-v4.3-audit-bundle-cc | opus-4-7-portkey-no-thinking |  10 |      0 |   12.7 | 4.32 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc        | opus-4-7-portkey-no-thinking |  10 |      0 |   15.5 | 4.9  |
+| game-of-life-example-mapping | exact-hybrid-v4.3-audit-bundle-cc | opus-4-7-portkey-no-thinking |  10 |      0 |   14.5 | 2.07 |
 
 ### cognitive_max
 

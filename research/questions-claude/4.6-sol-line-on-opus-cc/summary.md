@@ -2,7 +2,7 @@
 
 _Is the native Sol workflow line (basic-sol-tdd, Predictive TDD, Four Rules refactor) better only on Sol/pi, or does it also beat the opus line on Opus with native Claude Code — and does the APP effect that suppresses decomposition on Sol reproduce there?_
 
-Generated: 2026-10-19T05:09:13Z
+Generated: 2026-12-24T05:09:50Z
 
 Cells declared: 6 · matched runs: 31 · min_replicates: 5
 
@@ -23,34 +23,34 @@ Cells declared: 6 · matched runs: 31 · min_replicates: 5
 
 | kata                         | cell_workflow              | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:---------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |   8.81 | 1.71 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |   8.9  | 1.65 |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |   6.65 | 0.69 |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |   7.86 | 1.6  |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |   4.19 | 0.73 |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |   4.4  | 0.42 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |   9.13 | 1.76 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |  11.19 | 1.71 |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |   7.01 | 1    |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |   8.37 | 2.03 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |   5.47 | 0.93 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |   5.48 | 0.92 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow              | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:---------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |   7.7  | 1.48 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |   7.17 | 2.32 |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |   6    | 0.71 |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |   6.7  | 1.4  |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |   2    | 0    |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |   2    | 0    |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |   8    | 1.22 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |   9.17 | 3.01 |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |   6.2  | 0.84 |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |   6.9  | 1.64 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |   3.5  | 1.66 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |   2.9  | 1.52 |
 
 ### longest_function
 
 | kata                         | cell_workflow              | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:---------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |  23.4  | 6.99 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |  24.33 | 2.8  |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |  19.4  | 3.58 |
-| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |  22.4  | 4.51 |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |  21.2  | 8.87 |
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |  23.4  | 5.81 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-4-8-no-thinking |   5 |      0 |   23.4 | 6.99 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc  | opus-5-no-thinking   |   6 |      0 |   29   | 4.6  |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-4-8-no-thinking |   5 |      0 |   19.4 | 3.58 |
+| claim-office-example-mapping | exact-sol-v1-cc            | opus-5-no-thinking   |   5 |      0 |   22.4 | 4.51 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-4-8-no-thinking |   5 |      0 |   22.4 | 7.33 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc | opus-5-no-thinking   |   5 |      0 |   27.8 | 7.01 |
 
 ### code_mass
 

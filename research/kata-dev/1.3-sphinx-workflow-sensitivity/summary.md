@@ -2,7 +2,7 @@
 
 _Does sphinx-score resolve a workflow difference in code quality — does the decomposition gap between a minimal and an elaborate TDD workflow show up as clearly as it does on claim-office?_
 
-Generated: 2026-10-12T10:46:26Z
+Generated: 2026-12-24T05:09:46Z
 
 Cells declared: 6 · matched runs: 36 · min_replicates: 6
 
@@ -23,23 +23,23 @@ Cells declared: 6 · matched runs: 36 · min_replicates: 6
 
 | kata                         | cell_workflow                | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   5.83 | 1.94 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   7    | 1.55 |
 | sphinx-score-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  11    | 1.9  |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  13.83 | 3.19 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  24.33 | 2.8  |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   7.5  | 1.87 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  14.5  | 5.01 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  18.33 | 3.67 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  29    | 4.6  |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  10.33 | 3.33 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  18.5  | 5.01 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.54 | 1.11 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.12 | 0.67 |
 | sphinx-score-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   8.38 | 1.42 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.19 | 0.23 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   8.9  | 1.65 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   3.46 | 1    |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   6.48 | 2.16 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.91 | 0.55 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  11.19 | 1.71 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   4.04 | 1.17 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   7.71 | 1.63 |
 
 ### cognitive_max
 
@@ -69,10 +69,10 @@ Cells declared: 6 · matched runs: 36 · min_replicates: 6
 |:-----------------------------|:-----------------------------|:-------------------|----:|-------:|-------:|-----:|
 | sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   6.5  | 1.64 |
 | sphinx-score-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   3.5  | 0.55 |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  38    | 5.51 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  14.5  | 3.15 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |  41.5  | 3.78 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |  15.17 | 4.17 |
 | game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking |   6 |      0 |   8.5  | 2.07 |
-| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   4.83 | 1.17 |
+| game-of-life-example-mapping | baseline-inline-tdd-v1-cc    | opus-5-no-thinking |   6 |      0 |   5    | 1.1  |
 
 ### smell_total
 

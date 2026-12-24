@@ -2,7 +2,7 @@
 
 _Can sphinx-score replace claim-office as the lab's correctness kata — does it separate a strong from a weak model as sharply, at a lower cost per data point?_
 
-Generated: 2026-10-12T10:46:25Z
+Generated: 2026-12-24T05:09:46Z
 
 Cells declared: 4 · matched runs: 12 · min_replicates: 6
 
@@ -75,18 +75,18 @@ Cells declared: 4 · matched runs: 12 · min_replicates: 6
 
 | kata                         | cell_workflow                | cell_model            |   n |   null |   mean |     sd |
 |:-----------------------------|:-----------------------------|:----------------------|----:|-------:|-------:|-------:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   5.83 |   1.94 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   7    |   1.55 |
 | sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | haiku-4-5-no-thinking |   0 |      0 | nan    | nan    |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |  13.83 |   3.19 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |  18.33 |   3.67 |
 | claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | haiku-4-5-no-thinking |   0 |      0 | nan    | nan    |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                | cell_model            |   n |   null |   mean |     sd |
 |:-----------------------------|:-----------------------------|:----------------------|----:|-------:|-------:|-------:|
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   3.54 |   1.11 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   4.12 |   0.67 |
 | sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc | haiku-4-5-no-thinking |   0 |      0 | nan    | nan    |
-| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   3.19 |   0.23 |
+| claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | opus-5-no-thinking    |   6 |      0 |   4.91 |   0.55 |
 | claim-office-example-mapping | exact-hybrid-v6-lab-split-cc | haiku-4-5-no-thinking |   0 |      0 | nan    | nan    |
 
 ### cognitive_max

@@ -2,7 +2,7 @@
 
 _Does the cleanup equivalence result from RQ-1.6 (claim-office) also generalize to the training-known game-of-life kata, or does exact-hybrid-v4-cleaned-cc show a different effect there than on claim-office?_
 
-Generated: 2026-10-12T10:46:49Z
+Generated: 2026-12-24T05:10:03Z
 
 Cells declared: 2 · matched runs: 15 · min_replicates: 5
 
@@ -33,8 +33,8 @@ Cells declared: 2 · matched runs: 15 · min_replicates: 5
 
 | kata                         | cell_workflow               | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v3-with-why-cc | opus-4-7-portkey-no-thinking |   5 |      0 |    9.4 | 8.29 |
-| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc  | opus-4-7-portkey-no-thinking |  10 |      0 |   12.2 | 6.89 |
+| game-of-life-example-mapping | exact-hybrid-v3-with-why-cc | opus-4-7-portkey-no-thinking |   5 |      0 |   13.2 | 5.07 |
+| game-of-life-example-mapping | exact-hybrid-v4-cleaned-cc  | opus-4-7-portkey-no-thinking |  10 |      0 |   15.5 | 4.9  |
 
 ### cognitive_max
 

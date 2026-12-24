@@ -2,7 +2,7 @@
 
 _Which form of context structuring — isolated subagent contexts per TDD phase (subagents-v2), a shared, accumulated single context (single-context-v2), a hybrid with skill-based red/green in the shared context and an isolated refactor subagent (hybrid-v2), or a hybrid with isolated green and refactor subagents alongside a shared-context test list/red (green-refactor-v2) — leads to better code quality?_
 
-Generated: 2026-10-12T10:46:31Z
+Generated: 2026-12-24T05:09:49Z
 
 Cells declared: 4 · matched runs: 21 · min_replicates: 3
 
@@ -39,10 +39,10 @@ Cells declared: 4 · matched runs: 21 · min_replicates: 3
 
 | kata                         | cell_workflow                           | cell_model                   |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:-----------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | exact-subagents-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |   5 |      0 |  40.8  | 27.12 |
-| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   6 |      0 |  32.67 | 10.19 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-portkey-no-thinking |   7 |      0 |  18.14 |  5.11 |
-| claim-office-example-mapping | exact-green-refactor-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   3 |      0 |  19.33 |  2.52 |
+| claim-office-example-mapping | exact-subagents-v2-testlist-fix-cc      | opus-4-7-portkey-no-thinking |   5 |      0 |  42.8  | 25.92 |
+| claim-office-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   6 |      0 |  34.17 | 11.05 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-4-7-portkey-no-thinking |   7 |      0 |  18.86 |  4.3  |
+| claim-office-example-mapping | exact-green-refactor-v2-testlist-fix-cc | opus-4-7-portkey-no-thinking |   3 |      0 |  22.67 |  6.03 |
 
 ### production_loc
 

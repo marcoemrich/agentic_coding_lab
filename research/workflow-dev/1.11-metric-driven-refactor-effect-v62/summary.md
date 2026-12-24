@@ -2,7 +2,7 @@
 
 _Does a refactor agent that measures deterministic metrics itself pre/post (ESLint smells, SonarJS cognitive complexity, McCabe cyclomatic complexity) and reports APP mass alongside them improve code quality on claim-office relative to the baseline exact-hybrid-v4-cleaned-cc workflow — without damaging correctness or TDD discipline?_
 
-Generated: 2026-10-12T16:44:07Z
+Generated: 2026-12-24T05:09:58Z
 
 Cells declared: 2 · matched runs: 13 · min_replicates: 5
 
@@ -47,15 +47,15 @@ Cells declared: 2 · matched runs: 13 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc           | opus-4-7-no-thinking |   8 |      0 |  12.38 | 1.41 |
-| claim-office-example-mapping | exact-hybrid-v4.4-metric-refactor-cc | opus-4-7-no-thinking |   5 |      0 |  13    | 3.08 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc           | opus-4-7-no-thinking |   8 |      0 |  13.12 | 1.81 |
+| claim-office-example-mapping | exact-hybrid-v4.4-metric-refactor-cc | opus-4-7-no-thinking |   5 |      0 |  13.2  | 3.11 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                        | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc           | opus-4-7-no-thinking |   8 |      0 |   4.22 | 0.3  |
-| claim-office-example-mapping | exact-hybrid-v4.4-metric-refactor-cc | opus-4-7-no-thinking |   5 |      0 |   4.37 | 0.52 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc           | opus-4-7-no-thinking |   8 |      0 |   4.72 | 0.42 |
+| claim-office-example-mapping | exact-hybrid-v4.4-metric-refactor-cc | opus-4-7-no-thinking |   5 |      0 |   4.85 | 1.06 |
 
 ### smell_total
 

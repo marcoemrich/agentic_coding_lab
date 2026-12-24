@@ -66,10 +66,10 @@ pnpm: Command failed with exit code 1: /usr/local/bin/node /home/experimenter/.c
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 26 |
-| Functions | 2 |
+| Functions | 3 |
 | Longest Function | 13 lines |
-| Avg LOC/Function | 8.50 |
-| Median LOC/Function | 8.50 |
+| Avg LOC/Function | 8.67 |
+| Median LOC/Function | 9.00 |
 | Imports | 0 |
 
 ## Code Smells

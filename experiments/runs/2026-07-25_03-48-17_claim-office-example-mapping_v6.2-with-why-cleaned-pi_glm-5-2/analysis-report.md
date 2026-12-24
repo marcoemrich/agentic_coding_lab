@@ -74,8 +74,8 @@ damage references item not covered by policy: sword
 | LOC (non-blank) | 162 |
 | Functions | 16 |
 | Longest Function | 20 lines |
-| Avg LOC/Function | 6.25 |
-| Median LOC/Function | 4.00 |
+| Avg LOC/Function | 6.94 |
+| Median LOC/Function | 5.50 |
 | Imports | 2 |
 
 ## Code Smells

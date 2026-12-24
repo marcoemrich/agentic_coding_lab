@@ -45,9 +45,10 @@
     "loc": 54,
     "functions": 3,
     "longest_function": 47,
-    "avg_loc_per_function": 22,
-    "median_loc_per_function": 16,
-    "imports": 0
+    "avg_loc_per_function": 22.0,
+    "median_loc_per_function": 16.0,
+    "imports": 0,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 6535630,
@@ -68,5 +69,11 @@
   "model": "qwen3-235b",
   "cli_model": "pi-only",
   "thinking": false,
-  "started_at": "2026-07-25T12:20:43+00:00"
+  "started_at": "2026-07-25T12:20:43+00:00",
+  "unit_quality": {
+    "units": 3,
+    "size_max": 47,
+    "size_avg": 22.0,
+    "size_median": 16.0
+  }
 }

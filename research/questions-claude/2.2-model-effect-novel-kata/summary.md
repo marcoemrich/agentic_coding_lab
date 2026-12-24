@@ -2,7 +2,7 @@
 
 _How do Fable 5, Opus 4.8, Opus 4.7 and Opus 4.6 (each no-thinking) differ in correctness and code quality on a novel kata with ambiguities that differentiates more strongly than the training-known game-of-life?_
 
-Generated: 2026-10-20T05:02:44Z
+Generated: 2026-12-24T05:09:47Z
 
 Cells declared: 5 · matched runs: 30 · min_replicates: 5
 
@@ -72,10 +72,10 @@ Cells declared: 5 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow         | cell_model                   |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------|:-----------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | exact-subagents-v1-cc | fable-5-no-thinking          |   5 |      0 |   13   |  1.87 |
-| claim-office-example-mapping | exact-subagents-v1-cc | opus-5-no-thinking           |   5 |      0 |   13.4 |  5.03 |
-| claim-office-example-mapping | exact-subagents-v1-cc | opus-4-8-no-thinking         |   5 |      0 |   28.4 | 11.08 |
-| claim-office-example-mapping | exact-subagents-v1-cc | opus-4-7-no-thinking         |  10 |      0 |   25   | 19.7  |
+| claim-office-example-mapping | exact-subagents-v1-cc | fable-5-no-thinking          |   5 |      0 |   18.8 |  3.11 |
+| claim-office-example-mapping | exact-subagents-v1-cc | opus-5-no-thinking           |   5 |      0 |   19.4 |  8.02 |
+| claim-office-example-mapping | exact-subagents-v1-cc | opus-4-8-no-thinking         |   5 |      0 |   32.6 | 14.45 |
+| claim-office-example-mapping | exact-subagents-v1-cc | opus-4-7-no-thinking         |  10 |      0 |   26.9 | 18.38 |
 | claim-office-example-mapping | exact-subagents-v1-cc | opus-4-6-portkey-no-thinking |   5 |      0 |   58.2 | 39.36 |
 
 ### lines_of_code

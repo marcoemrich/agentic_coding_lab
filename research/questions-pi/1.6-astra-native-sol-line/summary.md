@@ -2,7 +2,7 @@
 
 _Does the natively-built Sol workflow line (basic-sol-tdd, Predictive TDD) transfer to GPT-6 Astra — or is its advantage over the Opus-derived EXACT line a property of Sol?_
 
-Generated: 2026-10-12T10:46:41Z
+Generated: 2026-12-24T05:09:56Z
 
 Cells declared: 8 · matched runs: 40 · min_replicates: 5
 
@@ -51,40 +51,40 @@ Cells declared: 8 · matched runs: 40 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model                    |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:------------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |  27.93 | 14.91 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |   6.17 |  1.59 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |   7.34 |  4.38 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |  12.83 |  7.61 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   8.45 |  2.41 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |   7.42 |  1.04 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   7.75 |  1.2  |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |   9.52 |  5.69 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |  29.83 | 12.46 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |   7.25 |  1.34 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |  11.33 |  5.78 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |  13.49 |  7.37 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   9.88 |  3.43 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |   9.97 |  1.55 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   9.88 |  1.96 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |  23.41 | 13.7  |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                           | cell_model                    |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:------------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |   26.8 | 17.12 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |    4.8 |  1.48 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |    6.9 |  4.67 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |   11.8 |  7.88 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |    6.1 |  1.82 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |    4.5 |  0.87 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |    5.9 |  1.75 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |    6   |  3.67 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |   30.3 | 11.72 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |    5.6 |  0.89 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |   10.9 |  5.55 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |   12.7 |  7.81 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |    6.6 |  2.38 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |    9.9 |  2.04 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |    8.3 |  1.2  |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |   22.7 | 14.67 |
 
 ### longest_function
 
 | kata                         | cell_workflow                           | cell_model                    |   n |   null |   mean |    sd |
 |:-----------------------------|:----------------------------------------|:------------------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |   32.6 |  8.76 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |   35   |  8.12 |
 | claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |   13.4 |  2.79 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |   14   |  8.09 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |   19.8 | 10.73 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   27   | 11.34 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |   16   |  6.78 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |   20.8 | 10.76 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   30.2 | 18.43 |
 | claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |   20.8 |  2.39 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   18.4 |  3.65 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |   24   | 13.17 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   19.2 |  4.66 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |   44.6 | 21.1  |
 
 ### cognitive_max
 
@@ -155,14 +155,14 @@ Cells declared: 8 · matched runs: 40 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model                    |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |    1.8 | 1.1  |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |    7.4 | 0.89 |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |    5.6 | 1.14 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |    2.8 | 1.92 |
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   14.2 | 3.56 |
-| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |    8.4 | 2.3  |
-| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   11.6 | 5.18 |
-| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |    6.6 | 4.51 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-6-astra-codex-no-thinking |   5 |      0 |    1.6 | 0.89 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-6-astra-codex-no-thinking |   5 |      0 |    6.4 | 0.89 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-6-astra-codex-no-thinking |   5 |      0 |    4.2 | 1.3  |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-6-astra-codex-no-thinking |   5 |      0 |    2.6 | 1.52 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi               | gpt-5-6-sol-codex             |   5 |      0 |   13   | 3.67 |
+| claim-office-example-mapping | exact-sol-v1-pi                         | gpt-5-6-sol-codex             |   5 |      0 |    6.8 | 1.92 |
+| claim-office-example-mapping | exact-sol-v1.1-subagent-pi              | gpt-5-6-sol-codex             |   5 |      0 |   10.8 | 5.36 |
+| claim-office-example-mapping | exact-hybrid-v4.2-phase-continuation-pi | gpt-5-6-sol-codex             |   5 |      0 |    5   | 4.12 |
 
 ### production_loc
 

@@ -2,7 +2,7 @@
 
 _Can the inner TDD loop of EXACT Coding be substituted by an externally authored TDD workflow, and what does the substitution cost or buy? Example mapping stays the entry point; only the implement/test/refactor loop is exchanged. Measured on claim-office-example-mapping against the current exact-coding baseline exact-hybrid-v2.4-lab-split-cc — on correctness, code quality, TDD discipline and cost._
 
-Generated: 2026-10-12T10:46:32Z
+Generated: 2026-12-24T05:09:50Z
 
 Cells declared: 4 · matched runs: 15 · min_replicates: 5
 
@@ -48,18 +48,18 @@ Cells declared: 4 · matched runs: 15 · min_replicates: 5
 
 | kata                         | cell_workflow                      | cell_model         |   n |   null |   mean |     sd |
 |:-----------------------------|:-----------------------------------|:-------------------|----:|-------:|-------:|-------:|
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc     | opus-5-no-thinking |   5 |      0 |   4.49 |   0.54 |
-| claim-office-example-mapping | external-superpowers-2026-09-04-cc | opus-5-no-thinking |   5 |      0 |   7.9  |   1.15 |
-| claim-office-example-mapping | external-pocock-2026-09-04-cc      | opus-5-no-thinking |   5 |      0 |  10.41 |   1.45 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc     | opus-5-no-thinking |   5 |      0 |   5.52 |   0.84 |
+| claim-office-example-mapping | external-superpowers-2026-09-04-cc | opus-5-no-thinking |   5 |      0 |   9.03 |   0.85 |
+| claim-office-example-mapping | external-pocock-2026-09-04-cc      | opus-5-no-thinking |   5 |      0 |  13.12 |   3.07 |
 | claim-office-example-mapping | external-kesseler-2026-09-30-cc    | opus-5-no-thinking |   0 |      0 | nan    | nan    |
 
 ### longest_function
 
 | kata                         | cell_workflow                      | cell_model         |   n |   null |   mean |     sd |
 |:-----------------------------|:-----------------------------------|:-------------------|----:|-------:|-------:|-------:|
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc     | opus-5-no-thinking |   5 |      0 |   17.6 |   4.39 |
-| claim-office-example-mapping | external-superpowers-2026-09-04-cc | opus-5-no-thinking |   5 |      0 |   23.4 |   3.13 |
-| claim-office-example-mapping | external-pocock-2026-09-04-cc      | opus-5-no-thinking |   5 |      0 |   26.6 |   4.22 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc     | opus-5-no-thinking |   5 |      0 |   22.8 |   6.3  |
+| claim-office-example-mapping | external-superpowers-2026-09-04-cc | opus-5-no-thinking |   5 |      0 |   24   |   1.87 |
+| claim-office-example-mapping | external-pocock-2026-09-04-cc      | opus-5-no-thinking |   5 |      0 |   27.8 |   5.26 |
 | claim-office-example-mapping | external-kesseler-2026-09-30-cc    | opus-5-no-thinking |   0 |      0 |  nan   | nan    |
 
 ### cognitive_max

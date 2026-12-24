@@ -73,9 +73,9 @@ Negative damage amount: -200
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 206 |
-| Functions | 12 |
+| Functions | 15 |
 | Longest Function | 22 lines |
-| Avg LOC/Function | 9.17 |
+| Avg LOC/Function | 8.93 |
 | Median LOC/Function | 7.00 |
 | Imports | 7 |
 

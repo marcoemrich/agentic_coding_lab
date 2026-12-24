@@ -2,7 +2,7 @@
 
 _Does the RQ-1.8 result (the audit bundle stabilizes discipline and is code-quality-neutral on the hybrid-v4 base × game-of-life) generalize to the novel claim-office kata, or does the pattern flip there as it already did for reductions in RQ-1.4?_
 
-Generated: 2026-10-12T10:46:50Z
+Generated: 2026-12-24T05:10:03Z
 
 Cells declared: 2 · matched runs: 16 · min_replicates: 8
 
@@ -54,8 +54,8 @@ Cells declared: 2 · matched runs: 16 · min_replicates: 8
 
 | kata                         | cell_workflow                     | cell_model                   |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------|:-----------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc        | opus-4-7-portkey-no-thinking |   8 |      0 |  12.38 | 1.41 |
-| claim-office-example-mapping | exact-hybrid-v4.3-audit-bundle-cc | opus-4-7-portkey-no-thinking |   8 |      0 |  13.12 | 7.06 |
+| claim-office-example-mapping | exact-hybrid-v4-cleaned-cc        | opus-4-7-portkey-no-thinking |   8 |      0 |  13.12 | 1.81 |
+| claim-office-example-mapping | exact-hybrid-v4.3-audit-bundle-cc | opus-4-7-portkey-no-thinking |   8 |      0 |  14.12 | 7.43 |
 
 ### cognitive_max
 

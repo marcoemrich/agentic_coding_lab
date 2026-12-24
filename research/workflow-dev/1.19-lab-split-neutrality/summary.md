@@ -2,7 +2,7 @@
 
 _Is exact-hybrid-v2.4-lab-split-cc behaviourally equivalent to exact-hybrid-v2-testlist-fix-cc, as the exact-coding baseline recommendation assumes, and if not, does removing the duplicated cycle enumeration restore neutrality? The production files are byte-identical; the rule layout differs (lab infrastructure isolated in rules/lab-only.md, subagent contracts in rules/subagent-prompts.md), and lab-only.md states the Red/Green/Refactor cycle a second time as an imperative chain whose third link makes refactor an unconditional consequence of green. hybrid-v2.7 removes that second statement and keeps the phase-continuation guard._
 
-Generated: 2026-10-12T10:46:46Z
+Generated: 2026-12-24T05:09:59Z
 
 Cells declared: 8 · matched runs: 59 · min_replicates: 5
 
@@ -77,27 +77,27 @@ Cells declared: 8 · matched runs: 59 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |   4.23 | 1.19 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |  18 |      0 |   3.81 | 0.64 |
-| game-of-life-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |   3.05 | 1.39 |
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |   4.49 | 0.54 |
-| game-of-life-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |   3.17 | 1.52 |
-| claim-office-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |   4.47 | 1.2  |
-| game-of-life-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |   5 |      0 |   5.41 | 1.54 |
-| claim-office-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |  10 |      0 |   4.35 | 0.87 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |   5.51 | 0.69 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |  18 |      0 |   5.12 | 0.82 |
+| game-of-life-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |   4.01 | 0.82 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |   5.52 | 0.84 |
+| game-of-life-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |   5.44 | 1.05 |
+| claim-office-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |   6.26 | 1.02 |
+| game-of-life-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |   5 |      0 |   5.87 | 2.7  |
+| claim-office-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |  10 |      0 |   5.7  | 1.1  |
 
 ### longest_function
 
-| kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |    sd |
-|:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|------:|
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |  10.17 |  3.31 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |  18 |      0 |  16.22 |  5.78 |
-| game-of-life-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |   5.4  |  4.56 |
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |  17.6  |  4.39 |
-| game-of-life-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |   6.2  |  3.42 |
-| claim-office-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |  24    | 11.29 |
-| game-of-life-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |   5 |      0 |  13.4  |  6.35 |
-| claim-office-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |  10 |      0 |  20.5  |  4.88 |
+| kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |   sd |
+|:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|-----:|
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |  14    | 3.58 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |  18 |      0 |  22.78 | 7.95 |
+| game-of-life-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |  10.8  | 3.11 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-no-thinking |   5 |      0 |  22.8  | 6.3  |
+| game-of-life-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |  16.2  | 7.6  |
+| claim-office-example-mapping | exact-hybrid-v2.7-continuation-guard-cc | opus-5-no-thinking |   5 |      0 |  28    | 9.62 |
+| game-of-life-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |   5 |      0 |  13.4  | 6.35 |
+| claim-office-example-mapping | exact-hybrid-v2.8-pure-split-cc         | opus-5-no-thinking |  10 |      0 |  22.3  | 2.21 |
 
 ### cognitive_max
 

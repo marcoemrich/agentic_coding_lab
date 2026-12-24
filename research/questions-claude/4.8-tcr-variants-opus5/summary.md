@@ -2,7 +2,7 @@
 
 _How do classic TCR and TCRDD variants affect correctness, code quality, development behavior, and efficiency in autonomous coding agents, and—within TCRDD—does tool-enforced execution with git-gamble differ from native-Git prompt enforcement?_
 
-Generated: 2026-10-12T10:46:32Z
+Generated: 2026-12-24T05:09:50Z
 
 Cells declared: 4 · matched runs: 18 · min_replicates: 4
 
@@ -75,19 +75,19 @@ Cells declared: 4 · matched runs: 18 · min_replicates: 4
 
 | kata                         | cell_workflow                           | cell_model                  |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:----------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-requesty-no-thinking |   4 |      0 |   3.67 | 0.3  |
-| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-cc     | opus-5-requesty-no-thinking |   5 |      0 |   8.66 | 2.33 |
-| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-cc      | opus-5-requesty-no-thinking |   5 |      0 |   8.6  | 0.7  |
-| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-cc | opus-5-requesty-no-thinking |   4 |      0 |  10.96 | 2.46 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-requesty-no-thinking |   4 |      0 |   5.37 | 0.83 |
+| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-cc     | opus-5-requesty-no-thinking |   5 |      0 |   8.98 | 1.9  |
+| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-cc      | opus-5-requesty-no-thinking |   5 |      0 |  10.1  | 0.82 |
+| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-cc | opus-5-requesty-no-thinking |   4 |      0 |  12.8  | 1.56 |
 
 ### longest_function
 
-| kata                         | cell_workflow                           | cell_model                  |   n |   null |   mean |   sd |
-|:-----------------------------|:----------------------------------------|:----------------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-requesty-no-thinking |   4 |      0 |  19    | 3.74 |
-| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-cc     | opus-5-requesty-no-thinking |   5 |      0 |  21.4  | 3.05 |
-| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-cc      | opus-5-requesty-no-thinking |   5 |      0 |  20.6  | 3.05 |
-| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-cc | opus-5-requesty-no-thinking |   4 |      0 |  26.25 | 2.06 |
+| kata                         | cell_workflow                           | cell_model                  |   n |   null |   mean |    sd |
+|:-----------------------------|:----------------------------------------|:----------------------------|----:|-------:|-------:|------:|
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc          | opus-5-requesty-no-thinking |   4 |      0 |  24.75 | 13.67 |
+| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-cc     | opus-5-requesty-no-thinking |   5 |      0 |  21.8  |  3.42 |
+| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-cc      | opus-5-requesty-no-thinking |   5 |      0 |  22.8  |  2.59 |
+| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-cc | opus-5-requesty-no-thinking |   4 |      0 |  26.5  |  1.73 |
 
 ### cognitive_max
 

@@ -2,7 +2,7 @@
 
 _How much of the hybrid-v6 architecture can be removed on opus-5 before code quality degrades — and how much of its result comes from the APP subordination patch (hybrid-v7) rather than from the end-refactor phase (hybrid-v8) or the isolated refactor subagent (single-context-v3)?_
 
-Generated: 2026-10-12T10:46:44Z
+Generated: 2026-12-24T05:09:58Z
 
 Cells declared: 12 · matched runs: 63 · min_replicates: 5
 
@@ -29,35 +29,35 @@ Cells declared: 12 · matched runs: 63 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   2.96 | 0.68 |
-| game-of-life-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   3.83 | 0.95 |
-| sphinx-score-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   3.24 | 0.44 |
-| game-of-life-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   4.67 | 1.81 |
-| sphinx-score-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   3.16 | 0.76 |
-| game-of-life-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   4.04 | 1.03 |
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   3.54 | 1.11 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   3.46 | 1    |
-| sphinx-score-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   5 |      0 |   3.68 | 0.88 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |   4.23 | 1.19 |
-| sphinx-score-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   6.16 | 2.88 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   4.12 | 1.12 |
+| sphinx-score-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   3.3  | 0.92 |
+| game-of-life-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   4.11 | 0.63 |
+| sphinx-score-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   3.96 | 0.74 |
+| game-of-life-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   6.11 | 2.33 |
+| sphinx-score-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   3.89 | 0.76 |
+| game-of-life-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   6.64 | 2.07 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   4.12 | 0.67 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   4.04 | 1.17 |
+| sphinx-score-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   5 |      0 |   4.32 | 1.25 |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |   5.51 | 0.69 |
+| sphinx-score-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   6.19 | 2.84 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   5.33 | 1.55 |
 
 ### longest_function
 
-| kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |   sd |
-|:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| sphinx-score-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   5.8  | 1.79 |
-| game-of-life-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   7.2  | 1.48 |
-| sphinx-score-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   7    | 1.22 |
-| game-of-life-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |  11.8  | 6.72 |
-| sphinx-score-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   7.2  | 1.92 |
-| game-of-life-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   8.8  | 2.68 |
-| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   5.83 | 1.94 |
-| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   7.5  | 1.87 |
-| sphinx-score-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   5 |      0 |   6.8  | 0.84 |
-| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |  10.17 | 3.31 |
-| sphinx-score-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   8.6  | 3.65 |
-| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   8    | 1.41 |
+| kata                         | cell_workflow                           | cell_model         |   n |   null |   mean |    sd |
+|:-----------------------------|:----------------------------------------|:-------------------|----:|-------:|-------:|------:|
+| sphinx-score-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   6.6  |  1.82 |
+| game-of-life-example-mapping | exact-hybrid-v7-app-subordinate-cc      | opus-5-no-thinking |   5 |      0 |   7.2  |  1.48 |
+| sphinx-score-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |   7.4  |  1.14 |
+| game-of-life-example-mapping | exact-hybrid-v8-no-end-refactor-cc      | opus-5-no-thinking |   5 |      0 |  15    |  7.62 |
+| sphinx-score-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |   7.6  |  1.82 |
+| game-of-life-example-mapping | exact-single-context-v3-no-subagent-cc  | opus-5-no-thinking |   5 |      0 |  20.4  | 14.28 |
+| sphinx-score-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |   7    |  1.55 |
+| game-of-life-example-mapping | exact-hybrid-v6-lab-split-cc            | opus-5-no-thinking |   6 |      0 |  10.33 |  3.33 |
+| sphinx-score-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   5 |      0 |   7    |  1    |
+| game-of-life-example-mapping | exact-hybrid-v2-testlist-fix-cc         | opus-5-no-thinking |   6 |      0 |  14    |  3.58 |
+| sphinx-score-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |   8.6  |  3.65 |
+| game-of-life-example-mapping | exact-single-context-v2-testlist-fix-cc | opus-5-no-thinking |   5 |      0 |  11.6  |  4.67 |
 
 ### cognitive_max
 
