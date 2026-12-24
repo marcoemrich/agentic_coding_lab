@@ -55,6 +55,11 @@ def is_test(path):
 #   cargo    `tests::validation::a`                  mod validation
 # The container name "verification" is accepted as well: runs of
 # exact-ptdd-v1.2 recorded before the rename (2026-12-08) used it.
+#
+# Only in a workflow that declares the split, by this part of its slug. In any
+# other workflow a `describe("validation")` groups ordinary TDD tests, usually
+# for input validation, and cutting the chain there would drop most of the run.
+SPLIT_SLUG = "verification-split"
 SEGMENT_SPLIT = re.compile(r" > |::|/")
 VALIDATION_CONTAINERS = {"validation", "verification"}
 
@@ -70,6 +75,15 @@ def _container_is_validation(seg):
 
 def is_validation(name):
     return any(_container_is_validation(s) for s in SEGMENT_SPLIT.split(name)[:-1])
+
+
+def declares_split(run_dir):
+    """Whether the run's workflow separates driving from validation tests."""
+    try:
+        workflow = json.loads((Path(run_dir) / "metrics.json").read_text()).get("workflow")
+    except (OSError, ValueError):
+        return False
+    return SPLIT_SLUG in (workflow or "")
 
 
 # label -> (symbol, meaning). `ok` marks the four labels that make up a healthy
@@ -201,7 +215,7 @@ def classify(prev, cur, state):
         if dropped:
             return commit("Drop", set())
         arrived = (now_passing | now_failing) - state["seen"]
-        if arrived and all(is_validation(n) for n in arrived):
+        if state["split"] and arrived and all(is_validation(n) for n in arrived):
             return commit("Validated", set())
         return commit("Skip", set())
 
@@ -217,7 +231,8 @@ def classify(prev, cur, state):
         return commit("Break", now_failing - clean)
     return commit("Refactor")
 
-def build(events):
+def build(events, split=False):
+    """One row per event. `split`: the workflow declares validation tests."""
     rows, prev = [], None
     # Carried across events because a cycle spans several invocations:
     # `open` = the tests the current cycle put in the red, `clean` = the
@@ -226,12 +241,13 @@ def build(events):
     # `seen` = every test name that has run so far; a name outside it at an
     # event is a test that arrived there.
     state = {"open": set(), "clean": set(), "pending_red": False, "full_total": None,
-             "seen": set()}
+             "seen": set(), "split": split}
     for ev in events:
         label, changed = classify(prev, ev, state)
         ran = _names(ev, "passed_tests") | _names(ev, "failed_tests")
-        rows.append({"ev": ev, "label": label, "changed": changed,
-                     "arrived": ran - state["seen"]})
+        arrived = ran - state["seen"]
+        rows.append({"ev": ev, "label": label, "changed": changed, "arrived": arrived,
+                     "validation": {n for n in arrived if split and is_validation(n)}})
         state["seen"] |= ran
         if not ev.get("partial"):
             state["full_total"] = (ev.get("tests") or {}).get("total") or 0
@@ -248,7 +264,7 @@ def validation_cutoff(rows):
     in `validation_red`, not in the score.
     """
     for i, r in enumerate(rows):
-        if any(is_validation(n) for n in r["arrived"]):
+        if r["validation"]:
             return i
     return len(rows)
 
@@ -386,10 +402,10 @@ def metrics(rows):
     cut = validation_cutoff(rows)
     full, rows = rows, rows[:cut]
     after = full[cut:]
-    v_arrived = [n for r in after for n in r["arrived"] if is_validation(n)]
-    v_red = [n for r in after for n in r["arrived"]
-             if is_validation(n) and n in _names(r["ev"], "failed_tests")]
-    tdd_late = [n for r in after for n in r["arrived"] if not is_validation(n)]
+    v_arrived = [n for r in after for n in r["validation"]]
+    v_red = [n for r in after for n in r["validation"]
+             if n in _names(r["ev"], "failed_tests")]
+    tdd_late = [n for r in after for n in r["arrived"] - r["validation"]]
 
     counts = {}
     for r in rows:
@@ -583,7 +599,7 @@ def main():
             print("{}")
             return
         sys.exit(f"{f} is empty — the suite was never run")
-    rows = build(events)
+    rows = build(events, declares_split(a.run))
 
     if a.json:
         json.dump(metrics(rows), sys.stdout); print()

@@ -5,6 +5,8 @@ new test and, in the same step, breaks code that older tests cover. Those older
 tests are a regression, not part of the batch. Seen 2026-10-19 on a Rust run
 whose red_batch_max read 9 for one new test plus eight regressed ones.
 """
+import json
+
 from conftest import load_script
 
 tdd = load_script("tdd-report")
@@ -48,3 +50,30 @@ def test_several_new_failing_tests_still_count_as_a_batch():
         ev("s2", "i3", passed=["t1", "t2", "t3", "t4"]),
     ]
     assert red_batches(events)[0] == 3
+
+
+# One driving cycle, then a group named "validation" with one test arriving
+# green, then one more driving cycle.
+VALIDATION_GROUP = "src/a.spec.ts > validation > rejects a negative amount"
+
+
+def run_with_a_validation_group(tmp_path, workflow):
+    (tmp_path / "metrics.json").write_text(json.dumps({"workflow": workflow}))
+    events = [
+        ev("s1", "i1", failed=["t1"]),
+        ev("s1", "i2", passed=["t1"]),
+        ev("s2", "i2", passed=["t1", VALIDATION_GROUP]),
+        ev("s3", "i2", failed=["t2"], passed=["t1", VALIDATION_GROUP]),
+        ev("s3", "i3", passed=["t1", "t2", VALIDATION_GROUP]),
+    ]
+    return tdd.metrics(tdd.build(events, tdd.declares_split(tmp_path)))
+
+
+def test_a_validation_group_ends_the_tdd_part_in_a_split_workflow(tmp_path):
+    m = run_with_a_validation_group(tmp_path, "exact-ptdd-v1.2-verification-split-cc")
+    assert (m["cycles_closed"], m["validation_tests"], m["tdd_after_cutoff"]) == (1, 1, 1)
+
+
+def test_a_validation_group_in_any_other_workflow_stays_in_the_chain(tmp_path):
+    m = run_with_a_validation_group(tmp_path, "external-superpowers-2026-09-04-cc")
+    assert (m["cycles_closed"], m["validation_tests"], m["skip_events"]) == (2, 0, 1)

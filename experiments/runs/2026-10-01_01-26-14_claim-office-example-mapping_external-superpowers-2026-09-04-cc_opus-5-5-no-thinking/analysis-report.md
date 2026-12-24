@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-26-14_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
-Generated: 2026-12-24T03:38:13+00:00
+Generated: 2026-12-24T04:12:25+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-12-24T03:38:13+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-26-14_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
- ✓ src/claimOffice.spec.ts  (41 tests) 22ms
- ✓ src/cli.spec.ts  (2 tests) 1848ms
+ ✓ src/claimOffice.spec.ts  (41 tests) 11ms
+ ✓ src/cli.spec.ts  (2 tests) 1135ms
 
  Test Files  2 passed (2)
       Tests  43 passed (43)
-   Start at  03:38:14
-   Duration  2.71s (transform 118ms, setup 0ms, collect 132ms, tests 1.87s, environment 0ms, prepare 280ms)
+   Start at  04:12:26
+   Duration  1.69s (transform 79ms, setup 0ms, collect 77ms, tests 1.15s, environment 0ms, prepare 164ms)
 ```
 
 ## Coverage

@@ -39,11 +39,6 @@
   - Any other RQ that shares runs mixes both measurements on their next
     aggregation. Check `length_source` before reading their length columns.
   - Runs without `node_modules` need a reinstall first, or stay on the old counter.
-  - `tdd-report.py` takes any test group named `validation` for the driving/validation split,
-    also in workflows without one. A Superpowers run with input-validation tests
-    (2026-10-01_01-26-14) lost most of its phase chain that way on reanalysis; its TDD values
-    were restored by hand and the next reanalysis breaks them again. Read the split only for
-    workflows that declare it.
   - The Python detector closes a function at a nested `def` in the same way; check it too.
 
 ## Use Architecture Concepts

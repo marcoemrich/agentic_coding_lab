@@ -144,6 +144,11 @@ The container name `verification` is still recognised. Runs recorded before
 `verification_tests` / `verification_red`; the aggregator reads either. The
 workflow slug keeps `verification-split` as a historical identifier.
 
+**The slug is part of the marker.** `tdd-report.py` reads the group only when the
+workflow slug contains `verification-split`, because agents in other workflows
+use `describe("validation")` for input validation. A successor that drops this
+part of the name loses the split silently; extend `SPLIT_SLUG` with it.
+
 Check after a smoke run: `jq '.summary_metrics.validation_tests'` on the
 run's `metrics.json` should be above zero; 0 with a visibly split test file
 means the name did not match.

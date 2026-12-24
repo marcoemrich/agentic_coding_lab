@@ -1175,8 +1175,11 @@ validation tests form one block after all driving tests. "Verification" is not
 used because the lab already gives it to the external acceptance suite
 (`verification_pct`, `verification_total`, `verification_passed`).
 
-`tdd-report.py` recognises a validation test by a **container** named
-`validation`, never by the leaf name (a TDD test may be called
+`tdd-report.py` looks for validation tests only in workflows that declare the
+split, by `verification-split` in their slug. Elsewhere a group named
+`validation` holds ordinary TDD tests, typically for input validation, and
+stays part of the chain. In a declaring workflow it recognises a validation test
+by a **container** named `validation`, never by the leaf name (a TDD test may be called
 `test_validation_of_input`). Per stack:
 
 | Stack | Convention | Appears in the event as |
@@ -1209,8 +1212,8 @@ already written, and renaming it afterwards does not change that event.
 
 Read the whole run, not just the TDD part: `chain_suite_runs`,
 `chain_opens_red`, `chain_ends_green` and `refactor_events` (a refactor in the
-validation part is still a refactor). For a workflow without a validation
-group the cutoff never fires and every column reads exactly as before.
+validation part is still a refactor). For a workflow without the
+split the cutoff never fires and every column reads exactly as before.
 
 #### Comparability: the test-list boundary
 
