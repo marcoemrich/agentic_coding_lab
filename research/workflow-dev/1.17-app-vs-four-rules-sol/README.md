@@ -68,6 +68,10 @@ The observation that motivates it sits across two RQs rather than inside one. On
 | `exact-sol-v1-pi` | 7.27 | 162.8 | Four Rules of Simple Design |
 | `exact-hybrid-v4.2-phase-continuation-pi` | **11.53** | **153.2** | Four Rules **+ APP mass** |
 
+The function lengths in this Motivation, in the next section and under Open questions were
+taken with the lab's former brace counter, before the runs were measured with ESLint. They
+record why the RQ was opened; current values are in [findings.md](findings.md).
+
 The APP-optimising cell has the **lowest** mass and the **worst** decomposition, and
 those two facts are not independent. `exact-hybrid-v4.2-phase-continuation-pi/.pi/agents/refactor.md`
 prescribes the mass table that makes extraction expensive:

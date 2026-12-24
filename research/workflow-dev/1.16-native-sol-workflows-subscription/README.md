@@ -145,14 +145,14 @@ survive:
 
 | Metric | sphinx (183) | game-of-life (196) | claim-office (758–997) |
 |---|---:|---:|---:|
-| `longest_function` | 1.9× | 1.9× | 1.8× |
-| `avg_loc_per_function` | 2.4× | 1.9× | 2.8× |
+| `longest_function` | 1.6× | 1.8× | 1.6× |
+| `avg_loc_per_function` | 2.0× | 1.9× | 2.3× |
 | `cognitive_max` | 1.5× | 6.1× | 2.7× |
 | `mccabe_max` | 1.2× | 2.3× | 1.9× |
 
 **Outcome (2026-08-17): the floor is worse on Sol than this section anticipated, and the
 sphinx cells decide nothing at all.** The plan was to fall back on the length metrics,
-which separate 2.4× / 1.9× on `opus-5-no-thinking`. On Sol that fallback is unavailable:
+which separate 2.0× / 1.6× on `opus-5-no-thinking`. On Sol that fallback is unavailable:
 the kata produces a single function in 12 of 15 runs, which makes
 `avg_loc_per_function` numerically identical to `longest_function` and turns both
 into a file-length measure. No quality metric in the sphinx table carries a trophy. See

@@ -38,12 +38,12 @@ Trophy 🏆 = best value in the column (spread ≥ 1 σ); ties all get one. Corr
 
 | Workflow | `cognitive_max` | `mccabe_max` | `longest_function` | `avg_loc_per_function` | `code_mass` | `smell_total` |
 |---|---:|---:|---:|---:|---:|---:|
-| exact-hybrid-v4-cleaned-cc | 3.4 | 3.8 | 21.2 | 4.19 | 882.2 | 1.0 |
-| exact-hybrid-v4.4-metric-refactor-cc | 3.6 | 4.0 | **15.6** 🏆 | 4.44 | **843** 🏆 | **0.0** 🏆 |
-| exact-hybrid-v5-end-refactor-cc | **2.8** 🏆 | **3.2** 🏆 | 16.0 | **3.81** 🏆 | 872.6 | **0.0** 🏆 |
+| exact-hybrid-v4-cleaned-cc | 3.4 | 3.8 | 22.4 | 5.47 | 882.2 | 1.0 |
+| exact-hybrid-v4.4-metric-refactor-cc | 3.6 | 4.0 | **18.4** 🏆 | **5.33** 🏆 | **843** 🏆 | **0.0** 🏆 |
+| exact-hybrid-v5-end-refactor-cc | **2.8** 🏆 | **3.2** 🏆 | **21.4** 🏆 | **5.10** 🏆 | 872.6 | **0.0** 🏆 |
 
 - `mccabe_avg` (1.51 / 1.48 / 1.47) and `smell_complexity` (0/0/0) are practically identical across all three workflows — no trophy, omitted from the table.
-- `longest_function`: hybrid-v4.4 (15.6) and hybrid-v5 (16.0) are within 1 σ of each other; both below hybrid-v4 (21.2, σ 8.87).
+- `longest_function`: hybrid-v4.4 (18.4) and hybrid-v5 (21.4) are within 1 σ of each other, and hybrid-v4 (22.4, σ 7.33) is not separated from either. `avg_loc_per_function` (5.10–5.47) is level across all three.
 
 ### Cost (lower = better)
 
@@ -65,14 +65,15 @@ All 15 runs green (`tests_passing` 5/5, `verification_pct` 1.0, `completed_withi
 
 | Workflow | `cognitive_max` | `cognitive_avg` | `mccabe_max` | `longest_function` | `avg_loc_per_function` | `code_mass` | `smell_total` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| exact-hybrid-v4-cleaned-cc | 5.6 | 3.87 | 5.0 | 11.8 | 4.89 | 171.8 | 2.0 |
-| exact-hybrid-v4.4-metric-refactor-cc | 3.2 | 2.7 | **3.6** 🏆 | **8.6** 🏆 | 4.75 | **164.2** 🏆 | **0.0** 🏆 |
-| exact-hybrid-v5-end-refactor-cc | **2.4** 🏆 | **2.1** 🏆 | **3.4** 🏆 | 9.4 | 4.76 | 168.4 | **0.0** 🏆 |
+| exact-hybrid-v4-cleaned-cc | 5.6 | 3.87 | 5.0 | 16.2 | 5.61 | 171.8 | 2.0 |
+| exact-hybrid-v4.4-metric-refactor-cc | 3.2 | 2.7 | **3.6** 🏆 | **12.2** 🏆 | 5.80 | **164.2** 🏆 | **0.0** 🏆 |
+| exact-hybrid-v5-end-refactor-cc | **2.4** 🏆 | **2.1** 🏆 | **3.4** 🏆 | **10.2** 🏆 | 5.49 | 168.4 | **0.0** 🏆 |
 
 - `cognitive_max` 5.6 → 3.2 → 2.4 falls monotonically; the v6.5 lead over hybrid-v4 is ≈ 2.3 σ (robust).
 - `mccabe_max` 3.6 vs 3.4 (hybrid-v4.4/hybrid-v5) are within 1 σ of each other; both below hybrid-v4 (5.0, σ 1.41).
 - `code_mass` 171.8 / 164.2 / 168.4: all within 1 σ (σ 10–19) — on the small library there is **no** Code Mass (APP) difference between the workflows.
-- `avg_loc_per_function` 4.89 / 4.75 / 4.76: practically identical.
+- `longest_function`: hybrid-v5 (10.2) and hybrid-v4.4 (12.2) are within 1 σ of each other; only hybrid-v5 separates from hybrid-v4 (16.2, σ 5.59) by more than 1 σ.
+- `avg_loc_per_function` 5.61 / 5.80 / 5.49: practically identical.
 
 ### Cost (lower = better)
 
@@ -131,8 +132,8 @@ Both refactor variants push the `cognitive_max` below the hybrid-v4 baseline, on
 |---|---:|---:|---:|---|
 | `cognitive_max` | 3.4 | 3.6 | **2.8** | hybrid-v4.4 not below hybrid-v4 (no per-cycle gain!); hybrid-v5 ahead |
 | `mccabe_max` | 3.8 | 4.0 | **3.2** | hybrid-v5 ahead (σ 0–0.45) |
-| `longest_function` | 21.2 | **15.6** | 16.0 | hybrid-v4.4 ≈ hybrid-v5, both below hybrid-v4 |
-| `avg_loc_per_function` | 4.19 | 4.44 | **3.81** | hybrid-v5 ahead |
+| `longest_function` | 22.4 | **18.4** | 21.4 | all within σ (4.6–7.3) — weak |
+| `avg_loc_per_function` | 5.47 | 5.33 | **5.10** | within σ (0.9–1.8) — no difference |
 | `code_mass` | 882.2 | **843** | 872.6 | within σ (53–98) — weak |
 | `smell_total` | 1.0 | **0.0** | **0.0** | hybrid-v4.4 = hybrid-v5 |
 
@@ -143,7 +144,7 @@ Both refactor variants push the `cognitive_max` below the hybrid-v4 baseline, on
 | `cognitive_max` | 5.6 | 3.2 | **2.4** | falls monotonically; hybrid-v5 ≈ 2.3 σ below hybrid-v4 (robust) |
 | `cognitive_avg` | 3.87 | 2.7 | **2.1** | falls monotonically |
 | `mccabe_max` | 5.0 | **3.6** | **3.4** | hybrid-v4.4 ≈ hybrid-v5, both ≪ hybrid-v4 |
-| `longest_function` | 11.8 | **8.6** | 9.4 | hybrid-v4.4 ≈ hybrid-v5 |
+| `longest_function` | 16.2 | 12.2 | **10.2** | hybrid-v4.4 ≈ hybrid-v5; hybrid-v5 below hybrid-v4 by > 1 σ |
 | `code_mass` | 171.8 | **164.2** | 168.4 | within σ (10–19) — no difference |
 | `smell_total` | 2.0 | **0.0** | **0.0** | hybrid-v4.4 = hybrid-v5 |
 

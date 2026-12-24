@@ -18,9 +18,9 @@ have no trophy.
 | Claim Office | Correctness (external) | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 |
 | Claim Office | Correctness (internal) | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
 | Claim Office | Completed within budget | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
-| Claim Office | `avg_loc_per_function` ↓ | 6.80 ± 0.39 | 6.61 ± 1.81 | 8.00 ± 2.13 | 5.67 ± 0.69 |
-| Claim Office | Functions | 10.6 ± 2.1 | 13.0 ± 2.2 | 8.2 ± 0.8 | 15.4 ± 0.9 |
-| Claim Office | `longest_function` ↓ | 16.2 ± 1.3 | 15.8 ± 2.8 | 18.2 ± 6.9 | 14.2 ± 2.6 |
+| Claim Office | `avg_loc_per_function` ↓ | 9.30 ± 1.40 | 7.49 ± 1.51 | 10.73 ± 1.73 | 6.38 ± 0.79 |
+| Claim Office | Functions | 8.4 ± 2.1 | 11.6 ± 2.7 | 6.8 ± 1.3 | 14.6 ± 2.2 |
+| Claim Office | `longest_function` ↓ | 16.2 ± 1.3 | 15.8 ± 2.8 | 19.6 ± 6.0 | 14.6 ± 2.1 |
 | Claim Office | `cognitive_avg` ↓ | 2.25 ± 0.50 | 1.81 ± 0.48 | 1.72 ± 0.12 | 1.47 ± 0.15 |
 | Claim Office | `mccabe_avg` ↓ | 1.91 ± 0.24 | 2.02 ± 0.36 | 1.63 ± 0.15 | 1.50 ± 0.11 |
 | Claim Office | Production LoC ↓ | 146.0 ± 25.4 | 151.8 ± 8.9 | 129.0 ± 23.4 | 153.2 ± 10.1 |
@@ -31,9 +31,9 @@ have no trophy.
 | Game of Life | Correctness (external) | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 |
 | Game of Life | Correctness (internal) | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
 | Game of Life | Completed within budget | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
-| Game of Life | `avg_loc_per_function` ↓ | 6.62 ± 0.81 | 5.56 ± 1.24 | 7.54 ± 2.42 | 5.63 ± 1.80 |
-| Game of Life | Functions | 4.2 ± 1.3 | 6.4 ± 0.9 | 3.0 ± 0.6 | 5.8 ± 1.6 |
-| Game of Life | `longest_function` ↓ | 14.2 ± 3.8 | 12.0 ± 2.8 | 14.5 ± 4.6 | 10.8 ± 4.3 |
+| Game of Life | `avg_loc_per_function` ↓ | 6.49 ± 0.67 | 5.64 ± 1.17 | 8.51 ± 1.96 | 6.14 ± 1.39 |
+| Game of Life | Functions | 4.2 ± 1.3 | 6.6 ± 0.9 | 2.8 ± 0.8 | 5.4 ± 1.3 |
+| Game of Life | `longest_function` ↓ | 14.2 ± 3.8 | 12.0 ± 2.8 | 16.5 ± 3.0 | 12.6 ± 3.2 |
 | Game of Life | `cognitive_avg` ↓ | 2.77 ± 0.33 | 2.85 ± 1.17 | 3.22 ± 0.66 | 2.35 ± 1.02 |
 | Game of Life | `mccabe_avg` ↓ | 1.84 ± 0.17 | 1.62 ± 0.22 | 2.29 ± 0.49 | 1.81 ± 0.40 |
 | Game of Life | Production LoC ↓ | 35.2 ± 8.5 | 42.8 ± 5.2 | 27.8 ± 3.5 | 40.6 ± 1.7 |
@@ -55,9 +55,9 @@ APP extension contrast:
 | Claim Office | Completed within budget | **100%** 🏆 | **100%** 🏆 |
 | Claim Office | Code Mass (APP) ↓ | 568.4 ± 26.1 | 571.8 ± 29.9 |
 | Claim Office | Production LoC ↓ | 153.2 ± 10.1 | **134.8 ± 17.9** 🏆 |
-| Claim Office | Functions | 15.4 ± 0.9 | 14.8 ± 2.6 |
-| Claim Office | `avg_loc_per_function` ↓ | 5.67 ± 0.69 | 5.54 ± 0.67 |
-| Claim Office | `longest_function` ↓ | 14.2 ± 2.6 | 13.4 ± 3.5 |
+| Claim Office | Functions | 14.6 ± 2.2 | 14.2 ± 3.1 |
+| Claim Office | `avg_loc_per_function` ↓ | 6.38 ± 0.79 | 5.87 ± 0.72 |
+| Claim Office | `longest_function` ↓ | 14.6 ± 2.1 | 13.4 ± 3.5 |
 | Claim Office | `cognitive_avg` ↓ | 1.47 ± 0.15 | 1.46 ± 0.45 |
 | Claim Office | `mccabe_avg` ↓ | 1.50 ± 0.11 | 1.50 ± 0.18 |
 | Claim Office | Duration ↓ | 1440 ± 315 s | 1270 ± 342 s |
@@ -68,9 +68,9 @@ APP extension contrast:
 | Game of Life | Completed within budget | **100%** 🏆 | **100%** 🏆 |
 | Game of Life | Code Mass (APP) ↓ | 165.8 ± 10.3 | 163.2 ± 19.4 |
 | Game of Life | Production LoC ↓ | 40.6 ± 1.7 | 36.0 ± 5.1 |
-| Game of Life | Functions | 5.8 ± 1.6 | 5.8 ± 1.5 |
-| Game of Life | `avg_loc_per_function` ↓ | 5.63 ± 1.80 | 5.19 ± 0.84 |
-| Game of Life | `longest_function` ↓ | 10.8 ± 4.3 | 10.2 ± 2.9 |
+| Game of Life | Functions | 5.4 ± 1.3 | 5.8 ± 1.5 |
+| Game of Life | `avg_loc_per_function` ↓ | 6.14 ± 1.39 | 5.14 ± 0.81 |
+| Game of Life | `longest_function` ↓ | 12.6 ± 3.2 | 10.2 ± 2.9 |
 | Game of Life | `cognitive_avg` ↓ | 2.35 ± 1.02 | 2.47 ± 1.28 |
 | Game of Life | `mccabe_avg` ↓ | 1.81 ± 0.40 | 1.76 ± 0.40 |
 | Game of Life | Duration ↓ | 498 ± 44 s | 468 ± 62 s |
@@ -100,21 +100,22 @@ than functional.
 ## F-1.23.2 — The boundary trial produces a stronger Claim Office response under TCR
 
 On Claim Office, the same semantic intervention interacts differently with the
-two methods. Predictive TDD moves from 10.6 to 13.0 functions, but average and
-peak function length remain effectively unchanged within replicate spread. TCR
-moves from 8.2 to 15.4 functions, reduces average function length from 8.00 to
-5.67, and reduces average cognitive complexity from 1.72 to 1.47.
+two methods. Predictive TDD moves from 8.4 to 11.6 functions and reduces average
+function length from 9.30 to 7.49, a gap just above both standard deviations;
+`longest_function` stays unchanged. TCR
+moves from 6.8 to 14.6 functions, reduces average function length from 10.73 to
+6.38, and reduces average cognitive complexity from 1.72 to 1.47.
 
 | Method | Treatment | Functions | `avg_loc_per_function` | `longest_function` | `cognitive_avg` | `mccabe_avg` |
 |---|---|---:|---:|---:|---:|---:|
-| Predictive TDD | Standard | 10.6 ± 2.1 | 6.80 ± 0.39 | 16.2 ± 1.3 | 2.25 ± 0.50 | 1.91 ± 0.24 |
-| Predictive TDD | Trial | 13.0 ± 2.2 | 6.61 ± 1.81 | 15.8 ± 2.8 | 1.81 ± 0.48 | 2.02 ± 0.36 |
-| TCR | Standard | 8.2 ± 0.8 | 8.00 ± 2.13 | 18.2 ± 6.9 | 1.72 ± 0.12 | 1.63 ± 0.15 |
-| TCR | Trial | 15.4 ± 0.9 | 5.67 ± 0.69 | 14.2 ± 2.6 | 1.47 ± 0.15 | 1.50 ± 0.11 |
+| Predictive TDD | Standard | 8.4 ± 2.1 | 9.30 ± 1.40 | 16.2 ± 1.3 | 2.25 ± 0.50 | 1.91 ± 0.24 |
+| Predictive TDD | Trial | 11.6 ± 2.7 | 7.49 ± 1.51 | 15.8 ± 2.8 | 1.81 ± 0.48 | 2.02 ± 0.36 |
+| TCR | Standard | 6.8 ± 1.3 | 10.73 ± 1.73 | 19.6 ± 6.0 | 1.72 ± 0.12 | 1.63 ± 0.15 |
+| TCR | Trial | 14.6 ± 2.2 | 6.38 ± 0.79 | 14.6 ± 2.1 | 1.47 ± 0.15 | 1.50 ± 0.11 |
 
 The TCR mechanism gradient supports the same interpretation. Qualitative SRP
-produces 6.8 ± 1.6 functions, domain analysis without mandatory action produces
-8.8 ± 0.4, and the boundary trial produces 15.4 ± 0.9. Semantic instructions
+produces 6.0 ± 1.9 functions, domain analysis without mandatory action produces
+7.2 ± 0.8, and the boundary trial produces 14.6 ± 2.2. Semantic instructions
 become consistently structural only when the workflow requires a concrete trial
 inside TCR's commit-or-revert phase.
 
@@ -125,18 +126,18 @@ review text into Predictive TDD does not reproduce the full TCR response.
 
 ## F-1.23.3 — TCR plus the trial is the most consistently decomposed Claim Office arm
 
-With the trial active in both methods, TCR produces 15.4 ± 0.9 functions versus
-13.0 ± 2.2 under Predictive TDD and lowers average McCabe complexity from 2.02 ±
+With the trial active in both methods, TCR produces 14.6 ± 2.2 functions versus
+11.6 ± 2.7 under Predictive TDD and lowers average McCabe complexity from 2.02 ±
 0.36 to 1.50 ± 0.11. Its average function length is also numerically lower, but
-the 5.67 versus 6.61 difference remains inside the Predictive-TDD arm's wide
+the 6.38 versus 7.49 difference remains inside the Predictive-TDD arm's wide
 spread.
 
 The implementation evidence matches the metrics. Predictive-TDD runs retain
 useful boundaries such as `curseRisk`, `enchantmentRisk`, `loyaltyDiscount`,
 `followUpDiscount`, `settledPayout`, and `allocateDamages`, but decomposition is
-variable: Claim Office outcomes range from 10 to 16 functions and from 5.12 to
-9.60 average LoC per function. TCR's trial arm stays between 14 and 16 functions
-and 4.64–6.56 average LoC per function.
+variable: Claim Office outcomes range from 9 to 15 functions and from 5.53 to
+9.60 average LoC per function. TCR's trial arm lies between 11 and 16 functions
+and 5.62–7.64 average LoC per function, with four of five runs at 14 or 16 functions.
 
 Production LoC is almost identical between the trial methods—151.8 ± 8.9 for
 Predictive TDD and 153.2 ± 10.1 for TCR—so TCR's stronger function count is not
@@ -148,16 +149,16 @@ anchor.
 ## F-1.23.4 — On Game of Life, both methods react similarly and no quality winner resolves
 
 The compact kata does not reproduce the Claim Office method interaction. Both
-trial arms increase function count and settle at almost identical average
-function length: 5.56 under Predictive TDD and 5.63 under TCR. All complexity
+trial arms increase function count and settle at a similar average
+function length: 5.64 under Predictive TDD and 6.14 under TCR. All complexity
 differences remain within replicate spread.
 
 | Method | Treatment | Functions | `avg_loc_per_function` | `longest_function` | Production LoC |
 |---|---|---:|---:|---:|---:|
-| Predictive TDD | Standard | 4.2 ± 1.3 | 6.62 ± 0.81 | 14.2 ± 3.8 | 35.2 ± 8.5 |
-| Predictive TDD | Trial | 6.4 ± 0.9 | 5.56 ± 1.24 | 12.0 ± 2.8 | 42.8 ± 5.2 |
-| TCR | Standard | 3.0 ± 0.6 | 7.54 ± 2.42 | 14.5 ± 4.6 | 27.8 ± 3.5 |
-| TCR | Trial | 5.8 ± 1.6 | 5.63 ± 1.80 | 10.8 ± 4.3 | 40.6 ± 1.7 |
+| Predictive TDD | Standard | 4.2 ± 1.3 | 6.49 ± 0.67 | 14.2 ± 3.8 | 35.2 ± 8.5 |
+| Predictive TDD | Trial | 6.6 ± 0.9 | 5.64 ± 1.17 | 12.0 ± 2.8 | 42.8 ± 5.2 |
+| TCR | Standard | 2.8 ± 0.8 | 8.51 ± 1.96 | 16.5 ± 3.0 | 27.8 ± 3.5 |
+| TCR | Trial | 5.4 ± 1.3 | 6.14 ± 1.39 | 12.6 ± 3.2 | 40.6 ± 1.7 |
 
 The added boundaries therefore reveal intent mainly by introducing more named
 elements and Production LoC. Game of Life provides too few independently
@@ -221,19 +222,19 @@ performing complete in-run arithmetic.
 The priority guard succeeds at its safety objective. Claim Office function count,
 average function length, `longest_function`, and average cognitive/McCabe complexity
 all remain spread-overlapping with the parent boundary-trial arm. Game of Life
-also retains the same 5.8-function mean and spread-overlapping complexity.
+also keeps its function count (5.4 against 5.8) and spread-overlapping complexity.
 
 | Kata | Outcome | TCR + trial | TCR + trial + APP |
 |---|---|---:|---:|
 | Claim Office | Production LoC | 153.2 ± 10.1 | 134.8 ± 17.9 |
-| Claim Office | Functions | 15.4 ± 0.9 | 14.8 ± 2.6 |
-| Claim Office | `avg_loc_per_function` | 5.67 ± 0.69 | 5.54 ± 0.67 |
-| Claim Office | `longest_function` | 14.2 ± 2.6 | 13.4 ± 3.5 |
+| Claim Office | Functions | 14.6 ± 2.2 | 14.2 ± 3.1 |
+| Claim Office | `avg_loc_per_function` | 6.38 ± 0.79 | 5.87 ± 0.72 |
+| Claim Office | `longest_function` | 14.6 ± 2.1 | 13.4 ± 3.5 |
 | Claim Office | `cognitive_avg` | 1.47 ± 0.15 | 1.46 ± 0.45 |
 | Claim Office | `mccabe_avg` | 1.50 ± 0.11 | 1.50 ± 0.18 |
 | Game of Life | Production LoC | 40.6 ± 1.7 | 36.0 ± 5.1 |
-| Game of Life | Functions | 5.8 ± 1.6 | 5.8 ± 1.5 |
-| Game of Life | `avg_loc_per_function` | 5.63 ± 1.80 | 5.19 ± 0.84 |
+| Game of Life | Functions | 5.4 ± 1.3 | 5.8 ± 1.5 |
+| Game of Life | `avg_loc_per_function` | 6.14 ± 1.39 | 5.14 ± 0.81 |
 
 Claim Office Production LoC falls by 12%, narrowly exceeding both cell standard
 deviations. The APP cell nevertheless ranges from 108 to 157 lines, and the

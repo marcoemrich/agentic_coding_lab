@@ -45,17 +45,17 @@ also quantified the price, and the price is where the decision actually sits:
 
 | claim-office (RQ 4.5) | `avg_loc_per_function` | share of the hybrid-v6 gain | tokens | share of hybrid-v6 cost |
 |---|---:|---:|---:|---:|
-| inline-tdd-v1 (baseline) | 9.18 | 0 % | 4 M | 3 % |
-| single-context-v2 | 5.89 | 55 % | 83 M | 60 % |
-| hybrid-v2 | 4.04 | **86 %** | 82 M | **60 %** |
-| hybrid-v6 | 3.21 | 100 % | 137 M | 100 % |
+| inline-tdd-v1 (baseline) | 11.19 | 0 % | 4 M | 3 % |
+| single-context-v2 | 6.21 | 79 % | 83 M | 60 % |
+| hybrid-v2 | 5.12 | **97 %** | 82 M | **60 %** |
+| hybrid-v6 | 4.91 | 100 % | 137 M | 100 % |
 
-**hybrid-v2 delivers 86 % of the decomposition gain at 60 % of the cost.** The marginal step from
-hybrid-v2 to hybrid-v6 — adding the end-refactor phase — buys the last 14 % for a 67 % token increase
+**hybrid-v2 delivers 97 % of the decomposition gain at 60 % of the cost.** The marginal step from
+hybrid-v2 to hybrid-v6 — adding the end-refactor phase — buys the last 3 % for a 67 % token increase
 and a 111 % wallclock increase.
 
 That raises the question this RQ asks: hybrid-v6 and hybrid-v2 differ in *two* things (the
-end-refactor phase and the lab-split refactoring of the rule files), so the 14 % cannot be
+end-refactor phase and the lab-split refactoring of the rule files), so the 3 % cannot be
 attributed cleanly. And below hybrid-v2 sits a second removable component — the isolated refactor
 subagent itself.
 
@@ -68,14 +68,14 @@ would cost roughly 1.8–2.5 Bn tokens; on sphinx it is ~0.5 Bn, for *more* cell
 
 Sphinx is a viable substitute rather than a downgrade: it is the newer novel kata with a
 CLI contract and an external verification suite, and hybrid-v6 already reaches
-`avg_loc_per_function` 3.54 there against 3.21 on claim-office, at `verification_pct`
+`avg_loc_per_function` 4.12 there against 4.91 on claim-office, at `verification_pct`
 1.00 against 0.95. The architecture differentiates on it in the same direction and to a
 similar degree.
 
 Two consequences, both accepted:
 
-- **The inline-tdd-v1 → hybrid-v6 span is narrower on sphinx** (8.38 → 3.54, factor 2.4) than on
-  claim-office (9.18 → 3.21, factor 2.9). Differences between adjacent chain steps are
+- **The inline-tdd-v1 → hybrid-v6 span is narrower on sphinx** (8.38 → 4.12, factor 2.0) than on
+  claim-office (11.19 → 4.91, factor 2.3). Differences between adjacent chain steps are
   correspondingly smaller and may fall inside σ where they would not have on claim-office.
 - **Cross-RQ comparisons to RQ 4.5 change the kata.** Statements pairing a cell here with
   a claim-office cell there confound workflow and kata. The chain itself is unaffected —
@@ -187,28 +187,28 @@ filled by this RQ:
 | inline-tdd-v1 (context, not a cell) | 6 | 0.97 | 8.38 | 1.5 | 0.0 | 3 M | 4 min |
 | single-context-v2 | — | — | — | — | — | — | — |
 | hybrid-v2 | — | — | — | — | — | — | — |
-| hybrid-v6 | 6 | 1.00 | 3.54 | 1.0 | 0.0 | 19 M | 25 min |
+| hybrid-v6 | 6 | 1.00 | 4.12 | 1.0 | 0.0 | 19 M | 25 min |
 
 **game-of-life-example-mapping** — complete:
 
 | Workflow | n | verification_pct | avg_loc_per_function | cognitive_max | smell_total | tokens | duration |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| inline-tdd-v1 (context, not a cell) | 6 | 1.00 | 6.48 | 7.17 | 0.0 | 2 M | 3 min |
-| single-context-v2 | 5 | 1.00 | 4.12 | 1.8 | 0.0 | 12 M | 7 min |
-| hybrid-v2 | 5 | 1.00 | 4.54 | 1.8 | 1.2 | 8 M | 10 min |
-| hybrid-v6 | 5 | 1.00 | 3.57 | 1.2 | 0.0 | 15 M | 19 min |
+| inline-tdd-v1 (context, not a cell) | 6 | 1.00 | 7.71 | 7.17 | 0.0 | 2 M | 3 min |
+| single-context-v2 | 5 | 1.00 | 5.33 | 1.8 | 0.0 | 12 M | 7 min |
+| hybrid-v2 | 6 | 1.00 | 5.51 | 1.8 | 1.0 | 8 M | 10 min |
+| hybrid-v6 | 6 | 1.00 | 4.04 | 1.2 | 0.0 | 15 M | 19 min |
 
 Three properties of this baseline shape the design:
 
 - **The v5.1-vs-v6.1 question is open on sphinx.** On claim-office hybrid-v2 led decomposition
-  (4.04 vs 5.89); on game-of-life single-context-v2 leads (4.12 vs 4.54, inside 1 σ). Both cells are
+  (5.12 vs 6.21); on game-of-life single-context-v2 leads (5.33 vs 5.51, inside 1 σ). Both cells are
   filled on sphinx by this RQ, so the hybrid-v8 → single-context-v3 step gets an anchor on both katas.
 - **Correctness may not differentiate at all.** Every game-of-life cell sits at 1.00, and
   sphinx/hybrid-v6 does too. If sphinx also saturates, `verification_pct` contributes nothing
   and H4 becomes untestable in this RQ — the failure mode it targets was observed on
   claim-office, which is no longer a cell.
-- **Sphinx and game-of-life sit close together on hybrid-v6** (3.54 vs 3.57) but far apart on
-  inline-tdd-v1 (8.38 vs 6.48). The architecture has more room on sphinx, which is where the chain
+- **Sphinx and game-of-life sit close together on hybrid-v6** (4.12 vs 4.04) and further apart on
+  inline-tdd-v1 (8.38 vs 7.71). The architecture has more room on sphinx, which is where the chain
   should show its steps most clearly.
 
 ## Caveats (binding)

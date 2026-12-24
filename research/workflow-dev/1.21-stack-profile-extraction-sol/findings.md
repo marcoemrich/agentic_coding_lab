@@ -18,8 +18,8 @@ Only the prespecified fresh cohort is included; no exclusions or replacements.
 | `refactorings_applied` (markers) | 9.8 | 9.8 |
 | Prediction accuracy (pooled) | 100% (48/48) | 100% (50/50) |
 | `tests_passed_immediately` (not measured) | 0 | 0 |
-| `avg_loc_per_function` | 7.44 | 6.63 |
-| `longest_function` | 14.0 | 13.0 |
+| `avg_loc_per_function` | 7.39 | 7.13 |
+| `longest_function` | 14.0 | 13.8 |
 | `cognitive_max` | 4.2 | 4.2 |
 | `mccabe_max` | 4.4 | 4.4 |
 | Smell Total | 0 | 0 |
@@ -39,7 +39,7 @@ Only the prespecified fresh cohort is included; no exclusions or replacements.
 | `refactorings_applied` (markers) | 33.2 | 32.6 |
 | Prediction accuracy (pooled) | 99.3% (137/138) | 100% (173/173) |
 | `tests_passed_immediately` (not measured) | 0 | 0 |
-| `avg_loc_per_function` | 7.42 | 7.69 |
+| `avg_loc_per_function` | 9.97 | 10.08 |
 | `longest_function`, lower is better | 20.8 | **17.0** 🏆 |
 | `cognitive_max` | 4.8 | 4.2 |
 | `mccabe_max` | 5.6 | 4.6 |
@@ -66,7 +66,7 @@ internal and external correctness.
 | Claim Office outcome | Baseline, mean ± SD | Extracted, mean ± SD |
 |---|---:|---:|
 | `longest_function` | 20.8 ± 2.39 | 17.0 ± 2.83 |
-| `avg_loc_per_function` | 7.42 ± 1.04 | 7.69 ± 1.42 |
+| `avg_loc_per_function` | 9.97 ± 1.55 | 10.08 ± 1.67 |
 | Code Mass (APP) | 562.6 ± 48.81 | 566.6 ± 51.91 |
 | `cognitive_max` | 4.8 ± 2.39 | 4.2 ± 0.84 |
 | `mccabe_max` | 5.6 ± 1.52 | 4.6 ± 0.55 |

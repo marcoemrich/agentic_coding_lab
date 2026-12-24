@@ -12,9 +12,9 @@ APP = `exact-hybrid-v4.2-phase-continuation-pi`.
 | Correctness (external) | 100% | 100% | 100% |
 | Correctness (internal) | 100% | 100% | 100% |
 | Completed within budget | 100% | 100% | 100% |
-| `avg_loc_per_function` | 8.45 ± 2.41 | 7.42 ± 1.04 | 9.52 ± 5.69 |
-| `median_loc_per_function` | 6.10 ± 1.82 | 4.50 ± 0.87 | 6.00 ± 3.67 |
-| `longest_function` | 27.0 ± 11.34 | 20.8 ± 2.39 | 24.0 ± 13.17 |
+| `avg_loc_per_function` | 9.88 ± 3.43 | 9.97 ± 1.55 | 23.41 ± 13.70 |
+| `median_loc_per_function` | 6.60 ± 2.38 | 9.90 ± 2.04 | 22.70 ± 14.67 |
+| `longest_function` | 30.2 ± 18.43 | 20.8 ± 2.39 | 44.6 ± 21.10 |
 | `cognitive_max` | 11.4 ± 10.01 | 4.8 ± 2.39 | 8.2 ± 4.66 |
 | `cognitive_avg` | 3.40 | 2.10 | 3.55 |
 | `mccabe_max` | 9.8 | 5.6 | 6.2 |
@@ -46,14 +46,16 @@ run identities are in [summary.md](summary.md) and [runs.csv](runs.csv).
 | Metric | Floor | Four Rules | APP |
 |---|---:|---:|---:|
 | Code Mass (APP) | 750.0 | 562.6 | 492.4 |
-| `avg_loc_per_function` | 8.45 | 7.42 | 9.52 |
-| `longest_function` | 27.0 | 20.8 | 24.0 |
+| `avg_loc_per_function` | 9.88 | 9.97 | 23.41 |
+| `longest_function` | 30.2 | 20.8 | 44.6 |
 
-The APP arm has the lowest mass and highest average function length, but not
-the highest `longest_function`. Its refactor brief prices invocations, making
+The APP arm has the lowest mass and the highest values on all three function
+length metrics. The Four Rules arm is level with the floor on average function
+length and has the shortest longest function. Its refactor brief prices invocations, making
 inlining a plausible mechanism. The data do not isolate that cause: architecture,
 phase vocabulary and cohort also differ. The APP average-function contrast with
-Four Rules (2.10 lines) is smaller than the APP cell's SD (5.69). Prefer the
+Four Rules (13.44 lines) is far above the Four Rules SD (1.55) and about as
+large as the APP cell's own SD (13.70), which comes from the split in F-1.17.2. Prefer the
 Four Rules arm provisionally for its zero smells and tighter observed structure,
 not as a demonstrated causal effect of removing APP.
 
@@ -63,12 +65,12 @@ The documented source inspection partitions the same five APP runs as follows:
 
 | Group | n | Functions | Average function length | `cognitive_max` | Smell Total | Code Mass (APP) | Refactor markers |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A | 2 | 11.5 | 6.42 | 5.0 | 0.0 | 553 | 14.5 |
-| B | 3 | 3.3 | 11.58 | 10.3 | 16.0 | 452 | 14.0 |
+| A | 2 | 9.5 | 8.54 | 5.0 | 0.0 | 553 | 14.5 |
+| B | 3 | 2.0 | 33.33 | 10.3 | 16.0 | 452 | 14.0 |
 
-Group B carries the low-mass, poorly decomposed pattern; it includes a longest
-function of 44 lines. Similar refactor counts do not establish similar effective
-refactoring. Group A is closer to the Four Rules profile (7.42 average function
+Group B carries the low-mass, poorly decomposed pattern; its longest
+functions measure 54, 57 and 67 lines. Similar refactor counts do not establish similar effective
+refactoring. Group A is closer to the Four Rules profile (9.97 average function
 length, zero smells). This five-run partition is descriptive; it cannot establish
 population bimodality or the frequency of either regime.
 

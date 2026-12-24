@@ -16,8 +16,8 @@ All cells have 100% internal test success and completion within budget.
 | `cognitive_avg` | 3.40 | 2.10 | 2.33 |
 | `mccabe_max` | 9.8 | 5.6 | 5.0 |
 | Smell Total | 4.2 | 0 | 0 |
-| `longest_function` | 27.0 ± 11.34 | 20.8 ± 2.39 | 18.4 ± 3.65 |
-| `avg_loc_per_function` | 8.45 | 7.42 | 7.75 |
+| `longest_function` | 30.2 ± 18.43 | 20.8 ± 2.39 | 19.2 ± 4.66 |
+| `avg_loc_per_function` | 9.88 | 9.97 | 9.88 |
 | Code Mass (APP) | 750.0 | 562.6 | 618.0 |
 | `cycle_count` | n/a | 33.4 | 33.2 |
 | Refactor markers | n/a | 33.2 | 32.2 |
@@ -35,8 +35,8 @@ All cells have 100% internal test success and completion within budget.
 | `cognitive_avg` | 2.67 | 3.17 | 3.07 |
 | `mccabe_max` | 4.0 | 4.4 | 4.6 |
 | Smell Total | 0 | 0 | 0 |
-| `longest_function` | 11.2 | 14.0 | 12.8 |
-| `avg_loc_per_function` | 6.75 | 7.44 | 7.01 |
+| `longest_function` | 11.6 | 14.0 | 13.4 |
+| `avg_loc_per_function` | 7.12 | 7.39 | 7.61 |
 | Code Mass (APP) | 176.4 | 156.8 | 167.4 |
 | `cycle_count` | n/a | 9.8 | 9.0 |
 | Refactor markers | n/a | 9.8 | 9.8 |
@@ -82,12 +82,13 @@ are descriptive associations, not proof of a workflow mechanism.
 |---|---:|---:|
 | Correctness (external) | 100% | 100% |
 | `cognitive_max` | 11.4 ± 10.01 | 4.8 ± 2.39 |
-| `longest_function` | 27.0 ± 11.34 | 20.8 ± 2.39 |
-| Average function length | 8.45 ± 2.41 | 7.42 ± 1.04 |
+| `longest_function` | 30.2 ± 18.43 | 20.8 ± 2.39 |
+| Average function length | 9.88 ± 3.43 | 9.97 ± 1.55 |
 | Smell Total | 4.2 ± 9.39 | 0.0 ± 0.00 |
 
-Inline has lower means and less spread, but these gaps are below the floor's
-SD. The worst cognitive peak is 9 for Inline versus 29 for the floor. This
+Inline has lower means on complexity, the longest function and smells, and less
+spread throughout, but these gaps are below the floor's SD. Average function
+length is level. The worst cognitive peak is 9 for Inline versus 29 for the floor. This
 supports a provisional quality preference, not a decisive causal claim that
 architecture clears the floor. The cohort limitation applies.
 
@@ -96,8 +97,8 @@ architecture clears the floor. The cohort limitation applies.
 | Outcome | Floor | Inline | Isolated |
 |---|---:|---:|---:|
 | `cognitive_max` | 4.4 | 4.2 | 5.2 |
-| `longest_function` | 11.2 | 14.0 | 12.8 |
-| Average function length | 6.75 | 7.44 | 7.01 |
+| `longest_function` | 11.6 | 14.0 | 13.4 |
+| Average function length | 7.12 | 7.39 | 7.61 |
 | Cost | $0.36 | $1.03 | $2.31 |
 
 Ranks differ by metric and quality differences overlap variation. All cells have
@@ -114,7 +115,8 @@ explanations, not separately tested causes.
 | Sphinx Score | 440.2 | 945.8 | 2.15× |
 
 On Claim Office the cognitive means tie at 4.8; average function length is
-7.42 versus 7.75, while `longest_function` favours isolation (20.8 versus 18.4).
+level (9.97 versus 9.88), and `longest_function` leans towards isolation (20.8
+versus 19.2) within the spread.
 Game of Life similarly has mixed ranks. No consistent quality advantage offsets
 the observed time increase. This does not prove isolation is universally useless,
 particularly with date/environment confounded in two of the three comparisons.

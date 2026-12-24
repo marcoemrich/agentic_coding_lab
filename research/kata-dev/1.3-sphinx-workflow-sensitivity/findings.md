@@ -19,8 +19,8 @@ workflow (plain red-green-refactor), `exact-hybrid-v6-lab-split-cc` the elaborat
 
 | Metric | Direction | baseline-inline-tdd-v1-cc | exact-hybrid-v6-lab-split-cc | Factor |
 |---|---|---:|---:|---:|
-| `longest_function` | lower = better | 11.00 | **5.83** 🏆 | 1.9× |
-| `avg_loc_per_function` | lower = better | 8.38 | **3.54** 🏆 | 2.4× |
+| `longest_function` | lower = better | 11.00 | **7.00** 🏆 | 1.6× |
+| `avg_loc_per_function` | lower = better | 8.38 | **4.12** 🏆 | 2.0× |
 | `cognitive_max` | lower = better | 1.50 | **1.00** 🏆 | 1.5× |
 | `mccabe_max` | lower = better | 2.33 | **2.00** 🏆 | 1.2× |
 | `functions` | — (decomposition degree) | 3.50 | 6.50 | 1.9× |
@@ -35,11 +35,11 @@ workflow (plain red-green-refactor), `exact-hybrid-v6-lab-split-cc` the elaborat
 
 | Metric | Direction | baseline-inline-tdd-v1-cc | exact-hybrid-v6-lab-split-cc | Factor |
 |---|---|---:|---:|---:|
-| `longest_function` | lower = better | 14.50 | **7.50** 🏆 | 1.9× |
-| `avg_loc_per_function` | lower = better | 6.48 | **3.46** 🏆 | 1.9× |
+| `longest_function` | lower = better | 18.50 | **10.33** 🏆 | 1.8× |
+| `avg_loc_per_function` | lower = better | 7.71 | **4.04** 🏆 | 1.9× |
 | `cognitive_max` | lower = better | 7.17 | **1.17** 🏆 | 6.1× |
 | `mccabe_max` | lower = better | 5.67 | **2.50** 🏆 | 2.3× |
-| `functions` | — (decomposition degree) | 4.83 | 8.50 | 1.8× |
+| `functions` | — (decomposition degree) | 5.00 | 8.50 | 1.7× |
 | Production LoC | — | 55.0 | 53.5 | 0.97× |
 | `refactorings_applied` | higher = better | 0.33 | **8.83** 🏆 | 27× |
 | `cycle_count` | — | 3.67 | 10.33 | 2.8× |
@@ -51,11 +51,11 @@ workflow (plain red-green-refactor), `exact-hybrid-v6-lab-split-cc` the elaborat
 
 | Metric | Direction | baseline-inline-tdd-v1-cc | exact-hybrid-v6-lab-split-cc | Factor |
 |---|---|---:|---:|---:|
-| `longest_function` | lower = better | 24.33 | **13.83** 🏆 | 1.8× |
-| `avg_loc_per_function` | lower = better | 8.90 | **3.19** 🏆 | 2.8× |
+| `longest_function` | lower = better | 29.00 | **18.33** 🏆 | 1.6× |
+| `avg_loc_per_function` | lower = better | 11.19 | **4.91** 🏆 | 2.3× |
 | `cognitive_max` | lower = better | 5.33 | **2.00** 🏆 | 2.7× |
 | `mccabe_max` | lower = better | 5.33 | **2.83** 🏆 | 1.9× |
-| `functions` | — (decomposition degree) | 14.50 | 38.00 | 2.6× |
+| `functions` | — (decomposition degree) | 15.17 | 41.50 | 2.7× |
 | Production LoC | — | 314.7 | 523.0 | 1.7× |
 | `refactorings_applied` | higher = better | 2.00 | **44.50** 🏆 | 22× |
 | `cycle_count` | — | 5.17 | 45.83 | 8.9× |
@@ -85,15 +85,15 @@ the length metrics.
 
 | Metric | inline-tdd-v1 | hybrid-v6 | Factor | σ (inline-tdd-v1 / hybrid-v6) |
 |---|---:|---:|---:|---|
-| `longest_function` | 11.00 | 5.83 | 1.9× | 1.90 / 1.94 |
-| `avg_loc_per_function` | 8.38 | 3.54 | 2.4× | 1.42 / 1.11 |
+| `longest_function` | 11.00 | 7.00 | 1.6× | 1.90 / 1.55 |
+| `avg_loc_per_function` | 8.38 | 4.12 | 2.0× | 1.42 / 0.67 |
 | `functions` | 3.50 | 6.50 | 1.9× | 0.55 / 1.64 |
 
-**Rationale:** the gap on `longest_function` is 5.2 points at σ ≈ 1.9 — about
-2.7 σ, well above the 1 σ threshold. `avg_loc_per_function` separates even
-more sharply at 4.8 points with σ ≈ 1.3 (≈ 3.8 σ). The value ranges do not
-overlap: on `longest_function` inline-tdd-v1 lies between 8 and 13, hybrid-v6
-between 2 and 7. The concern from the README — both cells collapsing to
+**Rationale:** the gap on `longest_function` is 4.0 points at σ ≈ 1.7 — about
+2.3 σ, well above the 1 σ threshold. `avg_loc_per_function` separates even
+more sharply at 4.3 points with σ ≈ 1.0 (≈ 4.1 σ), and its value ranges do not
+overlap: inline-tdd-v1 lies between 7.0 and 11.0, hybrid-v6 between 3.3 and 5.0.
+On `longest_function` the ranges touch (8–13 against 6–10). The concern from the README — both cells collapsing to
 `longest_function` ≈ 7 — does not materialise; the smoke run with 48 LoC and
 peak 7 was a hybrid-v6 value, and inline-tdd-v1 lands systematically above it.
 
@@ -108,13 +108,13 @@ metrics. The weak sphinx value is a property of the kata, not of its size.
 
 | Metric | sphinx (183) | game-of-life (196) | claim-office (758–997) |
 |---|---:|---:|---:|
-| `longest_function` | 1.9× | 1.9× | 1.8× |
-| `avg_loc_per_function` | 2.4× | 1.9× | 2.8× |
+| `longest_function` | 1.6× | 1.8× | 1.6× |
+| `avg_loc_per_function` | 2.0× | 1.9× | 2.3× |
 | `cognitive_max` | 1.5× | **6.1×** | 2.7× |
 | `mccabe_max` | 1.2× | **2.3×** | 1.9× |
 
-**Rationale:** on the length metrics all three katas deliver the same factor —
-`longest_function` sits at 1.8–1.9× everywhere, independent of a factor-5
+**Rationale:** on the length metrics all three katas deliver nearly the same factor —
+`longest_function` sits at 1.6–1.8× everywhere, independent of a factor-5
 size difference. On the complexity metrics sphinx is the only one that breaks
 down. The reason is a floor on the sphinx-inline-tdd-v1 side: `cognitive_max`
 sits at 1.50 there, while game-of-life-v3 sits at 7.17 — on sphinx the minimal

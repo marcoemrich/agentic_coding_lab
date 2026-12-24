@@ -20,8 +20,8 @@ Data base: 50 runs, 10 cells × n=5, all `exit_reason: ok`, `completed_within_bu
 | `cognitive_avg` | 3.65 | 3.70 | 3.58 | 2.65 | **2.45** 🏆 | lower = better |
 | `mccabe_max` | 8.2 | 13.6 | 8.2 | 6.0 | **5.8** 🏆 | lower = better |
 | Smell Total | 6.8 | 28.0 | 12.4 | 15.2 | **0.0** 🏆 | lower = better |
-| `longest_function` | 21.8 | 43.4 | 23.0 | 23.0 | **21.2** 🏆 | lower = better |
-| `avg_loc_per_function` | **8.01** 🏆 | 6.96 | 10.48 | 10.72 | 11.05 | lower = better |
+| `longest_function` | **21.8** 🏆 | 43.4 | **24.8** 🏆 | 34.0 | **26.0** 🏆 | lower = better |
+| `avg_loc_per_function` | **10.67** 🏆 | 9.91 | 13.91 | 18.56 | 19.90 | lower = better |
 | Code Mass (APP) | 678.8 | 646.8 | 524.6 | 446.4 | 466.8 | lower = better (no 🏆 — see caveat) |
 | `cycle_count` | n/a | 87.4 | 29.6 | 34.2 | **27.8** 🏆 | — |
 | `refactorings_applied` | n/a | 10.2 | **19.6** 🏆 | 15.0 | 15.4 | higher = better |
@@ -40,7 +40,7 @@ Data base: 50 runs, 10 cells × n=5, all `exit_reason: ok`, `completed_within_bu
 | `mccabe_max` | **4.6** 🏆 | 6.0 | 6.2 | 6.6 | 5.8 | lower = better |
 | Smell Total | **0.0** 🏆 | 3.8 | 2.4 | 2.8 | **0.0** 🏆 | lower = better |
 | `longest_function` | **15.6** 🏆 | 22.0 | 20.6 | 20.8 | 19.8 | lower = better |
-| `avg_loc_per_function` | **8.66** 🏆 | 12.83 | 13.07 | 15.90 | 10.80 | lower = better |
+| `avg_loc_per_function` | **8.51** 🏆 | 12.77 | 12.77 | 15.60 | 10.40 | lower = better |
 | Code Mass (APP) | 174.8 | 146.8 | 141.0 | 125.8 | 135.8 | lower = better (no 🏆 — see caveat) |
 | `cycle_count` | n/a | 22.0 | 9.4 | 9.0 | **8.8** 🏆 | — |
 | `refactorings_applied` | n/a | **10.2** 🏆 | 5.2 | 4.4 | 4.6 | higher = better |
@@ -178,7 +178,7 @@ correctness question.
 | `cognitive_max` | 8.4 | **5.8** 🏆 | 1.4× |
 | `mccabe_max` | 8.2 | **6.0** 🏆 | 1.4× |
 | Smell Total | **12.4** 🏆 | 15.2 | 1.2× |
-| `avg_loc_per_function` | **10.48** 🏆 | 10.72 | 1.0× |
+| `avg_loc_per_function` | **13.91** 🏆 | 18.56 | 1.3× |
 | Code Mass (APP) | 524.6 | 446.4 | 1.2× |
 
 Rationale: single-context-v2 runs everything in one shared context and pays for it once; hybrid-v2 isolates the
@@ -186,9 +186,9 @@ refactor phase, which costs a separate context per refactoring but buys a lower 
 peak. The efficiency gap (4.6–6.1×) is an order of magnitude larger than the complexity gap
 (1.2–1.4×), so the trade is not symmetric.
 
-What hybrid-v2 does **not** buy is better structure. On decomposition the two are
-indistinguishable (10.48 vs. 10.72, well inside σ 2.87 / 2.37), and single-context-v2 carries fewer smells
-(12.4 vs. 15.2). The header's "complexity optimum" therefore means the flattest individual
+What hybrid-v2 does **not** buy is better structure. Its functions are longer on average
+(18.56 vs. 13.91 at σ 3.46 / 5.16), its longest function is longer as well (34.0 vs. 24.8), and
+single-context-v2 carries fewer smells (12.4 vs. 15.2). The header's "complexity optimum" therefore means the flattest individual
 functions, not the better-organised code — see F-1.9 for why those come apart. Code Mass (APP)
 carries no trophy here for the same reason.
 
@@ -239,7 +239,7 @@ than structureless TDD on every quality metric except one, and on cost.
 | `mccabe_max` | **4.6** 🏆 | 5.8 (hybrid-v6) | 1.26× | lower = better |
 | Smell Total | **0.0** 🏆 | **0.0** 🏆 (hybrid-v6) | 1.00× | lower = better |
 | `longest_function` | **15.6** 🏆 | 19.8 (hybrid-v6) | 1.27× | lower = better |
-| `avg_loc_per_function` | **8.66** 🏆 | 10.80 (hybrid-v6) | 1.25× | lower = better |
+| `avg_loc_per_function` | **8.51** 🏆 | 10.40 (hybrid-v6) | 1.22× | lower = better |
 | `cost_usd` | **$0.57** 🏆 | $1.58 (single-context-v2) | 2.77× | lower = better |
 
 hybrid-v6 is the closest any architecture comes to the baseline on this kata — it ties on Smell
@@ -247,11 +247,11 @@ Total and narrows every other gap that hybrid-v2 opened — but it does not over
 any metric, and costs 4.1× as much ($2.35 against $0.57).
 
 Against hybrid-v2 — the previous default — the baseline gaps are wider: `cognitive_max` 2.15×,
-`cognitive_avg` 2.64×, decomposition 1.84×, cost 3.82×.
+`cognitive_avg` 2.64×, decomposition 1.83×, cost 3.82×.
 
 Code Mass (APP) runs the other way: hybrid-v2 produces the lowest value (125.8 against inline-tdd-v1's
 174.8). On this kata that ranking is an artefact of the metric, not a counter-result — hybrid-v2
-also has the *worst* decomposition in the field (`avg_loc_per_function` 15.90, averaging
+also has the *worst* decomposition in the field (`avg_loc_per_function` 15.60, averaging
 1.6 functions per run). It scores low on APP because it writes one long function, not because
 it writes compact code. See F-1.9.
 
@@ -285,20 +285,20 @@ decomposition and cost.
 | `cognitive_max` | 9.2 | 8.4 | 5.8 | **4.4** 🏆 | **0.48×** |
 | `mccabe_max` | 8.2 | 8.2 | 6.0 | **5.8** 🏆 | **0.71×** |
 | Smell Total | 6.8 | 12.4 | 15.2 | **0.0** 🏆 | **0.00×** |
-| `avg_loc_per_function` | **8.01** 🏆 | 10.48 | 10.72 | 11.05 | 1.38× |
-| `longest_function` | 21.8 | 23.0 | 23.0 | **21.2** 🏆 | 0.97× |
+| `avg_loc_per_function` | **10.67** 🏆 | 13.91 | 18.56 | 19.90 | 1.87× |
+| `longest_function` | **21.8** 🏆 | **24.8** 🏆 | 34.0 | **26.0** 🏆 | 1.19× |
 | Code Mass (APP) | 678.8 | 524.6 | 446.4 | 466.8 | 0.69× |
 | `cost_usd` | **$1.18** 🏆 | $1.72 | $9.52 | $7.25 | 6.14× |
 
-**hybrid-v6 is the quality optimum on this kata**, and by a wider margin than hybrid-v2 was: it takes
-`cognitive_max`, `mccabe_max`, `longest_function` and Smell Total, the last one at 0.0
-against hybrid-v2's 15.2. The end-refactor phase is what separates it from hybrid-v2, and on the
+**hybrid-v6 is the optimum on complexity peaks and smells on this kata**, and by a wider margin than
+hybrid-v2 was: it takes `cognitive_max`, `mccabe_max` and Smell Total, the last one at 0.0
+against hybrid-v2's 15.2. It is not the optimum on length: its average function is the longest in the field. The end-refactor phase is what separates it from hybrid-v2, and on the
 metrics the pipeline scores it works.
 
 **inline-tdd-v1 remains the practical finding.** It reaches the same 100 % Correctness (external) at
 $1.18 against hybrid-v6's $7.25 — a 6× cost difference for identical external correctness — with a
 ~15-line prompt carrying no agents, no skills and no phase structure, and it still leads on
-decomposition (8.01 against 11.05).
+decomposition (10.67 against 19.90).
 
 What the architecture buys is the complexity peak and the smell count. That is real and it is
 the largest quality effect in the RQ — bought at 6× the cost, while decomposition moves the
@@ -347,19 +347,20 @@ Decomposition and Code Mass (APP) rank the cells in opposite directions.
 
 | Kata | inline-tdd-v1 | subagents-v2 | single-context-v2 | hybrid-v2 | hybrid-v6 | Direction |
 |---|---:|---:|---:|---:|---:|---|
-| `avg_loc_per_function` — claim-office | **8.01** 🏆 | 6.96 | 10.48 | 10.72 | 11.05 | lower = better |
-| `avg_loc_per_function` — game-of-life | **8.66** 🏆 | 12.83 | 13.07 | 15.90 | 10.80 | lower = better |
+| `avg_loc_per_function` — claim-office | **10.67** 🏆 | 9.91 | 13.91 | 18.56 | 19.90 | lower = better |
+| `avg_loc_per_function` — game-of-life | **8.51** 🏆 | 12.77 | 12.77 | 15.60 | 10.40 | lower = better |
 | Code Mass (APP) — claim-office | 678.8 | 646.8 | 524.6 | 446.4 | 466.8 | lower = better |
 | Code Mass (APP) — game-of-life | 174.8 | 146.8 | 141.0 | 125.8 | 135.8 | lower = better |
 
-On game-of-life the decomposition ordering is monotonic in architecture weight up to hybrid-v2
-(inline-tdd-v1 → subagents-v2 → single-context-v2 → hybrid-v2), and hybrid-v6 breaks the trend — its end-refactor phase recovers
-decomposition to 10.80, the best of the structured cells there. On claim-office subagents-v2 breaks the
+On game-of-life average function length rises from inline-tdd-v1 over subagents-v2 and
+single-context-v2 (level at 12.77) to hybrid-v2, and hybrid-v6 breaks the trend — its end-refactor phase recovers
+decomposition to 10.40, the best of the structured cells there. On claim-office subagents-v2 breaks the
 ordering the other way, scoring best on this metric while being worst on `cognitive_max` and
 `longest_function`; hybrid-v6 is last.
 
 The two rows per kata rank the cells in reverse. hybrid-v2 has the lowest Code Mass (APP) on both
-katas and the worst decomposition on both. On game-of-life it averages 1.6 functions per run —
+katas, the worst decomposition on game-of-life, and on claim-office the second-worst, level with hybrid-v6
+(18.56 against 19.90). On game-of-life it averages 1.6 functions per run —
 the implementation is essentially one function.
 
 **Three metrics fail to detect this, for two distinct reasons.** Established by construction on
@@ -378,11 +379,11 @@ callbacks reports the maximum of one callback. APP fails differently: it has no 
 nesting at all, only of how many constructs occur.
 
 Rationale: this is why `cognitive_max` reads hybrid-v2 as the cleanest cell on claim-office (5.8)
-while `avg_loc_per_function` reads it as among the worst (10.72). Both are correct about
+while `avg_loc_per_function` reads it as among the worst (18.56). Both are correct about
 what they measure. A single long function built from callback chains genuinely has a low
 cognitive peak — and genuinely lacks abstraction. Spot-checking one Sol/hybrid-v2/claim-office run
-against an opus-4-7 implementation of the same kata makes the gap concrete: 3 functions against
-28, `cognitive_max` 4 against 6, Smell Total 14 against 1. The metric that tracked the readable
+against an opus-4-7 implementation of the same kata makes the gap concrete: 2 functions against
+well over ten, `cognitive_max` 4 against 6, Smell Total 14 against 1. The metric that tracked the readable
 difference was Smell Total; the metric that inverted it was `cognitive_max`.
 
 Consequence: `avg_loc_per_function` is a required outcome for any RQ comparing architectures,
@@ -404,10 +405,10 @@ reach Correctness (external) 100 %.
 
 | Cell | n | `cognitive_max` | Smell Total | `avg_loc_per_function` | Functions |
 |---|---:|---:|---:|---:|---:|
-| Sol inline-tdd-v1 | 5 | **4.0** 🏆 | **0.0** 🏆 | 8.66 | 3.4 |
-| Sol hybrid-v2 | 5 | 8.6 | 2.8 | 15.90 | 1.6 |
-| Opus inline-tdd-v1 | 10 | 21.8 | 6.0 | 16.52 | 2.3 |
-| Opus hybrid-v2 | 10 | 6.5 | 2.4 | **6.56** 🏆 | 4.2 |
+| Sol inline-tdd-v1 | 5 | **4.0** 🏆 | **0.0** 🏆 | 8.51 | 3.4 |
+| Sol hybrid-v2 | 5 | 8.6 | 2.8 | 15.60 | 1.6 |
+| Opus inline-tdd-v1 | 10 | 21.8 | 6.0 | 16.35 | 2.3 |
+| Opus hybrid-v2 | 10 | 6.5 | 2.4 | **6.71** 🏆 | 4.2 |
 
 For Opus the architecture is a large gain (`cognitive_max` 21.8 → 6.5, a 3.4× improvement);
 for Sol it is a loss (4.0 → 8.6, 2.2× worse). The best cell in the field is Sol *without* an
@@ -459,7 +460,7 @@ Manual inspection of four median runs (chosen by proximity to their cell mean on
 
 | Judgement | Metric agreement |
 |---|---|
-| inline-tdd-v1 is cut into better domain concepts than hybrid-v6 — clearly on claim-office, marginally on game-of-life | partial: `avg_loc_per_function` 8.01 vs. 11.05 (claim-office) and 8.66 vs. 10.80 (game-of-life) |
+| inline-tdd-v1 is cut into better domain concepts than hybrid-v6 — clearly on claim-office, marginally on game-of-life | partial: `avg_loc_per_function` 10.67 vs. 19.90 (claim-office) and 8.51 vs. 10.40 (game-of-life) |
 | All four implementations are poor code: deep nesting, `for` loops where higher-order functions belong | **none**: three of the four cells score `Smell Total` 0.0 and `cognitive_max` 4.4–5.6 |
 
 The second row is the finding. Code that reads as poor scores as clean.
@@ -482,14 +483,14 @@ nesting deepens across a file.
 
 **A contrast case shows what is missing.** `2026-05-30_22-05-46_game-of-life-example-mapping_exact-hybrid-v5-end-refactor-cc_opus-4-8-no-thinking`
 solves the same kata with `survives()`, `birthCandidates()`, `samePosition()`,
-`countLiveNeighbors()` — 14 functions, three named constants, one loop against seven array
+`countLiveNeighbors()` — 9 functions, three named constants, one loop against seven array
 methods.
 
 | | Sol inline-tdd-v1 | Sol hybrid-v6 | Opus hybrid-v5 |
 |---|---:|---:|---:|
 | Production LoC | 34 | 32 | 53 |
-| Functions | 9 | 3 | 14 |
-| `avg_loc_per_function` | 7.25 | 11.00 | **4.89** 🏆 |
+| Functions | 4 | 2 | 9 |
+| `avg_loc_per_function` | 7.25 | 10.50 | **4.89** 🏆 |
 | `cognitive_max` | 4 | 4 | **1** 🏆 |
 | `mccabe_max` | 4 | 5 | **2** 🏆 |
 | Smell Total | **0** 🏆 | **0** 🏆 | **0** 🏆 |

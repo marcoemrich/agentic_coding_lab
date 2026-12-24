@@ -25,11 +25,12 @@ On **both** katas the per-cycle refactor hybrid-v4.4 lowers the `cognitive_max` 
 
 | Workflow | `cognitive_max` | `cognitive_avg` | `mccabe_max` | `mccabe_avg` | `longest_function` | `avg_loc_per_function` | Code Mass (APP) | `smell_total` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| exact-hybrid-v4-cleaned-cc | 5.00 | 1.91 | 4.50 | 1.53 | 12.4 | 4.22 | 878.5 | 0.38 |
-| exact-hybrid-v4.4-metric-refactor-cc | **2.40** 🏆 | **1.27** 🏆 | **3.00** 🏆 | 1.40 | 13.0 | 4.37 | 804.6 | **0.00** 🏆 |
-| exact-hybrid-v5-end-refactor-cc | 2.80 | 1.39 | 3.40 | **1.44** | **11.0** 🏆 | **3.66** 🏆 | **780.4** 🏆 | **0.00** 🏆 |
+| exact-hybrid-v4-cleaned-cc | 5.00 | 1.91 | 4.50 | 1.53 | 13.1 | 4.72 | 878.5 | 0.38 |
+| exact-hybrid-v4.4-metric-refactor-cc | **2.40** 🏆 | **1.27** 🏆 | **3.00** 🏆 | 1.40 | 13.2 | 4.85 | 804.6 | **0.00** 🏆 |
+| exact-hybrid-v5-end-refactor-cc | 2.80 | 1.39 | 3.40 | **1.44** | 12.8 | 4.50 | **780.4** 🏆 | **0.00** 🏆 |
 
 - The `mccabe_avg` spread 1.53→1.40→1.44 is < 1 σ — no trophy.
+- `longest_function` (12.8–13.2) and `avg_loc_per_function` (4.50–4.85) are level across all three workflows — no trophy.
 - `smell_total` tie: hybrid-v4.4 and hybrid-v5 both at 0; hybrid-v4 has 3 of 8 runs with smell ≥ 1.
 
 ### Correctness + discipline (correctness higher = better)
@@ -58,11 +59,11 @@ No cost trophy is awarded, deliberately: hybrid-v4.4 ran native, hybrid-v4/hybri
 
 | Workflow | `cognitive_max` | `cognitive_avg` | `mccabe_max` | `longest_function` | `avg_loc_per_function` | Code Mass (APP) | `smell_total` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| exact-hybrid-v4-cleaned-cc | 4.00 | 2.83 | 4.13 | 11.47 | 4.75 | **153.8** 🏆 | 2.13 |
-| exact-hybrid-v4.4-metric-refactor-cc | **2.20** 🏆 | **1.83** 🏆 | 3.40 | **8.40** 🏆 | 4.66 | 168.4 | **0.00** 🏆 |
-| exact-hybrid-v5-end-refactor-cc | 3.00 | 2.20 | **3.20** | 9.80 | **4.08** | 168.0 | **0.00** 🏆 |
+| exact-hybrid-v4-cleaned-cc | 4.00 | 2.83 | 4.13 | 14.53 | 5.35 | **153.8** 🏆 | 2.13 |
+| exact-hybrid-v4.4-metric-refactor-cc | **2.20** 🏆 | **1.83** 🏆 | 3.40 | **8.80** 🏆 | 4.61 | 168.4 | **0.00** 🏆 |
+| exact-hybrid-v5-end-refactor-cc | 3.00 | 2.20 | **3.20** | 12.80 | **4.52** | 168.0 | **0.00** 🏆 |
 
-- `mccabe_max` 4.13→3.40→3.20: all within 1 σ → no robust winner.
+- `mccabe_max` 4.13→3.40→3.20 and `avg_loc_per_function` 5.35→4.61→4.52: all within 1 σ → no robust winner.
 - hybrid-v4 has the lowest Code Mass (APP) (both refactor variants add net code on the tiny library).
 
 ### Correctness + discipline (correctness higher = better)
@@ -107,12 +108,12 @@ Correctness stays untouched throughout (F-1.12.3): the bundle-break risk from RQ
 
 The one-off whole-src end pass (hybrid-v5) behaves kata-dependently:
 
-- **claim-office** (cli.ts + domain.ts): hybrid-v5 is largely level with hybrid-v4.4 (`cognitive_max` 2.8 vs 2.4, spread < 1 σ) and delivers the **lowest** Code Mass (APP) (780.4 vs hybrid-v4's 878.5, −11 %, Δ ≈ 1.1 σ), the **shortest** function (`longest_function` 11.0, −11 %) and the **most compact** average function (`avg_loc_per_function` 3.66, −13 %, Δ ≈ 1.5 σ). Here the whole-src view has genuine cross-file substance to consolidate — function inlining and parameter destructuring across file boundaries are explicitly documented in the run logs ("inlined `processStep` into `run`", "destructured `processClaim` parameters").
+- **claim-office** (cli.ts + domain.ts): hybrid-v5 is largely level with hybrid-v4.4 (`cognitive_max` 2.8 vs 2.4, spread < 1 σ) and delivers the **lowest** Code Mass (APP) (780.4 vs hybrid-v4's 878.5, −11 %, Δ ≈ 1.1 σ). Function lengths do not move: `longest_function` 12.8 against 13.1 and `avg_loc_per_function` 4.50 against 4.72 both lie inside the spread. Here the whole-src view has genuine cross-file substance to consolidate — function inlining and parameter destructuring across file boundaries are explicitly documented in the run logs ("inlined `processStep` into `run`", "destructured `processClaim` parameters").
 - **game-of-life** (single-file): hybrid-v5's `cognitive_max` of 3.0 is statistically indistinguishable from hybrid-v4 (4.0) — shaped by one outlier (4 of 5 runs = 2, one = 7; σ 2.24). Code Mass (APP) even rises (168.0 vs 153.8). On the tiny library there is no cross-file duplication for the end pass to work on.
 
 The only cross-kata robust v6.5 advantage is `smell_total` = 0 (deterministic, as with hybrid-v4.4) against the hybrid-v4 residual smells (claim-office 0.38, GoL 2.13).
 
-Mechanism reading: hybrid-v4.4 (per-cycle) and hybrid-v5 (whole-src end) are **complementary** on the multi-file kata — hybrid-v4.4 focuses on local `cognitive_max` in the function just touched, hybrid-v5 on cross-file consolidation (shorter average function, lower Code Mass (APP)). A follow-up RQ could test hybrid-v6 = hybrid-v4.4 + end refactor to see whether the two mechanisms add up.
+Mechanism reading: hybrid-v4.4 (per-cycle) and hybrid-v5 (whole-src end) are **complementary** on the multi-file kata — hybrid-v4.4 focuses on local `cognitive_max` in the function just touched, hybrid-v5 on cross-file consolidation (lower Code Mass (APP)). A follow-up RQ could test hybrid-v6 = hybrid-v4.4 + end refactor to see whether the two mechanisms add up.
 
 ---
 

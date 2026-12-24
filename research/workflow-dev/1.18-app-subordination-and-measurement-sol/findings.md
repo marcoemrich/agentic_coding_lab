@@ -11,15 +11,15 @@ B1/B2/B3 = the measured-model/measured-eslint/measured-tool descendants.
 | Correctness (external) | 100% | 100% | 100% | 100% | 100% |
 | Correctness (internal) | 100% | 100% | 100% | 100% | 100% |
 | Completed within budget | 100% | 100% | 100% | 100% | 100% |
-| `avg_loc_per_function` | 7.42 | 6.72 | 7.12 | 7.88 | 7.11 |
-| `median_loc_per_function` | 4.50 | 5.80 | 5.30 | 6.40 | 6.00 |
-| `longest_function` | 20.8 | 15.8 | 18.0 | 18.2 | 16.2 |
+| `avg_loc_per_function` | 9.97 | 8.97 | 9.25 | 9.56 | 8.90 |
+| `median_loc_per_function` | 9.90 | 8.10 | 8.10 | 8.40 | 8.60 |
+| `longest_function` | 20.8 | 16.0 | 18.0 | 18.2 | 16.2 |
 | `cognitive_max` | 4.8 | 5.4 | 3.4 | 3.8 | 4.6 |
 | `cognitive_avg` | 2.10 | 2.11 | 2.02 | 2.25 | 2.16 |
 | `mccabe_max` | 5.6 | 5.6 | 4.2 | 4.8 | 4.4 |
 | Smell Total | 0 | 0 | 0 | 0 | 0 |
 | Production LoC | 117.6 | 148.8 | 141.2 | 141.2 | 130.4 |
-| `functions` | 8.4 | 11.0 | 10.2 | 9.2 | 8.6 |
+| `functions` | 6.8 | 9.4 | 8.6 | 8.0 | 7.2 |
 | Code Mass (APP) | 562.6 | 590.6 | 534.8 | 581.2 | 534.4 |
 | `cycle_count` | 33.4 | 30.6 | 31.6 | 32.4 | 34.8 |
 | `refactorings_applied`, markers | 33.2 | 30.6 | 31.6 | 32.6 | 34.8 |
@@ -42,23 +42,23 @@ execution environment confound reference contrasts. A/B comparisons retain their
 shared historical cohort. This update reaggregates existing metrics and restores
 list-price costs; it does not rerun experiments or their analysis pipelines.
 
-## F-1.18.1 — Subordination has mixed decomposition results against the reference
+## F-1.18.1 — Subordination shortens the longest function; average and median move the same way within the spread
 
 | Metric | Basis, mean ± SD | A, mean ± SD | A minus Basis |
 |---|---:|---:|---:|
-| `avg_loc_per_function` | 7.42 ± 1.04 | 6.72 ± 0.34 | −0.70 |
-| `median_loc_per_function` | 4.50 ± 0.87 | 5.80 ± 0.84 | +1.30 |
-| `longest_function` | 20.8 ± 2.39 | 15.8 ± 2.39 | −5.0 |
+| `avg_loc_per_function` | 9.97 ± 1.55 | 8.97 ± 1.81 | −1.00 |
+| `median_loc_per_function` | 9.90 ± 2.04 | 8.10 ± 2.07 | −1.80 |
+| `longest_function` | 20.8 ± 2.39 | 16.0 ± 2.00 | −4.8 |
 | `cognitive_max` | 4.8 ± 2.39 | 5.4 ± 2.88 | +0.6 |
 | Code Mass (APP) | 562.6 ± 48.81 | 590.6 ± 66.06 | +28.0 |
 
-A has shorter longest functions, but longer median functions. The average-length
-difference is below the Basis SD. This is neither uniform improvement nor an
-established null effect. A's average length (6.72) also differs from the APP-heavy
-hybrid's 9.52 in RQ-1.17, but that comparison changes architecture as well as the
+A is shorter on all three length metrics, but only the longest function separates
+by more than both SDs. The average and median differences are below them. This is
+neither a demonstrated general improvement nor an established null effect. A's
+average length (8.97) also differs from the APP-heavy hybrid's 23.41 in RQ-1.17, but that comparison changes architecture as well as the
 brief. The prohibition against inlining merely to lower APP is a plausible
 mechanism, not causally isolated by these data. H1's joint improvement of average
-and median function length is not demonstrated.
+and median function length points the right way but is not demonstrated.
 
 ## F-1.18.2 — Measured arms favour the measured complexity metrics in their means
 
@@ -66,12 +66,13 @@ and median function length is not demonstrated.
 |---|---:|---:|---:|---:|
 | `cognitive_max` | 5.4 | 3.4 | 3.8 | 4.6 |
 | `mccabe_max` | 5.6 | 4.2 | 4.8 | 4.4 |
-| `avg_loc_per_function` | 6.72 | 7.12 | 7.88 | 7.11 |
+| `avg_loc_per_function` | 8.97 | 9.25 | 9.56 | 8.90 |
 | Code Mass (APP) | 590.6 | 534.8 | 581.2 | 534.4 |
 
-All B arms have lower mean cognitive/`mccabe_max`s but higher average function
-length than A. This is consistent with attention to branching rather than
-function decomposition. Broad variation (A cognitive SD 2.88) limits the claim:
+All B arms have lower mean cognitive/`mccabe_max`s but no shorter
+average functions than A (B1 and B2 slightly longer, B3 level, all inside the
+SDs). This is consistent with attention to branching rather than function
+decomposition. Broad variation (A cognitive SD 2.88) limits the claim:
 measurement is not proven to improve a metric universally. The AST mass used
 inside B3 is not the pipeline's grep-derived Code Mass (APP), and the two must
 not be equated.

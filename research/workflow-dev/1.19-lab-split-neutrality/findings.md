@@ -28,8 +28,8 @@ All four cells are 5/5 perfect on Correctness (external), so no gating applies.
 | Metric | `hybrid-v2` | `hybrid-v2.8` | `hybrid-v2.7` | `hybrid-v2.4` |
 |---|---:|---:|---:|---:|
 | **Correctness (external)** — higher = better | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 |
-| `avg_loc_per_function` — lower = better | 4.54 ± 1.03 | 5.41 ± 1.54 | **3.17 ± 1.52** 🏆 | 3.05 ± 1.39 |
-| **`longest_function`** — lower = better | 10.80 ± 3.27 | 13.40 ± 6.35 | 6.20 ± 3.42 | **5.40 ± 4.56** 🏆 |
+| `avg_loc_per_function` — lower = better | 5.51 ± 0.69 | 5.87 ± 2.70 | 5.44 ± 1.05 | **4.01 ± 0.82** 🏆 |
+| **`longest_function`** — lower = better | 14.00 ± 3.58 | **13.40 ± 6.35** 🏆 | 16.20 ± 7.60 | **10.80 ± 3.11** 🏆 |
 | `cognitive_max` — lower = better | **1.80 ± 0.84** 🏆 | 3.60 ± 1.95 | 2.20 ± 1.10 | 2.40 ± 2.61 |
 | `mccabe_max` — lower = better | 3.20 ± 0.45 | 3.80 ± 1.48 | 3.00 ± 0.71 | **2.80 ± 1.30** 🏆 |
 | **Smell Total** — lower = better | 1.20 ± 1.64 | 1.20 ± 1.64 | **0.80 ± 1.10** 🏆 | 1.80 ± 1.64 |
@@ -42,10 +42,10 @@ All four cells are 5/5 perfect on Correctness (external), so no gating applies.
 | Runs with rate ≥ 0.95 | **0/5** | 1/5 | 1/5 | 2/5 |
 
 > The quality rows of this table carry trophies because all four cells are
-> level on correctness. They are weak nonetheless: at n=5 and σ from 1.0 to
-> 6.4, all cells overlap. `hybrid-v2.8` looks worst on decomposition and
-> `hybrid-v2.4` best — both within 1 σ and in the opposite direction to
-> claim-office. Nothing separates on this kata.
+> level on correctness. They are weak nonetheless: at n=5–6 most gaps lie inside
+> the spread. The one exception on decomposition is `hybrid-v2.4`, whose
+> `avg_loc_per_function` is 1.5 lines below `hybrid-v2` (σ 0.82 / 0.69). The
+> direction does not repeat on claim-office, where `hybrid-v2` is lower.
 
 ## Overview — claim-office
 
@@ -53,8 +53,8 @@ All four cells are 5/5 perfect on Correctness (external), so no gating applies.
 |---|---:|---:|---:|---:|
 | **Correctness (external)** — higher = better | 0.96 ± 0.03 | 0.95 ± 0.03 | 0.96 ± 0.04 | 0.96 ± 0.04 |
 | perfect runs | 7/18 | 2/10 | 2/5 | 2/5 |
-| `avg_loc_per_function` — lower = better | 3.81 ± 0.64 | 4.35 ± 0.87 | 4.47 ± 1.20 | 4.49 ± 0.54 |
-| **`longest_function`** — lower = better | 16.22 ± 5.78 | 20.50 ± 4.88 | 24.00 ± 11.29 | 17.60 ± 4.39 |
+| `avg_loc_per_function` — lower = better | 5.12 ± 0.82 | 5.70 ± 1.10 | 6.26 ± 1.02 | 5.52 ± 0.84 |
+| **`longest_function`** — lower = better | 22.78 ± 7.95 | 22.30 ± 2.21 | 28.00 ± 9.62 | 22.80 ± 6.30 |
 | `cognitive_max` — lower = better | 2.78 ± 1.35 | 3.20 ± 1.03 | 2.80 ± 0.84 | 2.80 ± 0.84 |
 | `mccabe_max` — lower = better | 3.39 ± 0.78 | 3.80 ± 0.79 | 3.40 ± 0.55 | 3.40 ± 0.55 |
 | **Smell Total** — lower = better | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 |
@@ -146,18 +146,20 @@ additional spawn; over 46 cycles it is five.
 
 ## F-1.19.3 — The additional refactoring buys no measurable quality in return
 
-On claim-office all quality metrics are indistinguishable within 1 σ across all
-four cells, and `Smell Total` is deterministically 0. The cell with the highest
+On claim-office no split cell is better than `hybrid-v2` on any quality metric by
+more than 1 σ, and `Smell Total` is deterministically 0. One gap exceeds both σ,
+and it runs against the split: `avg_loc_per_function` 6.26 in `hybrid-v2.7`
+against 5.12 in `hybrid-v2`. The cell with the highest
 refactor rate (`hybrid-v2.4`, 0.69) has neither the best decomposition nor the
 lowest `longest_function`.
 
-On game-of-life, `hybrid-v2.4` and `hybrid-v2.7` show better decomposition than
-`hybrid-v2` (`avg_loc_per_function` 3.05 and 3.17 against 4.54), while
-`hybrid-v2.8` shows the worst in the field (5.41). Since all three show the same
-raised refactor rate, the rate cannot explain that difference — at n=5 and σ up
-to 1.54 it is noise.
+On game-of-life, `hybrid-v2.4` decomposes more finely than `hybrid-v2`
+(`avg_loc_per_function` 4.01 against 5.51), while `hybrid-v2.7` (5.44) and
+`hybrid-v2.8` (5.87) are level with it. Since all three show the same raised
+refactor rate, the rate cannot explain that difference, and at n=5 on one kata it
+does not support a general advantage of `hybrid-v2.4`.
 
-The split's surcharge therefore buys nothing on either kata.
+The split's surcharge therefore buys nothing that holds on both katas.
 
 ---
 

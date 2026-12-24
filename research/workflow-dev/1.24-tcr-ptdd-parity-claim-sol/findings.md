@@ -20,10 +20,10 @@ no trophy.
 | Correctness (external) | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 | **1.000 ± 0.000** 🏆 |
 | Correctness (internal) | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
 | Completed within budget | **100%** 🏆 | **100%** 🏆 | **100%** 🏆 |
-| `avg_loc_per_function` ↓ | 5.67 ± 0.69 | 6.61 ± 1.81 | 5.72 ± 0.52 |
-| `median_loc_per_function` ↓ | 4.70 ± 0.67 | 6.00 ± 2.67 | 4.35 ± 0.58 |
-| `longest_function` ↓ | 14.2 ± 2.6 | 15.8 ± 2.8 | 16.8 ± 1.7 |
-| Functions | 15.4 ± 0.9 | 13.0 ± 2.2 | 15.3 ± 4.0 |
+| `avg_loc_per_function` ↓ | 6.38 ± 0.79 | 7.49 ± 1.51 | 6.91 ± 1.27 |
+| `median_loc_per_function` ↓ | 5.40 ± 0.89 | 6.60 ± 2.43 | 5.80 ± 1.21 |
+| `longest_function` ↓ | 14.6 ± 2.1 | 15.8 ± 2.8 | 16.8 ± 1.7 |
+| Functions | 14.6 ± 2.2 | 11.6 ± 2.7 | 13.9 ± 4.7 |
 | `cognitive_avg` ↓ | 1.47 ± 0.15 | 1.81 ± 0.48 | 1.87 ± 0.48 |
 | `cognitive_max` ↓ | 3.0 ± 0.7 | 3.4 ± 2.1 | 3.7 ± 1.0 |
 | `mccabe_avg` ↓ | **1.50 ± 0.11** 🏆 | 2.02 ± 0.36 | 1.85 ± 0.31 |
@@ -56,15 +56,15 @@ Correctness therefore remains a gate rather than the differentiating outcome.
 
 ## F-1.24.2 — Source-context parity reproduces TCR's average decomposition without method commits
 
-The TCR-parity PTDD port closely matches TCR on the central decomposition and
-compactness outcomes. Average function length differs by only 0.05 lines,
-function count by 0.1, Production LoC by 3.0, and Code Mass (APP) by 9.8.
+The TCR-parity PTDD port matches TCR within the spread on the central decomposition and
+compactness outcomes. Average function length differs by 0.53 lines,
+function count by 0.7, Production LoC by 3.0, and Code Mass (APP) by 9.8.
 
 | Outcome | TCR + trial | Semantic-only PTDD port | TCR-parity PTDD port |
 |---|---:|---:|---:|
-| `avg_loc_per_function` | 5.67 ± 0.69 | 6.61 ± 1.81 | 5.72 ± 0.52 |
-| `median_loc_per_function` | 4.70 ± 0.67 | 6.00 ± 2.67 | 4.35 ± 0.58 |
-| Functions | 15.4 ± 0.9 | 13.0 ± 2.2 | 15.3 ± 4.0 |
+| `avg_loc_per_function` | 6.38 ± 0.79 | 7.49 ± 1.51 | 6.91 ± 1.27 |
+| `median_loc_per_function` | 5.40 ± 0.89 | 6.60 ± 2.43 | 5.80 ± 1.21 |
+| Functions | 14.6 ± 2.2 | 11.6 ± 2.7 | 13.9 ± 4.7 |
 | Production LoC | 153.2 ± 10.1 | 151.8 ± 8.9 | 150.2 ± 27.2 |
 | Code Mass (APP) | 568.4 ± 26.1 | 600.8 ± 43.6 | 578.2 ± 35.7 |
 
@@ -75,9 +75,9 @@ inactive-test-list contract, concrete stack guidance, boundary vocabulary,
 trial protocol, semantic evidence, marker form, and continuation context is
 sufficient to reproduce the TCR point estimates.
 
-The semantic-only port remains directionally coarser and substantially more
-variable on average function length and Code Mass (APP), but its wide replicate
-spread prevents a separated quality winner. The evidence supports context
+The semantic-only port remains directionally coarser on average function length and
+Code Mass (APP), but the wide replicate spread of both PTDD ports prevents a
+separated quality winner. The evidence supports context
 transfer as an important mechanism without assigning causality to any single
 retained clause.
 
@@ -86,8 +86,8 @@ retained clause.
 TCR has the lowest average cognitive and McCabe complexity and the lowest
 `longest_function`. Against the pooled parity cell, the `mccabe_avg` gap (1.50
 against 1.85) exceeds both cell standard deviations (0.11 and 0.31), and TCR's
-value also separates from the semantic-only port (2.02 ± 0.36). The Complexity
-Peak gap (14.2 against 16.8) exceeds both standard deviations only by a margin
+value also separates from the semantic-only port (2.02 ± 0.36). The
+`longest_function` gap (14.6 against 16.8) exceeds both standard deviations only by a margin
 below one line and does not separate from the semantic-only port. The
 cognitive differences stay inside the parity cell's spread. The advantage is
 therefore resolved on average McCabe complexity alone and remains small in
@@ -95,16 +95,15 @@ absolute terms.
 
 | Outcome | TCR + trial | TCR-parity PTDD port |
 |---|---:|---:|
-| `longest_function` | 14.2 ± 2.6 | 16.8 ± 1.7 |
+| `longest_function` | 14.6 ± 2.1 | 16.8 ± 1.7 |
 | `cognitive_avg` | 1.47 ± 0.15 | 1.87 ± 0.48 |
 | `cognitive_max` | 3.0 ± 0.7 | 3.7 ± 1.0 |
 | `mccabe_avg` | **1.50 ± 0.11** 🏆 | 1.85 ± 0.31 |
 | `mccabe_max` | 4.2 ± 1.6 | 4.3 ± 1.2 |
 
-TCR also has a tighter function-count range: 14–16 versus 9–22 for the parity
-port. The parity port's average function length is nevertheless stable at
-5.21–6.78, because its lower-function implementations also contain less
-production code. Source inspection of the five 2026-09-15 parity runs finds domain-named boundaries for premium
+TCR also has a tighter function-count range: 11–16 versus 7–21 for the parity
+port, and a tighter range of average function length: 5.62–7.64 versus
+5.21–9.14. Source inspection of the five 2026-09-15 parity runs finds domain-named boundaries for premium
 composition, curse and enchantment risk, loyalty and follow-up adjustments,
 policy creation, reimbursement eligibility, damage validation, insured-item
 matching, and claim settlement. No candidate introduces unsupported entities,

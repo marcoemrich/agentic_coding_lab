@@ -26,11 +26,6 @@
   cross-harness options (APM, rulesync, Vercel skills, pi packages).
   See [exact-coding-distribution-research.md](exact-coding-distribution-research.md) (2026-11-01).
 
-* Update the findings that still quote function lengths of the old brace counter (2026-12-24).
-  All TypeScript runs with functions now carry ESLint lengths (`clean_code.length_source`), and
-  all RQs are aggregated on them. The published findings are up to date. Still on old values:
-  kata-dev/1.2, 1.3 and workflow-dev/1.1-1.3, 1.5-1.9, 1.11, 1.13-1.24; prose and trophies
-  need a check too, and tables that name the metric only in the column header.
 * The Python detector for function lengths closes a function at a nested `def`, as the old
   TypeScript brace counter did; check it.
 
