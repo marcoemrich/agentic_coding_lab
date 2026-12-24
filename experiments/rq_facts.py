@@ -8,7 +8,7 @@ An RQ carries no status. What matters is read off the data each time:
 
 `newer > 0` means the findings describe a smaller data set than the query now
 returns — which happens silently whenever a sister RQ fills a cell with the
-same workflow × model × kata (2026-09-27: eight RQs, n 5 → 10). It compares
+same workflow x model x kata (2026-09-27: eight RQs, n 5 → 10). It compares
 run start times, so a run that is older than the findings but reached the pool
 later (copied in or committed after the fact) is not counted.
 
@@ -78,22 +78,28 @@ def findings_timestamp(findings_md: Path) -> float | None:
     cwd = findings_md.parent
     dirty = subprocess.run(
         ["git", "status", "--porcelain", "--", findings_md.name],
-        cwd=cwd, capture_output=True, text=True).stdout.strip()
+        cwd=cwd, capture_output=True, text=True, check=False).stdout.strip()
     if not dirty:
         ct = subprocess.run(
             ["git", "log", "-1", "--format=%ct", "--", findings_md.name],
-            cwd=cwd, capture_output=True, text=True).stdout.strip()
+            cwd=cwd, capture_output=True, text=True, check=False).stdout.strip()
         if ct:
             return float(ct)
     return findings_md.stat().st_mtime
 
 
-def run_timestamp(run_id: str) -> float | None:
-    """Start time encoded in a run directory name.
+def run_timestamp(run_id: str, metrics: dict) -> float | None:
+    """When a run started, from `started_at`, which carries its UTC offset.
 
-    Batch runs are named inside the container, whose clock is UTC. Reading the
-    name as host-local time shifts every run by the host's offset (MDT: +6 h)
-    and marks runs as newer than findings committed hours after them."""
+    The directory name carries none: container-named runs are in UTC, runs
+    named by the batch coordinator in the host's local time. It serves only a
+    run without a usable `started_at`, and is read as UTC."""
+    try:
+        started = datetime.fromisoformat(metrics.get("started_at") or "")
+    except ValueError:
+        started = None
+    if started is not None and started.tzinfo is not None:
+        return started.timestamp()
     m = _RUN_TS_RE.match(run_id)
     if not m:
         return None

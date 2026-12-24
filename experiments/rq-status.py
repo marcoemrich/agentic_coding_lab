@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rq_facts import (count_findings, findings_timestamp, is_replicate,  # noqa: E402
+from rq_facts import (count_findings, findings_timestamp, is_replicate,
                       run_timestamp)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -74,20 +74,21 @@ def facts(agg, readme: Path, runs: list[tuple[str, dict]]) -> dict:
     # Every matched run counts for "runs newer than findings"; only ok runs
     # fill a cell.
     counts = [0] * len(cells)
-    matched: list[str] = []
+    matched: list[tuple[str, dict]] = []
     for run_id, metrics in runs:
         for i, cell in enumerate(cells):
             if agg.matches_cell(metrics, cell):
                 if is_replicate(metrics):
                     counts[i] += 1
-                matched.append(run_id)
+                matched.append((run_id, metrics))
                 break
 
     findings_md = readme.parent / "findings.md"
     since = findings_timestamp(findings_md)
     newer = 0
     if since is not None:
-        newer = sum(1 for r in matched if (run_timestamp(r) or 0) > since)
+        newer = sum(1 for run_id, metrics in matched
+                    if (run_timestamp(run_id, metrics) or 0) > since)
 
     return {
         "id": fm.get("id", "?"),
