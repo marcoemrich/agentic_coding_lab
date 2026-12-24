@@ -18,8 +18,8 @@ Means per cell. Direction is stated per row.
 | `cognitive_max` — lower = better | 7.0 | 4.4 | 9.0 | 10.6 | **2.4** 🏆 |
 | `cognitive_avg` — lower = better | 2.96 | 2.47 | 4.87 | 5.62 | **2.2** 🏆 |
 | `mccabe_max` — lower = better | 4.6 | 4.6 | 6.8 | 8.0 | **3.4** 🏆 |
-| `longest_function` — lower = better | 19.4 | 20.8 | 18.8 | 21.6 | **5.8** 🏆 |
-| `avg_loc_per_function` — lower = better | 18.0 | 11.53 | 14.14 | 15.3 | **2.62** 🏆 |
+| `longest_function` — lower = better | 19.4 | 20.8 | 18.8 | 21.6 | **13.4** 🏆 |
+| `avg_loc_per_function` — lower = better | 18.0 | 11.37 | 14.28 | 15.0 | **4.28** 🏆 |
 | Smell Total — lower = better | 2.4 | **0.6** 🏆 | 2.4 | 2.8 | 2.0 |
 | `smell_complexity` — lower = better | 0.2 | **0.0** 🏆 | 0.8 | 0.8 | **0.0** 🏆 |
 | Production LoC — lower = better | **22.4** 🏆 | 41.6 | 30.6 | 27.2 | 39.8 |
@@ -52,7 +52,7 @@ transport confound — goes against Astra on every structural metric:
 | `cognitive_max` | 7.0 | **4.4** | lower = better |
 | `cognitive_avg` | 2.96 | **2.47** | lower = better |
 | Smell Total | 2.4 | **0.6** | lower = better |
-| `avg_loc_per_function` | 18.0 | **11.53** | lower = better |
+| `avg_loc_per_function` | 18.0 | **11.37** | lower = better |
 | `refactorings_applied` | 4.0 | **7.0** | higher = better |
 
 `mccabe_max` is the one tie (4.6 both), and `longest_function` is the one
@@ -78,13 +78,12 @@ route that RQ-route-effect-pi showed to be the structurally *worse* one:
 |---|---:|---:|---:|
 | `cognitive_max` | 7.0 | **2.4** | 2.9× |
 | `mccabe_max` | 4.6 | **3.4** | 1.4× |
-| `longest_function` | 19.4 | **5.8** | 3.3× |
-| `avg_loc_per_function` | 18.0 | **2.62** | 6.9× |
+| `longest_function` | 19.4 | **13.4** | 1.4× |
+| `avg_loc_per_function` | 18.0 | **4.28** | 4.2× |
 
-The last row is the finding. Opus 5 decomposes: mean function length 2.62
-lines, longest 5.8. The whole GPT branch — both routes, both reasoning states —
-sits at 11.5–15.3 mean and 18.8–21.6 longest. This is a difference in kind, not
-in degree, and it is the largest effect in the RQ.
+The last row is the finding. Opus 5 decomposes: mean function length 4.28
+lines, longest 13.4. The whole GPT branch — both routes, both reasoning states —
+sits at 11.4–18.0 mean and 18.8–21.6 longest. The difference in mean length is the largest effect in the RQ.
 
 **H2 is rejected, and more strongly than it was posed.** H2 asked whether
 Astra's advantage over Opus 5 exceeds the route delta. There is no advantage to

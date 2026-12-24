@@ -81,8 +81,8 @@ Two independent claims about EXACT Coding on Opus currently rest on Opus 5 data
 only:
 
 1. **The retired Opus line decomposes more strongly.** On native Opus 5,
-   `exact-hybrid-v2-testlist-fix-cc` produced markedly smaller functions than
-   the PTDD line (mean LoC/function 3.81 against 5.53, median 2.00 against 4.55)
+   `exact-hybrid-v2-testlist-fix-cc` produced smaller typical functions than
+   the PTDD line (mean LoC/function 5.12 against 5.92, median 3.28 against 4.95)
    while paying 3–5× the tokens — RQ-current-ptdd-vs-exact-opus-native F-4.9.1
    and F-4.9.2. That trade is the sole reason the hybrid survives as a
    "historical decomposition reference" in

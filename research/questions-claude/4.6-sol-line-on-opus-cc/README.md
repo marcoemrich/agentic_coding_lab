@@ -62,7 +62,7 @@ opposite predictions for this lab's main platform:
    its own workflow family.
 
 Reading 2 already has one data point in its favour, from outside this RQ: `hybrid-v4.2` ×
-`opus-5-requesty` reaches `avg_loc_per_function` 2.62 on game-of-life — the best value
+`opus-5-requesty` reaches `avg_loc_per_function` 4.28 on game-of-life — the best value
 in that comparison, with the same APP brief that collapses structure on Sol. That is a
 different kata and harness, so it is suggestive, not decisive.
 

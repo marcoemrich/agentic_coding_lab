@@ -19,8 +19,8 @@ All cells are correctness-complete enough for quality and efficiency comparison 
 | Retained RED commits | 0.0 ± 0.0 | 0.0 ± 0.0 | 15.6 ± 14.3 | 0.0 ± 0.0 |
 | Retained GREEN commits | 0.0 ± 0.0 | 0.0 ± 0.0 | 15.6 ± 14.3 | 0.0 ± 0.0 |
 | Retained refactor commits | 0.0 ± 0.0 | 0.0 ± 0.0 | 2.8 ± 2.8 | 0.0 ± 0.0 |
-| `avg_loc_per_function` ↓ | **3.67 ± 0.30** 🏆 | 8.66 ± 2.33 | 8.60 ± 0.70 | 10.96 ± 2.46 |
-| `longest_function` ↓ | **19.0 ± 3.7** 🏆 | **21.4 ± 3.0** 🏆 | **20.6 ± 3.0** 🏆 | 26.3 ± 2.1 |
+| `avg_loc_per_function` ↓ | **5.37 ± 0.83** 🏆 | 8.98 ± 1.90 | 10.10 ± 0.82 | 12.80 ± 1.56 |
+| `longest_function` ↓ | **24.8 ± 13.7** 🏆 | **21.8 ± 3.4** 🏆 | **22.8 ± 2.6** 🏆 | 26.5 ± 1.7 |
 | `cognitive_max` ↓ | **3.5 ± 1.9** 🏆 | 8.4 ± 0.9 | 6.0 ± 1.4 | 7.0 ± 1.4 |
 | `mccabe_max` ↓ | **3.75 ± 0.96** 🏆 | 6.20 ± 0.45 | 5.60 ± 0.55 | 5.75 ± 0.50 |
 | Smell Total ↓ | 0.50 ± 0.58 | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 | 0.25 ± 0.50 |
@@ -52,12 +52,12 @@ EXACT Coding produced substantially smaller functions and lower cognitive and `m
 
 | Workflow | `avg_loc_per_function` | `longest_function` | `cognitive_max` | `mccabe_max` |
 |---|---:|---:|---:|---:|
-| EXACT Coding | 3.67 ± 0.30 | 19.0 ± 3.7 | 3.5 ± 1.9 | 3.75 ± 0.96 |
-| Classic TCR | 8.66 ± 2.33 | 21.4 ± 3.0 | 8.4 ± 0.9 | 6.20 ± 0.45 |
-| Native-Git TCRDD | 8.60 ± 0.70 | 20.6 ± 3.0 | 6.0 ± 1.4 | 5.60 ± 0.55 |
-| git-gamble TCRDD | 10.96 ± 2.46 | 26.3 ± 2.1 | 7.0 ± 1.4 | 5.75 ± 0.50 |
+| EXACT Coding | 5.37 ± 0.83 | 24.8 ± 13.7 | 3.5 ± 1.9 | 3.75 ± 0.96 |
+| Classic TCR | 8.98 ± 1.90 | 21.8 ± 3.4 | 8.4 ± 0.9 | 6.20 ± 0.45 |
+| Native-Git TCRDD | 10.10 ± 0.82 | 22.8 ± 2.6 | 6.0 ± 1.4 | 5.60 ± 0.55 |
+| git-gamble TCRDD | 12.80 ± 1.56 | 26.5 ± 1.7 | 7.0 ± 1.4 | 5.75 ± 0.50 |
 
-The clearest separation is average function size: EXACT Coding's 3.67 is less than half the 8.60–10.96 range of the TCR methods. This supports the interpretation that the predictive subagent architecture primarily purchases decomposition rather than correctness.
+The clearest separation is average function size: EXACT Coding's 5.37 is well below the 8.98–12.80 range of the TCR methods. `longest_function` does not separate the arms: EXACT Coding has the widest spread there. This supports the interpretation that the predictive subagent architecture primarily purchases decomposition rather than correctness.
 
 ## F-4.8.3 — Classic TCR is the efficiency winner
 

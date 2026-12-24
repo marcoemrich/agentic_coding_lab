@@ -18,9 +18,9 @@ directory), which is the source for the σ, CV, IQR and ranking figures below.
 | baseline-oneshot-v1-cc (prose) | 155.00 | 4.80 | 12.80 | 18.80 | 31.70 | 10 |
 | baseline-iterative-v1-cc (prose) | 157.80 | 4.10 | 11.60 | 16.20 | 32.10 | 10 |
 | baseline-inline-tdd-v1-cc (EM) | 165.60 | 6.00 | 13.70 | 21.80 | 32.50 | 10 |
-| exact-subagents-v1-cc (EM) | 166.60 | 2.60 | **4.50** | **4.40** | **8.10** | 10 |
-| exact-single-context-v1-cc (EM) | **154.44** | 4.33 | 9.00 | 15.11 | 17.11 | 9 |
-| exact-hybrid-v1-cc (EM) | 158.60 | **2.20** | **4.50** | 5.20 | 13.10 | 10 |
+| exact-subagents-v1-cc (EM) | 166.60 | 2.60 | **4.50** | **4.40** | **14.10** | 10 |
+| exact-single-context-v1-cc (EM) | **154.44** | 4.33 | 9.00 | 15.11 | 24.78 | 9 |
+| exact-hybrid-v1-cc (EM) | 158.60 | **2.20** | **4.50** | 5.20 | 17.90 | 10 |
 
 Best value per column in bold. Lower = better.
 
@@ -36,7 +36,6 @@ fully confirmed:
 | `cognitive_max` subagents-v1 best | 2.83 | 4.40 | unchanged (subagents-v1 strongly ahead) |
 | `cognitive_max` inline-tdd-v1 worst | 23.33 | 21.80 | unchanged (inline-tdd-v1 at the back) |
 | `mccabe_max` subagents-v1 best | 4.00 | 4.50 | unchanged |
-| `longest_function` subagents-v1 best | 9.33 | 8.10 | unchanged |
 | `smell_total` subagents-v1 best | 2.50 | 2.60 | unchanged |
 
 subagents-v1 remains clearly first on all four complexity outcomes, inline-tdd-v1 remains
@@ -123,7 +122,7 @@ ranking results:
 |---|---:|---|
 | `code_mass` | 2.8 % | single-context-v1 < oneshot-v1 < iterative-v1 < hybrid-v1 < inline-tdd-v1 < subagents-v1 |
 | `smell_total` | 18.3 % | hybrid-v1 < subagents-v1 < iterative-v1 < single-context-v1 < oneshot-v1 < inline-tdd-v1 |
-| `longest_function` | 17.2 % | subagents-v1 < hybrid-v1 < single-context-v1 < oneshot-v1 < iterative-v1 < inline-tdd-v1 |
+| `longest_function` | 20.1 % | subagents-v1 < hybrid-v1 < single-context-v1 < oneshot-v1 < iterative-v1 < inline-tdd-v1 |
 | `mccabe_max` | 36.5 % | subagents-v1 < hybrid-v1 < single-context-v1 < iterative-v1 < oneshot-v1 < inline-tdd-v1 |
 | `cognitive_max` | 30.1 % | subagents-v1 < hybrid-v1 < single-context-v1 < iterative-v1 < oneshot-v1 < inline-tdd-v1 |
 
@@ -135,7 +134,7 @@ comparison would give — one more cell is one more place for a swap.
 Nevertheless: **the full 6-workflow ordering cannot be reliably
 reconstructed with n=3**, particularly in the middle of the field (oneshot-v1, iterative-v1, single-context-v1
 on cognitive_max). For `longest_function` and `smell_total`,
-n=3 suffices in only ~17–18 % of cases, and on `code_mass`, where the six means
+n=3 suffices in only ~18–20 % of cases, and on `code_mass`, where the six means
 sit within 12 points of each other, in under 3 %.
 
 That does not mean, however, that all statements from n=3 are worthless:

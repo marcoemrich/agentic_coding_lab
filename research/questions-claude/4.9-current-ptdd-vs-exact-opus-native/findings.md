@@ -11,9 +11,9 @@ The PTDD cell pools ten runs from two batches on the same native route and Claud
 | Correctness (external) ↑ | **0.96 ± 0.08** 🏆 | **0.96 ± 0.03** 🏆 |
 | Internal tests passing | 100% | 100% |
 | Completed within budget | 100% | 100% |
-| Mean LoC/function ↓ | 5.53 ± 0.65 | **3.81 ± 0.64** 🏆 |
-| Median LoC/function ↓ | 4.55 ± 1.12 | **2.00 ± 0.00** 🏆 |
-| `longest_function` ↓ | 17.7 ± 6.25 | 16.22 ± 5.78 |
+| Mean LoC/function ↓ | 5.92 ± 0.77 | **5.12 ± 0.82** 🏆 |
+| Median LoC/function ↓ | 4.95 ± 1.12 | **3.28 ± 1.14** 🏆 |
+| `longest_function` ↓ | 18.7 ± 5.38 | 22.78 ± 7.95 |
 | `cognitive_max` ↓ | 2.80 ± 0.63 | 2.78 ± 1.35 |
 | `cognitive_avg` ↓ | 1.52 ± 0.21 | 1.30 ± 0.29 |
 | `mccabe_max` ↓ | 3.30 ± 0.95 | 3.39 ± 0.78 |
@@ -30,17 +30,17 @@ The PTDD cell pools ten runs from two batches on the same native route and Claud
 
 Correctness is statistically indistinguishable at the cell-mean level, so both cells receive the trophy. The PTDD cell remains eligible for quality and efficiency comparison because its mean Correctness (external) is above the 0.90 gate, but its single 0.733 run is treated explicitly in the findings below. No trophy is awarded where the difference is within the observed spread, every cell ties, the metric is ambivalent, or the workflows measure process activity through different execution mechanisms. Production LoC, Test LoC, Code Mass (APP), cycle count, and refactor-phase count are therefore contextual rather than winner metrics. The PTDD cycle count is additionally noisy: one run records a single cycle alongside 132 predictions, a marker-count artefact rather than a one-cycle run.
 
-## F-4.9.1 — The Opus default decomposes more strongly than the transferred PTDD workflow
+## F-4.9.1 — The Opus default writes a smaller typical function than the transferred PTDD workflow, not a smaller longest one
 
-The default EXACT Coding workflow produces substantially smaller functions than the current SOL PTDD workflow on native Opus 5. The separation is clear in both the mean and median function-size measures, while the `longest_function` remains within the broad run-level spread.
+The default EXACT Coding workflow produces smaller typical functions than the current SOL PTDD workflow on native Opus 5. The separation is clear in the median and modest in the mean, while `longest_function` leans the other way, within the broad run-level spread.
 
 | Metric (lower is better) | PTDD | Opus default | Difference |
 |---|---:|---:|---:|
-| Mean LoC/function | 5.53 ± 0.65 | 3.81 ± 0.64 | PTDD +45% |
-| Median LoC/function | 4.55 ± 1.12 | 2.00 ± 0.00 | PTDD +128% |
-| `longest_function` | 17.7 ± 6.25 | 16.22 ± 5.78 | PTDD +9% |
+| Mean LoC/function | 5.92 ± 0.77 | 5.12 ± 0.82 | PTDD +16% |
+| Median LoC/function | 4.95 ± 1.12 | 3.28 ± 1.14 | PTDD +51% |
+| `longest_function` | 18.7 ± 5.38 | 22.78 ± 7.95 | PTDD −18% |
 
-The mean-function gap of 1.72 LoC exceeds the standard deviation of either cell, and the median gap is larger still. The near-tie in `longest_function` means the distinction is distributional: the default consistently creates more small functions rather than merely suppressing the single largest function. The mandatory domain-boundary trial in PTDD therefore does not reproduce the default workflow's finer-grained decomposition when transferred to Opus.
+The median gap of 1.67 LoC exceeds the standard deviation of either cell; the mean gap of 0.80 LoC is about one standard deviation. That `longest_function` does not follow means the distinction is distributional: the default consistently creates more small functions rather than merely suppressing the single largest function. The mandatory domain-boundary trial in PTDD therefore does not reproduce the default workflow's finer-grained decomposition when transferred to Opus.
 
 ## F-4.9.2 — PTDD trades decomposition for lower runtime and token use
 

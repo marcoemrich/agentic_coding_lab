@@ -17,11 +17,11 @@ past min_replicates=5.
 | Metric | inline-tdd-v1/o5 | single-context-v2/o5 | hybrid-v2/o5 | hybrid-v6/o5 | inline-tdd-v1/o47 | single-context-v2/o47 | hybrid-v2/o47 | hybrid-v6/o47 | Direction |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Correctness (external) | **1.00** 🏆 | 0.79 | 0.96 | 0.94 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | higher = better |
-| `avg_loc_per_function` | 8.90 | 5.89 | 3.81 | **3.19** 🏆 | 13.07 | 10.03 | 5.75 | 3.67 | lower = better |
+| `avg_loc_per_function` | 11.19 | 6.21 | 5.12 | 4.91 | 16.82 | 11.74 | 6.38 | **4.17** 🏆 | lower = better |
 | `cognitive_max` | 5.3 | 2.8 | 2.8 | **2.0** 🏆 | 19.8 | 14.83 | 5.71 | 3.2 | lower = better |
 | `cognitive_avg` | 2.55 | 1.65 | 1.30 | **1.15** 🏆 | 5.77 | 4.62 | 2.32 | 1.35 | lower = better |
 | `mccabe_max` | 5.3 | 3.4 | 3.4 | **2.8** 🏆 | 15.4 | 10.17 | 5.71 | 3.4 | lower = better |
-| `longest_function` | 24.3 | 18.6 | 16.2 | 13.8 | 51.6 | 32.67 | 18.14 | **12.0** 🏆 | lower = better |
+| `longest_function` | 29.0 | 19.8 | 22.8 | 18.3 | 62.6 | 34.17 | 18.86 | **13.6** 🏆 | lower = better |
 | Smell Total | **0.0** 🏆 | 0.2 | **0.0** 🏆 | **0.0** 🏆 | 16.8 | 6.83 | 1.29 | **0.0** 🏆 | lower = better |
 | Code Mass (APP) | 758.2 | 569.0 | 859.5 | 997.0 | 992.4 | 692.7 | 861.3 | 796.0 | no 🏆 — see caveat |
 | `cycle_count` † | 5.2 | 27.0 | 45.9 | 45.8 | 3.8 | 5.5 | 28.0 | 25.8 | — |
@@ -35,11 +35,11 @@ past min_replicates=5.
 | Metric | inline-tdd-v1/o5 | single-context-v2/o5 | hybrid-v2/o5 | hybrid-v6/o5 | inline-tdd-v1/o47 | single-context-v2/o47 | hybrid-v2/o47 | hybrid-v6/o47 | Direction |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Correctness (external) | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | **1.00** 🏆 | higher = better |
-| `avg_loc_per_function` | 6.48 | 4.12 | 4.23 | **3.46** 🏆 | 16.52 | 9.58 | 6.56 | 3.62 | lower = better |
+| `avg_loc_per_function` | 7.71 | 5.33 | 5.51 | **4.04** 🏆 | 16.35 | 9.42 | 6.71 | **4.59** 🏆 | lower = better |
 | `cognitive_max` | 7.2 | 1.8 | 1.8 | **1.2** 🏆 | 21.8 | 17.6 | 6.5 | 2.2 | lower = better |
 | `cognitive_avg` | 5.33 | 1.60 | 1.58 | **1.17** 🏆 | 21.8 | 15.4 | 5.17 | 1.9 | lower = better |
 | `mccabe_max` | 5.7 | 2.8 | 3.2 | **2.5** 🏆 | 13.7 | 10.2 | 5.2 | 3.2 | lower = better |
-| `longest_function` | 14.5 | 8.0 | 10.2 | **7.5** 🏆 | 32.5 | 20.8 | 14.2 | 8.4 | lower = better |
+| `longest_function` | 18.5 | 11.6 | 14.0 | **10.3** 🏆 | 32.5 | 20.8 | 16.4 | **10.6** 🏆 | lower = better |
 | Smell Total | **0.0** 🏆 | **0.0** 🏆 | 1.0 | **0.0** 🏆 | 6.0 | 4.8 | 2.4 | **0.0** 🏆 | lower = better |
 | Code Mass (APP) | 196.8 | 176.2 | 179.0 | 195.8 | 165.6 | 154.0 | 153.7 | 169.6 | no 🏆 — see caveat |
 | `cycle_count` † | 3.7 | 7.2 | 10.3 | 10.3 | 1.5 | 7.6 | 8.7 | 9.2 | — |
@@ -84,10 +84,10 @@ claim-office and near-monotone on game-of-life, exactly as on opus-4-7.
 
 | Kata | inline-tdd-v1 | single-context-v2 | hybrid-v2 | hybrid-v6 | Monotone? |
 |---|---:|---:|---:|---:|---|
-| claim-office / opus-5 | 9.18 | 5.89 | 4.04 | **3.21** 🏆 | yes |
-| claim-office / opus-4-7 | 13.07 | 10.03 | 5.75 | **3.67** 🏆 | yes |
-| game-of-life / opus-5 | 6.69 | 4.12 | 4.54 | **3.57** 🏆 | single-context-v2/hybrid-v2 swap (within σ) |
-| game-of-life / opus-4-7 | 16.52 | 9.58 | 6.56 | **3.62** 🏆 | yes |
+| claim-office / opus-5 | 11.19 | 6.21 | 5.12 | **4.91** 🏆 | yes, hybrid-v2/hybrid-v6 within σ |
+| claim-office / opus-4-7 | 16.82 | 11.74 | 6.38 | **4.17** 🏆 | yes |
+| game-of-life / opus-5 | 7.71 | 5.33 | 5.51 | **4.04** 🏆 | single-context-v2/hybrid-v2 swap (within σ) |
+| game-of-life / opus-4-7 | 16.35 | 9.42 | 6.71 | **4.59** 🏆 | yes |
 
 Rationale: the ranking transfers across the model generation. This is the opposite of the
 Sol result (`RQ-architecture-axis-sol-pi` F-1.6), where structureless inline-tdd-v1 beat every
@@ -96,7 +96,7 @@ mechanism proposed there — the isolated refactor subagent not performing its e
 does not apply to opus-5: hybrid-v6 averages 8.6 refactorings on game-of-life and 43.4 on
 claim-office.
 
-The single-context-v2/hybrid-v2 swap on game-of-life (4.12 vs 4.54) sits inside one σ (1.00 / 0.92) and is
+The single-context-v2/hybrid-v2 swap on game-of-life (5.33 vs 5.51) sits inside one σ (1.55 / 0.69) and is
 read as "indistinguishable", not as a rank change.
 
 Consequence: the reduction chain built on hybrid-v1 rests on an architecture opus-5 supports.
@@ -111,12 +111,12 @@ architecture.
 
 | Cell | `cognitive_max` | `avg_loc_per_function` | Smell Total |
 |---|---:|---:|---:|
-| inline-tdd-v1 / claim-office / opus-4-7 | 19.8 | 13.07 | 16.8 |
-| inline-tdd-v1 / claim-office / opus-5 | **5.3** | 8.90 | **0.0** |
-| hybrid-v2 / claim-office / opus-4-7 | 5.71 | 5.75 | 1.29 |
-| inline-tdd-v1 / game-of-life / opus-4-7 | 21.8 | 16.52 | 6.0 |
-| inline-tdd-v1 / game-of-life / opus-5 | **7.2** | 6.48 | **0.0** |
-| hybrid-v2 / game-of-life / opus-4-7 | 6.5 | 6.56 | 2.4 |
+| inline-tdd-v1 / claim-office / opus-4-7 | 19.8 | 16.82 | 16.8 |
+| inline-tdd-v1 / claim-office / opus-5 | **5.3** | 11.19 | **0.0** |
+| hybrid-v2 / claim-office / opus-4-7 | 5.71 | 6.38 | 1.29 |
+| inline-tdd-v1 / game-of-life / opus-4-7 | 21.8 | 16.35 | 6.0 |
+| inline-tdd-v1 / game-of-life / opus-5 | **7.2** | 7.71 | **0.0** |
+| hybrid-v2 / game-of-life / opus-4-7 | 6.5 | 6.71 | 2.4 |
 
 Rationale: on both katas, inline-tdd-v1/opus-5 lands at roughly the `cognitive_max` of hybrid-v2/opus-4-7
 (5.3 vs 5.71; 7.2 vs 6.5) — a ~15-line prompt with no agents, no skills and no phase
@@ -131,12 +131,13 @@ values do not carry over.
 
 ## F-1.3 — hybrid-v6 wins the quality axis on both katas and costs 7–36× the baseline
 
-hybrid-v6 takes the trophy on every quality metric except `longest_function` on claim-office.
+Among the opus-5 cells hybrid-v6 has the best value on every quality metric. On claim-office
+the opus-4-7 cell of the same workflow is ahead of it on both function-length metrics.
 The cost side is where the decision actually sits.
 
 | claim-office | inline-tdd-v1 | hybrid-v6 | Factor |
 |---|---:|---:|---:|
-| `avg_loc_per_function` | 8.90 | **3.19** 🏆 | 0.36× |
+| `avg_loc_per_function` | 11.19 | **4.91** 🏆 | 0.44× |
 | `cognitive_max` | 5.3 | **2.0** 🏆 | 0.38× |
 | `mccabe_max` | 5.3 | **2.8** 🏆 | 0.53× |
 | Correctness (external) | **1.00** 🏆 | 0.94 | 0.94× |
@@ -145,7 +146,7 @@ The cost side is where the decision actually sits.
 
 | game-of-life | inline-tdd-v1 | hybrid-v6 | Factor |
 |---|---:|---:|---:|
-| `avg_loc_per_function` | 6.48 | **3.46** 🏆 | 0.53× |
+| `avg_loc_per_function` | 7.71 | **4.04** 🏆 | 0.52× |
 | `cognitive_max` | 7.2 | **1.2** 🏆 | 0.17× |
 | Correctness (external) | **1.00** 🏆 | **1.00** 🏆 | 1.00× |
 | `total_tokens` | **2.1 M** 🏆 | 19.7 M | **9.4×** |
@@ -154,11 +155,11 @@ The cost side is where the decision actually sits.
 Rationale: the quality gain is real and consistent, but its size (0.17–0.53×) is an order
 of magnitude smaller than the cost (6.8–36×). On game-of-life, where correctness is tied at
 1.00 across all cells, the trade is 9.4× the tokens for a 1.9× better decomposition. On
-claim-office it is 36× the tokens for 2.8× — and 0.94 instead of 1.00 external correctness.
+claim-office it is 36× the tokens for 2.3× — and 0.94 instead of 1.00 external correctness.
 
 The intermediate cells are the interesting ones for practice: hybrid-v2 reaches
-`avg_loc_per_function` 3.81 on claim-office at 94.2 M tokens — 58 % of hybrid-v6's cost for
-89 % of its decomposition gain over inline-tdd-v1.
+`avg_loc_per_function` 5.12 on claim-office at 94.2 M tokens — 58 % of hybrid-v6's cost for
+97 % of its decomposition gain over inline-tdd-v1.
 
 Token figures here count subagent consumption; the three structured arms all spawn
 subagents and were recorded short until 2026-09-30
@@ -206,9 +207,9 @@ task complete after 2 cycles. hybrid-v2 and hybrid-v6, which isolate the refacto
 it in 24 runs. This is the same instability the Sol RQ documented for single-context-v2 (F-1.4 there,
 `refactorings_applied` σ 17.4) and it reproduces on a different model and harness.
 
-Against that, hybrid-v2 delivers 94.2 M tokens and 44.2 minutes for `avg_loc_per_function` 3.81
-— against hybrid-v6's 161.6 M and 91.9 minutes for 3.19. The marginal decomposition gain from hybrid-v2
-to hybrid-v6 (0.62 LoC per function) costs 72 % more tokens and 108 % more wallclock.
+Against that, hybrid-v2 delivers 94.2 M tokens and 44.2 minutes for `avg_loc_per_function` 5.12
+— against hybrid-v6's 161.6 M and 91.9 minutes for 4.91. The step from hybrid-v2
+to hybrid-v6 (0.21 LoC per function, inside either cell's σ) costs 72 % more tokens and 108 % more wallclock.
 
 ---
 
@@ -216,9 +217,9 @@ to hybrid-v6 (0.62 LoC per function) costs 72 % more tokens and 108 % more wallc
 
 | Kata | metric | inline-tdd-v1 | single-context-v2 | hybrid-v2 | hybrid-v6 |
 |---|---|---:|---:|---:|---:|
-| claim-office | `avg_loc_per_function` (lower = better) | 8.90 | 5.89 | 3.81 | **3.19** |
+| claim-office | `avg_loc_per_function` (lower = better) | 11.19 | 6.21 | 5.12 | **4.91** |
 | claim-office | Code Mass (APP) | 758.2 | **569.0** | 859.5 | 997.0 |
-| game-of-life | `avg_loc_per_function` | 6.48 | 4.12 | 4.23 | **3.46** |
+| game-of-life | `avg_loc_per_function` | 7.71 | 5.33 | 5.51 | **4.04** |
 | game-of-life | Code Mass (APP) | 196.8 | **176.2** | 179.0 | 195.8 |
 
 Rationale: APP fails to reward decomposition on both katas, though not identically. On
@@ -249,7 +250,8 @@ Rationale: in four of six matched cells opus-5 produces more code mass than opus
 the same workflow and kata, most strongly under hybrid-v6. The hybrid-v2 claim-office pair
 is a tie (859.5 against 861.3) and single-context-v2 on claim-office runs the other way at
 0.82×, so the effect holds on game-of-life throughout and only partly on claim-office. The additional volume comes with
-better decomposition, not worse — but it means the "same work, better organised" reading
+better decomposition in every pair except hybrid-v6 on claim-office (`avg_loc_per_function`
+4.91 against 4.17 on opus-4-7) — but it means the "same work, better organised" reading
 of the architecture gain is only partly right. Part of what hybrid-v6 buys on opus-5 is more
 code, distributed across more functions.
 

@@ -38,7 +38,7 @@ core cost metric `cost_usd` (lower = better), per harness × kata.
 | `code_mass` (lower) | 862.8 | 920.6 | **782.0** 🏆 |
 | `cognitive_max` (lower) | **3.0** 🏆 | 4.6 | 3.6 |
 | `mccabe_max` (lower) | **3.8** 🏆 | 4.4 | **3.8** 🏆 |
-| `longest_function` (lower) | **15.0** 🏆 | 18.4 | 22.0 |
+| `longest_function` (lower) | **22.0** 🏆 | 24.0 | 25.2 |
 | `smell_total` (lower) | **0.0** 🏆 | 0.2 | 0.4 |
 | `refactorings_applied` (higher) | **28.0** 🏆 | 23.2 | 19.4 |
 
@@ -51,7 +51,7 @@ core cost metric `cost_usd` (lower = better), per harness × kata.
 | `total_tokens` (lower) | 5.21 M | ≥ 1.96 M | **1.07 M** 🏆 |
 | `cognitive_max` (lower) | **5.0** 🏆 | 12.6 | 11.0 |
 | `mccabe_max` (lower) | **4.6** 🏆 | 8.8 | 8.0 |
-| `longest_function` (lower) | **11.6** 🏆 | 21.8 | 17.8 |
+| `longest_function` (lower) | **13.4** 🏆 | 21.8 | 21.4 |
 | `smell_total` (lower) | **2.2** 🏆 | 3.2 | 3.4 |
 | `code_mass` (lower) | 158.6 | 154.2 | **150.8** 🏆 |
 | `refactorings_applied` (higher) | **8.8** 🏆 | 3.2 | 2.8 |
@@ -68,7 +68,8 @@ awarded normally.
 
 `mccabe_max` on claim-office is a genuine tie (CC 3.8 ± 0.45, pi 3.8 ± 1.3) → both 🏆.
 `cognitive_max` CC 3.0 vs pi 3.6 sits inside 1 σ (CC σ=1.0, pi σ=1.34); the trophy goes
-to CC on points, the difference is not resolved at n=5.
+to CC on points, the difference is not resolved at n=5. The same holds for
+`longest_function` (CC σ=7.97, OC σ=9.19).
 
 ---
 
@@ -150,7 +151,7 @@ complexity peaks and applies markedly more refactorings than OC and pi.
 |---|---:|---:|---:|
 | `cognitive_max` | 5.0 | 12.6 | 11.0 |
 | `mccabe_max` | 4.6 | 8.8 | 8.0 |
-| `longest_function` | 11.6 | 21.8 | 17.8 |
+| `longest_function` | 13.4 | 21.8 | 21.4 |
 | `smell_total` (Smell Total) | 2.2 | 3.2 | 3.4 |
 | `code_mass` (Code Mass APP) | 158.6 | 154.2 | 150.8 |
 | `refactorings_applied` (higher = better) | 8.8 | 3.2 | 2.8 |
@@ -168,7 +169,7 @@ code gets written. All three arms produce a comparable amount of functionality; 
 spreads it across flatter structures.
 
 On claim-office the advantage shrinks and partly reverses (`cognitive_max` CC 3.0 <
-pi 3.6 < OC 4.6, but `longest_function` CC 15.0 < OC 18.4 < pi 22.0, and `code_mass`
+pi 3.6 < OC 4.6, while `longest_function` CC 22.0 < OC 24.0 < pi 25.2 stays inside the spread, and `code_mass`
 pi 782.0 < CC 862.8 < OC 920.6). The clear CC lead is therefore game-of-life-specific.
 A plausible reading: on the larger kata every arm refactors heavily (19–28 refactorings
 against 2.8–8.8), so CC's refactor surplus no longer distinguishes it.

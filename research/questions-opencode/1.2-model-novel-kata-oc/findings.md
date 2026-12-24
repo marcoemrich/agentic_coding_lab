@@ -15,7 +15,7 @@ Correctness (external) (`verification_pct`, higher = better) as primary outcome;
 | `smell_total` (mean) | lower | **0.8** 🏆 | 4.0 | 8.2 | 23.8 | 20 | 18 | 0 | 10.2 |
 | `cognitive_max` (mean) | lower | **9.8** 🏆 | 12.2 | 18.0 | 77.6 | 21.8 | 40.2 | 5.2 | 11.4 |
 | `mccabe_max` (mean) | lower | **7.6** 🏆 | 9.2 | 9.4 | 34.6 | 17.6 | 23.4 | 4.4 | 7.6 |
-| `longest_function` (mean) | lower | **25.4** 🏆 | 28.8 | 34.6 | 122.8 | 54.4 | 98.4 | 15.6 | 30.0 |
+| `longest_function` (mean) | lower | **29.4** 🏆 | **28.8** 🏆 | 36.0 | 122.8 | 67.0 | 116.6 | 15.6 | 31.2 |
 | `code_mass` (mean) | lower (at comparable correctness) | 759.6 | 816 | **695.4** 🏆 | **721.8** 🏆 | 741 | 526 | 407.2 | 364.4 |
 | `total_tokens` (mean) | lower (at comparable correctness) | 8.06 M | 10.97 M | **3.59 M** 🏆 | 15.84 M | 6.67 M | 7.05 M | 6.10 M | 8.52 M |
 | `cost_usd` (mean, $/run) | lower (at comparable correctness) | $5.90 | **$2.10** 🏆 | **$1.75** 🏆 ‡ | $23.03 † | $2.78 | $2.23 | $0.49 ‡ | $2.40 |
@@ -28,7 +28,7 @@ Correctness (external) (`verification_pct`, higher = better) as primary outcome;
 
 † Mistral cost is dominated by missing OpenCode prompt caching (no `prompt_cache_key`); with caching active the value would be ~$3.00/run instead of $23.03. Details in the cost section and F-1.7.
 
-**Trophy rule on correctness gating**: Trophies for quality/efficiency metrics (`smell_*`, `cognitive_*`, `mccabe_*`, clean-code metrics (`production_loc`, `functions`, `longest_function`, `avg_loc_per_function`, `median_loc_per_function`), `duration_seconds`, `total_tokens`, `cost_usd`, `code_mass`) are awarded only to cells with mean `verification_pct ≥ 0.90`. Rationale: low complexity / short duration / low cost with a non-correct implementation does not measure what the metric claims to measure, but stub or abort artifacts. The threshold admits Opus 4.7 (1.00), GLM 5.1 (1.00), DeepSeek V4 Pro (1.00) and Mistral Medium 3.5 (0.95). Trophy allocation within this pool: Opus wins smells and complexity; DeepSeek V4 Pro wins `total_tokens` and wallclock outright. Two rows carry shared trophies because the gap lies inside the spread: Code Mass (APP) (DeepSeek V4 Pro 695.4 ± 101.5, Mistral 721.8 ± 133.3) and cost (DeepSeek V4 Pro $1.75 ± $0.66 per run, GLM 5.1 $2.10). The Mistral Code Mass (APP) value is not a coverage artifact: its 12/15 run carries the cell's largest Code Mass (APP) (923), so the low mean does not come from dropped scenarios. Mistral's complexity values remain the worst of the whole field — see F-1.7.
+**Trophy rule on correctness gating**: Trophies for quality/efficiency metrics (`smell_*`, `cognitive_*`, `mccabe_*`, clean-code metrics (`production_loc`, `functions`, `longest_function`, `avg_loc_per_function`, `median_loc_per_function`), `duration_seconds`, `total_tokens`, `cost_usd`, `code_mass`) are awarded only to cells with mean `verification_pct ≥ 0.90`. Rationale: low complexity / short duration / low cost with a non-correct implementation does not measure what the metric claims to measure, but stub or abort artifacts. The threshold admits Opus 4.7 (1.00), GLM 5.1 (1.00), DeepSeek V4 Pro (1.00) and Mistral Medium 3.5 (0.95). Trophy allocation within this pool: Opus wins smells and complexity; DeepSeek V4 Pro wins `total_tokens` and wallclock outright. Three rows carry shared trophies because the gap lies inside the spread: `longest_function` (GLM 5.1 28.8 ± 6.2, Opus 29.4 ± 6.0), Code Mass (APP) (DeepSeek V4 Pro 695.4 ± 101.5, Mistral 721.8 ± 133.3) and cost (DeepSeek V4 Pro $1.75 ± $0.66 per run, GLM 5.1 $2.10). The Mistral Code Mass (APP) value is not a coverage artifact: its 12/15 run carries the cell's largest Code Mass (APP) (923), so the low mean does not come from dropped scenarios. Mistral's complexity values remain the worst of the whole field — see F-1.7.
 
 **Cost calculation**: per run from `transcript-metrics.json.total_tokens` × pricing per 1M tokens. Sources 2026-05-26: Anthropic pricing page (Opus), OpenRouter API `/api/oneshot-v1/models` (GLM/Kimi/MiniMax), Vertex Standard (Gemini Flash), Mistral Docs model card (Mistral Medium 3.5); 2026-10-19: Requesty model list (DeepSeek on tensorx).
 
@@ -87,7 +87,7 @@ Three models achieve perfect correctness (external) across all 5 replicates (15/
 | `smell_total` mean ± std | 0.8 ± 0.45 | 4.0 ± 6.16 | 8.2 ± 11.5 | Opus |
 | `cognitive_max` mean ± std | 9.8 ± 1.79 | 12.2 ± 4.15 | 18.0 ± 21.26 | Opus |
 | `mccabe_max` mean | 7.6 | 9.2 | 9.4 | Opus |
-| `longest_function` mean | 25.4 | 28.8 | 34.6 | Opus |
+| `longest_function` mean | 29.4 | 28.8 | 36.0 | Opus and GLM, within σ |
 | Code Mass (APP) mean ± std | 759.6 ± 33.8 | 816 ± 68.6 | 695.4 ± 101.5 | DeepSeek Pro smallest, Opus tightest |
 | `duration_seconds` mean | 664 | 1726 | 242 | DeepSeek Pro 2.7× faster than Opus |
 | `total_tokens` mean | 8.06 M | 10.97 M | 3.59 M | DeepSeek Pro |
@@ -217,14 +217,14 @@ On the runs that complete, Flash's code is the cleanest of the field, and Pro's 
 | `smell_total` mean | 0 | 8.2 |
 | `cognitive_max` mean | 8.5 | 18.0 |
 | `mccabe_max` mean | 7.0 | 9.4 |
-| `longest_function` mean | 23.5 | 34.6 |
+| `longest_function` mean | 23.5 | 36.0 |
 | Code Mass (APP) mean | 667.5 | 695.4 |
 | `tests_total` mean | 44.0 | 33.0 |
 | `predictions_total` mean | 7.5 | 1.6 |
 | `duration_seconds` mean | 1015 | 242 |
 | `cost_usd` mean | $0.37 | $1.75 |
 
-Pro's means carry one run with `cognitive_max` 56 and `longest_function` 84; its other four runs sit at `cognitive_max` 8–10 and `longest_function` 18–28.
+Pro's means carry one run with `cognitive_max` 56 and `longest_function` 84; its other four runs sit at `cognitive_max` 8–10 and `longest_function` 21–28.
 
 Methodological conclusion: Flash's mean correctness of 0.55 mixes three things — two runs that stop on their own before doing the work, one run that completes with a partial spec, and two perfect runs. **The mean is misleading here**: it says neither "the model fails systematically at the kata" (like MiniMax) nor "the model is unreliable at the spec". The dominant failure mode is the turn ending after a prose announcement, the same continuation drop observed with other open models on the pi harness. The workflow's instruction to continue until `experiment-done.txt` does not hold Flash in the loop; Pro, on the same workflow and route, never stopped early.
 
@@ -241,7 +241,7 @@ Mistral Medium 3.5 reaches `verification_pct = 0.95 ± 0.09` over n=5 replicates
 | `verification_pct` mean ± std | 0.95 ± 0.09 | 1.00 ± 0.00 | 1.00 ± 0.00 |
 | `cognitive_max` mean (range) | 77.6 (54–107) | 9.8 (8–12) | 12.2 (8–18) |
 | `mccabe_max` mean (range) | 34.6 (27–44) | 7.6 (6–9) | 9.2 (7–14) |
-| `longest_function` mean (range) | 122.8 (0–256) | 25.4 (22–31) | 28.8 (23–39) |
+| `longest_function` mean (range) | 122.8 (0–256) | 29.4 (24–39) | 28.8 (23–39) |
 | `smell_total` mean | 23.8 | 0.8 | 4.0 |
 | `cycle_count` mean | 1.2 | 1.2 | 2.0 |
 | `tests_total` mean (range) | 42.8 (23–66) | 25.6 (4–39) | 40.2 (35–44) |
@@ -250,7 +250,7 @@ Mistral Medium 3.5 reaches `verification_pct = 0.95 ± 0.09` over n=5 replicates
 
 Observations:
 
-1. **Complexity 6–8× above Opus/GLM**: `cognitive_max` 77.6, `mccabe_max` 34.6, `longest_function` 122.8. Mistral achieves correctness through heavily nested and long code — the single longest function blows past the outlier range at 256 LoC, more than twice the next-highest model mean (98.4, Gemini Flash). Two runs report `longest_function` 0, so the cell mean understates the per-run peak.
+1. **Complexity 6–8× above Opus/GLM**: `cognitive_max` 77.6, `mccabe_max` 34.6, `longest_function` 122.8. Mistral achieves correctness through heavily nested and long code — the single longest function blows past the outlier range at 256 LoC, more than twice the next-highest model mean (116.6, Gemini Flash). Two runs report `longest_function` 0, so the cell mean understates the per-run peak.
 2. **Many tests, few cycles**: 42.8 tests per run (GLM/Kimi level) at only 1.2 cycle calls — Mistral writes tests in large batches instead of classic TDD cycles. The workflow skill calls (red/green/refactor) are largely skipped; effectively a single-shot pattern with test-first preparation.
 3. **Highest wallclock**: ~96 min per run, 8.7× Opus, 3.3× GLM (σ 4005 s, one run took 12529 s). Combined with the cost ($23.03/run in the current OpenCode setup), this yields the weakest efficiency point of the model set in the vpt ≥ 0.8 pool — with the caveat that the cost component is integration-driven (see below).
 

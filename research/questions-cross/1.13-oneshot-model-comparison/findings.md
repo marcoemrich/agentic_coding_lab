@@ -30,7 +30,7 @@ score — see F-1.13.1.
 
 | Cell | `cognitive_max` | `cognitive_avg` | `mccabe_max` | `longest_function` | Production LoC | Code Mass (APP) | Smell Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `fable-5-2-no-thinking` | 3.0 ± 1.0 | 1.45 | 4.6 | 12.4 | 386 | 1103 | 0.0 ± 0.0 |
+| `fable-5-2-no-thinking` | 3.0 ± 1.0 | 1.45 | 4.6 | 12.6 | 386 | 1103 | 0.0 ± 0.0 |
 | `opus-5-5-no-thinking` | 5.6 ± 0.5 | 2.95 | 6.0 | 20.6 | 162 | 619 | 0.0 ± 0.0 |
 | `sonnet-5-5-no-thinking` | 8.4 ± 2.6 | 3.87 | 8.0 | 25.4 | 112 | 474 | 18.2 ± 3.5 |
 | `gpt-6-1-sol-codex` | 6.2 ± 1.6 | 2.96 | 6.4 | 19.4 | 115 | 517 | 0.0 ± 0.0 |
@@ -39,7 +39,7 @@ score — see F-1.13.1.
 | `glm-5-3` | 8.0 ± 2.3 | 3.31 | 7.4 | 28.6 | 217 | 776 | 0.4 ± 0.9 |
 | `deepseek-v4-1-flash` | 7.6 ± 4.7 | 2.49 | 5.8 | 26.0 | 256 | 731 | 7.4 ± 6.8 |
 | `minimax-m3` | 5.0 ± 1.6 | 1.94 | 5.2 | 27.6 | 323 | 966 | 0.0 ± 0.0 |
-| `qwen3-8` | 9.5 ± 2.6 | 3.12 | 7.8 | 34.2 | 276 | 855 | 2.0 ± 2.4 |
+| `qwen3-8` | 9.5 ± 2.6 | 3.12 | 7.8 | 40.2 | 276 | 855 | 2.0 ± 2.4 |
 | `qwen3-8-flash-next` | 7.0 ± 1.0 | 2.40 | 5.4 | 22.4 | 282 | 865 | 0.0 ± 0.0 |
 
 Lower = better. **No trophies**: quality trophies require Correctness (external)
@@ -161,7 +161,7 @@ Complexity does not move uniformly, so H3 holds only for the frontier cells.
 
 `fable-5-2-no-thinking` costs $11.64 per run, `deepseek-v4-1-flash` $0.04, at the
 same Correctness (external) of 0.27. What the expensive cell buys is structure: the
-lowest `cognitive_max` (3.0) and `longest_function` (12.4) and the largest suite, at
+lowest `cognitive_max` (3.0) and `longest_function` (12.6) and the largest suite, at
 the highest Production LoC (386). Its cost varies by a factor of four between runs.
 
 ---

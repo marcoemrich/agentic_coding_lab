@@ -19,14 +19,14 @@ vitest tests written by the agent, external view via the module-import adapter
 
 | Model | `code_mass` | `smell_total` | `mccabe_max` | `cognitive_max` | `longest_function` | `verification_pct` | n |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| opus-5 | 172.67 | **1.67** 🏆 | 3.00 | 2.00 | 6.33 | **1.00** 🏆 | 3 |
-| opus-5-no-thinking | 149.33 | 2.67 | 2.67 | 1.67 | 5.33 | **1.00** 🏆 | 3 |
-| fable-5 | 163.00 | 3.00 | **2.00** 🏆 | **1.00** 🏆 | 8.33 | **1.00** 🏆 | 3 |
-| fable-5-no-thinking | 163.33 | 2.33 | 2.67 | 1.67 | 6.67 | **1.00** 🏆 | 3 |
-| opus-4-8 | **145.33** 🏆 | 2.67 | 4.33 | 5.33 | **4.33** 🏆 | **1.00** 🏆 | 3 |
-| opus-4-8-no-thinking | 190.50 | 3.00 | 4.25 | 4.75 | 11.50 | **1.00** 🏆 | 4 |
-| opus-4-7 | 159.00 | 2.33 | 3.33 | 3.00 | 7.00 | **1.00** 🏆 | 3 |
-| opus-4-7-no-thinking | 166.60 | 2.60 | 4.50 | 4.40 | 8.10 | **1.00** 🏆 | 10 |
+| opus-5 | 172.67 | **1.67** 🏆 | 3.00 | 2.00 | **7.67** 🏆 | **1.00** 🏆 | 3 |
+| opus-5-no-thinking | 149.33 | 2.67 | 2.67 | 1.67 | 10.00 | **1.00** 🏆 | 3 |
+| fable-5 | 163.00 | 3.00 | **2.00** 🏆 | **1.00** 🏆 | **8.33** 🏆 | **1.00** 🏆 | 3 |
+| fable-5-no-thinking | 163.33 | 2.33 | 2.67 | 1.67 | 11.00 | **1.00** 🏆 | 3 |
+| opus-4-8 | **145.33** 🏆 | 2.67 | 4.33 | 5.33 | 22.33 | **1.00** 🏆 | 3 |
+| opus-4-8-no-thinking | 190.50 | 3.00 | 4.25 | 4.75 | 14.25 | **1.00** 🏆 | 4 |
+| opus-4-7 | 159.00 | 2.33 | 3.33 | 3.00 | 17.00 | **1.00** 🏆 | 3 |
+| opus-4-7-no-thinking | 166.60 | 2.60 | 4.50 | 4.40 | 14.10 | **1.00** 🏆 | 10 |
 | opus-4-6-portkey | 173.00 | 4.33 | 6.67 | 12.00 | 19.33 | **1.00** 🏆 | 3 |
 | opus-4-6-portkey-no-thinking | 175.67 | 4.33 | 7.67 | 13.00 | 18.67 | **1.00** 🏆 | 3 |
 | sonnet-4-6 | 178.00 | 5.67 | 6.33 | 11.00 | 21.67 | **1.00** 🏆 | 3 |
@@ -36,14 +36,14 @@ Best value per column in bold + 🏆. Lower = better (except `verification_pct`:
 Quality trophies are correctness-gated: only cells with `verification_pct = 1.0`
 are trophy-eligible (sonnet-4-6-no-thinking with 0.73 excluded).
 `verification_pct`: eleven cells tied at 1.00 → ties, all 🏆.
+`longest_function`: opus-5 and fable-5 (both with thinking) differ by 0.66 at σ 2.08 each → tie, both 🏆.
 `smell_total`: opus-5 (with thinking) holds the lowest value at 1.67, though on a wide spread — σ 1.53 over runs of 2, 0 and 3. opus-5-no-thinking is tighter at 2.67 ± 0.58 but higher.
 
 Opus 5 and Fable 5 share the complexity peak: Fable 5 (with thinking)
 holds `cognitive_max` 1.0 and `mccabe_max` 2.0 narrowly ahead of Opus 5, while Opus 5 sets
-the lowest Smell Total (1.67). Opus 4.8 (with thinking) remains the **most compact
-code** (`code_mass` 145.3, `longest_function` 4.3). Three complementary
-quality winners: Fable 5 / Opus 5 for the lowest complexity, Opus 4.8 for
-the lowest Code Mass.
+the lowest Smell Total (1.67). Both also write the shortest `longest_function` (8.3 and 7.7).
+Opus 4.8 (with thinking) has the **lowest Code Mass** (`code_mass` 145.3), but packs
+it into long functions (`longest_function` 22.3 ± 12.6).
 
 ---
 
@@ -67,20 +67,21 @@ are based on correct code.
 
 ---
 
-## F-model-quality.2 — Model Ranking: Fable 5 and Opus 5 Lead on Complexity, Opus 4.8 on Code Mass; All Three Clearly Ahead of Opus 4.6 and Sonnet
+## F-model-quality.2 — Model Ranking: Fable 5 and Opus 5 Lead on Complexity and Function Length, Opus 4.8 Only on Code Mass
 
 **Statement**: Three models with different profiles share the top position.
 **Fable 5** and **Opus 5** deliver the lowest `cognitive_max`
 (`cognitive_max` 1.0 and 2.0 respectively, `mccabe_max` 2.0 and 3.0 — all near the
-theoretical minimum), **Opus 4.8** the lowest Code Mass and the shortest
-longest function (`code_mass` 145.3, `longest_function` 4.3). Opus 5 additionally
-sets the lowest Smell Total (1.67). All three are clearly ahead of Opus 4.7
-(solid midfield) and considerably ahead of Opus 4.6 and Sonnet:
+theoretical minimum) and the shortest `longest_function` (8.3 and 7.7), **Opus 4.8**
+the lowest Code Mass (`code_mass` 145.3). Opus 5 additionally
+sets the lowest Smell Total (1.67). On complexity all three are ahead of Opus 4.6
+and Sonnet; on `longest_function` only Fable 5 and Opus 5 are — Opus 4.8 is level
+with Opus 4.6 and Sonnet there:
 
 | Metric (with thinking) | fable-5 | opus-5 | opus-4-8 | opus-4-7 | opus-4-6-portkey | sonnet-4-6 |
 |---|---:|---:|---:|---:|---:|---:|
 | `code_mass` | 163.00 | 172.67 | **145.33** 🏆 | 159.00 | 173.00 | 178.00 |
-| `longest_function` | 8.33 | 6.33 | **4.33** 🏆 | 7.00 | 19.33 | 21.67 |
+| `longest_function` | **8.33** 🏆 | **7.67** 🏆 | 22.33 | 17.00 | 19.33 | 21.67 |
 | `smell_total` | 3.00 | **1.67** 🏆 | 2.67 | 2.33 | 4.33 | 5.67 |
 | `mccabe_max` | **2.00** 🏆 | 3.00 | 4.33 | 3.33 | 6.67 | 6.33 |
 | `cognitive_max` | **1.00** 🏆 | 2.00 | 5.33 | 3.00 | 12.00 | 11.00 |
@@ -90,10 +91,11 @@ Lower = better; 🏆 = best model per metric (row), correctness-gated
 
 The gap between the leading group and Opus 4.6 is substantial: on `cognitive_max`
 a factor of ~12× separates Fable 5 (1.0) from Opus 4.6 (12.0), on
-`longest_function` a factor of ~4.5× separates Opus 4.8 (4.3) from Opus 4.6 (19.3). The
+`longest_function` a factor of ~2.5× separates Opus 5 (7.7) from Opus 4.6 (19.3). The
 three leading profiles are complementary: Fable 5 and Opus 5 keep the
 `cognitive_max` trivial but write somewhat more code; Opus 4.8 minimizes
-the Code Mass but packs the logic more densely (higher `cognitive_max`/`mccabe_max`).
+the Code Mass but packs the logic more densely (higher `cognitive_max`/`mccabe_max`,
+longer functions).
 Opus 5 combines almost trivial complexity with the lowest Smell Total in the
 field and thereby shifts the previous two-way trade-off (Fable complexity vs
 Opus 4.8 Code Mass) to a third, smell-poor option.
@@ -110,16 +112,16 @@ thinking even degrades).
 
 ---
 
-## F-model-quality.3 — Thinking Does Not Act Uniformly; Strong on Code Size for Opus 4.8, Neutral for Opus 4.6, Negative on cognitive_max for Sonnet
+## F-model-quality.3 — Thinking Does Not Act Uniformly; Strong on Code Mass for Opus 4.8, Neutral for Opus 4.6, Negative on cognitive_max for Sonnet
 
 **Statement**: Within-model deltas (thinking vs. no-thinking, ∆ negative = better
 with thinking):
 
 | Model | ∆ `code_mass` | ∆ `smell_total` | ∆ `mccabe_max` | ∆ `cognitive_max` | ∆ `longest_function` |
 |---|---:|---:|---:|---:|---:|
-| fable-5 | −0.33 | +0.67 | −0.67 | −0.67 | +1.66 |
-| opus-4-8 | **−45.17** | −0.33 | +0.08 | +0.58 | −7.17 |
-| opus-4-7 | −7.60 | −0.27 | −1.17 | −1.40 | −1.10 |
+| fable-5 | −0.33 | +0.67 | −0.67 | −0.67 | −2.67 |
+| opus-4-8 | **−45.17** | −0.33 | +0.08 | +0.58 | +8.08 |
+| opus-4-7 | −7.60 | −0.27 | −1.17 | −1.40 | +2.90 |
 | opus-4-6-portkey | −2.67 | 0.00 | −1.00 | −1.00 | +0.66 |
 | sonnet-4-6 | +11.33 | +2.34 | +0.33 | **+6.00** | +6.67 |
 
@@ -127,19 +129,19 @@ with thinking):
 The bold marks the strongest effects: **−45.17** (strongest improvement, Opus 4.8 on `code_mass`)
 and **+6.00** (strongest degradation, Sonnet on `cognitive_max`).
 
-- **Fable 5**: Thinking effect small and inconsistent throughout (all |∆| < 2),
+- **Fable 5**: Thinking effect small and inconsistent throughout (all |∆| < 3),
   effectively neutral. Fable 5 reaches its trivial `cognitive_max` equally with and
   without thinking — the low `cognitive_max`/`mccabe_max` is
   not a thinking artifact but model-intrinsic.
-- **Opus 4.8**: Thinking acts **strongly on code size** — `code_mass`
-  falls by 45 (190 → 145) and the longest function more than halves
-  (11.5 → 4.3). On the pure complexity scores, by contrast, the effect is
+- **Opus 4.8**: Thinking acts **strongly on Code Mass** — `code_mass`
+  falls by 45 (190 → 145) — but the longest function grows (14.3 → 22.3, at a
+  σ of 12.6 with thinking). On the pure complexity scores the effect is
   slightly negative (`cognitive_max` +0.58, `mccabe_max` +0.08): with thinking
-  Opus 4.8 packs the logic more compactly into fewer/shorter functions, which
+  Opus 4.8 packs the logic into fewer, longer functions, which
   raises the density per function marginally.
-- **Opus 4.7**: Thinking improves every one of the five outcomes, though each by
-  a small amount (all |∆| ≤ 1.4, `code_mass` −7.60). It is the only model in the
-  table with a consistent sign, and the no-thinking comparison cell is also the
+- **Opus 4.7**: Thinking improves four of the five outcomes, though each by
+  a small amount (|∆| ≤ 1.4, `code_mass` −7.60); the longest function grows by 2.9.
+  The no-thinking comparison cell is also the
   best-populated here at n=10, so the direction rests on more replicates than the
   other rows. The size of each step stays inside the cells' spread.
 - **Opus 4.6**: Thinking effect small and inconsistent — slightly better on

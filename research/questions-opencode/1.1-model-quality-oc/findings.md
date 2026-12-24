@@ -17,9 +17,9 @@ Code quality as primary outcome (lower = better except where noted); correctness
 | `cognitive_avg` (mean) | lower | 8.03 | 7.8 | 14.07 | 8.4 | **5.23** 🏆 | **6.17** 🏆 |
 | `mccabe_max` (mean) | lower | **7.6** 🏆 | **7.0** 🏆 | 10.4 | 7.6 | **7.6** 🏆 | **8.2** 🏆 |
 | `mccabe_avg` (mean) | lower | **2.91** 🏆 | **3.39** 🏆 | 6.0 | 4.85 | **3.2** 🏆 | **3.35** 🏆 |
-| `longest_function` (mean) | lower | **18.6** 🏆 | **19.8** 🏆 | **18.6** 🏆 | 15.2 | **15.2** 🏆 | 20.8 |
-| `avg_loc_per_function` (mean) | lower | **7.59** 🏆 | 10.05 | 15.63 | 9.9 | 12.52 | 12.0 |
-| `median_loc_per_function` (mean) | lower | **3.3** 🏆 | 8.5 | 14.9 | 8.3 | 11.8 | 11.6 |
+| `longest_function` (mean) | lower | **20.4** 🏆 | **24.6** 🏆 | 44.6 | 15.2 | 27.0 | **20.8** 🏆 |
+| `avg_loc_per_function` (mean) | lower | **8.52** 🏆 | 11.57 | 26.38 | 9.9 | 16.62 | 11.85 |
+| `median_loc_per_function` (mean) | lower | **3.4** 🏆 | 8.8 | 23.3 | 8.3 | 13.1 | 11.5 |
 | `code_mass` (mean) | lower (at equal correctness) | **160.4** 🏆 | 193.4 | 200.0 | 111.0 | 177.6 | **171.6** 🏆 |
 | `lines_of_code` (mean) | lower (at equal correctness) | **38.2** 🏆 | 46.4 | 52.2 | 22.4 | **39.0** 🏆 | **40.0** 🏆 |
 | `tests_total` (mean) | higher | **9.4** 🏆 | **9.8** 🏆 | 8.4 | 7.0 | **9.0** 🏆 | **9.8** 🏆 |
@@ -33,7 +33,7 @@ Code quality as primary outcome (lower = better except where noted); correctness
 
 **Trophy rule on correctness gating**: Trophies for quality/efficiency metrics go only to models with mean `verification_pct ≥ 0.90`. Kimi-K2 drops out of the pool at 0.57 mean (3 of 5 runs below 0.5) — its low `cognitive_max` (9.4), low `lines_of_code` (22.4), low `code_mass` (111.0) and short functions are partly stub artifacts (too few tests).
 
-**Tie rule**: a cell shares the trophy when its gap to the row's best value is smaller than the smaller of the two cells' σ. That is why several rows carry three or four 🏆 — on `mccabe_max`, `mccabe_avg` and `longest_function` the eligible field is not separable.
+**Tie rule**: a cell shares the trophy when its gap to the row's best value is smaller than the smaller of the two cells' σ. That is why several rows carry three or four 🏆 — on `mccabe_max` and `mccabe_avg` the eligible field is barely separable, and on `longest_function` Opus, GLM and deepseek-v4-pro are not.
 
 ¹ The DeepSeek runs carry only the phase-chain metrics; the legacy counters `cycle_count` and `refactorings_applied` are not written for them. Both are ambivalent anyway (more cycles ≠ better, depending on skill compliance) — no trophy. `predictions_total` is exceptionally noted with a direction here: it measures compliance with the single-context-v2 skill format.
 
@@ -75,16 +75,16 @@ Opus delivers the smallest functions (`avg_loc_per_function`, `median_loc_per_fu
 
 | Model | lines_of_code | code_mass | avg_loc_per_function | median_loc_per_function | total_tokens |
 |---|---|---|---|---|---|
-| **opus-4-7-portkey** | **38.2** 🏆 | **160.4** 🏆 | **7.59** 🏆 | **3.3** 🏆 | **1.82 M** 🏆 |
-| deepseek-v4-pro-requesty | **40.0** 🏆 | **171.6** 🏆 | 12.0 | 11.6 | **1.62 M** 🏆 |
-| deepseek-v4-flash-requesty | **39.0** 🏆 | 177.6 | 12.52 | 11.8 | 2.45 M |
-| glm-5-1 | 46.4 | 193.4 | 10.05 | 8.5 | 2.96 M |
-| gemini-3-5-flash | 52.2 | 200.0 | 15.63 | 14.9 | 2.80 M |
+| **opus-4-7-portkey** | **38.2** 🏆 | **160.4** 🏆 | **8.52** 🏆 | **3.4** 🏆 | **1.82 M** 🏆 |
+| deepseek-v4-pro-requesty | **40.0** 🏆 | **171.6** 🏆 | 11.85 | 11.5 | **1.62 M** 🏆 |
+| deepseek-v4-flash-requesty | **39.0** 🏆 | 177.6 | 16.62 | 13.1 | 2.45 M |
+| glm-5-1 | 46.4 | 193.4 | 11.57 | 8.8 | 2.96 M |
+| gemini-3-5-flash | 52.2 | 200.0 | 26.38 | 23.3 | 2.80 M |
 | kimi-k2-6\* | 22.4 | 111.0 | 9.9 | 8.3 | 2.28 M |
 
 \* not trophy-eligible (`verification_pct` < 0.90).
 
-The median LoC/function of 3.3 (vs 8.3–14.9 for the others) means: Opus consistently extracts small helpers. The DeepSeek cells write about as many lines, but in fewer, longer functions (`median_loc_per_function` 11.6–11.8). At `avg_loc_per_function` Opus, at 7.59, is about half the size of Gemini Flash (15.63).
+The median LoC/function of 3.4 (vs 8.3–23.3 for the others) means: Opus consistently extracts small helpers. The DeepSeek cells write about as many lines, but in fewer, longer functions (`median_loc_per_function` 11.5–13.1). At `avg_loc_per_function` Opus, at 8.52, is about a third of the size of Gemini Flash (26.38).
 
 ---
 
@@ -122,7 +122,7 @@ Pattern: Kimi minimizes the test list and then implements only what its own redu
 
 ## F-1.4 — Gemini 3.5 Flash: fast, but the most complex code
 
-At 153 s/run Gemini Flash is the second-fastest model (deepseek-pro 126 s, Opus 231 s, deepseek-flash 407 s, GLM 835 s, Kimi 1083 s) and reaches full correctness, but writes the most complex code: highest `cognitive_max` (16.0), `cognitive_avg` (14.07), `mccabe_max` (10.4), `mccabe_avg` (6.0) and the longest functions on average (`avg_loc_per_function` 15.63 vs Opus 7.59). Trade-off: speed against maintainability.
+At 153 s/run Gemini Flash is the second-fastest model (deepseek-pro 126 s, Opus 231 s, deepseek-flash 407 s, GLM 835 s, Kimi 1083 s) and reaches full correctness, but writes the most complex code: highest `cognitive_max` (16.0), `cognitive_avg` (14.07), `mccabe_max` (10.4), `mccabe_avg` (6.0) and the longest functions (`avg_loc_per_function` 26.38 vs Opus 8.52, `longest_function` 44.6 vs 20.4). Trade-off: speed against maintainability.
 
 ---
 
@@ -145,7 +145,7 @@ Where predictions are written, they are nearly 100 % correct — i.e. the marker
 
 ## F-1.6 — DeepSeek-V4-Flash: cheapest path to the correct solution
 
-DeepSeek-V4-Flash reaches full external correctness (5/5 perfect, std 0.00) at a per-run cost of ~$0.24 — about 3× below the next-cheapest model (GLM-5.1 $0.74) and 7.7× below Opus ($1.84). It does not pay for this in code quality: it has the lowest `smell_total` (0.4) and `cognitive_max` (8.2) in the field and is level with Opus in `lines_of_code` (39.0 against 38.2). Its weakness is function size (`median_loc_per_function` 11.8 against 3.3 for Opus).
+DeepSeek-V4-Flash reaches full external correctness (5/5 perfect, std 0.00) at a per-run cost of ~$0.24 — about 3× below the next-cheapest model (GLM-5.1 $0.74) and 7.7× below Opus ($1.84). It does not pay for this in code quality: it has the lowest `smell_total` (0.4) and `cognitive_max` (8.2) in the field and is level with Opus in `lines_of_code` (39.0 against 38.2). Its weakness is function size (`median_loc_per_function` 13.1 against 3.4 for Opus).
 
 | Model | $/perfect-run | duration | LoC | cognitive_max |
 |---|---|---|---|---|

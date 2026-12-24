@@ -17,9 +17,9 @@ i.e. per column pair, since the question is which workflow wins on a given model
 |---|---:|---:|---:|---:|---:|---:|---|
 | Correctness (external) `verification_pct` | **100 %** 🏆 | **100 %** 🏆 | **100 %** 🏆 | **100 %** 🏆 | 80 % | 99 % | higher = better |
 | Correctness (internal) `tests_passing` | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | higher = better |
-| `avg_loc_per_function` | 8.81 ± 1.71 | 8.90 ± 1.65 | **6.65 ± 0.69** 🏆 | 7.86 ± 1.60 | 4.19 ± 0.73 | **4.40 ± 0.42** 🏆 | lower = better |
-| `median_loc_per_function` | 7.70 | 7.17 | **6.00** 🏆 | 6.70 | 2.00 ± 0.00 | **2.00 ± 0.00** 🏆 | lower = better |
-| `longest_function` | 23.4 | 24.3 | **19.4 ± 3.58** 🏆 | **22.4 ± 4.51** 🏆 | 21.2 | 23.4 | lower = better |
+| `avg_loc_per_function` | 9.13 ± 1.76 | 11.19 ± 1.71 | **7.01 ± 1.00** 🏆 | 8.37 ± 2.03 | 5.47 ± 0.93 | **5.48 ± 0.92** 🏆 | lower = better |
+| `median_loc_per_function` | 8.00 | 9.17 | **6.20** 🏆 | 6.90 | 3.50 ± 1.66 | **2.90 ± 1.52** 🏆 | lower = better |
+| `longest_function` | 23.4 | 29.0 | **19.4 ± 3.58** 🏆 | **22.4 ± 4.51** 🏆 | 22.4 | 27.8 | lower = better |
 | `cognitive_max` | 7.0 ± 2.24 | 5.33 ± 1.86 | **4.6 ± 1.82** 🏆 | **3.4 ± 0.89** 🏆 | 3.4 ± 0.89 | 3.6 ± 1.14 | lower = better |
 | `cognitive_avg` | 2.49 | 2.55 | **1.70 ± 0.38** 🏆 | 1.91 | 1.49 | **1.43 ± 0.24** 🏆 | lower = better |
 | `mccabe_max` | 6.0 | 5.33 | **4.4** 🏆 | 4.0 ± 0.71 | 3.8 | **3.8 ± 0.84** 🏆 | lower = better |
@@ -48,18 +48,20 @@ Caveats for reading the table:
 ## F-4.6.1 — Workflow optimisation does not transfer across models
 
 This is the load-bearing result of the RQ, and it is larger than the specific workflows
-it was measured on. **The ranking of three TDD workflows inverts completely between two
-models**, at constant kata, prompt style and metric — the same three documents, judged
+it was measured on. **The workflow that decomposes best on Opus decomposes worst on
+Sol**, at constant kata, prompt style and metric — the same three documents, judged
 on the same decomposition metric:
 
 | Rank | `gpt-5-6-sol-codex` (RQ-1.17) | `opus-4-8` | `opus-5` |
 |---|---|---|---|
-| 1 | `basic-sol-tdd` 6.60 | `hybrid-v4` 4.19 | `hybrid-v4` 4.40 |
-| 2 | `inline-tdd-v1` 8.45 | `exact-sol-v1-cc` 6.65 | `exact-sol-v1-cc` 7.86 |
-| 3 | `hybrid-v4.2` (APP) 9.52 | `inline-tdd-v1` 8.81 | `inline-tdd-v1` 8.90 |
+| 1 | `inline-tdd-v1` 9.88 | `hybrid-v4` 5.47 | `hybrid-v4` 5.48 |
+| 2 | `exact-sol-v1-pi` 9.97 | `exact-sol-v1-cc` 7.01 | `exact-sol-v1-cc` 8.37 |
+| 3 | `hybrid-v4.2` (APP) 23.41 | `inline-tdd-v1` 9.13 | `inline-tdd-v1` 11.19 |
 
-Values are `avg_loc_per_function`, lower = better. The best workflow on Sol is the
-worst on Opus and vice versa — a full reversal, not a reshuffle in the middle.
+Values are `avg_loc_per_function`, lower = better, best value in the first
+row. On Sol the first two are tied (9.88 ± 3.43 against 9.97 ± 1.55), so the reversal is
+carried by the APP line: first on both Opus models, last by a wide margin on Sol. The
+native line's lead over the structureless floor exists only on Opus.
 
 The two Opus generations agree with each other and disagree with Sol, so this is not
 noise between adjacent model versions: it is a property of the model family. What
@@ -81,24 +83,24 @@ floor, candidate, incumbent — on one kata.
 
 ## F-4.6.2 — On Opus the APP line decomposes best, reversing the Sol result
 
-The decomposition metrics rank the three workflows in the opposite order from
-`gpt-5-6-sol-codex`, and they do so identically on both Opus generations:
+The decomposition metrics put the APP line first, where `gpt-5-6-sol-codex` puts it
+last, and they do so identically on both Opus generations:
 
 | Metric | inline-tdd-v1 | exact-sol-v1-cc | hybrid-v4 (APP) | Direction |
 |---|---:|---:|---:|---|
-| `avg_loc_per_function` · o4-8 | 8.81 | 6.65 | **4.19** | lower = better |
-| `avg_loc_per_function` · o5 | 8.90 | 7.86 | **4.40** | lower = better |
-| `median_loc_per_function` · o4-8 | 7.70 | 6.00 | **2.00** | lower = better |
-| `median_loc_per_function` · o5 | 7.17 | 6.70 | **2.00** | lower = better |
+| `avg_loc_per_function` · o4-8 | 9.13 | 7.01 | **5.47** | lower = better |
+| `avg_loc_per_function` · o5 | 11.19 | 8.37 | **5.48** | lower = better |
+| `median_loc_per_function` · o4-8 | 8.00 | 6.20 | **3.50** | lower = better |
+| `median_loc_per_function` · o5 | 9.17 | 6.90 | **2.90** | lower = better |
 
-The gap is far outside 1 σ on every row (σ 0.42–1.71) and the median is the sharper
-signal: hybrid-v4 lands at exactly 2.00 with σ = 0.00 in all ten runs across both models.
-Inspection of the source trees shows why — on opus-5, hybrid-v4 produces 22–34 functions
-for 238–403 Production LoC, i.e. half of them are two lines or shorter, while the native
-line builds 14–20 larger functions from a comparable spec (194–228 Production LoC).
+The gap to the next-best workflow exceeds 1 σ on every row, and the median is the sharper
+signal: hybrid-v4's median function is two lines long in five of ten runs across both models.
+The function counts show why — on opus-5, hybrid-v4 produces 29–37 functions
+for 238–403 Production LoC, while the native
+line builds 14–19 larger functions from a comparable spec (194–228 Production LoC).
 
 On Sol the same comparison ran the other way: `exact-sol-v1-pi` reached
-`avg_loc_per_function` 6.60 against 9.52 for `exact-hybrid-v4.2-phase-continuation-pi`
+`avg_loc_per_function` 9.97 against 23.41 for `exact-hybrid-v4.2-phase-continuation-pi`
 (F-1.17.1). **The workflow that decomposes worst on Sol decomposes best on Opus.**
 
 This supports H2: the APP mass table is not inherently decomposition-hostile. Both
@@ -113,9 +115,9 @@ style — this is the comparison the recommendation rests on:
 | Metric | exact-sol-v1-cc | hybrid-v4 (APP) | Direction |
 |---|---:|---:|---|
 | Correctness (external) | **100 %** 🏆 | 99 % | higher = better |
-| `avg_loc_per_function` | 7.86 ± 1.60 | **4.40 ± 0.42** 🏆 | lower = better |
-| `median_loc_per_function` | 6.70 | **2.00 ± 0.00** 🏆 | lower = better |
-| `longest_function` | **22.4 ± 4.51** 🏆 | 23.4 ± 5.81 | lower = better |
+| `avg_loc_per_function` | 8.37 ± 2.03 | **5.48 ± 0.92** 🏆 | lower = better |
+| `median_loc_per_function` | 6.90 | **2.90 ± 1.52** 🏆 | lower = better |
+| `longest_function` | **22.4 ± 4.51** 🏆 | 27.8 ± 7.01 | lower = better |
 | `cognitive_max` | **3.4 ± 0.89** 🏆 | 3.6 ± 1.14 | lower = better |
 | `mccabe_max` | 4.0 ± 0.71 | **3.8 ± 0.84** 🏆 | lower = better |
 | Smell Total | **0.0 ± 0.00** 🏆 | 0.2 ± 0.45 | lower = better |
@@ -125,11 +127,12 @@ style — this is the comparison the recommendation rests on:
 
 Read as three groups:
 
-- **Decomposition — hybrid-v4, decisively.** 1.8× on the mean, 3.4× on the median, both far
-  outside 1 σ. Concretely: 22–34 functions for 238–403 production LoC against 14–20
+- **Decomposition — hybrid-v4, decisively.** 1.5× on the mean, 2.4× on the median, both
+  outside 1 σ. Concretely: 29–37 functions for 238–403 production LoC against 14–19
   larger ones.
-- **Complexity — a tie.** `cognitive_max`, `mccabe_max` and `longest_function` all sit
-  within 1 σ of each other and split 2:1 in favour of the native line. These metrics do
+- **Complexity — a tie.** `cognitive_max` and `mccabe_max` sit within 1 σ of each other;
+  `longest_function` leans towards the native line (22.4 against 27.8), inside hybrid-v4's
+  spread. These metrics do
   not see the difference the length metrics see, exactly as the blind spot predicts.
 - **Cost and correctness — the native line.** 4.4× cheaper, 3.6× faster, and 5/5 perfect
   against one scenario missed.
@@ -145,12 +148,12 @@ Opus it achieves neither:
 
 | Cell | Code Mass (APP) | `avg_loc_per_function` |
 |---|---:|---:|
-| hybrid-v4 · o4-8 | 882.2 | 4.19 |
-| hybrid-v4 · o5 | 928.8 | 4.40 |
-| sol-cc · o4-8 | 723.8 | 6.65 |
-| sol-cc · o5 | **631.4** | 7.86 |
-| inline-tdd-v1 · o4-8 | 927.0 | 8.81 |
-| inline-tdd-v1 · o5 | 758.2 | 8.90 |
+| hybrid-v4 · o4-8 | 882.2 | 5.47 |
+| hybrid-v4 · o5 | 928.8 | 5.48 |
+| sol-cc · o4-8 | 723.8 | 7.01 |
+| sol-cc · o5 | **631.4** | 8.37 |
+| inline-tdd-v1 · o4-8 | 927.0 | 9.13 |
+| inline-tdd-v1 · o5 | 758.2 | 11.19 |
 
 The APP-optimising cells sit at the **top** of the mass range (882–929, level with the
 structureless floor on o4-8), and the line that never mentions APP carries the lowest. Opus does not chase the number the brief names;
@@ -168,8 +171,8 @@ models, at equal (perfect) correctness:
 
 | Metric | inline-tdd-v1 · o4-8 | sol-cc · o4-8 | inline-tdd-v1 · o5 | sol-cc · o5 | Direction |
 |---|---:|---:|---:|---:|---|
-| `avg_loc_per_function` | 8.81 | **6.65** | 8.90 | **7.86** | lower = better |
-| `longest_function` | 23.4 | **19.4** | 24.3 | **22.4** | lower = better |
+| `avg_loc_per_function` | 9.13 | **7.01** | 11.19 | **8.37** | lower = better |
+| `longest_function` | 23.4 | **19.4** | 29.0 | **22.4** | lower = better |
 | `cognitive_max` | 7.0 | **4.6** | 5.33 | **3.4** | lower = better |
 | `mccabe_max` | 6.0 | **4.4** | 5.33 | **4.0** | lower = better |
 | Code Mass (APP) | 927.0 | **723.8** | 758.2 | **631.4** | lower = better |
@@ -228,23 +231,23 @@ option at 6.9× the floor (F-1.16.1).
 F-4.6.2 establishes that hybrid-v4 decomposes better on Opus. It does not come free, and the
 exchange rate is unfavourable on both models. Comparing the two structured lines directly
 — inline-tdd-v1 is not a reference here, its quality is inadequate on Opus and its wide spread
-(`avg_loc_per_function` σ 1.65–1.71) makes it a poor baseline for a marginal figure:
+(`avg_loc_per_function` σ 1.71–1.76) makes it a poor baseline for a marginal figure:
 
 | Model | hybrid-v4 duration | vs. native line | Decomposition gain | **Seconds per point** |
 |---|---:|---:|---:|---:|
-| opus-4-8 | 3196 s | **3.34×** | 1.59× (6.65 → 4.19) | 910 s |
-| opus-5 | 3637 s | **3.58×** | 1.79× (7.86 → 4.40) | 757 s |
+| opus-4-8 | 3196 s | **3.34×** | 1.28× (7.01 → 5.47) | 1454 s |
+| opus-5 | 3637 s | **3.58×** | 1.53× (8.37 → 5.48) | 907 s |
 
 Duration grows faster than quality on both models: three and a half times the wallclock
-buys about one and a half to 1.8 times the decomposition. Expressed per unit, each point of
-`avg_loc_per_function` costs 12.6 minutes of additional runtime on opus-5 and 15.2
+buys about 1.3 to 1.5 times the decomposition. Expressed per unit, each point of
+`avg_loc_per_function` costs 15.1 minutes of additional runtime on opus-5 and 24.2
 minutes on opus-4-8.
 
 Two qualifications keep this from being a blanket verdict for the native line:
 
-- **The advantage per point is shrinking across generations.** 910 s on opus-4-8 against
-  757 s on opus-5 — and the reason is not that hybrid-v4 improved (4.19 → 4.40, marginally
-  worse) but that the native line degraded (6.65 → 7.86). The trend runs against it.
+- **The advantage per point is shrinking across generations.** 1454 s on opus-4-8 against
+  907 s on opus-5 — and the reason is not that hybrid-v4 improved (5.47 → 5.48, unchanged)
+  but that the native line degraded (7.01 → 8.37). The trend runs against it.
 - **It is a trade-off only on decomposition.** On every other quality metric the native
   line already wins or ties — `cognitive_max` on opus-5, `longest_function` on both, Smell
   Total on both — while also reaching 10/10 perfect external correctness against hybrid-v4's
@@ -257,16 +260,16 @@ decision: hybrid-v4 for structure, the native line for throughput.
 
 ## Recommendation
 
-- **Pick the workflow per model, never per line.** The ranking of these three workflows
-  inverts completely between Sol and Opus (F-4.6.1). A workflow that is best on one model
+- **Pick the workflow per model, never per line.** The workflow that decomposes best on
+  Opus decomposes worst on Sol (F-4.6.1). A workflow that is best on one model
   is a plausible candidate on the next, not a recommendation — re-rank it against the
   floor and the incumbent before adopting it.
 - **On Opus, for claim-office-like work: `exact-hybrid-v4-cleaned-cc` on `opus-5-no-thinking`.**
-  Best decomposition in the field (`avg_loc_per_function` 4.40, median 2.00) at 99 %
+  Best decomposition in the field (`avg_loc_per_function` 5.48, median 2.90) at 99 %
   correctness. Not on `opus-4-8-no-thinking` — that cell shows a total verification
   failure in one of five runs (F-4.6.5).
 - **`exact-sol-v1-cc` wins on duration/quality on both models** (F-4.6.7): hybrid-v4 needs
-  3.3–3.6× the wallclock for 1.6–1.8× the decomposition, i.e. 12.6–15.2 minutes per point of
+  3.3–3.6× the wallclock for 1.3–1.5× the decomposition, i.e. 15–24 minutes per point of
   `avg_loc_per_function`. It is also 4.4× cheaper on opus-5, reaches perfect external
   correctness in 10/10 runs, and wins or ties every quality metric except decomposition.
   Choose it whenever throughput matters or decomposition is not the binding goal.

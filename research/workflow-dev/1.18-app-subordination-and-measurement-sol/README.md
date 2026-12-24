@@ -65,7 +65,7 @@ Clarity over low mass"), and Sol optimised past it.
 
 `RQ-sol-line-on-opus-cc` (questions-claude/4.6) then showed the effect is
 **model-specific**: on both Opus generations the same APP brief produced the *best*
-decomposition in the field (F-4.6.2, median 2.00 at σ 0.00). Opus weighs the guard;
+decomposition in the field (F-4.6.2, median 2.90 against 6.90 for the native line on Opus 5). Opus weighs the guard;
 Sol does not.
 
 That leaves two questions RQ-1.17 posed and could not answer. Its own closing line

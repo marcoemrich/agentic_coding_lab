@@ -15,10 +15,10 @@ and cost (`total_tokens`/`cost_usd`/`duration_seconds`, lower = better).
 
 | Model | n | verification_pct ↑ | σ | avg_loc_per_function ↓ | longest_function ↓ | cognitive_max ↓ | mccabe_max ↓ | smell_total ↓ | code_mass ↓ | total_tokens ↓ | cost_usd ↓ | duration_s ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| opus-5-no-thinking | 5 | **0.95** 🏆 | 0.03 | **3.45** 🏆 | **13.6** 🏆 | 2.8 | **3.0** 🏆 | **0.0** 🏆 | 848.4 | 84.5 M | 58.86 | **2552** 🏆 |
-| fable-5-1-no-thinking | 5 | **0.93** 🏆 | 0.08 | 3.63 | 14.4 | **2.6** 🏆 | 3.2 | 0.2 | **805.2** 🏆 | **66.9 M** 🏆 | **43.72** 🏆 | 4042 |
-| fable-5-no-thinking | 5 | 0.87 | 0.12 | 4.79 | 17.6 | 3.2 | 3.8 | 0.6 | (659.0) | 75.0 M | 109.96 | 4950 |
-| sonnet-5-native-no-thinking | 5 | 0.85 | 0.21 | 6.50 | 26.2 | 4.2 | 4.4 | 0.2 | 817.2 | 110.6 M | (28.28) | (2277) |
+| opus-5-no-thinking | 5 | **0.95** 🏆 | 0.03 | 4.73 | 21.6 | 2.8 | **3.0** 🏆 | **0.0** 🏆 | 848.4 | 84.5 M | 58.86 | **2552** 🏆 |
+| fable-5-1-no-thinking | 5 | **0.93** 🏆 | 0.08 | **4.07** 🏆 | **16.2** 🏆 | **2.6** 🏆 | 3.2 | 0.2 | **805.2** 🏆 | **66.9 M** 🏆 | **43.72** 🏆 | 4042 |
+| fable-5-no-thinking | 5 | 0.87 | 0.12 | 8.62 | 31.2 | 3.2 | 3.8 | 0.6 | (659.0) | 75.0 M | 109.96 | 4950 |
+| sonnet-5-native-no-thinking | 5 | 0.85 | 0.21 | 8.66 | 27.8 | 4.2 | 4.4 | 0.2 | 817.2 | 110.6 M | (28.28) | (2277) |
 
 `verification_pct`: opus-5 (0.95) and fable-5-1 (0.93) differ by 0.02 — far
 below 1 σ of either cell → both 🏆. fable-5 (0.87) and sonnet-5-native (0.85)
@@ -173,36 +173,36 @@ by missing work.
 ## F-fable-vs-opus5.3 — Decomposition Separates the Field Far More Sharply Than Correctness Does
 
 The cells separate on decomposition rather than on correctness — the effect H2
-predicted — and the Sonnet cell widens that separation well past anything the
-frontier models show among themselves.
+predicted — and they do so in two pairs: opus-5 and fable-5-1 write functions
+about half as long as fable-5 and sonnet-5-native.
 
 | Metric (lower = better) | opus-5 | fable-5-1 | fable-5 | sonnet-5-native |
 |---|---:|---:|---:|---:|
-| `avg_loc_per_function` | 3.45 | 3.63 | 4.79 | **6.50** |
-| `longest_function` | 13.6 | 14.4 | 17.6 | **26.2** |
+| `avg_loc_per_function` | 4.73 | 4.07 | **8.62** | **8.66** |
+| `longest_function` | 21.6 | 16.2 | **31.2** | 27.8 |
 | `cognitive_max` | 2.8 | 2.6 | 3.2 | **4.2** |
 | `mccabe_max` | 3.0 | 3.2 | 3.8 | **4.4** |
 | `smell_total` (Smell Total) | 0.0 | 0.2 | 0.6 | 0.2 |
 
-opus-5 and fable-5-1 are close on every axis; fable-5 is weaker, with functions
-~39 % longer on average than opus-5's and the highest Smell Total. Complexity
-Peak is the one metric where fable-5-1 leads (2.6 vs 2.8), but the gap is well
-inside the spread and does not carry a ranking.
+fable-5-1 leads opus-5 on both length metrics; the gaps exceed the smaller of the
+two standard deviations but not the larger (`avg_loc_per_function` σ 0.35 and
+0.83, `longest_function` σ 9.13 and 3.03). On `cognitive_max` it leads as well
+(2.6 vs 2.8), well inside the spread. fable-5 is clearly weaker, with functions
+82 % longer on average than opus-5's, the longest single functions in the field
+and the highest Smell Total.
 
-**sonnet-5-native is last on four of the five axes, and not narrowly.** Its
-average function is 1.9× opus-5's and its longest function 1.9× as long (26.2
-against 13.6, with a σ of 11.9 and a maximum of 36). The spread between the
-three frontier cells on `avg_loc_per_function` is 1.34 LoC; the gap from the
-best of them to sonnet-5-native is 3.05 LoC — more than twice as large as the
-entire frontier spread. This is the clearest tier signal in the RQ, and it sits
-on the quality axes, not the correctness axis.
+**sonnet-5-native is last on `cognitive_max` and `mccabe_max` and level with
+fable-5 on function length.** Its average function is 1.8× opus-5's, and its
+longest function 1.3× as long (27.8 against 21.6, with a σ of 9.6 and a maximum
+of 36). Function length therefore does not mark a tier below the frontier
+models: fable-5 writes functions of the same size.
 
 **The quality deficit is not an artifact of the two broken runs.** Restricting
-sonnet-5-native to its three 15/15 runs gives `avg_loc_per_function` 6.52 and
-`longest_function` 28.7 — indistinguishable from the full-cell 6.50 / 26.2,
-and if anything worse on the longest function. The correctness gate that
+sonnet-5-native to its three 15/15 runs gives `avg_loc_per_function` 9.64 and
+`longest_function` 29.0 — no better than the full-cell 8.66 / 27.8, if anything
+worse. The correctness gate that
 withholds this cell's trophies therefore hides nothing here: Sonnet 5 decomposes
-worse *even when it solves the entire spec correctly*. That is the opposite of
+worse than opus-5 and fable-5-1 *even when it solves the entire spec correctly*. That is the opposite of
 the fable-5 situation, where the leading Code Mass (APP) number had to be
 discounted because it came from unfinished work.
 
@@ -212,8 +212,8 @@ four workflow cells, so any non-zero value is a real difference rather than
 noise. opus-5 reproduces that 0.0 exactly (σ 0). **The other three cells do
 not** — 0.2, 0.6 and 0.2. By the RQ's own stated criterion this is a genuine
 model difference, not measurement scatter, even though the absolute numbers are
-small. Note that Smell Total is the one axis where sonnet-5-native is *not*
-last: it ties fable-5-1 at 0.2 while being far behind on every size and
+small. Note that Smell Total is the one axis where sonnet-5-native is close
+to the leaders: it ties fable-5-1 at 0.2 while being behind it on every size and
 complexity measure. Smell Total counts lint-visible defects, not structure —
 long functions are not smells.
 
@@ -273,7 +273,7 @@ this the cleanest generation comparison in the RQ.
 |---|---:|---:|
 | `verification_pct` | 0.93 (σ 0.08) | 0.87 (σ 0.12) |
 | block failure (F-fable-vs-opus5.2) | 1 / 5 runs | 3 / 5 runs |
-| `avg_loc_per_function` | 3.63 | 4.79 |
+| `avg_loc_per_function` | 4.07 | 8.62 |
 | `smell_total` | 0.2 | 0.6 |
 | `total_tokens` | 66.9 M | 75.0 M |
 | `duration_seconds` | 4042 | 4950 |
@@ -443,11 +443,11 @@ sonnet-5-native to its three perfect runs:
 |---|---:|---:|---:|
 | `duration_seconds` | 2277 | 2105 | 2552 |
 | `cost_usd` | 28.28 | 27.40 | 58.86 |
-| `avg_loc_per_function` | 6.50 | 6.52 | 3.45 |
+| `avg_loc_per_function` | 8.66 | 9.64 | 4.73 |
 
 The speed and cost figures barely move — those three runs are faster and cheaper
-than opus-5 while implementing the whole spec. The decomposition figures also
-barely move, in the other direction: the structural deficit is present in the
+than opus-5 while implementing the whole spec. The average function
+gets slightly longer: the structural deficit is present in the
 correct runs too. So the honest summary is **not** "cheaper but worse across the
 board" — it is "as fast, at roughly half the cost, correct three times in five,
 and structurally worse regardless".

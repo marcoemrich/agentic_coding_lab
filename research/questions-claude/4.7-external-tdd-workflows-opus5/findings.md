@@ -15,8 +15,8 @@ binding quality metric from RQ-architecture-axis-opus5 F-1.6.
 | **Correctness (external)** `verification_pct` — higher = better | 0.96 ± 0.04 | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 |
 | perfect runs | 2/5 | **5/5** 🏆 | **5/5** 🏆 |
 | Correctness (internal) `tests_passing` | **100 %** 🏆 | **100 %** 🏆 | **100 %** 🏆 |
-| `avg_loc_per_function` — lower = better | 4.49 ± 0.54 | 7.90 ± 1.15 | 10.41 ± 1.45 |
-| `longest_function` — lower = better | 17.60 ± 4.39 | 23.40 ± 3.13 | 26.60 ± 4.22 |
+| `avg_loc_per_function` — lower = better | 5.52 ± 0.84 | 9.03 ± 0.85 | 13.12 ± 3.07 |
+| `longest_function` — lower = better | 22.80 ± 6.30 | 24.00 ± 1.87 | 27.80 ± 5.26 |
 | `cognitive_max` — lower = better | 2.80 ± 0.84 | 6.20 ± 2.17 | 6.60 ± 2.41 |
 | `mccabe_max` — lower = better | 3.40 ± 0.55 | 5.20 ± 1.10 | 5.40 ± 1.14 |
 | **Smell Total** — lower = better | 0.00 ± 0.00 | **0.00 ± 0.00** 🏆 | 0.20 ± 0.45 |
@@ -66,11 +66,11 @@ Across the three cells all four decomposition and complexity metrics fall monoto
 
 | | `refactorings_applied` | `avg_loc_per_function` | `longest_function` | `cognitive_max` | `mccabe_max` |
 |---|---:|---:|---:|---:|---:|
-| `hybrid-v2.4` per-cycle, subagent | 33.00 | 4.49 | 17.60 | 2.80 | 3.40 |
-| `superpowers-2026-09-04` per-cycle, inline | 4.20 | 7.90 | 23.40 | 6.20 | 5.20 |
-| `pocock-2026-09-04` no refactor | 0.00 | 10.41 | 26.60 | 6.60 | 5.40 |
+| `hybrid-v2.4` per-cycle, subagent | 33.00 | 5.52 | 22.80 | 2.80 | 3.40 |
+| `superpowers-2026-09-04` per-cycle, inline | 4.20 | 9.03 | 24.00 | 6.20 | 5.20 |
+| `pocock-2026-09-04` no refactor | 0.00 | 13.12 | 27.80 | 6.60 | 5.40 |
 
-The clean test of position is `superpowers-2026-09-04 ↔ pocock-2026-09-04` — same architecture (one inline skill), only the position varies. `avg_loc_per_function` 7.90 against 10.41 is the most robust single result of this pair (gap 2.51 at σ ≈ 1.3). `longest_function`, `cognitive_max` and `mccabe_max` point the same way but sit within 1 σ.
+The clean test of position is `superpowers-2026-09-04 ↔ pocock-2026-09-04` — same architecture (one inline skill), only the position varies. `avg_loc_per_function` 9.03 against 13.12 is the most robust single result of this pair (gap 4.09 at σ 0.85 and 3.07). `longest_function`, `cognitive_max` and `mccabe_max` point the same way but sit within 1 σ.
 
 H1 confirmed: a refactor stage has an effect. H2 confirmed: `pocock-2026-09-04` is the field's quality minimum on all four metrics. The design doctrine in the prompt ("deep modules", "small interfaces") does not replace the stage.
 
@@ -82,11 +82,11 @@ H1 confirmed: a refactor stage has an effect. H2 confirmed: `pocock-2026-09-04` 
 
 | | `avg_loc_per_function` | `duration_seconds` | `total_tokens` | `refactorings_applied` |
 |---|---:|---:|---:|---:|
-| `hybrid-v2.4` phase commands + subagent | 4.49 ± 0.54 | 3841 ± 1523 | 140.9 M ± 46 M | 33.00 ± 14.27 |
-| `superpowers-2026-09-04` one inline skill | 7.90 ± 1.15 | 548 ± 57 | 12.2 M ± 1.3 M | 4.20 ± 3.42 |
-| Factor | 0.57× | **7.0×** | **11.6×** | 7.9× |
+| `hybrid-v2.4` phase commands + subagent | 5.52 ± 0.84 | 3841 ± 1523 | 140.9 M ± 46 M | 33.00 ± 14.27 |
+| `superpowers-2026-09-04` one inline skill | 9.03 ± 0.85 | 548 ± 57 | 12.2 M ± 1.3 M | 4.20 ± 3.42 |
+| Factor | 0.61× | **7.0×** | **11.6×** | 7.9× |
 
-The answer to the RQ's guiding question is therefore twofold: the subagent apparatus **does buy** measurably better decomposition (4.49 against 7.90, ≈ 3 σ) — but at the price of 7× wallclock and 10× tokens, with worse Correctness (external) at the same time. H3 in the variant "per-cycle refactoring alone suffices" is refuted: `superpowers-2026-09-04` refactors per cycle and still lands clearly outside the `hybrid-v2.4` level. H4 confirmed (`superpowers-2026-09-04` markedly cheaper than `hybrid-v2.4`).
+The answer to the RQ's guiding question is therefore twofold: the subagent apparatus **does buy** measurably better decomposition (5.52 against 9.03, ≈ 4 σ) — but at the price of 7× wallclock and 10× tokens, with worse Correctness (external) at the same time. H3 in the variant "per-cycle refactoring alone suffices" is refuted: `superpowers-2026-09-04` refactors per cycle and still lands clearly outside the `hybrid-v2.4` level. H4 confirmed (`superpowers-2026-09-04` markedly cheaper than `hybrid-v2.4`).
 
 The σ values are part of the result: relative to its mean, `hybrid-v2.4` spreads three to four times wider on duration (± 1523 s) and tokens (± 42 M) than `superpowers-2026-09-04`. The apparatus is not only more expensive, its cost is also less predictable.
 
@@ -131,8 +131,8 @@ The Code Mass ordering runs opposite to the complexity ordering.
 
 | | Code Mass (APP) | `avg_loc_per_function` |
 |---|---:|---:|
-| `hybrid-v2.4` | 821 ± 111 | 4.49 |
-| `superpowers-2026-09-04` | 666 ± 26 | 7.90 |
-| `pocock-2026-09-04` | 600 ± 60 | 10.41 |
+| `hybrid-v2.4` | 821 ± 111 | 5.52 |
+| `superpowers-2026-09-04` | 666 ± 26 | 9.03 |
+| `pocock-2026-09-04` | 600 ± 60 | 13.12 |
 
 `pocock-2026-09-04` writes the least and packs it into the longest, most complex functions; `hybrid-v2.4` writes the most and distributes it most finely. Consequence for the analysis: on this kata Code Mass (APP) alone does not separate "parsimonious" from "compacted". Without the decomposition metrics next to it, `pocock-2026-09-04` would read as the leaner result — it is the unstructured one.

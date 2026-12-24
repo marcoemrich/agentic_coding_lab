@@ -28,13 +28,9 @@
 
 * Update the findings that still quote function lengths of the old brace counter (2026-12-24).
   All TypeScript runs with functions now carry ESLint lengths (`clean_code.length_source`), and
-  all RQs are aggregated on them. 40 `findings.md` still show old values in about 470 table
-  cells; prose and trophies need a check too.
-  - Published, by number of stale cells: questions-pi/1.6, questions-claude/4.6, 4.5,
-    questions-pi/1.11, questions-claude/2.3, questions-opencode/1.1, 1.2, questions-claude/4.8,
-    questions-pi/1.9, 1.5, questions-claude/4.1, 4.9, 4.7, questions-cross/1.2,
-    questions-cursor-cli/1.1, questions-claude/2.1, 5.1.
-  - Not published: kata-dev/1.2, 1.3 and workflow-dev/1.1-1.3, 1.5-1.9, 1.11, 1.13-1.24.
+  all RQs are aggregated on them. The published findings are up to date. Still on old values:
+  kata-dev/1.2, 1.3 and workflow-dev/1.1-1.3, 1.5-1.9, 1.11, 1.13-1.24; prose and trophies
+  need a check too, and tables that name the metric only in the column header.
 * The Python detector for function lengths closes a function at a nested `def`, as the old
   TypeScript brace counter did; check it.
 
