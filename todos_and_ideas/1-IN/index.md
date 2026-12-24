@@ -30,12 +30,13 @@
   The old brace counter reported `longest_function` too low in an estimated 220 of 1,945
   TS runs, and skewed `functions`, `avg_loc_per_function` and `median_loc_per_function`.
   On the new measurement (`clean_code.length_source`): RQ-tdd-vs-vibe-opus56,
-  RQ-models-ptdd-v12 and RQ-ptdd-v12-refactor.
+  RQ-models-ptdd-v12, RQ-ptdd-v12-refactor and RQ-ptdd-verification-split.
   - Next, the RQs with a high share of affected runs whose findings cite these metrics:
     RQ dirs workflow-dev/1.20, 1.19, 1.17, 1.8, 1.7, questions-opencode/1.1,
     questions-claude/2.3, 2.1, 4.9, 4.5, questions-pi/1.6, 1.2.
-  - First: RQ-ptdd-verification-split (workflow-dev/1.26). It shares runs with the three
-    above, so its next aggregation mixes both measurements.
+  - First, the RQs that share the PTDD v1 control runs of RQ-ptdd-verification-split:
+    RQ dirs questions-claude/2.4, 4.12, 4.13, questions-cross/1.12, 1.14, questions-pi/1.12.
+    Their next aggregation mixes both measurements.
   - Any other RQ that shares runs mixes both measurements on their next
     aggregation. Check `length_source` before reading their length columns.
   - Runs without `node_modules` need a reinstall first, or stay on the old counter.

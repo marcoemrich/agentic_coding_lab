@@ -27,7 +27,7 @@ platform, not the split. Each block is its own contest.
 | `cognitive_max` | lower | **2.4** 🏆 | **2.3** 🏆 |
 | `cognitive_avg` | lower | **1.43** 🏆 | **1.42** 🏆 |
 | `mccabe_max` | lower | **3.4** 🏆 | **3.3** 🏆 |
-| `unit_size_avg` | lower | **4.81** 🏆 | **4.75** 🏆 |
+| `unit_size_avg` | lower | **4.94** 🏆 | **4.95** 🏆 |
 | Production LoC | ambivalent | 222.2 | 223.5 |
 | `red_batch_max` | — | 1 | 1 |
 | `refactor_events` | higher | **16.6** 🏆 | **18.8** 🏆 |
@@ -56,7 +56,7 @@ platform, not the split. Each block is its own contest.
 | `cognitive_max` | lower | **3.0** 🏆 | **2.3** 🏆 |
 | `cognitive_avg` | lower | **1.47** 🏆 | **1.36** 🏆 |
 | `mccabe_max` | lower | **3.8** 🏆 | **3.2** 🏆 |
-| `unit_size_avg` | lower | **4.56** 🏆 | **4.73** 🏆 |
+| `unit_size_avg` | lower | **4.67** 🏆 | **4.85** 🏆 |
 | Production LoC | ambivalent | 139.6 | 135.0 |
 | `red_batch_max` | — | 1 | 1 |
 | `refactor_events` | higher | **19.6** 🏆 | **17.7** 🏆 |

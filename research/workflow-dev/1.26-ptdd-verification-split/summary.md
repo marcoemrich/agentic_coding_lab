@@ -2,7 +2,7 @@
 
 _Does splitting the PTDD v1 test list into driving tests and a trailing validation group keep Correctness, safety net and code quality at least at the v1 level on Opus 5.5 and GPT-6.1 Sol, while making the phase-chain discipline readable for a test-list workflow?_
 
-Generated: 2026-12-22T17:02:52Z
+Generated: 2026-12-24T03:28:05Z
 
 Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
@@ -120,10 +120,10 @@ Cells declared: 4 · matched runs: 22 · min_replicates: 5
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   4.81 | 0.62 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |   4.75 | 0.51 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   4.56 | 0.41 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   4.73 | 0.3  |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking |   5 |      0 |   4.94 | 0.65 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |   4.95 | 0.73 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                      | gpt-6-1-sol-codex    |   5 |      0 |   4.67 | 0.35 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   4.85 | 0.19 |
 
 ### lines_of_code
 
