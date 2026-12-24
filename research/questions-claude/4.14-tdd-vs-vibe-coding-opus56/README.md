@@ -9,6 +9,9 @@ factors:
     # "Do TDD" as a bare instruction: no skills, no phases, no subagent
     - {workflow: baseline-inline-tdd-v1-cc, prompt: detailed-spec}
     - {workflow: baseline-inline-tdd-v1-cc, prompt: example-mapping}
+    # EXACT Coding Predictive TDD in one shared context, on both prompts
+    - {workflow: exact-ptdd-v1.2-verification-split-cc, prompt: detailed-spec}
+    - {workflow: exact-ptdd-v1.2-verification-split-cc, prompt: example-mapping}
     # EXACT Coding Predictive TDD with the refactor subagent
     - {workflow: exact-ptdd-v1.2-verification-split-refactor-subagent-cc, prompt: detailed-spec}
     # The same workflow as it is used in practice, on example mapping
@@ -52,7 +55,7 @@ Compare code written with TDD against code written without it ("vibe coding": on
 
 On the `prose` prompt of Claim Office the deciding rules are open, and one-shot runs of all models land at 0.24–0.31 Correctness (external) (RQ-oneshot-models). Quality differences between a wrong and a right solution say little. Example mapping settles the rules, but its examples get turned into tests, so a one-shot run on it is no longer free of test-first influence.
 
-`detailed-spec` settles the same ambiguities as rules, without worked examples. It is the common prompt of the four workflows. Both TDD workflows additionally run on `example-mapping`; the non-TDD workflows do not, for the reason above.
+`detailed-spec` settles the same ambiguities as rules, without worked examples. It is the common prompt of all workflows. All TDD workflows additionally run on `example-mapping`; the non-TDD workflows do not, for the reason above.
 
 ## Arms and contrasts
 
@@ -62,21 +65,27 @@ On the `prose` prompt of Claim Office the deciding rules are open, and one-shot 
 | Iterative | detailed-spec | no TDD, plan and checklist |
 | Inline TDD | detailed-spec | told to use TDD, nothing else |
 | Inline TDD | example-mapping | the same instruction, with examples |
-| EXACT PTDD | detailed-spec | full workflow, same prompt as the others |
-| EXACT PTDD | example-mapping | full workflow as used in practice |
+| EXACT PTDD | detailed-spec | full workflow with refactor subagent, same prompt as the others |
+| EXACT PTDD | example-mapping | the same, as used in practice |
+| EXACT PTDD shared | detailed-spec | full workflow without a subagent: Refactor runs in the main context |
+| EXACT PTDD shared | example-mapping | the same, as used in practice |
+
+"EXACT PTDD" without an addition means the profile with the refactor subagent.
 
 - **TDD instruction alone:** Inline TDD against One-shot and Iterative.
 - **Full workflow:** EXACT PTDD on `detailed-spec` against One-shot and Iterative. This is the main contrast; the prompt is identical.
 - **Workflow beyond the instruction:** EXACT PTDD against Inline TDD, once per prompt style.
-- **Prompt style within a workflow:** the two EXACT PTDD arms, and the two Inline TDD arms. Together the four TDD arms form a 2×2 of workflow and prompt, so it is visible whether examples help one workflow more than the other.
+- **Prompt style within a workflow:** the two arms of each TDD workflow. Together the six TDD arms form a 3×2 of workflow and prompt, so it is visible whether examples help one workflow more than the other.
+- **Refactor subagent:** EXACT PTDD against EXACT PTDD shared, once per prompt style. Shows whether the lead over the non-TDD arms needs the isolated subagent.
 - **Practice distance:** EXACT PTDD on `example-mapping` against One-shot, Iterative and Inline TDD on `detailed-spec`. Workflow and prompt both differ, so this shows how far classic EXACT Coding is from the alternatives, not what TDD alone contributes.
 
 ## Hypotheses
 
 - **H1:** Both EXACT PTDD arms have lower `cognitive_max`, `longest_function` and `smell_total` than One-shot and Iterative. If the arms overlap on `detailed-spec`, the workflow does not improve code quality in this setup.
 - **H2:** On the same prompt, Inline TDD lies between the non-TDD arms and EXACT PTDD. If it matches EXACT PTDD, the instruction is enough; if it matches One-shot, the benefit comes from the structure around TDD.
-- **H3:** The prompt style does not change code quality within either TDD workflow.
+- **H3:** The prompt style does not change code quality within any TDD workflow.
 - **H4:** All arms on `detailed-spec` reach high Correctness (external). If One-shot stays low, the spec did not remove the ambiguity and the quality comparison is confounded by correctness.
+- **H5:** EXACT PTDD shared keeps most of the lead over One-shot and Iterative at lower cost. If it falls back to their level, the lead comes from the isolated refactor subagent.
 
 ## Reading rules
 
@@ -86,8 +95,8 @@ On the `prose` prompt of Claim Office the deciding rules are open, and one-shot 
 
 ## Caveats
 
-- EXACT PTDD bundles a test list, predictions, a red-green-refactor loop and an isolated refactor subagent. Its lead over One-shot cannot be assigned to test-first alone.
-- The refactor subagent is instructed on the Four Rules and responsibilities, while the non-TDD arms get no design guidance. Structural metrics partly measure that guidance.
+- EXACT PTDD bundles a test list, predictions, a red-green-refactor loop and design guidance for Refactor, with or without a subagent. Its lead over One-shot cannot be assigned to test-first alone.
+- Refactor is instructed on the Four Rules and responsibilities, while the non-TDD arms get no design guidance. Structural metrics partly measure that guidance.
 - `detailed-spec` leaves open what example mapping leaves open too, for example damages below the deductible.
 - One kata, one model, one language. `-no-thinking` is a nominal label on Opus 5.6.
-- Completed runs from RQ-ptdd-v12-refactor fill the EXACT PTDD example-mapping cell, so it was not measured concurrently with the others.
+- Completed runs from RQ-ptdd-v12-refactor fill both EXACT PTDD example-mapping cells, so they were not measured concurrently with the others.
