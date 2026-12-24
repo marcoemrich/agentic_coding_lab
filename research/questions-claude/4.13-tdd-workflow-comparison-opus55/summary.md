@@ -2,7 +2,7 @@
 
 _How do seven TDD workflows compare on correctness, TDD discipline, code quality and cost? Three lines meet on one kata: the maintained EXACT Coding Predictive-TDD pair (with and without an isolated refactor subagent), the retired Opus hybrid pair, and three vendored third-party TDD skills — measured on claim-office-example-mapping × opus-5-5-no-thinking × Claude Code._
 
-Generated: 2026-10-12T10:46:30Z
+Generated: 2026-12-24T03:58:33Z
 
 Cells declared: 7 · matched runs: 35 · min_replicates: 5
 
@@ -276,13 +276,13 @@ Cells declared: 7 · matched runs: 35 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model           | cell_harness   |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.81 | 0.62 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.46 | 0.4  |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   2.92 | 0.46 |
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc       | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   3.32 | 0.27 |
-| claim-office-example-mapping | external-superpowers-2026-09-04-cc   | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   6.48 | 0.82 |
-| claim-office-example-mapping | external-pocock-2026-09-04-cc        | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   9.46 | 1.11 |
-| claim-office-example-mapping | external-kesseler-2026-09-30-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   6.23 | 1.51 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.94 | 0.65 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.88 | 0.73 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.64 | 0.67 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc       | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   3.97 | 1.34 |
+| claim-office-example-mapping | external-superpowers-2026-09-04-cc   | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   7.02 | 0.82 |
+| claim-office-example-mapping | external-pocock-2026-09-04-cc        | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   9.72 | 0.88 |
+| claim-office-example-mapping | external-kesseler-2026-09-30-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   6.6  | 1.11 |
 
 ### longest_function
 
@@ -290,11 +290,11 @@ Cells declared: 7 · matched runs: 35 · min_replicates: 5
 |:-----------------------------|:-------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-ptdd-v1-cc                     | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   13   | 1.58 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   14.2 | 2.17 |
-| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   11   | 4.36 |
-| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc       | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   14.2 | 6.38 |
+| claim-office-example-mapping | exact-hybrid-v2-testlist-fix-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   18.8 | 6.38 |
+| claim-office-example-mapping | exact-hybrid-v2.4-lab-split-cc       | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   17.6 | 7.92 |
 | claim-office-example-mapping | external-superpowers-2026-09-04-cc   | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   15.8 | 1.3  |
 | claim-office-example-mapping | external-pocock-2026-09-04-cc        | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   19.2 | 1.92 |
-| claim-office-example-mapping | external-kesseler-2026-09-30-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   14.8 | 1.64 |
+| claim-office-example-mapping | external-kesseler-2026-09-30-cc      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   15   | 1.41 |
 
 ### cognitive_max
 

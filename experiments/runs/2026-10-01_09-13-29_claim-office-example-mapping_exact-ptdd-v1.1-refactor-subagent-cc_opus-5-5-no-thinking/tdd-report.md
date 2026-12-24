@@ -29,6 +29,9 @@ Deviations present: `Green?` ×1 (implementation changed, still failing), `Skip`
 | `deviations` | 27 |
 | `opens_red` | False |
 | `ends_green` | True |
+| `validation_tests` | 0 |
+| `validation_red` | 0 |
+| `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.622 |
 | `tdd_discipline_test_first` | 0.5 |
 | `tdd_discipline_step` | 1.0 |

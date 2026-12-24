@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-30_00-33-00_claim-office-example-mapping_exact-single-context-v3-no-subagent-cc_opus-5-5-no-thinking
 
-Generated: 2026-09-30T00:52:54+00:00
+Generated: 2026-12-24T03:35:37+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-30T00:52:54+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-30_00-33-00_claim-office-example-mapping_exact-single-context-v3-no-subagent-cc_opus-5-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (36 tests) 320ms
+ ✓ src/claim-office.spec.ts  (36 tests) 661ms
 
  Test Files  1 passed (1)
       Tests  36 passed (36)
-   Start at  00:52:55
-   Duration  599ms (transform 64ms, setup 0ms, collect 58ms, tests 320ms, environment 0ms, prepare 78ms)
+   Start at  03:35:39
+   Duration  1.29s (transform 181ms, setup 0ms, collect 124ms, tests 661ms, environment 0ms, prepare 141ms)
 ```
 
 ## Coverage
@@ -69,7 +69,7 @@ Generated: 2026-09-30T00:52:54+00:00
 | LOC (non-blank) | 120 |
 | Functions | 22 |
 | Longest Function | 16 lines |
-| Avg LOC/Function | 3.59 |
+| Avg LOC/Function | 3.36 |
 | Median LOC/Function | 2.00 |
 | Imports | 2 |
 

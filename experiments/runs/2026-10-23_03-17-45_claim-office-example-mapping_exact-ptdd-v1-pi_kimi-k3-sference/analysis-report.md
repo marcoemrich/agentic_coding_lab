@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_03-17-45_claim-office-example-mapping_exact-ptdd-v1-pi_kimi-k3-sference
 
-Generated: 2026-10-23T03:49:37+00:00
+Generated: 2026-12-24T03:49:06+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-23T03:49:37+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_03-17-45_claim-office-example-mapping_exact-ptdd-v1-pi_kimi-k3-sference
 
- ✓ src/claim-office.spec.ts  (39 tests) 26307ms
+ ✓ src/claim-office.spec.ts  (39 tests) 25199ms
 
  Test Files  1 passed (1)
       Tests  39 passed (39)
-   Start at  03:49:38
-   Duration  26.71s (transform 127ms, setup 0ms, collect 95ms, tests 26.31s, environment 0ms, prepare 96ms)
+   Start at  03:49:08
+   Duration  25.59s (transform 135ms, setup 0ms, collect 111ms, tests 25.20s, environment 0ms, prepare 103ms)
 ```
 
 ## Coverage
@@ -69,8 +69,8 @@ Generated: 2026-10-23T03:49:37+00:00
 | LOC (non-blank) | 216 |
 | Functions | 10 |
 | Longest Function | 30 lines |
-| Avg LOC/Function | 12.10 |
-| Median LOC/Function | 11.00 |
+| Avg LOC/Function | 14.70 |
+| Median LOC/Function | 15.00 |
 | Imports | 7 |
 
 ## Code Smells

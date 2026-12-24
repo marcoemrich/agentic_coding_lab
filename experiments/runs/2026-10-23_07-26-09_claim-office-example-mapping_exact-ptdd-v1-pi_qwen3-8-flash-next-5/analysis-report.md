@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_07-26-09_claim-office-example-mapping_exact-ptdd-v1-pi_qwen3-8-flash-next-5
 
-Generated: 2026-10-23T07:51:47+00:00
+Generated: 2026-12-24T03:54:00+00:00
 
 ## Configuration
 
@@ -40,8 +40,8 @@ Generated: 2026-10-23T07:51:47+00:00
 
  Test Files  1 passed (1)
       Tests  41 passed (41)
-   Start at  07:51:48
-   Duration  336ms (transform 103ms, setup 0ms, collect 107ms, tests 9ms, environment 0ms, prepare 75ms)
+   Start at  03:54:01
+   Duration  449ms (transform 152ms, setup 0ms, collect 137ms, tests 9ms, environment 0ms, prepare 105ms)
 ```
 
 ## Coverage
@@ -67,10 +67,10 @@ Generated: 2026-10-23T07:51:47+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 249 |
-| Functions | 18 |
+| Functions | 16 |
 | Longest Function | 30 lines |
-| Avg LOC/Function | 8.50 |
-| Median LOC/Function | 6.00 |
+| Avg LOC/Function | 9.31 |
+| Median LOC/Function | 7.00 |
 | Imports | 5 |
 
 ## Code Smells

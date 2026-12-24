@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-31-44_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:37:42+00:00
+Generated: 2026-12-24T03:39:09+00:00
 
 ## Configuration
 
@@ -37,12 +37,12 @@ Generated: 2026-10-01T01:37:42+00:00
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-31-44_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
  ✓ src/claimOffice.spec.ts  (41 tests) 9ms
- ✓ src/cli.spec.ts  (2 tests) 1096ms
+ ✓ src/cli.spec.ts  (2 tests) 1346ms
 
  Test Files  2 passed (2)
       Tests  43 passed (43)
-   Start at  01:37:43
-   Duration  1.81s (transform 134ms, setup 0ms, collect 146ms, tests 1.10s, environment 0ms, prepare 208ms)
+   Start at  03:39:10
+   Duration  1.98s (transform 104ms, setup 0ms, collect 92ms, tests 1.35s, environment 0ms, prepare 192ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-10-01T01:37:42+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 152 |
-| Functions | 12 |
+| Functions | 11 |
 | Longest Function | 15 lines |
-| Avg LOC/Function | 6.92 |
-| Median LOC/Function | 5.50 |
+| Avg LOC/Function | 7.73 |
+| Median LOC/Function | 7.00 |
 | Imports | 2 |
 
 ## Code Smells

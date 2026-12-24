@@ -2,7 +2,7 @@
 
 _Does the maintained EXACT Coding Predictive TDD workflow still change code quality on Opus 5.5 the way it does on Opus 5, and does Opus 5.5 still need it at all compared with a minimal inline-TDD instruction?_
 
-Generated: 2026-10-19T05:10:20Z
+Generated: 2026-12-24T03:57:50Z
 
 Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
@@ -122,12 +122,12 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                         | cell_model           | cell_harness   |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   16.6 | 0.89 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   27   | 3.24 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   38.8 | 6.8  |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   12.4 | 1.52 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   22.8 | 2.77 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   34.4 | 9.86 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   16.6 | 1.14 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   29.2 | 3.03 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   40.6 | 3.21 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   14.4 | 1.52 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   22.2 | 3.03 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   33.8 | 9.98 |
 
 ### unit_size_max
 
@@ -135,7 +135,7 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 |:-----------------------------|:--------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   24.8 | 4.44 |
 | claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   16   | 4    |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   14   | 3.46 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   19.6 | 8.99 |
 | claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   26.2 | 2.05 |
 | claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   13   | 1.58 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   14.2 | 2.17 |
@@ -144,23 +144,23 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                         | cell_model           | cell_harness   |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   7.99 | 1.03 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   5.57 | 0.15 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   4.68 | 0.44 |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   7.48 | 0.45 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.81 | 0.62 |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.46 | 0.4  |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   8.47 | 1.31 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   5.68 | 0.28 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |   5.2  | 0.43 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   8.18 | 0.39 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.94 | 0.65 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |   4.88 | 0.73 |
 
 ### unit_size_median
 
 | kata                         | cell_workflow                         | cell_model           | cell_harness   |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|:---------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    6   | 1    |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    4.5 | 1    |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    3.2 | 0.45 |
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    5.1 | 0.82 |
-| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    3.8 | 1.1  |
-| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    3.3 | 0.67 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    6.6 | 1.67 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    4.7 | 0.97 |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-no-thinking   | 2.1.280        |   5 |      0 |    3.4 | 0.55 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-cc | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    5.4 | 0.82 |
+| claim-office-example-mapping | exact-ptdd-v1-cc                      | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    4.2 | 1.1  |
+| claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-cc  | opus-5-5-no-thinking | 2.1.280        |   5 |      0 |    3.9 | 0.89 |
 
 ### tests_total
 

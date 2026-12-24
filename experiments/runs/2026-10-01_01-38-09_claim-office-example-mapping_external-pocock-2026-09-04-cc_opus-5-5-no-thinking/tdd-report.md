@@ -29,6 +29,9 @@ Deviations present: `Skip` ×5 (test arrived and passed immediately — never re
 | `deviations` | 5 |
 | `opens_red` | True |
 | `ends_green` | True |
+| `validation_tests` | 0 |
+| `validation_red` | 0 |
+| `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.83 |
 | `tdd_discipline_test_first` | 0.762 |
 | `tdd_discipline_step` | 1.0 |

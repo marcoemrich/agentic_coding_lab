@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_02-24-21_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking
 
-Generated: 2026-10-01T03:40:09+00:00
+Generated: 2026-12-24T03:40:10+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-01T03:40:09+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_02-24-21_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (52 tests) 2008ms
+ ✓ src/claim-office.spec.ts  (52 tests) 2931ms
 
  Test Files  1 passed (1)
       Tests  52 passed (52)
-   Start at  03:40:10
-   Duration  2.35s (transform 118ms, setup 0ms, collect 104ms, tests 2.01s, environment 0ms, prepare 76ms)
+   Start at  03:40:11
+   Duration  3.49s (transform 251ms, setup 0ms, collect 190ms, tests 2.93s, environment 0ms, prepare 154ms)
 ```
 
 ## Coverage
@@ -67,10 +67,10 @@ Generated: 2026-10-01T03:40:09+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 466 |
-| Functions | 29 |
+| Functions | 38 |
 | Longest Function | 12 lines |
-| Avg LOC/Function | 4.72 |
-| Median LOC/Function | 4.00 |
+| Avg LOC/Function | 4.50 |
+| Median LOC/Function | 3.00 |
 | Imports | 7 |
 
 ## Code Smells

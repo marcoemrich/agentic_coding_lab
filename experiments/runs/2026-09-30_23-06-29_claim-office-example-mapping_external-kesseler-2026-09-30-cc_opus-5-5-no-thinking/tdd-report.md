@@ -22,11 +22,16 @@ Deviations present: `Both` ×5 (test and implementation changed together — no 
 | `red_batch_max` | 3 |
 | `red_batch_unmeasurable` | 1 |
 | `green_batch_size` | 1.0 |
+| `refactor_events` | 9 |
+| `skip_events` | 10 |
 | `refactor_per_cycle` | 0.346 |
 | `green_attempts` | 0.077 |
 | `deviations` | 15 |
 | `opens_red` | True |
 | `ends_green` | True |
+| `validation_tests` | 0 |
+| `validation_red` | 0 |
+| `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.751 |
 | `tdd_discipline_test_first` | 0.667 |
 | `tdd_discipline_step` | 1.0 |

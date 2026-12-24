@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-29-48_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:36:59+00:00
+Generated: 2026-12-24T03:38:41+00:00
 
 ## Configuration
 
@@ -36,15 +36,15 @@ Generated: 2026-10-01T01:36:59+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-29-48_claim-office-example-mapping_external-superpowers-2026-09-04-cc_opus-5-5-no-thinking
 
- ✓ src/premium.spec.ts  (26 tests) 5ms
+ ✓ src/premium.spec.ts  (26 tests) 7ms
  ✓ src/policy.spec.ts  (18 tests) 6ms
- ✓ src/cli.spec.ts  (5 tests) 883ms
- ✓ src/scenario.spec.ts  (3 tests) 3ms
+ ✓ src/cli.spec.ts  (5 tests) 1258ms
+ ✓ src/scenario.spec.ts  (3 tests) 4ms
 
  Test Files  4 passed (4)
       Tests  52 passed (52)
-   Start at  01:37:00
-   Duration  1.90s (transform 123ms, setup 0ms, collect 155ms, tests 897ms, environment 1ms, prepare 309ms)
+   Start at  03:38:42
+   Duration  2.58s (transform 157ms, setup 1ms, collect 201ms, tests 1.27s, environment 1ms, prepare 436ms)
 ```
 
 ## Coverage
@@ -70,10 +70,10 @@ Generated: 2026-10-01T01:36:59+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 160 |
-| Functions | 11 |
+| Functions | 12 |
 | Longest Function | 17 lines |
-| Avg LOC/Function | 6.18 |
-| Median LOC/Function | 5.00 |
+| Avg LOC/Function | 7.08 |
+| Median LOC/Function | 5.50 |
 | Imports | 6 |
 
 ## Code Smells

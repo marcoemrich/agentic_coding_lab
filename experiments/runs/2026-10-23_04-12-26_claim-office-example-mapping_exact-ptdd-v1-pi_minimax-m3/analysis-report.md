@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_04-12-26_claim-office-example-mapping_exact-ptdd-v1-pi_minimax-m3
 
-Generated: 2026-10-23T04:59:35+00:00
+Generated: 2026-12-24T03:52:03+00:00
 
 ## Configuration
 
@@ -36,15 +36,15 @@ Generated: 2026-10-23T04:59:35+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_04-12-26_claim-office-example-mapping_exact-ptdd-v1-pi_minimax-m3
 
- ✓ src/claim.spec.ts  (27 tests) 7ms
- ✓ src/cli.spec.ts  (15 tests) 1428ms
- ✓ src/quote.spec.ts  (33 tests) 7ms
- ✓ src/scenario.spec.ts  (15 tests) 6ms
+ ✓ src/claim.spec.ts  (27 tests) 15ms
+ ✓ src/cli.spec.ts  (15 tests) 1996ms
+ ✓ src/quote.spec.ts  (33 tests) 8ms
+ ✓ src/scenario.spec.ts  (15 tests) 10ms
 
  Test Files  4 passed (4)
       Tests  90 passed (90)
-   Start at  04:59:36
-   Duration  2.35s (transform 103ms, setup 0ms, collect 136ms, tests 1.45s, environment 1ms, prepare 269ms)
+   Start at  03:52:04
+   Duration  3.46s (transform 209ms, setup 1ms, collect 239ms, tests 2.03s, environment 1ms, prepare 465ms)
 ```
 
 ## Coverage
@@ -72,8 +72,8 @@ Generated: 2026-10-23T04:59:35+00:00
 | LOC (non-blank) | 297 |
 | Functions | 20 |
 | Longest Function | 29 lines |
-| Avg LOC/Function | 6.85 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 10.65 |
+| Median LOC/Function | 8.50 |
 | Imports | 4 |
 
 ## Code Smells

@@ -2,7 +2,7 @@
 
 _How do the current commercial and open-weight coding models differ in correctness and code quality on claim-office under the maintained EXACT Coding Predictive TDD workflow, each reached over its own native route?_
 
-Generated: 2026-11-12T03:25:54Z
+Generated: 2026-12-24T03:57:55Z
 
 Cells declared: 11 · matched runs: 55 · min_replicates: 5
 
@@ -188,81 +188,81 @@ Cells declared: 11 · matched runs: 55 · min_replicates: 5
 
 | kata                         | cell_workflow    | cell_model             |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   22.8 | 2.77 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   25   | 1.87 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   29.6 | 5.03 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   18.6 | 1.95 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   21.4 | 4.28 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   10.6 | 0.89 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   22.2 | 3.03 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   25.4 | 4.83 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   30.6 | 4.39 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   18.2 | 1.79 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   20   | 4.64 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   10.4 | 1.14 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   18   | 4.24 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   27.2 | 5.54 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   16.4 | 8.17 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   18.8 | 4.21 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   22.6 | 3.05 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   16.8 | 8.41 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   18.4 | 3.51 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   22.2 | 3.83 |
 
 ### unit_size_max
 
 | kata                         | cell_workflow    | cell_model             |   n |   null |   mean |    sd |
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|------:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   13   |  1.58 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   12.6 |  1.14 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   12.8 |  1.3  |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   10.6 |  1.67 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   12   |  1.87 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   23.2 |  1.3  |
-| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   21.8 |  4.92 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   24.2 |  1.92 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   20   |  8.89 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   23.4 |  1.34 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   22.2 |  5.02 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   25.4 |  3.21 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   20.4 |  8.41 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   22.8 | 10.16 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   19.8 |  3.49 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   24   |  6.63 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   22.4 |  2.07 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   24.4 |  6.54 |
 
 ### unit_size_avg
 
 | kata                         | cell_workflow    | cell_model             |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   4.81 | 0.62 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   4.78 | 0.55 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   4.36 | 0.38 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   4.56 | 0.41 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   5.69 | 0.79 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   9.05 | 2.18 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   8.53 | 2.44 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   5.23 | 1.08 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   7.45 | 2.35 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   7.93 | 2.36 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   6.11 | 1.57 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   4.94 | 0.65 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   5.2  | 0.9  |
+| claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   4.5  | 0.29 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   4.67 | 0.35 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   9.9  | 1.87 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |  11.18 | 2.18 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |  10.37 | 1.81 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   5.99 | 1.5  |
+| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   9.17 | 3.17 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   9.28 | 1.45 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   8.05 | 1.61 |
 
 ### unit_size_median
 
 | kata                         | cell_workflow    | cell_model             |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |    3.8 | 1.1  |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |    3.4 | 1.14 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |    4.2 | 1.1  |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |    4.6 | 1.52 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |    3.2 | 0.45 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |    3.5 | 0.61 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |    3   | 0    |
-| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |    7.4 | 2.43 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |    6.5 | 3.16 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |    3   | 0    |
-| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |    5.5 | 1.9  |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |    6.9 | 2.61 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |    4.3 | 1.57 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |    3.7 | 0.57 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |    9.1 | 3.01 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   10.5 | 2.83 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |    8.9 | 1.95 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |    4.4 | 1.95 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |    7.9 | 3.29 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |    7.8 | 2.08 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |    6.1 | 1.52 |
 
 ### longest_function
 
 | kata                         | cell_workflow    | cell_model             |   n |   null |   mean |    sd |
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|------:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   13   |  1.58 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   12.6 |  1.14 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   12.8 |  1.3  |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   10.6 |  1.67 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   12   |  1.87 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   23.2 |  1.3  |
-| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   21.8 |  4.92 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   24.2 |  1.92 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   20   |  8.89 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   23.4 |  1.34 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | kimi-k3-sference       |   5 |      0 |   22.2 |  5.02 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | glm-5-3                |   5 |      0 |   25.4 |  3.21 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | deepseek-v4-1-flash    |   5 |      0 |   20.4 |  8.41 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | minimax-m3             |   5 |      0 |   22.8 | 10.16 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   19.8 |  3.49 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   24   |  6.63 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8                |   5 |      0 |   22.4 |  2.07 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | qwen3-8-flash-next     |   5 |      0 |   24.4 |  6.54 |
 
 ### tests_total
 

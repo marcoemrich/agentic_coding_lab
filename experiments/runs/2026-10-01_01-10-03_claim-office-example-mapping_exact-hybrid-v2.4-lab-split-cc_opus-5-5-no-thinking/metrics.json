@@ -57,16 +57,17 @@
   },
   "clean_code": {
     "loc": 170,
-    "functions": 34,
+    "functions": 33,
     "longest_function": 15,
-    "avg_loc_per_function": 3.03,
+    "avg_loc_per_function": 2.91,
     "median_loc_per_function": 2,
-    "imports": 2
+    "imports": 2,
+    "length_source": "eslint"
   },
   "unit_quality": {
-    "units": 34,
+    "units": 33,
     "size_max": 15,
-    "size_avg": 3.03,
+    "size_avg": 2.91,
     "size_median": 2
   },
   "summary_metrics": {
@@ -97,7 +98,10 @@
     "avg_cycle_seconds": 35.6,
     "avg_red_seconds": 7.98,
     "avg_green_seconds": 8.77,
-    "avg_refactor_seconds": 18.85
+    "avg_refactor_seconds": 18.85,
+    "validation_tests": 0,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0
   },
   "analyze_status": "ok"
 }

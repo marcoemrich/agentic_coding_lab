@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_01-19-48_claim-office-example-mapping_exact-ptdd-v1-pi_kimi-k3-sference
 
-Generated: 2026-10-23T01:44:34+00:00
+Generated: 2026-12-24T03:48:01+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-23T01:44:34+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_01-19-48_claim-office-example-mapping_exact-ptdd-v1-pi_kimi-k3-sference
 
- ✓ src/claim-office.spec.ts  (42 tests) 24355ms
+ ✓ src/claim-office.spec.ts  (42 tests) 27123ms
 
  Test Files  1 passed (1)
       Tests  42 passed (42)
-   Start at  01:44:35
-   Duration  24.67s (transform 76ms, setup 0ms, collect 66ms, tests 24.36s, environment 0ms, prepare 76ms)
+   Start at  03:48:02
+   Duration  27.59s (transform 151ms, setup 0ms, collect 140ms, tests 27.12s, environment 0ms, prepare 106ms)
 ```
 
 ## Coverage

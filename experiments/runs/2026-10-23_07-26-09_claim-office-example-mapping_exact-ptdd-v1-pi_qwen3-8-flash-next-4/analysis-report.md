@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_07-26-09_claim-office-example-mapping_exact-ptdd-v1-pi_qwen3-8-flash-next-4
 
-Generated: 2026-10-23T07:48:03+00:00
+Generated: 2026-12-24T03:53:35+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-23T07:48:03+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_07-26-09_claim-office-example-mapping_exact-ptdd-v1-pi_qwen3-8-flash-next-4
 
- ✓ src/scenario.spec.ts  (41 tests) 1195ms
+ ✓ src/scenario.spec.ts  (41 tests) 1268ms
 
  Test Files  1 passed (1)
       Tests  41 passed (41)
-   Start at  07:48:04
-   Duration  1.55s (transform 89ms, setup 0ms, collect 98ms, tests 1.20s, environment 0ms, prepare 77ms)
+   Start at  03:53:36
+   Duration  1.64s (transform 82ms, setup 0ms, collect 85ms, tests 1.27s, environment 0ms, prepare 106ms)
 ```
 
 ## Coverage

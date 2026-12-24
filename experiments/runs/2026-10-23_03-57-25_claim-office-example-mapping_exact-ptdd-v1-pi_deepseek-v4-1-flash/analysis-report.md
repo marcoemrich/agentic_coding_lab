@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_03-57-25_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
-Generated: 2026-10-23T04:11:56+00:00
+Generated: 2026-12-24T03:50:23+00:00
 
 ## Configuration
 
@@ -36,14 +36,14 @@ Generated: 2026-10-23T04:11:56+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_03-57-25_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
- ✓ src/cli.spec.ts  (9 tests) 1474ms
- ✓ src/premium.spec.ts  (27 tests) 10ms
- ✓ src/claim.spec.ts  (15 tests) 5ms
+ ✓ src/cli.spec.ts  (9 tests) 1871ms
+ ✓ src/premium.spec.ts  (27 tests) 8ms
+ ✓ src/claim.spec.ts  (15 tests) 6ms
 
  Test Files  3 passed (3)
       Tests  51 passed (51)
-   Start at  04:11:57
-   Duration  2.35s (transform 98ms, setup 0ms, collect 122ms, tests 1.49s, environment 1ms, prepare 269ms)
+   Start at  03:50:25
+   Duration  2.96s (transform 152ms, setup 0ms, collect 205ms, tests 1.89s, environment 1ms, prepare 375ms)
 ```
 
 ## Coverage

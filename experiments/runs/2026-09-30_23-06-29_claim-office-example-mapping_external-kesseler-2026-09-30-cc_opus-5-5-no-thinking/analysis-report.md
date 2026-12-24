@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-30_23-06-29_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:20:40+02:00
+Generated: 2026-12-24T03:35:12+00:00
 
 ## Configuration
 
@@ -30,19 +30,19 @@ Generated: 2026-10-01T01:20:40+02:00
 
 ```
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-30_23-06-29_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-30_23-06-29_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-30_23-06-29_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-30_23-06-29_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (45 tests) 13ms
- ✓ src/cli.spec.ts  (2 tests) 1040ms
+ ✓ src/claim-office.spec.ts  (45 tests) 14ms
+ ✓ src/cli.spec.ts  (2 tests) 442ms
 
  Test Files  2 passed (2)
       Tests  47 passed (47)
-   Start at  01:20:42
-   Duration  1.43s (transform 131ms, setup 1ms, collect 146ms, tests 1.05s, environment 0ms, prepare 155ms)
+   Start at  03:35:13
+   Duration  1.14s (transform 138ms, setup 0ms, collect 151ms, tests 456ms, environment 0ms, prepare 234ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-10-01T01:20:40+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 116 |
-| Functions | 9 |
+| Functions | 10 |
 | Longest Function | 14 lines |
-| Avg LOC/Function | 5.56 |
-| Median LOC/Function | 5.00 |
+| Avg LOC/Function | 6.10 |
+| Median LOC/Function | 5.50 |
 | Imports | 9 |
 
 ## Code Smells

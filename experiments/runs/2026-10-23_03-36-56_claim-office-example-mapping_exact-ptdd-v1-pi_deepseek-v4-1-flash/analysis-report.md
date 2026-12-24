@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_03-36-56_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
-Generated: 2026-10-23T04:07:04+00:00
+Generated: 2026-12-24T03:50:20+00:00
 
 ## Configuration
 
@@ -36,9 +36,9 @@ Generated: 2026-10-23T04:07:04+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_03-36-56_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
- ✓ src/quote.spec.ts  (26 tests) 8ms
+ ✓ src/quote.spec.ts  (26 tests) 5ms
  ✓ src/claim.spec.ts  (14 tests) 5ms
- ❯ src/cli.spec.ts  (11 tests | 1 failed | 10 skipped) 9ms
+ ❯ src/cli.spec.ts  (11 tests | 1 failed | 10 skipped) 10ms
    ❯ src/cli.spec.ts > claim-office CLI > writes a quote result with the premium for a single-step scenario -- amulet, 5 years, premium 59 G (loyalty applies)
      → expected { results: [] } to deeply equal { results: [ { premium: 59 } ] }
 
@@ -71,8 +71,8 @@ AssertionError: expected { results: [] } to deeply equal { results: [ { premium:
 
  Test Files  1 failed | 2 passed (3)
       Tests  1 failed | 40 passed | 10 todo (51)
-   Start at  04:07:06
-   Duration  1.25s (transform 107ms, setup 0ms, collect 167ms, tests 22ms, environment 0ms, prepare 414ms)
+   Start at  03:50:21
+   Duration  895ms (transform 119ms, setup 0ms, collect 127ms, tests 20ms, environment 0ms, prepare 295ms)
 
  ELIFECYCLE  Test failed. See above for more details.
 ```
@@ -94,8 +94,8 @@ AssertionError: expected { results: [] } to deeply equal { results: [ { premium:
 |--------|-------|
 | LOC (non-blank) | 223 |
 | Functions | 28 |
-| Longest Function | 11 lines |
-| Avg LOC/Function | 3.89 |
+| Longest Function | 13 lines |
+| Avg LOC/Function | 5.00 |
 | Median LOC/Function | 3.00 |
 | Imports | 1 |
 

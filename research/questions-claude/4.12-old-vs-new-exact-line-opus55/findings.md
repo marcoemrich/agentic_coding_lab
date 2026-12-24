@@ -25,10 +25,10 @@ and `unit_size_max` are the same measure, as are `avg_loc_per_function` and
 | perfect runs | **5/5** 🏆 | 4/5 | 4/5 | **5/5** 🏆 |
 | Correctness (internal) | 5/5 | 5/5 | 5/5 | 5/5 |
 | `completed_within_budget` | 5/5 | 5/5 | 5/5 | 5/5 |
-| `avg_loc_per_function` — lower = better | 4.81 ± 0.62 | 4.46 ± 0.40 | **2.92 ± 0.46** 🏆 | 3.74 ± 0.68 |
-| `median_loc_per_function` — lower = better | 3.80 ± 1.10 | 3.30 ± 0.67 | **2.00 ± 0.00** 🏆 | 2.40 ± 0.89 |
-| `longest_function` — lower = better | **13.00 ± 1.58** 🏆 | 14.20 ± 2.17 | **11.00 ± 4.36** 🏆 | **13.00 ± 2.45** 🏆 |
-| `unit_count` — higher = better | 22.80 ± 2.77 | **34.40 ± 9.86** 🏆 | **26.80 ± 3.19** 🏆 | 24.60 ± 6.19 |
+| `avg_loc_per_function` — lower = better | 4.94 ± 0.65 | 4.88 ± 0.73 | 4.64 ± 0.67 | **3.58 ± 0.70** 🏆 |
+| `median_loc_per_function` — lower = better | 4.20 ± 1.10 | 3.90 ± 0.89 | **2.60 ± 0.89** 🏆 | **2.50 ± 0.87** 🏆 |
+| `longest_function` — lower = better | **13.00 ± 1.58** 🏆 | **14.20 ± 2.17** 🏆 | 18.80 ± 6.38 | **13.00 ± 2.45** 🏆 |
+| `unit_count` — higher = better | 22.20 ± 3.03 | **33.80 ± 9.98** 🏆 | **26.80 ± 2.86** 🏆 | 24.20 ± 6.22 |
 | `cognitive_max` — lower = better | **2.40 ± 0.55** 🏆 | **2.00 ± 0.00** 🏆 | **2.40 ± 0.89** 🏆 | 4.00 ± 2.83 |
 | `cognitive_avg` — lower = better | 1.43 ± 0.21 | **1.23 ± 0.12** 🏆 | **1.25 ± 0.17** 🏆 | 1.62 ± 0.42 |
 | `mccabe_max` — lower = better | **3.40 ± 0.55** 🏆 | **3.00 ± 0.00** 🏆 | **3.20 ± 0.45** 🏆 | 4.20 ± 1.79 |
@@ -48,6 +48,9 @@ and `unit_size_max` are the same measure, as are `avg_loc_per_function` and
 > correctness-gating excludes nobody. Multiple trophies in a row mark values whose
 > σ bands overlap, not a fabricated tie.
 >
+> **`hybrid-v2` takes no trophy on `longest_function`.** Its mean is the highest of
+> the row; its band reaches the others only because its own σ of 6.38 is so wide.
+>
 > **`Production LoC` and `Test LoC` carry no trophy** — less code is not better
 > per se, and the row that matters for parsimony is Code Mass (APP).
 >
@@ -56,28 +59,33 @@ and `unit_size_max` are the same measure, as are `avg_loc_per_function` and
 
 ---
 
-## F-4.12.1 — Finer decomposition is a property of the retired line, and it does not come from its subagent
+## F-4.12.1 — The retired line writes shorter typical functions, but only its shared variant is finer on average
 
-The retired line decomposes more finely than the maintained one in both of its
-variants, isolated and shared alike.
+| | `avg_loc_per_function` | `median_loc_per_function` | `longest_function` | line |
+|---|---:|---:|---:|---|
+| `exact-single-context-v3-no-subagent-cc` | 3.58 ± 0.70 | 2.50 ± 0.87 | 13.00 ± 2.45 | retired, shared |
+| `exact-hybrid-v2-testlist-fix-cc` | 4.64 ± 0.67 | 2.60 ± 0.89 | 18.80 ± 6.38 | retired, isolated |
+| `exact-ptdd-v1.1-refactor-subagent-cc` | 4.88 ± 0.73 | 3.90 ± 0.89 | 14.20 ± 2.17 | maintained, isolated |
+| `exact-ptdd-v1-cc` | 4.94 ± 0.65 | 4.20 ± 1.10 | 13.00 ± 1.58 | maintained, shared |
 
-| | `avg_loc_per_function` | `median_loc_per_function` | line |
-|---|---:|---:|---|
-| `exact-hybrid-v2-testlist-fix-cc` | 2.92 ± 0.46 | 2.00 ± 0.00 | retired, isolated |
-| `exact-single-context-v3-no-subagent-cc` | 3.74 ± 0.68 | 2.40 ± 0.89 | retired, shared |
-| `exact-ptdd-v1.1-refactor-subagent-cc` | 4.46 ± 0.40 | 3.30 ± 0.67 | maintained, isolated |
-| `exact-ptdd-v1-cc` | 4.81 ± 0.62 | 3.80 ± 1.10 | maintained, shared |
+The **median** separates by line: both retired cells sit at 2.5–2.6, both
+maintained cells at 3.9–4.2, a gap larger than any σ in the column. The
+**average** does not. `exact-hybrid-v2-testlist-fix-cc` lies within 1 σ of both
+maintained cells, because it pairs many very short functions with the longest
+ones in the field. Only `exact-single-context-v3-no-subagent-cc` is finer on
+average.
 
-Both retired cells sit below both maintained cells on both measures, so the
-property belongs to the line and not to the Refactor architecture. H1 confirmed
-on Opus 5.5: the answer from Opus 5 carries over.
+H1 is confirmed for the typical function and only half confirmed for the
+average: the advantage is a property of the line on the median, and of the
+shared-context variant alone on `avg_loc_per_function`.
 
 **It does not translate into a lower `cognitive_max` or `mccabe_max` on its own.**
-`exact-single-context-v3-no-subagent-cc` holds the second-finest decomposition
+`exact-single-context-v3-no-subagent-cc` holds the finest decomposition
 and simultaneously the worst `cognitive_max` of the field at 4.00 ± 2.83 and the
 worst `mccabe_max` at 4.20 ± 1.79 — the two widest σ values measured here. Fine
 average decomposition and a controlled worst case are different properties, and
-in the retired line only the isolated variant delivers both (2.92 and 2.40).
+neither retired variant delivers both: the isolated one holds `cognitive_max` at
+2.40 but writes the longest functions.
 
 The suite follows the retired line too, which the decomposition rows do not
 predict: `exact-hybrid-v2-testlist-fix-cc` has the strongest Mutation Score at
@@ -88,7 +96,7 @@ directly.
 
 ---
 
-## F-4.12.2 — Isolating the Refactor step has opposite signs on cost and the same sign on quality
+## F-4.12.2 — Isolating the Refactor step has opposite signs on cost and the same sign on complexity
 
 Holding the line constant and varying only the Refactor architecture:
 
@@ -108,15 +116,19 @@ retired line, whose shared-context variant burns 102.6 M tokens, that saves far
 more than the isolation costs. In the maintained line, whose shared context is
 already compact at 24.4 M, it does not.
 
-**On quality the two lines move the same way.** Isolating the step lowers
+**On complexity the two lines move the same way.** Isolating the step lowers
 `cognitive_max` in both: 2.40 → 2.00 in the maintained line and 4.00 → 2.40 in the retired one, and
 `mccabe_max` likewise (3.40 → 3.00 and 4.20 → 3.20). The effect is far larger in
-the retired line, and it is the only place where it clears the σ bands. So the
-architecture is not quality-neutral — it is cost-ambiguous.
+the retired line. So the architecture is not quality-neutral — it is
+cost-ambiguous.
+
+Function length does not follow. In the retired line isolation makes functions
+longer (`avg_loc_per_function` 3.58 → 4.64, `longest_function` 13.00 → 18.80); in
+the maintained line it changes nothing (4.94 → 4.88).
 
 The practical consequence: in the retired line the isolated arm is the one to
 take — it halves the tokens, cuts a third of the price and tightens the
-complexity profile for a 17 % wallclock penalty. In the maintained line it buys
+complexity profile for a 17 % wallclock penalty and longer functions. In the maintained line it buys
 `cognitive_max` 2.00 ± 0.00 — deterministic across all five runs — for 2.9× the
 price, and costs one of five perfect runs on top.
 
@@ -132,8 +144,9 @@ Comparing each line's cheapest viable variant:
 | retired, isolated (`hybrid-v2`) | 18.35 ± 2.18 | 51.0 M ± 5.2 M | 1117 ± 138 |
 | factor | **1.9×** | **2.1×** | 1.2× |
 
-The retired line's finer decomposition (F-4.12.1) costs roughly twice the price
-and twice the tokens for a 21 % wallclock premium. Both cells are above the
+The retired line's shorter typical functions (F-4.12.1) cost roughly twice the
+price and twice the tokens for a 21 % wallclock premium, and at this pairing the
+average function is no shorter (4.64 against 4.94). Both cells are above the
 correctness gate and neither has a budget problem.
 
 The comparison is only fair in this pairing. Against the maintained line's
@@ -147,8 +160,9 @@ therefore belongs to the two cheapest-viable variants and should not be quoted a
 
 ## F-4.12.4 — The retired line without its subagent burns the most tokens and is the least stable cell measured
 
-`exact-single-context-v3-no-subagent-cc` is the only cell in this RQ that is
-worse than its sibling on every axis that separates at all.
+`exact-single-context-v3-no-subagent-cc` is worse than its isolated sibling on
+tokens, price and every complexity metric. Function length is the exception,
+where it leads the field.
 
 | | value | rank in field |
 |---|---:|---|
@@ -158,7 +172,7 @@ worse than its sibling on every axis that separates at all.
 | `mccabe_max` | 4.20 ± 1.79 | worst, second-widest σ |
 | `cognitive_avg` | 1.62 ± 0.42 | worst |
 | `mccabe_avg` | 1.46 ± 0.14 | worst |
-| `avg_loc_per_function` | 3.74 ± 0.68 | second best |
+| `avg_loc_per_function` | 3.58 ± 0.70 | best |
 | **Production LoC** | 182 ± 25 | lowest |
 
 It writes the least production code of the field and still spends the most

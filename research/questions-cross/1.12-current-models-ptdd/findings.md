@@ -42,14 +42,14 @@ the 0.90 gate and take no quality trophy.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | **2.2** 🏆 | **1.30** 🏆 | **3.0** 🏆 | **10.6** 🏆 | 235.2 | 674.8 | 0.0 |
 | `opus-5-5-no-thinking` | **2.4** 🏆 | **1.43** 🏆 | **3.4** 🏆 | 13.0 | 184.8 | 632.4 | 0.0 |
-| `sonnet-5-5-no-thinking` | **2.6** 🏆 | **1.33** 🏆 | 3.6 | 12.6 | 219.8 | 645.4 | 0.0 |
+| `sonnet-5-5-no-thinking` | **2.6** 🏆 | **1.33** 🏆 | 3.6 | 12.8 | 219.8 | 645.4 | 0.0 |
 | `gpt-6-1-sol-codex` | 3.0 | 1.47 | 3.8 | **12.0** 🏆 | **130.2** 🏆 | **561.2** 🏆 | 0.0 |
-| `qwen3-8-flash-next` | 4.6 | 1.78 | 4.8 | 24.0 | 264.4 | 706.6 | 0.0 |
-| `gemini-4-argon` | 4.8 | 1.85 | 4.6 | 23.2 | 325.8 | 713.4 | 0.0 |
-| `qwen3-8` | 6.8 | 2.60 | 6.0 | 19.8 | 254.6 | 761.4 | 0.0 |
-| `kimi-k3-sference` | 8.6 | 3.46 | 6.8 | 21.8 | 184.8 | 586.8 | 0.0 |
-| `glm-5-3` | 9.0 | 3.10 | 8.0 | 24.2 | 273.4 | 819.0 | 0.0 |
-| `deepseek-v4-1-flash` | 4.8 | 1.82 | 4.4 | 20.0 | 244.8 | 680.0 | 0.0 |
+| `qwen3-8-flash-next` | 4.6 | 1.78 | 4.8 | 24.4 | 264.4 | 706.6 | 0.0 |
+| `gemini-4-argon` | 4.8 | 1.85 | 4.6 | 23.4 | 325.8 | 713.4 | 0.0 |
+| `qwen3-8` | 6.8 | 2.60 | 6.0 | 22.4 | 254.6 | 761.4 | 0.0 |
+| `kimi-k3-sference` | 8.6 | 3.46 | 6.8 | 22.2 | 184.8 | 586.8 | 0.0 |
+| `glm-5-3` | 9.0 | 3.10 | 8.0 | 25.4 | 273.4 | 819.0 | 0.0 |
+| `deepseek-v4-1-flash` | 4.8 | 1.82 | 4.4 | 20.4 | 244.8 | 680.0 | 0.0 |
 | `minimax-m3` | 6.8 | 2.60 | 6.0 | 22.8 | 269.0 | 699.0 | 0.0 |
 
 The four frontier cells share the complexity trophies because their differences
@@ -247,12 +247,12 @@ confound. It does not lead on structure:
 
 | Requesty cell | weights | `cognitive_max` | `mccabe_max` | `longest_function` | Production LoC | Test LoC | duration |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `gemini-4-argon` | closed | 4.8 | 4.6 | 23.2 | 325.8 | 791.6 | 61.3 min |
-| `qwen3-8-flash-next` | open | 4.6 | 4.8 | 24.0 | 264.4 | 506.6 | 24.6 min |
-| `deepseek-v4-1-flash` | open | 4.8 | 4.4 | 20.0 | 244.8 | 375.2 | 20.3 min |
-| `qwen3-8` | open | 6.8 | 6.0 | 19.8 | 254.6 | 472.0 | 16.7 min |
-| `kimi-k3-sference` | open | 8.6 | 6.8 | 21.8 | 184.8 | 481.6 | 20.6 min |
-| `glm-5-3` | open | 9.0 | 8.0 | 24.2 | 273.4 | 545.8 | 16.5 min |
+| `gemini-4-argon` | closed | 4.8 | 4.6 | 23.4 | 325.8 | 791.6 | 61.3 min |
+| `qwen3-8-flash-next` | open | 4.6 | 4.8 | 24.4 | 264.4 | 506.6 | 24.6 min |
+| `deepseek-v4-1-flash` | open | 4.8 | 4.4 | 20.4 | 244.8 | 375.2 | 20.3 min |
+| `qwen3-8` | open | 6.8 | 6.0 | 22.4 | 254.6 | 472.0 | 16.7 min |
+| `kimi-k3-sference` | open | 8.6 | 6.8 | 22.2 | 184.8 | 481.6 | 20.6 min |
+| `glm-5-3` | open | 9.0 | 8.0 | 25.4 | 273.4 | 545.8 | 16.5 min |
 
 `gemini-4-argon` ties `deepseek-v4-1-flash` on `cognitive_max` and is beaten by
 `qwen3-8-flash-next` on it, beaten by `deepseek-v4-1-flash` on `mccabe_max`, and
@@ -615,7 +615,7 @@ what the loop spends and how often it refactors.
 | `cycles_closed` | 31.2 ± 2.05 | 24.2 ± 1.64 | 29.6 ± 2.51 |
 | `cognitive_max` | 2.2 ± 0.45 | 2.4 ± 0.55 | 2.6 ± 0.55 |
 | `mccabe_max` | 3.0 ± 0.00 | 3.4 ± 0.55 | 3.6 ± 0.55 |
-| `longest_function` | 10.6 ± 1.67 | 13.0 ± 1.58 | 12.6 ± 1.14 |
+| `longest_function` | 10.6 ± 1.67 | 13.0 ± 1.58 | 12.8 ± 1.30 |
 | Production LoC | 235.2 ± 19.60 | 184.8 ± 19.66 | 219.8 ± 52.39 |
 | Mutation Score | 0.98 ± 0.03 | 0.94 ± 0.05 | 0.97 ± 0.02 |
 | `mutants_survived` | 2.8 | 7.8 | 4.2 |

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_03-45-24_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
-Generated: 2026-10-23T03:57:55+00:00
+Generated: 2026-12-24T03:51:04+00:00
 
 ## Configuration
 
@@ -36,14 +36,14 @@ Generated: 2026-10-23T03:57:55+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_03-45-24_claim-office-example-mapping_exact-ptdd-v1-pi_deepseek-v4-1-flash
 
- ✓ src/cli.spec.ts  (8 tests) 6733ms
- ✓ src/pricing.spec.ts  (23 tests) 6ms
- ✓ src/claims.spec.ts  (14 tests) 7ms
+ ✓ src/cli.spec.ts  (8 tests) 4840ms
+ ✓ src/pricing.spec.ts  (23 tests) 5ms
+ ✓ src/claims.spec.ts  (14 tests) 4ms
 
  Test Files  3 passed (3)
       Tests  45 passed (45)
-   Start at  03:57:56
-   Duration  7.80s (transform 126ms, setup 0ms, collect 177ms, tests 6.75s, environment 1ms, prepare 311ms)
+   Start at  03:51:05
+   Duration  5.86s (transform 239ms, setup 1ms, collect 174ms, tests 4.85s, environment 0ms, prepare 344ms)
 ```
 
 ## Coverage
@@ -71,8 +71,8 @@ Generated: 2026-10-23T03:57:55+00:00
 | LOC (non-blank) | 260 |
 | Functions | 21 |
 | Longest Function | 25 lines |
-| Avg LOC/Function | 6.76 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 8.14 |
+| Median LOC/Function | 7.00 |
 | Imports | 11 |
 
 ## Code Smells

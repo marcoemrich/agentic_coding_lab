@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-57-15_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-3
 
-Generated: 2026-10-01T02:02:27+00:00
+Generated: 2026-12-24T03:40:33+00:00
 
 ## Configuration
 
@@ -36,16 +36,16 @@ Generated: 2026-10-01T02:02:27+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-57-15_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-3
 
- ✓ src/premium.spec.ts  (22 tests) 5ms
- ✓ src/claim.spec.ts  (14 tests) 23ms
- ✓ src/cli.spec.ts  (5 tests) 3248ms
- ✓ src/scenario.spec.ts  (4 tests) 4ms
- ✓ src/policy.spec.ts  (13 tests) 5ms
+ ✓ src/premium.spec.ts  (22 tests) 20ms
+ ✓ src/claim.spec.ts  (14 tests) 5ms
+ ✓ src/cli.spec.ts  (5 tests) 3000ms
+ ✓ src/scenario.spec.ts  (4 tests) 8ms
+ ✓ src/policy.spec.ts  (13 tests) 4ms
 
  Test Files  5 passed (5)
       Tests  58 passed (58)
-   Start at  02:02:28
-   Duration  4.80s (transform 119ms, setup 0ms, collect 165ms, tests 3.29s, environment 1ms, prepare 490ms)
+   Start at  03:40:35
+   Duration  4.92s (transform 215ms, setup 0ms, collect 339ms, tests 3.04s, environment 1ms, prepare 536ms)
 ```
 
 ## Coverage
@@ -73,8 +73,8 @@ Generated: 2026-10-01T02:02:27+00:00
 | LOC (non-blank) | 250 |
 | Functions | 17 |
 | Longest Function | 24 lines |
-| Avg LOC/Function | 8.06 |
-| Median LOC/Function | 6.00 |
+| Avg LOC/Function | 9.29 |
+| Median LOC/Function | 7.00 |
 | Imports | 6 |
 
 ## Code Smells

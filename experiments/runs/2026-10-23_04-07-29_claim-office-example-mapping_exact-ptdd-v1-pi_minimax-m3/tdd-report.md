@@ -29,8 +29,8 @@ Deviations present: `Both` ×2 (test and implementation changed together — no 
 | `deviations` | 12 |
 | `opens_red` | False |
 | `ends_green` | True |
-| `verification_tests` | 0 |
-| `verification_red` | 0 |
+| `validation_tests` | 0 |
+| `validation_red` | 0 |
 | `tdd_after_cutoff` | 0 |
 | `tdd_discipline` | 0.579 |
 | `tdd_discipline_test_first` | 0.471 |

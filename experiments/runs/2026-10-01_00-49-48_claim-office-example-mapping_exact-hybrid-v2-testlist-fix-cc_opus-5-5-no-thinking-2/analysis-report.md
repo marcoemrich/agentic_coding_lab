@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_00-49-48_claim-office-example-mapping_exact-hybrid-v2-testlist-fix-cc_opus-5-5-no-thinking-2
 
-Generated: 2026-10-01T01:05:43+00:00
+Generated: 2026-12-24T03:36:03+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-10-01T01:05:43+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_00-49-48_claim-office-example-mapping_exact-hybrid-v2-testlist-fix-cc_opus-5-5-no-thinking-2
 
- ✓ src/claim-office.spec.ts  (41 tests) 12ms
- ✓ src/cli.spec.ts  (3 tests) 590ms
+ ✓ src/claim-office.spec.ts  (41 tests) 14ms
+ ✓ src/cli.spec.ts  (3 tests) 846ms
 
  Test Files  2 passed (2)
       Tests  44 passed (44)
-   Start at  01:05:44
-   Duration  1.16s (transform 76ms, setup 0ms, collect 85ms, tests 602ms, environment 0ms, prepare 161ms)
+   Start at  03:36:04
+   Duration  1.52s (transform 108ms, setup 0ms, collect 106ms, tests 860ms, environment 0ms, prepare 209ms)
 ```
 
 ## Coverage
@@ -69,9 +69,9 @@ Generated: 2026-10-01T01:05:43+00:00
 |--------|-------|
 | LOC (non-blank) | 153 |
 | Functions | 23 |
-| Longest Function | 12 lines |
-| Avg LOC/Function | 3.26 |
-| Median LOC/Function | 2.00 |
+| Longest Function | 15 lines |
+| Avg LOC/Function | 4.30 |
+| Median LOC/Function | 3.00 |
 | Imports | 2 |
 
 ## Code Smells

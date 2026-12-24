@@ -371,8 +371,9 @@ readers can see what was predicted rather than only what was found.
 
 - **H1 (correctness is a floor) — held.** All four cells at 0.99–1.00,
   `tests_passing` 5/5 everywhere. The row settles nothing, as designed.
-- **H2 (the delta shrinks on the newer model) — falsified.** It grows: every
-  complexity and unit-size gap is larger on Opus 5.5 than on Opus 5 (F-2.4.1),
+- **H2 (the delta shrinks on the newer model) — falsified.** It grows: the
+  complexity gaps are larger on Opus 5.5 than on Opus 5, the unit-size gap is
+  about equal (F-2.4.1),
   and the inline arm on 5.5 is *worse* than on 5 (F-2.4.2). The argument to
   retire the workflow did not materialize; the opposite did.
 - **H3 (mutation score separates where correctness cannot) — held, with the

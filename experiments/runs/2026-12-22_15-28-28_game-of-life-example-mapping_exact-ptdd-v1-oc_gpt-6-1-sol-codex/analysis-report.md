@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-22_15-28-28_game-of-life-example-mapping_exact-ptdd-v1-oc_gpt-6-1-sol-codex
 
-Generated: 2026-12-22T15:40:09+00:00
+Generated: 2026-12-24T03:55:37+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-22T15:40:09+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-22_15-28-28_game-of-life-example-mapping_exact-ptdd-v1-oc_gpt-6-1-sol-codex
 
- ✓ src/game-of-life.spec.ts  (16 tests) 4ms
+ ✓ src/game-of-life.spec.ts  (16 tests) 9ms
 
  Test Files  1 passed (1)
       Tests  16 passed (16)
-   Start at  15:40:10
-   Duration  168ms (transform 37ms, setup 0ms, collect 27ms, tests 4ms, environment 0ms, prepare 46ms)
+   Start at  03:55:39
+   Duration  416ms (transform 83ms, setup 1ms, collect 74ms, tests 9ms, environment 0ms, prepare 136ms)
 ```
 
 ## Coverage
@@ -67,10 +67,10 @@ Generated: 2026-12-22T15:40:09+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 37 |
-| Functions | 5 |
-| Longest Function | 10 lines |
-| Avg LOC/Function | 4.80 |
-| Median LOC/Function | 3.00 |
+| Functions | 4 |
+| Longest Function | 12 lines |
+| Avg LOC/Function | 7.00 |
+| Median LOC/Function | 6.50 |
 | Imports | 0 |
 
 ## Code Smells

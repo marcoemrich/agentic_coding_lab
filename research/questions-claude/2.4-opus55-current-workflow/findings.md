@@ -2,17 +2,18 @@
 
 ## Key result
 
-**The workflow gap is larger on Opus 5.5 than on Opus 5.** Every quality axis
-that separates at all separates *more* between the minimal inline instruction and
-EXACT Coding on the newer model. Columns compare the inline arm against the
+**The workflow gap is larger on Opus 5.5 than on Opus 5.** Branching complexity
+and Mutation Score separate *more* between the minimal inline instruction and
+EXACT Coding on the newer model; unit size and unit count separate about equally
+on both. Columns compare the inline arm against the
 better of the two Predictive-TDD arms on the same model.
 
 | | Opus 5: Inline → EXACT | Opus 5.5: Inline → EXACT |
 |---|---|---|
 | `cognitive_max` ↓ | 6.20 → 3.60 (−42 %) | 7.60 → 2.00 (**−74 %**) |
 | `mccabe_max` ↓ | 5.40 → 3.40 (−37 %) | 8.40 → 3.00 (**−64 %**) |
-| `unit_size_avg` ↓ | 7.99 → 4.68 (−41 %) | 7.48 → 4.46 (−40 %) |
-| `unit_count` ↑ | 16.6 → 38.8 (2.3×) | 12.4 → 34.4 (**2.8×**) |
+| `unit_size_avg` ↓ | 8.47 → 5.20 (−39 %) | 8.18 → 4.88 (−40 %) |
+| `unit_count` ↑ | 16.6 → 40.6 (2.4×) | 14.4 → 33.8 (2.3×) |
 | Mutation Score ↑ | 0.96 → 0.97 (+0.01) | 0.76 → 0.95 (**+0.19**) |
 
 The scaffolding is worth **more** on the newer model, not less. Four
@@ -54,10 +55,10 @@ were classified as such.
 | `cognitive_avg` — lower = better | 2.39 ± 0.36 | 1.51 ± 0.24 | 1.44 ± 0.11 | 2.61 ± 0.34 | 1.43 ± 0.21 | **1.23 ± 0.12** 🏆 |
 | `mccabe_max` — lower = better | 5.40 ± 1.52 | 3.40 ± 0.55 | 3.40 ± 0.55 | 8.40 ± 1.52 | 3.40 ± 0.55 | **3.00 ± 0.00** 🏆 |
 | `mccabe_avg` — lower = better | 2.05 ± 0.22 | 1.54 ± 0.09 | **1.38 ± 0.09** 🏆 | 2.40 ± 0.13 | 1.44 ± 0.05 | **1.39 ± 0.08** 🏆 |
-| `unit_count` — higher = better | 16.6 ± 0.9 | 27.0 ± 3.2 | **38.8 ± 6.8** 🏆 | 12.4 ± 1.5 | 22.8 ± 2.8 | 34.4 ± 9.9 |
-| `unit_size_max` — lower = better | 24.8 ± 4.4 | 16.0 ± 4.0 | 14.0 ± 3.5 | 26.2 ± 2.0 | **13.0 ± 1.6** 🏆 | 14.2 ± 2.2 |
-| `unit_size_avg` — lower = better | 7.99 ± 1.03 | 5.57 ± 0.15 | 4.68 ± 0.44 | 7.48 ± 0.45 | 4.81 ± 0.62 | **4.46 ± 0.40** 🏆 |
-| `unit_size_median` — lower = better | 6.00 ± 1.00 | 4.50 ± 1.00 | **3.20 ± 0.45** 🏆 | 5.10 ± 0.82 | 3.80 ± 1.10 | 3.30 ± 0.67 |
+| `unit_count` — higher = better | 16.6 ± 1.1 | 29.2 ± 3.0 | **40.6 ± 3.2** 🏆 | 14.4 ± 1.5 | 22.2 ± 3.0 | 33.8 ± 10.0 |
+| `unit_size_max` — lower = better | 24.8 ± 4.4 | 16.0 ± 4.0 | 19.6 ± 9.0 | 26.2 ± 2.0 | **13.0 ± 1.6** 🏆 | 14.2 ± 2.2 |
+| `unit_size_avg` — lower = better | 8.47 ± 1.31 | 5.68 ± 0.28 | 5.20 ± 0.43 | 8.18 ± 0.39 | **4.94 ± 0.65** 🏆 | **4.88 ± 0.73** 🏆 |
+| `unit_size_median` — lower = better | 6.60 ± 1.67 | 4.70 ± 0.97 | **3.40 ± 0.55** 🏆 | 5.40 ± 0.82 | 4.20 ± 1.10 | 3.90 ± 0.89 |
 | **Smell Total** — lower = better | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 | 0.40 ± 0.89 | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 |
 | **Production LoC** | 278 ± 28 | 316 ± 35 | 543 ± 60 | 224 ± 12 | 222 ± 24 | 310 ± 61 |
 | **Code Mass (APP)** — lower = better | 720 ± 32 | 708 ± 80 | 920 ± 80 | 707 ± 37 | **632 ± 36** 🏆 | 655 ± 57 |
@@ -79,8 +80,8 @@ were classified as such.
 > **Its `unit_count` and `unit_size_median` trophies come with the largest code
 > base in the field** — 543 Production LoC, Code Mass (APP) 920, against 222–316
 > in every other Predictive-TDD cell. More units partly means more code;
-> `unit_size_avg` is the size-neutral column, and there Opus 5.5 with the
-> subagent arm leads. The `mccabe_avg` co-trophy is a 0.01 difference, inside
+> `unit_size_avg` is the size-neutral column, and there the two Opus 5.5
+> Predictive-TDD arms lead, 0.06 apart. The `mccabe_avg` co-trophy is a 0.01 difference, inside
 > either cell's σ.
 >
 > **Correctness (internal) carries no trophy** — 5/5 in every cell, no contest.
@@ -154,8 +155,8 @@ minimal instruction.
 |---|---:|---:|---:|---:|
 | `cognitive_max` | 6.20 ± 2.17 | 7.60 ± 2.07 | 3.60 ± 1.34 | 2.40 ± 0.55 |
 | `mccabe_max` | 5.40 ± 1.52 | 8.40 ± 1.52 | 3.40 ± 0.55 | 3.40 ± 0.55 |
-| `unit_size_avg` | 7.99 ± 1.03 | 7.48 ± 0.45 | 5.57 ± 0.15 | 4.81 ± 0.62 |
-| `unit_count` | 16.6 ± 0.9 | 12.4 ± 1.5 | 27.0 ± 3.2 | 22.8 ± 2.8 |
+| `unit_size_avg` | 8.47 ± 1.31 | 8.18 ± 0.39 | 5.68 ± 0.28 | 4.94 ± 0.65 |
+| `unit_count` | 16.6 ± 1.1 | 14.4 ± 1.5 | 29.2 ± 3.0 | 22.2 ± 3.0 |
 | Mutation Score | 0.96 ± 0.02 | 0.76 ± 0.10 | 0.97 ± 0.01 | 0.94 ± 0.05 |
 
 The gap the workflow closes is wider on Opus 5.5 on `cognitive_max` (7.60 → 2.40
@@ -164,13 +165,13 @@ the hypothesis that a newer model needs the scaffolding less, is **refuted** on
 this kata.
 
 **The mechanism is decomposition, not volume.** Under the workflow Opus 5.5 cuts
-222 lines of Production LoC into 22.8 named units where unscaffolded it cuts 224
-into 12.4 — the same amount of code in nearly twice as many pieces. Opus 5 does
-the same at a smaller ratio (278 into 16.6 against 316 into 27.0). The workflow
-does not make either model write more code.
+222 lines of Production LoC into 22.2 named units where unscaffolded it cuts 224
+into 14.4 — the same amount of code in 1.5× as many pieces. Opus 5 does the same
+at a slightly larger ratio (278 into 16.6 against 316 into 29.2). The workflow
+adds pieces much faster than it adds code.
 
 One row does not follow: `unit_count` is *lower* on Opus 5.5 than on Opus 5 in
-both arms (12.4 against 16.6 unscaffolded, 22.8 against 27.0 under PTDD-v1), yet
+both arms (14.4 against 16.6 unscaffolded, 22.2 against 29.2 under PTDD-v1), yet
 `unit_size_avg` is also lower. The newer model writes less code overall — 222
 against 316 Production LoC under the same workflow — and distributes it at least
 as finely.
@@ -183,7 +184,7 @@ as finely.
 |---|---:|---:|---|
 | `cognitive_max` | 6.20 ± 2.17 | 7.60 ± 2.07 | worse |
 | `mccabe_max` | 5.40 ± 1.52 | 8.40 ± 1.52 | worse |
-| `unit_count` | 16.6 ± 0.9 | 12.4 ± 1.5 | worse |
+| `unit_count` | 16.6 ± 1.1 | 14.4 ± 1.5 | worse |
 | `unit_size_max` | 24.8 ± 4.4 | 26.2 ± 2.0 | worse |
 | Smell Total | 0.00 ± 0.00 | 0.40 ± 0.89 | worse |
 | `tests_total` | 50.6 ± 9.5 | 32.0 ± 2.3 | worse |

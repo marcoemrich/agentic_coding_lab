@@ -16,8 +16,8 @@ by line: maintained lab, retired lab, vendor.
 | **Correctness (external)** — higher = better | **1.00 ± 0.00** 🏆 | 0.96 ± 0.09 | 0.96 ± 0.09 | 0.96 ± 0.09 | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 | **1.00 ± 0.00** 🏆 |
 | perfect runs | **5/5** 🏆 | 4/5 | 4/5 | 4/5 | **5/5** 🏆 | **5/5** 🏆 | **5/5** 🏆 |
 | Correctness (internal) | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % |
-| `avg_loc_per_function` — lower = better | 4.81 ± 0.62 | 4.46 ± 0.40 | **2.92 ± 0.46** 🏆 | **3.32 ± 0.27** 🏆 | 6.23 ± 1.51 | 6.48 ± 0.82 | 9.46 ± 1.11 |
-| `longest_function` — lower = better, no winner | 13.00 ± 1.58 | 14.20 ± 2.17 | 11.00 ± 4.36 | 14.20 ± 6.38 | 14.80 ± 1.64 | 15.80 ± 1.30 | 19.20 ± 1.92 |
+| `avg_loc_per_function` — lower = better | **4.94 ± 0.65** 🏆 | **4.88 ± 0.73** 🏆 | **4.64 ± 0.67** 🏆 | **3.97 ± 1.34** 🏆 | 6.60 ± 1.11 | 7.02 ± 0.82 | 9.72 ± 0.88 |
+| `longest_function` — lower = better, no winner | 13.00 ± 1.58 | 14.20 ± 2.17 | 18.80 ± 6.38 | 17.60 ± 7.92 | 15.00 ± 1.41 | 15.80 ± 1.30 | 19.20 ± 1.92 |
 | `cognitive_max` — lower = better | **2.40 ± 0.55** 🏆 | **2.00 ± 0.00** 🏆 | **2.40 ± 0.89** 🏆 | **2.40 ± 1.14** 🏆 | 3.60 ± 1.34 | 4.00 ± 1.41 | 7.20 ± 3.42 |
 | `mccabe_max` — lower = better | **3.40 ± 0.55** 🏆 | **3.00 ± 0.00** 🏆 | **3.20 ± 0.45** 🏆 | **3.20 ± 0.45** 🏆 | 4.40 ± 0.89 | 4.40 ± 0.55 | 6.40 ± 2.30 |
 | **Smell Total** — lower = better | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 | 0.80 ± 0.45 | 0.80 ± 0.45 | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 | 2.20 ± 3.35 |
@@ -36,14 +36,14 @@ by line: maintained lab, retired lab, vendor.
 > 1 σ, not a fabricated tie.
 >
 > **`longest_function` carries no trophy at all.** Six of the seven cells lie
-> between 11.00 and 15.80 with overlapping σ bands — `hybrid-v2`'s band alone
-> spans 6.64 to 15.36 and covers both `kesseler` and `superpowers`. The only
-> separation in that row is `pocock` at the top end. Awarding a winner inside
-> that band would be rounding noise.
+> between 13.00 and 18.80 with overlapping σ bands — `hybrid-v2`'s band alone
+> spans 12.42 to 25.18 and covers every other mean. The clearest separation in
+> that row is `exact-ptdd-v1-cc` against `pocock` (13.00 against 19.20). Awarding
+> a winner inside the band would be rounding noise.
 >
 > **Read Code Mass (APP) with the decomposition rows, never alone.** The two
-> trophy cells sit at opposite ends of `avg_loc_per_function`: `kesseler` at
-> 6.23 and `pocock` at 9.46, the worst in the field. Both solved the full
+> trophy cells are the best and the worst vendor cell on `avg_loc_per_function`: `kesseler` at
+> 6.60 and `pocock` at 9.72, the worst in the field. Both solved the full
 > specification (5/5 perfect), so neither is disqualified — but the low value
 > means compacted, not parsimonious. F-4.13.6.
 >
@@ -125,17 +125,17 @@ delegate — plus `exact-ptdd-v1-cc`, which refactors inline — are perfect in
 
 | | `refactor_events` | `avg_loc_per_function` | `cognitive_max` | `mccabe_max` |
 |---|---:|---:|---:|---:|
-| `exact-hybrid-v2-testlist-fix-cc` | 24.8 | 2.92 ± 0.46 | 2.40 | 3.20 |
-| `exact-hybrid-v2.4-lab-split-cc` | 29.6 | 3.32 ± 0.27 | 2.40 | 3.20 |
-| `exact-ptdd-v1.1-refactor-subagent-cc` | 30.6 | 4.46 ± 0.40 | 2.00 | 3.00 |
-| `exact-ptdd-v1-cc` | 16.6 | 4.81 ± 0.62 | 2.40 | 3.40 |
-| `external-kesseler-2026-09-30-cc` | 7.2 | 6.23 ± 1.51 | 3.60 | 4.40 |
-| `external-superpowers-2026-09-04-cc` | 5.0 | 6.48 ± 0.82 | 4.00 | 4.40 |
-| `external-pocock-2026-09-04-cc` | 0.6 | 9.46 ± 1.11 | 7.20 | 6.40 |
+| `exact-hybrid-v2.4-lab-split-cc` | 29.6 | 3.97 ± 1.34 | 2.40 | 3.20 |
+| `exact-hybrid-v2-testlist-fix-cc` | 24.8 | 4.64 ± 0.67 | 2.40 | 3.20 |
+| `exact-ptdd-v1.1-refactor-subagent-cc` | 30.6 | 4.88 ± 0.73 | 2.00 | 3.00 |
+| `exact-ptdd-v1-cc` | 16.6 | 4.94 ± 0.65 | 2.40 | 3.40 |
+| `external-kesseler-2026-09-30-cc` | 7.2 | 6.60 ± 1.11 | 3.60 | 4.40 |
+| `external-superpowers-2026-09-04-cc` | 5.0 | 7.02 ± 0.82 | 4.00 | 4.40 |
+| `external-pocock-2026-09-04-cc` | 0.6 | 9.72 ± 0.88 | 7.20 | 6.40 |
 
 The clean test of refactor position is `pocock` against `superpowers` and
 `kesseler` — same architecture (one inline skill), only the stage varies.
-`avg_loc_per_function` 9.46 against 6.48 and 6.23 is a gap of ≈ 3 σ, and
+`avg_loc_per_function` 9.72 against 7.02 and 6.60 is a gap of ≈ 3 σ, and
 `cognitive_max` 7.20 against 4.00 and 3.60 points the same way. H7 confirmed:
 a refactor stage has an effect, and the design doctrine in Pocock's prompt
 ("deep modules", "small interfaces") does not replace it.
@@ -160,7 +160,7 @@ isolated subagent.
 |---|---:|---:|---:|
 | `cognitive_max` | 2.40 ± 0.55 | 2.00 ± 0.00 | — |
 | `mccabe_max` | 3.40 ± 0.55 | 3.00 ± 0.00 | — |
-| `avg_loc_per_function` | 4.81 ± 0.62 | 4.46 ± 0.40 | 0.93× |
+| `avg_loc_per_function` | 4.94 ± 0.65 | 4.88 ± 0.73 | 0.99× |
 | Correctness (external) | 1.00 ± 0.00 (5/5) | 0.96 ± 0.09 (4/5) | — |
 | `tdd_discipline` | 0.63 ± 0.01 | 0.62 ± 0.03 | 0.98× |
 | `refactor_events` | 16.6 ± 2.4 | 30.6 ± 9.7 | 1.8× |
@@ -173,7 +173,7 @@ What the subagent buys is **determinism, not a lower mean**: `cognitive_max`
 drops 2.40 → 2.00 and `mccabe_max` 3.40 → 3.00, each at σ = 0.00 against σ = 0.55.
 Every one of the five subagent runs lands on the same value; the shared-context
 cell scatters. The decomposition metric the architecture is usually argued on,
-`avg_loc_per_function`, moves 4.81 → 4.46 — well inside 1 σ, so no gain is
+`avg_loc_per_function`, moves 4.94 → 4.88 — a tenth of a σ, so no gain is
 demonstrated there.
 
 H11 confirmed in its discipline half and refuted in its decomposition half:
@@ -280,13 +280,13 @@ arrive incrementally.
 
 | | `cost_usd` | `duration_seconds` | `total_tokens` | Code Mass (APP) | `avg_loc_per_function` |
 |---|---:|---:|---:|---:|---:|
-| `external-pocock-2026-09-04-cc` | 2.97 ± 0.33 | 310 ± 44 | 5.3 M | 585 ± 15 | 9.46 |
-| `external-superpowers-2026-09-04-cc` | 3.45 ± 0.25 | 372 ± 45 | 7.3 M | 634 ± 30 | 6.48 |
-| `external-kesseler-2026-09-30-cc` | 6.85 ± 0.84 | 605 ± 59 | 15.5 M | 560 ± 13 | 6.23 |
-| `exact-ptdd-v1-cc` | 9.79 ± 0.49 | 922 ± 80 | 24.4 M | 632 ± 36 | 4.81 |
-| `exact-hybrid-v2-testlist-fix-cc` | 18.35 ± 2.18 | 1117 ± 138 | 51.0 M | 742 ± 62 | 2.92 |
-| `exact-hybrid-v2.4-lab-split-cc` | 20.16 ± 4.20 | 1217 ± 165 | 54.0 M | 733 ± 105 | 3.32 |
-| `exact-ptdd-v1.1-refactor-subagent-cc` | 28.34 ± 3.30 | 2664 ± 433 | 55.3 M | 655 ± 57 | 4.46 |
+| `external-pocock-2026-09-04-cc` | 2.97 ± 0.33 | 310 ± 44 | 5.3 M | 585 ± 15 | 9.72 |
+| `external-superpowers-2026-09-04-cc` | 3.45 ± 0.25 | 372 ± 45 | 7.3 M | 634 ± 30 | 7.02 |
+| `external-kesseler-2026-09-30-cc` | 6.85 ± 0.84 | 605 ± 59 | 15.5 M | 560 ± 13 | 6.60 |
+| `exact-ptdd-v1-cc` | 9.79 ± 0.49 | 922 ± 80 | 24.4 M | 632 ± 36 | 4.94 |
+| `exact-hybrid-v2-testlist-fix-cc` | 18.35 ± 2.18 | 1117 ± 138 | 51.0 M | 742 ± 62 | 4.64 |
+| `exact-hybrid-v2.4-lab-split-cc` | 20.16 ± 4.20 | 1217 ± 165 | 54.0 M | 733 ± 105 | 3.97 |
+| `exact-ptdd-v1.1-refactor-subagent-cc` | 28.34 ± 3.30 | 2664 ± 433 | 55.3 M | 655 ± 57 | 4.88 |
 
 H9 confirmed: the vendor skills are an order of magnitude cheaper than the
 expensive end of the lab field — $2.97 against $28.34 is 9.5×, and the token
@@ -296,9 +296,9 @@ metrics despite its two review sub-agents. The review stage costs less than the
 per-cycle refactor stage it replaces.
 
 Code Mass (APP) does not follow quality. `pocock` writes 585 lines into the
-longest and most complex functions in the field (`avg_loc_per_function` 9.46,
-`cognitive_max` 7.20); `hybrid-v2` writes 742 and distributes them most finely
-(2.92, 2.40). Read alone, the column would present `pocock` as the leaner result;
+longest and most complex functions in the field (`avg_loc_per_function` 9.72,
+`cognitive_max` 7.20); `hybrid-v2.4` writes 733 and distributes them most finely
+(3.97, 2.40). Read alone, the column would present `pocock` as the leaner result;
 it is the compacted one. `kesseler` holds the lowest value at 560 and sits
 mid-field on decomposition, which is why the row carries two trophies and a
 caveat rather than a verdict.
@@ -308,31 +308,33 @@ over the native subscription route. Sources: `research/model-pricing.md`.
 
 ---
 
-## F-4.13.7 — The maintained line trades decomposition for correctness, smells and half the cost
+## F-4.13.7 — The maintained line matches the retired one on decomposition, without smells and at half the cost
 
 `exact-ptdd-v1-cc` against the retired hybrid pair, all three group A.
 
 | | `exact-ptdd-v1-cc` | `exact-hybrid-v2-testlist-fix-cc` | `exact-hybrid-v2.4-lab-split-cc` |
 |---|---:|---:|---:|
 | Correctness (external) | 1.00 ± 0.00 (5/5) | 0.96 ± 0.09 (4/5) | 0.96 ± 0.09 (4/5) |
-| `avg_loc_per_function` | 4.81 ± 0.62 | 2.92 ± 0.46 | 3.32 ± 0.27 |
+| `avg_loc_per_function` | 4.94 ± 0.65 | 4.64 ± 0.67 | 3.97 ± 1.34 |
+| `median_loc_per_function` | 4.20 ± 1.10 | 2.60 ± 0.89 | 2.80 ± 1.15 |
+| `longest_function` | 13.00 ± 1.58 | 18.80 ± 6.38 | 17.60 ± 7.92 |
 | `cognitive_max` | 2.40 ± 0.55 | 2.40 ± 0.89 | 2.40 ± 1.14 |
 | Smell Total | 0.00 ± 0.00 | 0.80 ± 0.45 | 0.80 ± 0.45 |
 | Code Mass (APP) | 632 ± 36 | 742 ± 62 | 733 ± 105 |
 | `cost_usd` | 9.79 ± 0.49 | 18.35 ± 2.18 | 20.16 ± 4.20 |
 | `tdd_discipline` | 0.63 ± 0.01 | 0.71 ± 0.02 | 0.70 ± 0.01 |
 
-H13 is **not confirmed as stated**. The retired line decomposes measurably
-better — 2.92 against 4.81 on `avg_loc_per_function` is ≈ 3 σ — so the
-maintained line does not match it on the axis the promotion is usually argued on.
-What the maintained line holds instead: perfect Correctness (external) in 5/5
-runs where hybrid manages 4/5, `Smell Total` deterministically 0.00 against 0.80,
-110 fewer lines of Code Mass (APP), and **half the list price**. The two lines
-are also level on `cognitive_max` at 2.40.
+H13 is **confirmed on the average**. The two lines lie within 1 σ of each other
+on `avg_loc_per_function` and are level on `cognitive_max` at 2.40. They get
+there differently: the retired line writes shorter typical functions (median 2.60
+and 2.80 against 4.20) next to a few long ones (`longest_function` 18.80 and
+17.60 against 13.00, with σ of 6 to 8 lines). The maintained line spreads its code
+more evenly.
 
-The reading is a trade, not a regression: the promotion of the Predictive-TDD
-line buys correctness, cleanliness and cost at the price of the hybrid line's
-finer decomposition. Anything beyond that — portability across harnesses and
+On top of that the maintained line holds perfect Correctness (external) in 5/5
+runs where hybrid manages 4/5, `Smell Total` deterministically 0.00 against 0.80,
+a Code Mass (APP) lower by 110, and **half the list price**. What it gives up is
+the short median function. Anything beyond that — portability across harnesses and
 models, which is the stated reason for the promotion — this kata does not
 measure.
 

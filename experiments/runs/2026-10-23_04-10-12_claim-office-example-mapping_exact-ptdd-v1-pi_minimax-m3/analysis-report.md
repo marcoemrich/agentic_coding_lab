@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_04-10-12_claim-office-example-mapping_exact-ptdd-v1-pi_minimax-m3
 
-Generated: 2026-10-23T04:20:50+00:00
+Generated: 2026-12-24T03:52:03+00:00
 
 ## Configuration
 
@@ -40,8 +40,8 @@ Generated: 2026-10-23T04:20:50+00:00
 
  Test Files  1 passed (1)
       Tests  5 passed | 43 todo (48)
-   Start at  04:20:51
-   Duration  298ms (transform 65ms, setup 0ms, collect 47ms, tests 3ms, environment 0ms, prepare 80ms)
+   Start at  03:52:05
+   Duration  479ms (transform 111ms, setup 0ms, collect 88ms, tests 3ms, environment 0ms, prepare 172ms)
 ```
 
 ## Coverage

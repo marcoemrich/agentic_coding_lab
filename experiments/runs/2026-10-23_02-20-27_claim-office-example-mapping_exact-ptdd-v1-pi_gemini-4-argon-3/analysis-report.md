@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_02-20-27_claim-office-example-mapping_exact-ptdd-v1-pi_gemini-4-argon-3
 
-Generated: 2026-10-23T03:18:30+00:00
+Generated: 2026-12-24T03:48:21+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-23T03:18:30+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_02-20-27_claim-office-example-mapping_exact-ptdd-v1-pi_gemini-4-argon-3
 
- ✓ src/claim-office.spec.ts  (46 tests) 10ms
+ ✓ src/claim-office.spec.ts  (46 tests) 13ms
 
  Test Files  1 passed (1)
       Tests  46 passed (46)
-   Start at  03:18:31
-   Duration  332ms (transform 89ms, setup 0ms, collect 94ms, tests 10ms, environment 0ms, prepare 82ms)
+   Start at  03:48:22
+   Duration  408ms (transform 211ms, setup 0ms, collect 118ms, tests 13ms, environment 0ms, prepare 104ms)
 ```
 
 ## Coverage
@@ -69,8 +69,8 @@ Generated: 2026-10-23T03:18:30+00:00
 | LOC (non-blank) | 327 |
 | Functions | 21 |
 | Longest Function | 24 lines |
-| Avg LOC/Function | 5.48 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 9.33 |
+| Median LOC/Function | 7.00 |
 | Imports | 6 |
 
 ## Code Smells

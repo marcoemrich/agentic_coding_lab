@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-22_19-29-02_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-oc_gpt-6-1-sol-codex
 
-Generated: 2026-12-22T20:40:29+00:00
+Generated: 2026-12-24T03:55:43+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-22T20:40:29+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-22_19-29-02_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-oc_gpt-6-1-sol-codex
 
- ✓ src/office.spec.ts  (52 tests) 728ms
+ ✓ src/office.spec.ts  (52 tests) 1489ms
 
  Test Files  1 passed (1)
       Tests  52 passed (52)
-   Start at  20:40:30
-   Duration  912ms (transform 56ms, setup 0ms, collect 51ms, tests 728ms, environment 0ms, prepare 43ms)
+   Start at  03:55:44
+   Duration  1.92s (transform 97ms, setup 0ms, collect 92ms, tests 1.49s, environment 0ms, prepare 132ms)
 ```
 
 ## Coverage

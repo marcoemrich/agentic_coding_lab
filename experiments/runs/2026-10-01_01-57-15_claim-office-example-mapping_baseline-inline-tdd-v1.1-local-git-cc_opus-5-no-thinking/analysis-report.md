@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-57-15_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
-Generated: 2026-10-01T02:02:15+00:00
+Generated: 2026-12-24T03:39:28+00:00
 
 ## Configuration
 
@@ -36,15 +36,15 @@ Generated: 2026-10-01T02:02:15+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-57-15_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
- ✓ src/quote.spec.ts  (30 tests) 8ms
- ✓ src/claim.spec.ts  (13 tests) 5ms
- ✓ src/cli.spec.ts  (5 tests) 817ms
- ✓ src/scenario.spec.ts  (3 tests) 3ms
+ ✓ src/quote.spec.ts  (30 tests) 9ms
+ ✓ src/claim.spec.ts  (13 tests) 7ms
+ ✓ src/cli.spec.ts  (5 tests) 1280ms
+ ✓ src/scenario.spec.ts  (3 tests) 5ms
 
  Test Files  4 passed (4)
       Tests  51 passed (51)
-   Start at  02:02:16
-   Duration  1.87s (transform 146ms, setup 1ms, collect 156ms, tests 833ms, environment 1ms, prepare 303ms)
+   Start at  03:39:30
+   Duration  2.77s (transform 234ms, setup 0ms, collect 245ms, tests 1.30s, environment 1ms, prepare 490ms)
 ```
 
 ## Coverage

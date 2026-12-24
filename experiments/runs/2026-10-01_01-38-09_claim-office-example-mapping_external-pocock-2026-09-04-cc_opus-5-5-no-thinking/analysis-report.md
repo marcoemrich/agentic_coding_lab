@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-38-09_claim-office-example-mapping_external-pocock-2026-09-04-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:43:33+00:00
+Generated: 2026-12-24T03:37:20+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-10-01T01:43:33+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-38-09_claim-office-example-mapping_external-pocock-2026-09-04-cc_opus-5-5-no-thinking
 
- ✓ src/claimOffice.spec.ts  (39 tests) 8ms
- ✓ src/cli.spec.ts  (3 tests) 459ms
+ ✓ src/claimOffice.spec.ts  (39 tests) 11ms
+ ✓ src/cli.spec.ts  (3 tests) 694ms
 
  Test Files  2 passed (2)
       Tests  42 passed (42)
-   Start at  01:43:34
-   Duration  943ms (transform 73ms, setup 0ms, collect 71ms, tests 467ms, environment 0ms, prepare 145ms)
+   Start at  03:37:21
+   Duration  1.36s (transform 123ms, setup 0ms, collect 102ms, tests 705ms, environment 0ms, prepare 177ms)
 ```
 
 ## Coverage

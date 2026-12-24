@@ -2,7 +2,7 @@
 
 _On GPT-6.1 Sol, what does EXACT Coding Predictive TDD buy over a plain inline-TDD baseline, and does isolating the Refactor phase in a subagent add anything on top?_
 
-Generated: 2026-10-24T07:31:38Z
+Generated: 2026-12-24T03:57:58Z
 
 Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
@@ -111,10 +111,10 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   7.55 | 0.94 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |  10.33 | 1.61 |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |  17.53 | 6.51 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   4.56 | 0.41 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   6    | 1.1  |
+| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   4.67 | 0.35 |
+| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   6.35 | 0.82 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |   4.36 | 0.26 |
 | game-of-life-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |   5.38 | 0.69 |
 
@@ -122,10 +122,10 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |    6.2 | 1.6  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |    8.2 | 2.8  |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   17.2 | 6.98 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    3.5 | 0.61 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    5   | 2.55 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    3.7 | 0.57 |
+| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    5.4 | 2.51 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |    3.2 | 0.45 |
 | game-of-life-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |    4.1 | 0.74 |
 
@@ -133,10 +133,10 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   20.4 | 4.93 |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   21.2 | 6.69 |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   23.8 | 2.17 |
 | claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   12   | 1.87 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   10.6 | 1.67 |
+| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   11   | 1.41 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |   14.2 | 3.03 |
 | game-of-life-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |   10.4 | 2.19 |
 
@@ -144,10 +144,10 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                        | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   12.4 | 2.3  |
+| claim-office-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |   10.4 | 2.3  |
 | game-of-life-example-mapping | baseline-inline-tdd-v1-pi            | gpt-6-1-sol-codex |   5 |      0 |    1.8 | 0.84 |
-| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   18.6 | 1.95 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    6   | 0.71 |
+| claim-office-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |   18.2 | 1.79 |
+| game-of-life-example-mapping | exact-ptdd-v1-pi                     | gpt-6-1-sol-codex |   5 |      0 |    5.8 | 0.84 |
 | claim-office-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |   25.2 | 2.59 |
 | game-of-life-example-mapping | exact-ptdd-v1.1-refactor-subagent-pi | gpt-6-1-sol-codex |   5 |      0 |    8.8 | 1.48 |
 

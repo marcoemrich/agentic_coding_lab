@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-37-28_claim-office-example-mapping_external-pocock-2026-09-04-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:42:42+00:00
+Generated: 2026-12-24T03:39:03+00:00
 
 ## Configuration
 
@@ -37,12 +37,12 @@ Generated: 2026-10-01T01:42:42+00:00
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-37-28_claim-office-example-mapping_external-pocock-2026-09-04-cc_opus-5-5-no-thinking
 
  ✓ src/claimOffice.spec.ts  (40 tests) 9ms
- ✓ src/cli.spec.ts  (2 tests) 958ms
+ ✓ src/cli.spec.ts  (2 tests) 1385ms
 
  Test Files  2 passed (2)
       Tests  42 passed (42)
-   Start at  01:42:43
-   Duration  1.48s (transform 97ms, setup 0ms, collect 92ms, tests 967ms, environment 0ms, prepare 159ms)
+   Start at  03:39:05
+   Duration  2.04s (transform 121ms, setup 0ms, collect 141ms, tests 1.39s, environment 0ms, prepare 189ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-10-01T01:42:42+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 132 |
-| Functions | 8 |
+| Functions | 7 |
 | Longest Function | 17 lines |
-| Avg LOC/Function | 8.25 |
-| Median LOC/Function | 8.00 |
+| Avg LOC/Function | 9.57 |
+| Median LOC/Function | 10.00 |
 | Imports | 1 |
 
 ## Code Smells

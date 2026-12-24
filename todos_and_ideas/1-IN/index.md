@@ -30,16 +30,20 @@
   The old brace counter reported `longest_function` too low in an estimated 220 of 1,945
   TS runs, and skewed `functions`, `avg_loc_per_function` and `median_loc_per_function`.
   On the new measurement (`clean_code.length_source`): RQ-tdd-vs-vibe-opus56,
-  RQ-models-ptdd-v12, RQ-ptdd-v12-refactor and RQ-ptdd-verification-split.
+  RQ-models-ptdd-v12, RQ-ptdd-v12-refactor, RQ-ptdd-verification-split,
+  RQ-opus55-current-workflow, RQ-old-vs-new-exact-line-opus55, RQ-tdd-workflow-comparison-opus55,
+  RQ-current-models-ptdd, RQ-refactor-subagent-oc-vs-pi and RQ-workflow-axis-gpt61-sol.
   - Next, the RQs with a high share of affected runs whose findings cite these metrics:
     RQ dirs workflow-dev/1.20, 1.19, 1.17, 1.8, 1.7, questions-opencode/1.1,
     questions-claude/2.3, 2.1, 4.9, 4.5, questions-pi/1.6, 1.2.
-  - First, the RQs that share the PTDD v1 control runs of RQ-ptdd-verification-split:
-    RQ dirs questions-claude/2.4, 4.12, 4.13, questions-cross/1.12, 1.14, questions-pi/1.12.
-    Their next aggregation mixes both measurements.
   - Any other RQ that shares runs mixes both measurements on their next
     aggregation. Check `length_source` before reading their length columns.
   - Runs without `node_modules` need a reinstall first, or stay on the old counter.
+  - `tdd-report.py` takes any test group named `validation` for the driving/validation split,
+    also in workflows without one. A Superpowers run with input-validation tests
+    (2026-10-01_01-26-14) lost most of its phase chain that way on reanalysis; its TDD values
+    were restored by hand and the next reanalysis breaks them again. Read the split only for
+    workflows that declare it.
   - The Python detector closes a function at a nested `def` in the same way; check it too.
 
 ## Use Architecture Concepts

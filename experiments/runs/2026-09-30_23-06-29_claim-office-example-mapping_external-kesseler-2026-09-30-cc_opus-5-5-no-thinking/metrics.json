@@ -34,7 +34,7 @@
     "tests_passing": true,
     "verification_total": 15,
     "verification_passed": 15,
-    "verification_pct": 1.0,
+    "verification_pct": 1,
     "cli_built": true,
     "mccabe_max": 4,
     "mccabe_avg": 1.89,
@@ -57,17 +57,18 @@
   },
   "clean_code": {
     "loc": 116,
-    "functions": 9,
+    "functions": 10,
     "longest_function": 14,
-    "avg_loc_per_function": 5.56,
-    "median_loc_per_function": 5.0,
-    "imports": 9
+    "avg_loc_per_function": 6.1,
+    "median_loc_per_function": 5.5,
+    "imports": 9,
+    "length_source": "eslint"
   },
   "unit_quality": {
-    "units": 9,
+    "units": 10,
     "size_max": 14,
-    "size_avg": 5.56,
-    "size_median": 5.0
+    "size_avg": 6.1,
+    "size_median": 5.5
   },
   "summary_metrics": {
     "total_tokens": 17463376,
@@ -78,10 +79,10 @@
     "cycles_total": 41,
     "cycles_closed": 26,
     "test_first_rate": 0.667,
-    "red_batch_size": 1.0,
+    "red_batch_size": 1,
     "red_batch_max": 3,
     "red_batch_unmeasurable": 1,
-    "green_batch_size": 1.0,
+    "green_batch_size": 1,
     "refactor_per_cycle": 0.346,
     "green_attempts": 0.077,
     "chain_deviations": 15,
@@ -89,9 +90,9 @@
     "chain_ends_green": true,
     "tdd_discipline": 0.751,
     "tdd_discipline_test_first": 0.667,
-    "tdd_discipline_step": 1.0,
+    "tdd_discipline_step": 1,
     "tdd_discipline_closure": 0.634,
-    "avg_cycle_seconds": 0.0,
+    "avg_cycle_seconds": 0,
     "avg_red_seconds": 0,
     "avg_green_seconds": 0,
     "avg_refactor_seconds": 0,
@@ -114,7 +115,10 @@
     "legacy_tests_passed_immediately": 0,
     "refactor_events": 9,
     "skip_events": 10,
-    "chain_suite_runs": 82
+    "chain_suite_runs": 82,
+    "validation_tests": 0,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0
   },
   "analyze_status": "ok"
 }

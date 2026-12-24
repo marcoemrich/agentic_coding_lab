@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-04_23-06-46_claim-office-example-mapping_baseline-inline-tdd-v1-pi_gpt-6-1-sol-codex
 
-Generated: 2026-10-04T23:13:12+00:00
+Generated: 2026-12-24T03:43:33+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-10-04T23:13:12+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-04_23-06-46_claim-office-example-mapping_baseline-inline-tdd-v1-pi_gpt-6-1-sol-codex
 
- ✓ src/office.spec.ts  (49 tests) 9ms
- ✓ src/cli.spec.ts  (14 tests) 2372ms
+ ✓ src/office.spec.ts  (49 tests) 14ms
+ ✓ src/cli.spec.ts  (14 tests) 3103ms
 
  Test Files  2 passed (2)
       Tests  63 passed (63)
-   Start at  23:13:13
-   Duration  2.91s (transform 77ms, setup 0ms, collect 93ms, tests 2.38s, environment 0ms, prepare 161ms)
+   Start at  03:43:35
+   Duration  3.90s (transform 103ms, setup 0ms, collect 113ms, tests 3.12s, environment 0ms, prepare 219ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-10-04T23:13:12+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 120 |
-| Functions | 9 |
-| Longest Function | 29 lines |
-| Avg LOC/Function | 7.78 |
-| Median LOC/Function | 4.00 |
+| Functions | 7 |
+| Longest Function | 33 lines |
+| Avg LOC/Function | 12.14 |
+| Median LOC/Function | 5.00 |
 | Imports | 4 |
 
 ## Code Smells

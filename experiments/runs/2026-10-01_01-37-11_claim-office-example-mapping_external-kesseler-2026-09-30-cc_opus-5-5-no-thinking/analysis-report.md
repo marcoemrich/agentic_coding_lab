@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-37-11_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:46:39+00:00
+Generated: 2026-12-24T03:38:38+00:00
 
 ## Configuration
 
@@ -36,14 +36,14 @@ Generated: 2026-10-01T01:46:39+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-37-11_claim-office-example-mapping_external-kesseler-2026-09-30-cc_opus-5-5-no-thinking
 
- ✓ src/scenario.spec.ts  (37 tests) 9ms
+ ✓ src/scenario.spec.ts  (37 tests) 15ms
  ✓ src/premium.spec.ts  (11 tests) 4ms
- ✓ src/cli.spec.ts  (2 tests) 375ms
+ ✓ src/cli.spec.ts  (2 tests) 823ms
 
  Test Files  3 passed (3)
       Tests  50 passed (50)
-   Start at  01:46:40
-   Duration  1.19s (transform 101ms, setup 0ms, collect 123ms, tests 388ms, environment 0ms, prepare 233ms)
+   Start at  03:38:39
+   Duration  1.89s (transform 155ms, setup 0ms, collect 172ms, tests 842ms, environment 1ms, prepare 324ms)
 ```
 
 ## Coverage
@@ -71,8 +71,8 @@ Generated: 2026-10-01T01:46:39+00:00
 | LOC (non-blank) | 170 |
 | Functions | 15 |
 | Longest Function | 14 lines |
-| Avg LOC/Function | 4.87 |
-| Median LOC/Function | 4.00 |
+| Avg LOC/Function | 5.93 |
+| Median LOC/Function | 5.00 |
 | Imports | 7 |
 
 ## Code Smells

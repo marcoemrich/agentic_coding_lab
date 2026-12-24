@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-01_01-09-27_claim-office-example-mapping_exact-hybrid-v2.4-lab-split-cc_opus-5-5-no-thinking
 
-Generated: 2026-10-01T01:31:19+00:00
+Generated: 2026-12-24T03:36:31+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-01T01:31:19+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-01_01-09-27_claim-office-example-mapping_exact-hybrid-v2.4-lab-split-cc_opus-5-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (43 tests) 364ms
+ ✓ src/claim-office.spec.ts  (43 tests) 496ms
 
  Test Files  1 passed (1)
       Tests  43 passed (43)
-   Start at  01:31:21
-   Duration  737ms (transform 99ms, setup 1ms, collect 89ms, tests 364ms, environment 0ms, prepare 110ms)
+   Start at  03:36:33
+   Duration  852ms (transform 75ms, setup 0ms, collect 69ms, tests 496ms, environment 0ms, prepare 105ms)
 ```
 
 ## Coverage
@@ -67,9 +67,9 @@ Generated: 2026-10-01T01:31:19+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 170 |
-| Functions | 26 |
+| Functions | 24 |
 | Longest Function | 10 lines |
-| Avg LOC/Function | 3.46 |
+| Avg LOC/Function | 3.33 |
 | Median LOC/Function | 2.00 |
 | Imports | 2 |
 

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_02-20-31_claim-office-example-mapping_exact-ptdd-v1-cc_sonnet-5-5-no-thinking-2
 
-Generated: 2026-10-23T02:36:30+00:00
+Generated: 2026-12-24T03:49:06+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-10-23T02:36:30+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_02-20-31_claim-office-example-mapping_exact-ptdd-v1-cc_sonnet-5-5-no-thinking-2
 
- ✓ src/claim-office.spec.ts  (55 tests) 10ms
- ✓ src/cli.spec.ts  (4 tests) 700ms
+ ✓ src/claim-office.spec.ts  (55 tests) 13ms
+ ✓ src/cli.spec.ts  (4 tests) 782ms
 
  Test Files  2 passed (2)
       Tests  59 passed (59)
-   Start at  02:36:31
-   Duration  1.24s (transform 86ms, setup 0ms, collect 98ms, tests 710ms, environment 0ms, prepare 160ms)
+   Start at  03:49:08
+   Duration  1.40s (transform 108ms, setup 0ms, collect 120ms, tests 795ms, environment 0ms, prepare 180ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-10-23T02:36:30+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 188 |
-| Functions | 25 |
+| Functions | 23 |
 | Longest Function | 11 lines |
-| Avg LOC/Function | 4.04 |
-| Median LOC/Function | 2.00 |
+| Avg LOC/Function | 4.26 |
+| Median LOC/Function | 4.00 |
 | Imports | 7 |
 
 ## Code Smells

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-22_18-58-53_claim-office-example-mapping_exact-ptdd-v1-oc_gpt-6-1-sol-codex-4
 
-Generated: 2026-12-22T19:31:54+00:00
+Generated: 2026-12-24T03:55:07+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-22T19:31:54+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-22_18-58-53_claim-office-example-mapping_exact-ptdd-v1-oc_gpt-6-1-sol-codex-4
 
- ✓ src/claim-office.spec.ts  (46 tests) 3370ms
+ ✓ src/claim-office.spec.ts  (46 tests) 6168ms
 
  Test Files  1 passed (1)
       Tests  46 passed (46)
-   Start at  19:31:54
-   Duration  3.54s (transform 40ms, setup 0ms, collect 31ms, tests 3.37s, environment 0ms, prepare 46ms)
+   Start at  03:55:08
+   Duration  6.52s (transform 89ms, setup 1ms, collect 70ms, tests 6.17s, environment 0ms, prepare 106ms)
 ```
 
 ## Coverage

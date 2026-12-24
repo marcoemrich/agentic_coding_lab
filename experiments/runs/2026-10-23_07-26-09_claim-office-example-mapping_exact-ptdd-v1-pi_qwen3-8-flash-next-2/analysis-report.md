@@ -1,6 +1,6 @@
 # Analysis Report: 2026-10-23_07-26-09_claim-office-example-mapping_exact-ptdd-v1-pi_qwen3-8-flash-next-2
 
-Generated: 2026-10-23T07:54:10+00:00
+Generated: 2026-12-24T03:52:46+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-10-23T07:54:10+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-10-23_07-26-09_claim-office-example-mapping_exact-ptdd-v1-pi_qwen3-8-flash-next-2
 
- ✓ src/claim-office.spec.ts  (38 tests) 227ms
+ ✓ src/claim-office.spec.ts  (38 tests) 309ms
 
  Test Files  1 passed (1)
       Tests  38 passed (38)
-   Start at  07:54:11
-   Duration  518ms (transform 83ms, setup 0ms, collect 79ms, tests 227ms, environment 0ms, prepare 75ms)
+   Start at  03:52:47
+   Duration  745ms (transform 170ms, setup 0ms, collect 138ms, tests 309ms, environment 0ms, prepare 121ms)
 ```
 
 ## Coverage
@@ -69,8 +69,8 @@ Generated: 2026-10-23T07:54:10+00:00
 | LOC (non-blank) | 292 |
 | Functions | 25 |
 | Longest Function | 30 lines |
-| Avg LOC/Function | 5.64 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 8.20 |
+| Median LOC/Function | 6.00 |
 | Imports | 10 |
 
 ## Code Smells

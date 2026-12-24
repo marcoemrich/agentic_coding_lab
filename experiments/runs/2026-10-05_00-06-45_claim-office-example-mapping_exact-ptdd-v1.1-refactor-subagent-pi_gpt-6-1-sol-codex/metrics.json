@@ -43,7 +43,7 @@
     "cognitive_avg": 1.2,
     "cognitive_high_count": 0,
     "cost_usd": 4.485,
-    "mutation_score": 0.0,
+    "mutation_score": 0,
     "mutants_total": 115,
     "mutants_survived": 115,
     "mutants_no_coverage": 0
@@ -65,7 +65,8 @@
     "longest_function": 17,
     "avg_loc_per_function": 4.64,
     "median_loc_per_function": 3,
-    "imports": 18
+    "imports": 18,
+    "length_source": "eslint"
   },
   "unit_quality": {
     "units": 22,
@@ -101,7 +102,10 @@
     "avg_cycle_seconds": 0,
     "avg_red_seconds": 0,
     "avg_green_seconds": 0,
-    "avg_refactor_seconds": 0
+    "avg_refactor_seconds": 0,
+    "validation_tests": 0,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0
   },
   "analyze_status": "ok"
 }
