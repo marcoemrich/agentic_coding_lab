@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_14-40-54_claim-office-example-mapping_external-tcrdd-git-gamble-2026-09-14-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-14T16:00:09+00:00
+Generated: 2026-12-24T04:22:07+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-09-14T16:00:09+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_14-40-54_claim-office-example-mapping_external-tcrdd-git-gamble-2026-09-14-pi_gpt-5-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (12 tests) 7ms
- ✓ src/cli.spec.ts  (2 tests) 866ms
+ ✓ src/claim-office.spec.ts  (12 tests) 24ms
+ ✓ src/cli.spec.ts  (2 tests) 851ms
 
  Test Files  2 passed (2)
       Tests  14 passed (14)
-   Start at  16:00:10
-   Duration  1.25s (transform 111ms, setup 0ms, collect 119ms, tests 873ms, environment 0ms, prepare 199ms)
+   Start at  04:22:08
+   Duration  1.55s (transform 89ms, setup 1ms, collect 119ms, tests 875ms, environment 0ms, prepare 188ms)
 ```
 
 ## Coverage
@@ -68,10 +68,10 @@ Generated: 2026-09-14T16:00:09+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 114 |
-| Functions | 6 |
+| Functions | 5 |
 | Longest Function | 19 lines |
-| Avg LOC/Function | 10.00 |
-| Median LOC/Function | 9.00 |
+| Avg LOC/Function | 12.80 |
+| Median LOC/Function | 14.00 |
 | Imports | 2 |
 
 ## Code Smells

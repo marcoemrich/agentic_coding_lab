@@ -188,7 +188,7 @@ subagent refactors more, and the product barely changes.
 
 The price does change: 3.0× and 2.8× the list price, 2.2× the wall-clock on
 both katas. This is the pattern of RQ-workflow-axis-gpt6-sol, not the clear
-structural gain the same arm showed on GPT-5.6 Sol and native Opus 5
+structural gain the same arm showed on GPT-5.6 Sol
 (RQ-ptdd-refactor-subagent-cross-model F-1.7.1).
 
 ---

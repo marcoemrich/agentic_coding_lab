@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_23-38-56_claim-office-example-mapping_exact-tcr-v1-pi_gpt-5-6-sol-codex-5
 
-Generated: 2026-09-14T23:55:00+00:00
+Generated: 2026-12-24T04:23:55+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-14T23:55:00+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_23-38-56_claim-office-example-mapping_exact-tcr-v1-pi_gpt-5-6-sol-codex-5
 
- ✓ src/claim-office.spec.ts  (36 tests) 513ms
+ ✓ src/claim-office.spec.ts  (36 tests) 749ms
 
  Test Files  1 passed (1)
       Tests  36 passed (36)
-   Start at  23:55:01
-   Duration  782ms (transform 62ms, setup 0ms, collect 60ms, tests 513ms, environment 0ms, prepare 75ms)
+   Start at  04:23:56
+   Duration  1.11s (transform 132ms, setup 0ms, collect 131ms, tests 749ms, environment 0ms, prepare 88ms)
 ```
 
 ## Coverage
@@ -67,10 +67,10 @@ Generated: 2026-09-14T23:55:00+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 127 |
-| Functions | 7 |
-| Longest Function | 12 lines |
-| Avg LOC/Function | 6.14 |
-| Median LOC/Function | 7.00 |
+| Functions | 5 |
+| Longest Function | 19 lines |
+| Avg LOC/Function | 12.00 |
+| Median LOC/Function | 12.00 |
 | Imports | 2 |
 
 ## Code Smells

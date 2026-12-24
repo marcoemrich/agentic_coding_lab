@@ -2,7 +2,7 @@
 
 _How do first-party EXACT Coding TCR, classic TCR, and external TCRDD variants affect correctness, code quality, development behavior, and efficiency for SOL on pi, and how do their native-Git and tool-enforced execution strategies differ?_
 
-Generated: 2026-10-12T10:46:41Z
+Generated: 2026-12-24T04:37:53Z
 
 Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
@@ -89,22 +89,22 @@ Cells declared: 6 · matched runs: 30 · min_replicates: 5
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi   | gpt-5-6-sol-codex |   5 |      0 |   7.29 | 1.23 |
-| claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   6.8  | 0.39 |
-| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   8    | 2.13 |
-| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-pi     | gpt-5-6-sol-codex |   5 |      0 |   8    | 1.14 |
-| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-pi      | gpt-5-6-sol-codex |   5 |      0 |   9.81 | 2.85 |
-| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-pi | gpt-5-6-sol-codex |   5 |      0 |   8.31 | 1.35 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi   | gpt-5-6-sol-codex |   5 |      0 |   9.02 | 2.48 |
+| claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   9.3  | 1.4  |
+| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |  10.73 | 1.73 |
+| claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-pi     | gpt-5-6-sol-codex |   5 |      0 |   9.24 | 0.97 |
+| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-pi      | gpt-5-6-sol-codex |   5 |      0 |  14.15 | 5.05 |
+| claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-pi | gpt-5-6-sol-codex |   5 |      0 |  11.48 | 2.68 |
 
 ### longest_function
 
 | kata                         | cell_workflow                           | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:----------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi   | gpt-5-6-sol-codex |   5 |      0 |   20.2 | 3.27 |
+| claim-office-example-mapping | baseline-inline-tdd-v1.1-local-git-pi   | gpt-5-6-sol-codex |   5 |      0 |   21.2 | 3.56 |
 | claim-office-example-mapping | exact-sol-v1.3.2-local-git-control-pi   | gpt-5-6-sol-codex |   5 |      0 |   16.2 | 1.3  |
-| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   18.2 | 6.91 |
+| claim-office-example-mapping | exact-tcr-v1-pi                         | gpt-5-6-sol-codex |   5 |      0 |   19.6 | 5.98 |
 | claim-office-example-mapping | external-tcr-kentbeck-2026-09-14-pi     | gpt-5-6-sol-codex |   5 |      0 |   22   | 6.44 |
-| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-pi      | gpt-5-6-sol-codex |   5 |      0 |   18.6 | 2.61 |
+| claim-office-example-mapping | external-tcrdd-bsene-2026-09-14-pi      | gpt-5-6-sol-codex |   5 |      0 |   20.6 | 5.81 |
 | claim-office-example-mapping | external-tcrdd-git-gamble-2026-09-14-pi | gpt-5-6-sol-codex |   5 |      0 |   17.4 | 1.67 |
 
 ### cognitive_max

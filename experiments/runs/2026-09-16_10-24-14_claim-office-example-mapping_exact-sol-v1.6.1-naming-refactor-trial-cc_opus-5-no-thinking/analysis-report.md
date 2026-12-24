@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_10-24-14_claim-office-example-mapping_exact-sol-v1.6.1-naming-refactor-trial-cc_opus-5-no-thinking
 
-Generated: 2026-09-16T10:38:26+00:00
+Generated: 2026-12-24T04:25:16+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-16T10:38:26+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_10-24-14_claim-office-example-mapping_exact-sol-v1.6.1-naming-refactor-trial-cc_opus-5-no-thinking
 
- ✓ src/claimOffice.spec.ts  (54 tests) 3000ms
+ ✓ src/claimOffice.spec.ts  (54 tests) 3840ms
 
  Test Files  1 passed (1)
       Tests  54 passed (54)
-   Start at  10:38:27
-   Duration  3.29s (transform 77ms, setup 0ms, collect 80ms, tests 3.00s, environment 0ms, prepare 73ms)
+   Start at  04:25:18
+   Duration  4.24s (transform 98ms, setup 0ms, collect 97ms, tests 3.84s, environment 0ms, prepare 112ms)
 ```
 
 ## Coverage

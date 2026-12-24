@@ -176,8 +176,9 @@ is indistinguishable from PTDD's 154.0 while its `cognitive_max` is 2.4× higher
 
 ## F-1.11.3 — Isolating the Refactor phase does not replicate on GPT-6 Sol
 
-On GPT-5.6 Sol and native Opus 5 the isolated refactor subagent improved every
-structural measure (`RQ-ptdd-refactor-subagent-cross-model`, F-1.7.1). On
+On GPT-5.6 Sol the isolated refactor subagent improved every structural measure,
+on native Opus 5 the average and median function length
+(`RQ-ptdd-refactor-subagent-cross-model`, F-1.7.1). On
 GPT-6 Sol that result holds only on the small kata, and only in part.
 
 | Measure | Claim Office P → P+S | Game of Life P → P+S |

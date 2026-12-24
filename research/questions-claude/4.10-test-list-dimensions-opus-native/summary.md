@@ -2,7 +2,7 @@
 
 _On native Opus 5, does an independent-dimensions cross-check in the SOL PTDD test-list phase improve external completeness without sacrificing the workflow's efficiency advantage or code quality?_
 
-Generated: 2026-10-12T10:46:29Z
+Generated: 2026-12-24T04:37:51Z
 
 Cells declared: 2 · matched runs: 20 · min_replicates: 5
 
@@ -47,21 +47,21 @@ Cells declared: 2 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   5.53 | 0.65 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   5.95 | 0.93 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   5.92 | 0.77 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   6.16 | 0.81 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   4.55 | 1.12 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   4.7  | 1.27 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   4.95 | 1.12 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   5.3  | 0.79 |
 
 ### longest_function
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   17.7 | 6.25 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-cc | opus-5-no-thinking |  10 |      0 |   18.7 | 5.38 |
 | claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   18.9 | 5.26 |
 
 ### cognitive_max

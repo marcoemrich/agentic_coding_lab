@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_10-38-54_claim-office-example-mapping_exact-sol-v1.6.1-naming-refactor-trial-cc_opus-5-no-thinking
 
-Generated: 2026-09-16T11:02:00+00:00
+Generated: 2026-12-24T04:25:47+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-16T11:02:00+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_10-38-54_claim-office-example-mapping_exact-sol-v1.6.1-naming-refactor-trial-cc_opus-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (57 tests) 2088ms
+ ✓ src/claim-office.spec.ts  (57 tests) 2697ms
 
  Test Files  1 passed (1)
       Tests  57 passed (57)
-   Start at  11:02:01
-   Duration  2.40s (transform 92ms, setup 0ms, collect 87ms, tests 2.09s, environment 0ms, prepare 82ms)
+   Start at  04:25:48
+   Duration  3.07s (transform 112ms, setup 0ms, collect 114ms, tests 2.70s, environment 0ms, prepare 95ms)
 ```
 
 ## Coverage
@@ -69,8 +69,8 @@ Generated: 2026-09-16T11:02:00+00:00
 | LOC (non-blank) | 258 |
 | Functions | 16 |
 | Longest Function | 27 lines |
-| Avg LOC/Function | 6.81 |
-| Median LOC/Function | 5.00 |
+| Avg LOC/Function | 10.00 |
+| Median LOC/Function | 7.00 |
 | Imports | 1 |
 
 ## Code Smells

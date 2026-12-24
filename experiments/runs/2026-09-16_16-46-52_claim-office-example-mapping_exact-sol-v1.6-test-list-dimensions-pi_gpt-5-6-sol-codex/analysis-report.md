@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_16-46-52_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-22T17:01:31+02:00
+Generated: 2026-12-24T04:28:34+00:00
 
 ## Configuration
 
@@ -29,20 +29,19 @@ Generated: 2026-09-22T17:01:31+02:00
 **Status**: ✅ All tests passing (39 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_16-46-52_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-16_16-46-52_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_16-46-52_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_16-46-52_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (39 tests) 2396ms
+ ✓ src/claim-office.spec.ts  (39 tests) 911ms
 
  Test Files  1 passed (1)
       Tests  39 passed (39)
-   Start at  17:01:33
-   Duration  2.81s (transform 85ms, setup 0ms, collect 78ms, tests 2.40s, environment 0ms, prepare 92ms)
+   Start at  04:28:36
+   Duration  1.26s (transform 99ms, setup 0ms, collect 78ms, tests 911ms, environment 0ms, prepare 103ms)
 ```
 
 ## Coverage
@@ -68,10 +67,10 @@ Generated: 2026-09-22T17:01:31+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 127 |
-| Functions | 8 |
-| Longest Function | 18 lines |
-| Avg LOC/Function | 8.00 |
-| Median LOC/Function | 7.50 |
+| Functions | 6 |
+| Longest Function | 20 lines |
+| Avg LOC/Function | 12.50 |
+| Median LOC/Function | 12.00 |
 | Imports | 2 |
 
 ## Code Smells
@@ -106,9 +105,9 @@ Generated: 2026-09-22T17:01:31+02:00
 |--------|-------|
 | Cycle Count | 39 |
 | Avg Cycle Time | 0.00s |
-| Avg Red Phase | 0.0s |
-| Avg Green Phase | 0.0s |
-| Avg Refactor Phase | 0.0s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
 
 ### Prediction Accuracy (Guessing Game) — Self-Reported
 

@@ -13,9 +13,9 @@ Both cells use `claim-office-example-mapping` with `gpt-5-6-sol-codex` through p
 | Completed within budget | 100% | 100% |
 | Executable tests | 35.8 ± 1.55 | 42.0 ± 3.59 |
 | Test LoC | 218.3 ± 47.8 | 220.6 ± 71.3 |
-| Mean LoC/function ↓ | 5.72 ± 0.52 | 6.42 ± 1.24 |
-| Median LoC/function ↓ | 4.35 ± 0.58 | 5.30 ± 1.96 |
-| `longest_function` ↓ | 16.8 ± 1.69 | 18.4 ± 2.37 |
+| Mean LoC/function ↓ | 6.91 ± 1.27 | 7.97 ± 2.28 |
+| Median LoC/function ↓ | 5.80 ± 1.21 | 7.10 ± 2.69 |
+| `longest_function` ↓ | 16.8 ± 1.69 | 18.7 ± 2.26 |
 | `cognitive_max` ↓ | 3.70 ± 0.95 | 3.90 ± 1.10 |
 | `mccabe_max` ↓ | 4.30 ± 1.16 | 5.00 ± 1.56 |
 | Smell Total ↓ | 0 | 0 |
@@ -62,9 +62,9 @@ The v1.6 product has slightly longer functions and slightly higher peak metrics,
 
 | Product metric | v1.5 | v1.6 |
 |---|---:|---:|
-| Mean LoC/function | 5.72 ± 0.52 | 6.42 ± 1.24 |
-| Median LoC/function | 4.35 ± 0.58 | 5.30 ± 1.96 |
-| `longest_function` | 16.8 ± 1.69 | 18.4 ± 2.37 |
+| Mean LoC/function | 6.91 ± 1.27 | 7.97 ± 2.28 |
+| Median LoC/function | 5.80 ± 1.21 | 7.10 ± 2.69 |
+| `longest_function` | 16.8 ± 1.69 | 18.7 ± 2.26 |
 | `cognitive_max` | 3.70 ± 0.95 | 3.90 ± 1.10 |
 | `mccabe_max` | 4.30 ± 1.16 | 5.00 ± 1.56 |
 | Smell Total | 0 | 0 |

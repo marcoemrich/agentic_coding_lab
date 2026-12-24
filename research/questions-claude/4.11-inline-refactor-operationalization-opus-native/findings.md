@@ -9,10 +9,10 @@ Both cells use `claim-office-example-mapping`, native `opus-5-no-thinking`, and 
 | Correctness (external) ↑ | 0.99 ± 0.02 | 0.99 ± 0.03 |
 | Internal tests passing | 100% | 100% |
 | Completed within budget | 100% | 100% |
-| Mean LoC/function ↓ | 5.95 ± 0.93 | 6.76 ± 0.59 |
-| Median LoC/function ↓ | 4.70 ± 1.27 | 6.20 ± 0.84 |
+| Mean LoC/function ↓ | 6.16 ± 0.81 | 7.96 ± 1.52 |
+| Median LoC/function ↓ | 5.30 ± 0.79 | 7.00 ± 1.22 |
 | Longest function ↓ | 18.9 ± 5.26 | 22.2 ± 3.83 |
-| Functions | 25.3 ± 4.42 | 21.8 ± 3.63 |
+| Functions | 26.3 ± 4.06 | 21.8 ± 3.63 |
 | `longest_function` ↓ | 18.9 ± 5.26 | 22.2 ± 3.83 |
 | `cognitive_max` ↓ | 2.80 ± 0.63 | 3.00 ± 0.00 |
 | `mccabe_max` ↓ | 3.30 ± 0.48 | 3.60 ± 0.55 |
@@ -27,14 +27,14 @@ No trophy is awarded: the treatment does not produce a resolved improvement beyo
 
 ## F-4.11.1 — Inline operationalization does not reproduce the Opus default's decomposition
 
-The naming-first mandatory trial moves every typical-size indicator away from the intended direction. Differences overlap the small-sample spread, but there is no positive decomposition signal.
+The naming-first mandatory trial moves every typical-size indicator away from the intended direction. On the mean and the median the gap exceeds the larger standard deviation; on the longest function and the function count it does not. No indicator points in the intended direction.
 
 | Decomposition metric (lower is better) | v1.6 | v1.6.1 |
 |---|---:|---:|
-| Mean LoC/function | 5.95 ± 0.93 | 6.76 ± 0.59 |
-| Median LoC/function | 4.70 ± 1.27 | 6.20 ± 0.84 |
+| Mean LoC/function | 6.16 ± 0.81 | 7.96 ± 1.52 |
+| Median LoC/function | 5.30 ± 0.79 | 7.00 ± 1.22 |
 | Longest function | 18.9 ± 5.26 | 22.2 ± 3.83 |
-| Functions | 25.3 ± 4.42 | 21.8 ± 3.63 |
+| Functions | 26.3 ± 4.06 | 21.8 ± 3.63 |
 
 The treatment produces fewer rather than more functions, and those functions are longer. Transcript inspection confirms that the model did execute both retained and undone trials, so the null result is not explained by wholly ignoring the prompt. Prompt-level operationalization alone is therefore insufficient to approach the finer decomposition of the isolated-refactor Opus workflow.
 

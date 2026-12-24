@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-15_16-55-12_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-pi_gpt-5-6-sol-codex-2
 
-Generated: 2026-09-15T17:16:43+00:00
+Generated: 2026-12-24T04:22:54+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-15T17:16:43+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-15_16-55-12_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-pi_gpt-5-6-sol-codex-2
 
- ✓ src/claim-office.spec.ts  (34 tests) 2897ms
+ ✓ src/claim-office.spec.ts  (34 tests) 3059ms
 
  Test Files  1 passed (1)
       Tests  34 passed (34)
-   Start at  17:16:44
-   Duration  3.20s (transform 71ms, setup 0ms, collect 68ms, tests 2.90s, environment 0ms, prepare 74ms)
+   Start at  04:22:56
+   Duration  3.43s (transform 85ms, setup 0ms, collect 100ms, tests 3.06s, environment 0ms, prepare 114ms)
 ```
 
 ## Coverage

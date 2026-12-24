@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-22_13-53-13_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
-Generated: 2026-09-22T13:56:36+00:00
+Generated: 2026-12-24T04:31:40+00:00
 
 ## Configuration
 
@@ -36,15 +36,15 @@ Generated: 2026-09-22T13:56:36+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-22_13-53-13_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
- ✓ src/claim.spec.ts  (19 tests) 6ms
+ ✓ src/claim.spec.ts  (19 tests) 7ms
  ✓ src/premium.spec.ts  (20 tests) 5ms
  ✓ src/scenario.spec.ts  (5 tests) 4ms
- ✓ src/cli.spec.ts  (3 tests) 1531ms
+ ✓ src/cli.spec.ts  (3 tests) 1839ms
 
  Test Files  4 passed (4)
       Tests  47 passed (47)
-   Start at  13:56:37
-   Duration  2.47s (transform 83ms, setup 1ms, collect 106ms, tests 1.55s, environment 1ms, prepare 284ms)
+   Start at  04:31:42
+   Duration  2.99s (transform 100ms, setup 1ms, collect 144ms, tests 1.85s, environment 1ms, prepare 397ms)
 ```
 
 ## Coverage
@@ -72,7 +72,7 @@ Generated: 2026-09-22T13:56:36+00:00
 | LOC (non-blank) | 190 |
 | Functions | 15 |
 | Longest Function | 18 lines |
-| Avg LOC/Function | 6.93 |
+| Avg LOC/Function | 7.67 |
 | Median LOC/Function | 5.00 |
 | Imports | 4 |
 

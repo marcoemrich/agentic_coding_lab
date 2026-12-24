@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_16-24-39_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking-4
 
-Generated: 2026-09-16T16:44:29+00:00
+Generated: 2026-12-24T04:28:23+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-16T16:44:29+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_16-24-39_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking-4
 
- ✓ src/claim-office.spec.ts  (48 tests) 746ms
+ ✓ src/claim-office.spec.ts  (48 tests) 958ms
 
  Test Files  1 passed (1)
       Tests  48 passed (48)
-   Start at  16:44:30
-   Duration  1.32s (transform 174ms, setup 0ms, collect 184ms, tests 746ms, environment 0ms, prepare 158ms)
+   Start at  04:28:24
+   Duration  1.54s (transform 248ms, setup 0ms, collect 260ms, tests 958ms, environment 0ms, prepare 138ms)
 ```
 
 ## Coverage

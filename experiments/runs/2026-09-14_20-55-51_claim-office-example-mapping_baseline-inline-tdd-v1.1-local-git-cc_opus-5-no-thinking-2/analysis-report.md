@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-2
 
-Generated: 2026-09-22T16:49:49+02:00
+Generated: 2026-12-24T04:21:17+00:00
 
 ## Configuration
 
@@ -29,24 +29,23 @@ Generated: 2026-09-22T16:49:49+02:00
 **Status**: ✅ All tests passing (52 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-2
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-2
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-2
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking-2
 
- ✓ src/premium.spec.ts  (24 tests) 8ms
- ✓ src/scenario.spec.ts  (5 tests) 8ms
- ✓ src/policy.spec.ts  (8 tests) 9ms
- ✓ src/claim.spec.ts  (11 tests) 5ms
- ✓ src/cli.spec.ts  (4 tests) 3876ms
+ ✓ src/premium.spec.ts  (24 tests) 5ms
+ ✓ src/policy.spec.ts  (8 tests) 5ms
+ ✓ src/scenario.spec.ts  (5 tests) 5ms
+ ✓ src/cli.spec.ts  (4 tests) 2541ms
+ ✓ src/claim.spec.ts  (11 tests) 6ms
 
  Test Files  5 passed (5)
       Tests  52 passed (52)
-   Start at  16:49:51
-   Duration  4.75s (transform 235ms, setup 0ms, collect 339ms, tests 3.91s, environment 1ms, prepare 591ms)
+   Start at  04:21:18
+   Duration  3.95s (transform 136ms, setup 1ms, collect 179ms, tests 2.56s, environment 1ms, prepare 476ms)
 ```
 
 ## Coverage
@@ -72,10 +71,10 @@ Generated: 2026-09-22T16:49:49+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 291 |
-| Functions | 17 |
+| Functions | 23 |
 | Longest Function | 28 lines |
-| Avg LOC/Function | 7.41 |
-| Median LOC/Function | 5.00 |
+| Avg LOC/Function | 7.30 |
+| Median LOC/Function | 4.00 |
 | Imports | 9 |
 
 ## Code Smells

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-23T06:56:55+02:00
+Generated: 2026-12-24T04:26:42+00:00
 
 ## Configuration
 
@@ -30,18 +30,18 @@ Generated: 2026-09-23T06:56:55+02:00
 
 ```
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (48 tests) 10755ms
+ ✓ src/claim-office.spec.ts  (48 tests) 4212ms
 
  Test Files  1 passed (1)
       Tests  48 passed (48)
-   Start at  06:56:57
-   Duration  11.19s (transform 96ms, setup 0ms, collect 76ms, tests 10.76s, environment 0ms, prepare 97ms)
+   Start at  04:26:43
+   Duration  4.61s (transform 75ms, setup 1ms, collect 83ms, tests 4.21s, environment 0ms, prepare 104ms)
 ```
 
 ## Coverage
@@ -69,8 +69,8 @@ Generated: 2026-09-23T06:56:55+02:00
 | LOC (non-blank) | 161 |
 | Functions | 15 |
 | Longest Function | 19 lines |
-| Avg LOC/Function | 5.67 |
-| Median LOC/Function | 5.00 |
+| Avg LOC/Function | 6.47 |
+| Median LOC/Function | 6.00 |
 | Imports | 1 |
 
 ## Code Smells
@@ -105,9 +105,9 @@ Generated: 2026-09-23T06:56:55+02:00
 |--------|-------|
 | Cycle Count | 48 |
 | Avg Cycle Time | 0.00s |
-| Avg Red Phase | 0.0s |
-| Avg Green Phase | 0.0s |
-| Avg Refactor Phase | 0.0s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
 
 ### Prediction Accuracy (Guessing Game) — Self-Reported
 

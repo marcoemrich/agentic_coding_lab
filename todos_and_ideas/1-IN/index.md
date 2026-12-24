@@ -32,14 +32,17 @@
   On the new measurement (`clean_code.length_source`): RQ-tdd-vs-vibe-opus56,
   RQ-models-ptdd-v12, RQ-ptdd-v12-refactor, RQ-ptdd-verification-split,
   RQ-opus55-current-workflow, RQ-old-vs-new-exact-line-opus55, RQ-tdd-workflow-comparison-opus55,
-  RQ-current-models-ptdd, RQ-refactor-subagent-oc-vs-pi and RQ-workflow-axis-gpt61-sol.
+  RQ-current-models-ptdd, RQ-refactor-subagent-oc-vs-pi, RQ-workflow-axis-gpt61-sol,
+  RQ-exact-coding-typescript, RQ-ptdd-refactor-subagent-cross-model, RQ-tcr-variants-sol,
+  RQ-gpt6-sol-vs-gpt56-sol, RQ-inline-refactor-operationalization-opus-native and the three
+  RQ-test-list-dimensions-{opus-native,sol-pi,replication}.
   - Next, the RQs with a high share of affected runs whose findings cite these metrics:
     RQ dirs workflow-dev/1.20, 1.19, 1.17, 1.8, 1.7, questions-opencode/1.1,
     questions-claude/2.3, 2.1, 4.9, 4.5, questions-pi/1.6, 1.2.
-  - First: RQ dirs questions-cross/1.10 (published) and workflow-dev/1.25. Their Opus 5 cells
-    already mix both measurements, and their findings still quote the old length values.
-    44 runs are left, shared with questions-claude/4.10, 4.11, questions-cross/1.6 and
-    questions-pi/1.7, 1.8, 1.10.
+  - First: RQ dirs questions-claude/4.9 and questions-pi/1.11 (both published), workflow-dev/1.23
+    and 1.24. Some of their cells already mix both measurements, and their findings still quote
+    the old length values. 99 runs are left there; doing them pulls in questions-claude/2.3 and
+    4.5, workflow-dev/1.19 and 1.20.
   - Any other RQ that shares runs mixes both measurements on their next
     aggregation. Check `length_source` before reading their length columns.
   - Runs without `node_modules` need a reinstall first, or stay on the old counter.

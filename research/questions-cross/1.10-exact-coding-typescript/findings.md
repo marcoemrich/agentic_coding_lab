@@ -65,16 +65,16 @@ in the "Completed within budget" row (9 of 12 attempts, F-1.10.4).
 | `mccabe_max` | 5.30 ± 1.16 | **3.33 ± 0.49** 🏆 | **3.22 ± 0.44** 🏆 |
 | `mccabe_avg` | 2.02 ± 0.18 | 1.57 ± 0.11 | **1.36 ± 0.09** 🏆 |
 | Smell Total | 0.10 ± 0.32 | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 |
-| `unit_size_max` | 24.30 ± 4.14 | 17.93 ± 4.93 | **14.11 ± 3.06** 🏆 |
-| `unit_size_avg` | 7.80 ± 0.78 | 5.82 ± 0.78 | **4.69 ± 0.36** 🏆 |
-| `unit_size_median` | 5.45 ± 0.96 | 4.63 ± 1.16 | **3.22 ± 0.36** 🏆 |
+| `unit_size_max` | 24.30 ± 4.14 | **17.93 ± 4.93** 🏆 | **18.22 ± 7.16** 🏆 |
+| `unit_size_avg` | 8.56 ± 1.19 | 6.00 ± 0.70 | **5.11 ± 0.42** 🏆 |
+| `unit_size_median` | 6.05 ± 1.54 | 5.10 ± 0.87 | **3.33 ± 0.43** 🏆 |
 | Mutation Score | **0.93 ± 0.05** 🏆 | **0.94 ± 0.05** 🏆 | 0.88 ± 0.08 |
 | `duration_seconds` | **298.40 ± 68.09** 🏆 | 1234.40 ± 267.31 | 4901.56 ± 1191.11 |
 | `cost_usd` | **3.47 ± 0.85** 🏆 | 16.38 ± 3.65 | 64.39 ± 16.32 |
 | *Production LoC* | 293.90 ± 41.20 | 308.27 ± 36.23 | 575.33 ± 93.19 |
 | *Code Mass (APP)* | 721.10 ± 43.97 | 712.67 ± 70.77 | 920.89 ± 103.10 |
 | *Test LoC* | 424.90 ± 62.45 | 630.60 ± 232.13 | 451.33 ± 61.09 |
-| *`unit_count`* | 16.20 ± 1.62 | 25.87 ± 4.03 | 39.00 ± 5.70 |
+| *`unit_count`* | 17.20 ± 2.39 | 27.27 ± 3.90 | 41.56 ± 3.43 |
 | *`mutants_total` / survived* | 133.30 / 9.80 | 135.20 / 8.40 | 160.44 / 19.11 |
 | *of those uncovered* | 1.00 ± 1.33 | 4.27 ± 5.79 | 11.56 ± 11.77 |
 | *`total_tokens`* | 3.05 M | 21.77 M | 68.44 M |
@@ -82,8 +82,9 @@ in the "Completed within budget" row (9 of 12 attempts, F-1.10.4).
 `cognitive_max`, `cognitive_avg` and `mccabe_max` carry two trophies: the gap
 between EXACT v1 and EXACT v1.1 (0.07, 0.18, 0.11) is smaller than EXACT v1.1's
 own standard deviation, so those rows read as no effect between the two EXACT
-arms. On `mccabe_avg` and the three unit-size rows the gap exceeds it, and EXACT
-v1.1 wins alone. Mutation Score is shared by Inline and EXACT v1 (0.93 and 0.94);
+arms. The same holds for `unit_size_max`, where EXACT v1 is ahead by 0.29. On
+`mccabe_avg`, `unit_size_avg` and `unit_size_median` the gap exceeds it, and
+EXACT v1.1 wins alone. Mutation Score is shared by Inline and EXACT v1 (0.93 and 0.94);
 EXACT v1.1 at 0.88 trails EXACT v1 by more than EXACT v1's standard deviation.
 
 ### GPT-5.6 SOL — pi
@@ -97,16 +98,16 @@ EXACT v1.1 at 0.88 trails EXACT v1 by more than EXACT v1's standard deviation.
 | `mccabe_max` | 8.40 ± 3.58 | 4.73 ± 1.44 | **3.60 ± 0.55** 🏆 |
 | `mccabe_avg` | 2.91 ± 0.50 | 1.74 ± 0.27 | **1.37 ± 0.09** 🏆 |
 | Smell Total | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 |
-| `unit_size_max` | 20.20 ± 3.27 | **17.80 ± 2.93** 🏆 | **15.80 ± 3.56** 🏆 |
-| `unit_size_avg` | 7.29 ± 1.23 | 6.14 ± 1.09 | **4.21 ± 0.40** 🏆 |
-| `unit_size_median` | 6.70 ± 2.54 | 5.00 ± 1.66 | **3.00 ± 0.00** 🏆 |
+| `unit_size_max` | 21.20 ± 3.56 | **18.00 ± 2.93** 🏆 | **15.80 ± 3.56** 🏆 |
+| `unit_size_avg` | 9.02 ± 2.48 | 7.40 ± 2.07 | **4.70 ± 0.64** 🏆 |
+| `unit_size_median` | 7.70 ± 2.95 | 6.47 ± 2.39 | **3.30 ± 0.45** 🏆 |
 | Mutation Score | 0.77 ± 0.04 | **0.863 ± 0.045** 🏆 *(n=14)* | **0.88 ± 0.02** 🏆 *(n=4)* |
 | `duration_seconds` | **278.20 ± 40.71** 🏆 | 1573.93 ± 495.01 | 4927.00 ± 610.52 |
 | `cost_usd` | **0.60 ± 0.09** 🏆 | 4.67 ± 2.62 | 18.27 ± 3.05 |
 | *Production LoC* | 197.00 ± 14.23 | 169.00 ± 34.15 | 265.20 ± 32.51 |
 | *Code Mass (APP)* | 770.20 ± 73.72 | 616.47 ± 87.10 | 685.40 ± 63.25 |
 | *Test LoC* | 122.60 ± 27.31 | 217.60 ± 78.21 | 266.40 ± 70.77 |
-| *`unit_count`* | 16.40 ± 4.83 | 14.60 ± 4.50 | 32.20 ± 4.66 |
+| *`unit_count`* | 15.00 ± 4.18 | 13.60 ± 4.94 | 31.60 ± 4.16 |
 | *`mutants_total` / survived* | 204.00 / 47.60 | 128.00 / 17.6 *(n=14)* | 143.00 / 16.8 *(n=4)* |
 | *of those uncovered* | 12.20 ± 8.07 | 4.9 *(n=14)* | 4.00 ± 1.41 *(n=4)* |
 | *`total_tokens`* | 0.34 M | 6.72 M | 17.52 M |
@@ -123,18 +124,21 @@ Both gaps are instrument failures, not workflow outcomes — see
 ## F-1.10.1 — EXACT Coding lowers complexity and unit size on both models
 
 The effect that motivated this RQ is present, on every complexity and size
-measure, for both models, and it is monotone across the three methods.
+measure, for both models. It is monotone across the three methods except for
+`unit_size_max` on Opus, which stops improving after EXACT v1 (24.30 → 17.93 →
+18.22).
 
 | Measure | Opus: Inline → v1 → v1.1 | SOL: Inline → v1 → v1.1 |
 |---|---|---|
 | `cognitive_max` | 6.10 → 3.07 → 3.00 | 6.60 → 4.07 → 2.60 |
 | `cognitive_avg` | 2.46 → 1.48 → 1.30 | 2.77 → 1.86 → 1.24 |
 | `mccabe_max` | 5.30 → 3.33 → 3.22 | 8.40 → 4.73 → 3.60 |
-| `unit_size_avg` | 7.80 → 5.82 → 4.69 | 7.29 → 6.14 → 4.21 |
+| `unit_size_avg` | 8.56 → 6.00 → 5.11 | 9.02 → 7.40 → 4.70 |
 
 The first step carries most of it. `cognitive_max` halves between Inline and
 EXACT v1 on Opus (6.10 → 3.07) and falls by 38 % on SOL (6.60 → 4.07);
-`cognitive_avg` drops by 40 % and 33 % respectively. Every one of these gaps
+`cognitive_avg` drops by 40 % and 33 % respectively. Every one of these
+complexity gaps
 exceeds the standard deviation of both cells involved.
 
 The direction is the same on both models, which is what makes it a property of
@@ -147,25 +151,26 @@ the method rather than of one harness. The *size* of the step differs — see
 
 ## F-1.10.2 — The isolated Refactor subagent buys flatness by producing more code, not simpler code
 
-On Opus the second structural step improves every per-function measure while the
-product grows sharply:
+On Opus the second structural step shortens the average and the median function
+while the product grows sharply:
 
 | | EXACT v1 | EXACT v1.1 | change |
 |---|---:|---:|---|
-| `unit_size_avg` | 5.82 | 4.69 | −19 % |
-| `unit_count` | 25.87 | 39.00 | +51 % |
+| `unit_size_avg` | 6.00 | 5.11 | −15 % |
+| `unit_count` | 27.27 | 41.56 | +52 % |
 | Production LoC | 308.27 | 575.33 | +87 % |
 | Code Mass (APP) | 712.67 | 920.89 | +29 % |
 
-Production LoC nearly doubles while the average unit shrinks by a fifth.
+Production LoC nearly doubles while the average unit shrinks by 15 % and the
+longest one does not shrink at all.
 The isolated Refactor phase is therefore not simplifying the solution; it is
-splitting it into more and smaller pieces and adding code in the process. Every
-per-function metric rewards that, and no per-function metric can distinguish it
+splitting it into more and smaller pieces and adding code in the process.
+Per-function averages reward that, and no per-function metric can distinguish it
 from genuine simplification — which is why Production LoC, Code Mass (APP) and
 `unit_count` are reported alongside and carry no trophy.
 
-The same shape appears on SOL but weaker in code volume: `unit_count` 14.60 →
-32.20 with Production LoC 169.00 → 265.20 (+57 %), and Code Mass (APP) rises by
+The same shape appears on SOL but weaker in code volume: `unit_count` 13.60 →
+31.60 with Production LoC 169.00 → 265.20 (+57 %), and Code Mass (APP) rises by
 11 % against 29 % on Opus. On neither model does the extra structure buy
 correctness: Opus finishes at 0.99 against 1.00 and SOL stays at 1.00.
 
@@ -196,7 +201,7 @@ increase in Production LoC, three budget failures in twelve attempts and 3.9×
 the money.
 
 On SOL, EXACT v1 stops at 4.07 and `mccabe_max` 4.73, leaving real headroom, and
-v1.1 closes most of it — `mccabe_max` 4.73 → 3.60, `unit_size_avg` 6.14 → 4.21 —
+v1.1 closes most of it — `mccabe_max` 4.73 → 3.60, `unit_size_avg` 7.40 → 4.70 —
 without a correctness or budget penalty.
 
 **H4 is confirmed:** the size of the method effect differs by model. The

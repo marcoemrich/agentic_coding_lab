@@ -2,7 +2,7 @@
 
 _On native Opus 5, can naming-first and a mandatory inline refactoring trial improve SOL PTDD v1.6 decomposition without paying the isolated-subagent cost of the Opus default?_
 
-Generated: 2026-10-12T10:46:29Z
+Generated: 2026-12-24T04:37:51Z
 
 Cells declared: 2 · matched runs: 15 · min_replicates: 5
 
@@ -47,15 +47,15 @@ Cells declared: 2 · matched runs: 15 · min_replicates: 5
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   5.95 | 0.93 |
-| claim-office-example-mapping | exact-sol-v1.6.1-naming-refactor-trial-cc | opus-5-no-thinking |   5 |      0 |   6.76 | 0.59 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   6.16 | 0.81 |
+| claim-office-example-mapping | exact-sol-v1.6.1-naming-refactor-trial-cc | opus-5-no-thinking |   5 |      0 |   7.96 | 1.52 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |    4.7 | 1.27 |
-| claim-office-example-mapping | exact-sol-v1.6.1-naming-refactor-trial-cc | opus-5-no-thinking |   5 |      0 |    6.2 | 0.84 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |    5.3 | 0.79 |
+| claim-office-example-mapping | exact-sol-v1.6.1-naming-refactor-trial-cc | opus-5-no-thinking |   5 |      0 |    7   | 1.22 |
 
 ### longest_function
 
@@ -68,7 +68,7 @@ Cells declared: 2 · matched runs: 15 · min_replicates: 5
 
 | kata                         | cell_workflow                             | cell_model         |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:-------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   25.3 | 4.42 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-cc    | opus-5-no-thinking |  10 |      0 |   26.3 | 4.06 |
 | claim-office-example-mapping | exact-sol-v1.6.1-naming-refactor-trial-cc | opus-5-no-thinking |   5 |      0 |   21.8 | 3.63 |
 
 ### cognitive_max

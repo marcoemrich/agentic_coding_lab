@@ -13,9 +13,9 @@ Each cell pools two batches of five runs on Claude Code 2.1.267: this RQ's own b
 | Completed within budget | 100% | 100% |
 | Executable tests | 52.0 ± 3.2 | 61.2 ± 6.7 |
 | Test LoC | 457.0 ± 131.8 | 599.1 ± 258.6 |
-| Mean LoC/function ↓ | 5.53 ± 0.65 | 5.95 ± 0.93 |
-| Median LoC/function ↓ | 4.55 ± 1.12 | 4.70 ± 1.27 |
-| `longest_function` ↓ | 17.7 ± 6.25 | 18.9 ± 5.26 |
+| Mean LoC/function ↓ | 5.92 ± 0.77 | 6.16 ± 0.81 |
+| Median LoC/function ↓ | 4.95 ± 1.12 | 5.30 ± 0.79 |
+| `longest_function` ↓ | 18.7 ± 5.38 | 18.9 ± 5.26 |
 | `cognitive_max` ↓ | 2.80 ± 0.63 | 2.80 ± 0.63 |
 | `cognitive_avg` ↓ | 1.52 ± 0.21 | 1.47 ± 0.26 |
 | `mccabe_max` ↓ | 3.30 ± 0.95 | 3.30 ± 0.48 |
@@ -64,9 +64,9 @@ The dimensions cross-check changes test planning but produces no resolved static
 
 | Product metric | v1.5 | v1.6 |
 |---|---:|---:|
-| Mean LoC/function | 5.53 ± 0.65 | 5.95 ± 0.93 |
-| Median LoC/function | 4.55 ± 1.12 | 4.70 ± 1.27 |
-| `longest_function` | 17.7 ± 6.25 | 18.9 ± 5.26 |
+| Mean LoC/function | 5.92 ± 0.77 | 6.16 ± 0.81 |
+| Median LoC/function | 4.95 ± 1.12 | 5.30 ± 0.79 |
+| `longest_function` | 18.7 ± 5.38 | 18.9 ± 5.26 |
 | `cognitive_max` | 2.80 ± 0.63 | 2.80 ± 0.63 |
 | `cognitive_avg` | 1.52 ± 0.21 | 1.47 ± 0.26 |
 | `mccabe_max` | 3.30 ± 0.95 | 3.30 ± 0.48 |

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_16-24-39_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking
 
-Generated: 2026-09-16T16:47:25+00:00
+Generated: 2026-12-24T04:27:01+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-16T16:47:25+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_16-24-39_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (54 tests) 2043ms
+ ✓ src/claim-office.spec.ts  (54 tests) 1997ms
 
  Test Files  1 passed (1)
       Tests  54 passed (54)
-   Start at  16:47:26
-   Duration  2.40s (transform 101ms, setup 0ms, collect 104ms, tests 2.04s, environment 0ms, prepare 88ms)
+   Start at  04:27:02
+   Duration  2.43s (transform 87ms, setup 0ms, collect 94ms, tests 2.00s, environment 0ms, prepare 139ms)
 ```
 
 ## Coverage
@@ -69,7 +69,7 @@ Generated: 2026-09-16T16:47:25+00:00
 | LOC (non-blank) | 233 |
 | Functions | 23 |
 | Longest Function | 18 lines |
-| Avg LOC/Function | 5.91 |
+| Avg LOC/Function | 6.43 |
 | Median LOC/Function | 6.00 |
 | Imports | 3 |
 

@@ -33,7 +33,7 @@
     "tests_passing": true,
     "verification_total": 15,
     "verification_passed": 15,
-    "verification_pct": 1.0,
+    "verification_pct": 1,
     "cli_built": true,
     "mccabe_max": 3,
     "mccabe_avg": 1.22,
@@ -60,11 +60,12 @@
   },
   "clean_code": {
     "loc": 636,
-    "functions": 32,
+    "functions": 39,
     "longest_function": 11,
-    "avg_loc_per_function": 5.06,
-    "median_loc_per_function": 3.5,
-    "imports": 22
+    "avg_loc_per_function": 4.72,
+    "median_loc_per_function": 3,
+    "imports": 22,
+    "length_source": "eslint"
   },
   "summary_metrics": {
     "total_tokens": 49562955,
@@ -84,13 +85,35 @@
     "legacy_test_blocks": 0,
     "legacy_test_cases_first_block": 0,
     "legacy_test_cases_total": 0,
-    "legacy_tests_passed_immediately": 0
+    "legacy_tests_passed_immediately": 0,
+    "chain_suite_runs": null,
+    "cycles_total": null,
+    "cycles_closed": null,
+    "test_first_rate": null,
+    "red_batch_size": null,
+    "red_batch_max": null,
+    "red_batch_unmeasurable": null,
+    "green_batch_size": null,
+    "refactor_events": null,
+    "skip_events": null,
+    "refactor_per_cycle": null,
+    "green_attempts": null,
+    "chain_deviations": null,
+    "chain_opens_red": null,
+    "chain_ends_green": null,
+    "tdd_discipline": null,
+    "tdd_discipline_test_first": null,
+    "tdd_discipline_step": null,
+    "tdd_discipline_closure": null,
+    "validation_tests": null,
+    "validation_red": null,
+    "tdd_after_cutoff": null
   },
   "analyze_status": "ok",
   "unit_quality": {
-    "units": 32,
+    "units": 39,
     "size_max": 11,
-    "size_avg": 5.06,
-    "size_median": 3.5
+    "size_avg": 4.72,
+    "size_median": 3
   }
 }

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-15_21-20-42_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking
 
-Generated: 2026-09-15T21:54:54+00:00
+Generated: 2026-12-24T04:24:14+00:00
 
 ## Configuration
 
@@ -37,12 +37,12 @@ Generated: 2026-09-15T21:54:54+00:00
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-15_21-20-42_claim-office-example-mapping_exact-sol-v1.5-tcr-parity-domain-trial-cc_opus-5-no-thinking
 
 MHPCO does not insure items of type "broomstick"
- ✓ src/claim-office.spec.ts  (50 tests) 1600ms
+ ✓ src/claim-office.spec.ts  (50 tests) 1895ms
 
  Test Files  1 passed (1)
       Tests  50 passed (50)
-   Start at  21:54:55
-   Duration  1.91s (transform 88ms, setup 0ms, collect 86ms, tests 1.60s, environment 0ms, prepare 65ms)
+   Start at  04:24:15
+   Duration  2.30s (transform 87ms, setup 0ms, collect 95ms, tests 1.90s, environment 0ms, prepare 105ms)
 ```
 
 ## Coverage

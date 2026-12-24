@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-17_00-24-45_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-22T17:11:50+02:00
+Generated: 2026-12-24T04:31:38+00:00
 
 ## Configuration
 
@@ -29,20 +29,19 @@ Generated: 2026-09-22T17:11:50+02:00
 **Status**: ✅ All tests passing (35 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-17_00-24-45_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-pi_gpt-5-6-sol-codex
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-17_00-24-45_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-pi_gpt-5-6-sol-codex
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-17_00-24-45_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-pi_gpt-5-6-sol-codex
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-17_00-24-45_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-pi_gpt-5-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (35 tests) 3254ms
+ ✓ src/claim-office.spec.ts  (35 tests) 1138ms
 
  Test Files  1 passed (1)
       Tests  35 passed (35)
-   Start at  17:11:52
-   Duration  3.68s (transform 90ms, setup 0ms, collect 78ms, tests 3.25s, environment 0ms, prepare 92ms)
+   Start at  04:31:40
+   Duration  1.55s (transform 112ms, setup 0ms, collect 104ms, tests 1.14s, environment 0ms, prepare 123ms)
 ```
 
 ## Coverage
@@ -68,10 +67,10 @@ Generated: 2026-09-22T17:11:50+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 200 |
-| Functions | 29 |
+| Functions | 28 |
 | Longest Function | 19 lines |
-| Avg LOC/Function | 4.66 |
-| Median LOC/Function | 3.00 |
+| Avg LOC/Function | 4.96 |
+| Median LOC/Function | 3.50 |
 | Imports | 2 |
 
 ## Code Smells
@@ -106,9 +105,9 @@ Generated: 2026-09-22T17:11:50+02:00
 |--------|-------|
 | Cycle Count | 35 |
 | Avg Cycle Time | 0.00s |
-| Avg Red Phase | 0.0s |
-| Avg Green Phase | 0.0s |
-| Avg Refactor Phase | 0.0s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
 
 ### Prediction Accuracy (Guessing Game) — Self-Reported
 

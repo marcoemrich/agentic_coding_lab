@@ -59,23 +59,23 @@ attempts").
 | `cognitive_avg` | **1.48 ± 0.24** 🏆 | **1.30 ± 0.19** 🏆 |
 | `mccabe_max` | **3.33 ± 0.49** 🏆 | **3.22 ± 0.44** 🏆 |
 | Smell Total | **0.00 ± 0.00** 🏆 | **0.00 ± 0.00** 🏆 |
-| `avg_loc_per_function` | 5.82 ± 0.78 | **4.69 ± 0.36** 🏆 |
-| `median_loc_per_function` | 4.63 ± 1.16 | **3.22 ± 0.36** 🏆 |
-| `longest_function` | 17.93 ± 4.93 | **14.11 ± 3.06** 🏆 |
+| `avg_loc_per_function` | 6.00 ± 0.70 | **5.11 ± 0.42** 🏆 |
+| `median_loc_per_function` | 5.10 ± 0.87 | **3.33 ± 0.43** 🏆 |
+| `longest_function` | **17.93 ± 4.93** 🏆 | **18.22 ± 7.16** 🏆 |
 | Mutation Score | **0.94 ± 0.05** 🏆 | 0.88 ± 0.08 |
 | `predictions_correct_rate` | **98.9 %** 🏆 | **98.0 %** 🏆 |
 | `duration_seconds` | **1234.40 ± 267.31** 🏆 | 4901.56 ± 1191.11 |
 | `cost_usd` | **16.38 ± 3.65** 🏆 | 64.39 ± 16.32 |
 | *Production LoC* | 248.87 ± 31.17 | 423.11 ± 109.19 |
 | *Code Mass (APP)* | 712.67 ± 70.77 | 920.89 ± 103.10 |
-| *`functions`* | 25.87 ± 4.03 | 39.00 ± 5.70 |
+| *`functions`* | 27.27 ± 3.90 | 41.56 ± 3.43 |
 | *`mutants_total` / survived* | 135.20 / 8.40 | 160.44 / 19.11 |
 | *of those uncovered* | 4.27 ± 5.79 | 11.56 ± 11.77 |
 | *`total_tokens`* | 21.77 M | 68.44 M |
 
-The treatment takes the three function-size rows; the control takes Mutation
-Score, budget, duration and cost. On `cognitive_max`, `cognitive_avg` and
-`mccabe_max` the gap stays inside the smaller standard deviation, so the trophy
+The treatment takes the average and median function length; the control takes
+Mutation Score, budget, duration and cost. On `longest_function`,
+`cognitive_max`, `cognitive_avg` and `mccabe_max` the gap stays inside the smaller standard deviation, so the trophy
 is shared. Smell Total is 0.00 in both cells.
 
 ### GPT-5.6 SOL / pi
@@ -88,16 +88,16 @@ is shared. Smell Total is 0.00 in both cells.
 | `cognitive_avg` | 1.86 ± 0.35 | **1.24 ± 0.29** 🏆 |
 | `mccabe_max` | 4.73 ± 1.44 | **3.60 ± 0.55** 🏆 |
 | Smell Total | 0.00 ± 0.00 | 0.00 ± 0.00 |
-| `avg_loc_per_function` | 6.14 ± 1.09 | **4.21 ± 0.40** 🏆 |
-| `median_loc_per_function` | 5.00 ± 1.66 | **3.00 ± 0.00** 🏆 |
-| `longest_function` | **17.80 ± 2.93** 🏆 | **15.80 ± 3.56** 🏆 |
+| `avg_loc_per_function` | 7.40 ± 2.07 | **4.70 ± 0.64** 🏆 |
+| `median_loc_per_function` | 6.47 ± 2.39 | **3.30 ± 0.45** 🏆 |
+| `longest_function` | **18.00 ± 2.93** 🏆 | **15.80 ± 3.56** 🏆 |
 | Mutation Score | **0.863 ± 0.045** 🏆 *(n=14)* | **0.88 ± 0.02** 🏆 *(n=4)* |
 | `predictions_correct_rate` | **99.6 %** 🏆 | **100 %** 🏆 |
 | `duration_seconds` | **1573.93 ± 495.01** 🏆 | 4927.00 ± 610.52 |
 | `cost_usd` | **4.67 ± 2.62** 🏆 | 18.27 ± 3.05 |
 | *Production LoC* | 149.33 ± 29.27 | 224.00 ± 27.94 |
 | *Code Mass (APP)* | 616.47 ± 87.10 | 685.40 ± 63.25 |
-| *`functions`* | 14.60 ± 4.50 | 32.20 ± 4.66 |
+| *`functions`* | 13.60 ± 4.94 | 31.60 ± 4.16 |
 | *`mutants_total` / survived* | 129.14 / 17.6 *(n=14)* | 143.00 / 16.8 *(n=4)* |
 | *of those uncovered* | 4.9 ± 2.34 *(n=14)* | 4.00 ± 1.41 *(n=4)* |
 | *`total_tokens`* | 6.72 M | 17.52 M |
@@ -115,23 +115,24 @@ are instrument failures rather than workflow outcomes (F-1.7.6).
 
 ---
 
-## F-1.7.1 — The isolated Refactor phase improves every structural measure on both platforms, but barely moves the Opus peaks
+## F-1.7.1 — The isolated Refactor phase shortens the typical function on both platforms, but moves the peaks only on SOL
 
-No structural measure moves the wrong way on either platform.
+No structural measure gets worse by more than the spread on either platform.
 
 | Measure | Opus: v1 → v1.1 | SOL: v1 → v1.1 |
 |---|---|---|
 | `cognitive_max` | 3.07 → 3.00 (−2 %) | 4.07 → 2.60 (−36 %) |
 | `cognitive_avg` | 1.48 → 1.30 (−12 %) | 1.86 → 1.24 (−33 %) |
 | `mccabe_max` | 3.33 → 3.22 (−3 %) | 4.73 → 3.60 (−24 %) |
-| `avg_loc_per_function` | 5.82 → 4.69 (−19 %) | 6.14 → 4.21 (−31 %) |
-| `longest_function` | 17.93 → 14.11 (−21 %) | 17.80 → 15.80 (−11 %) |
+| `avg_loc_per_function` | 6.00 → 5.11 (−15 %) | 7.40 → 4.70 (−36 %) |
+| `longest_function` | 17.93 → 18.22 (+2 %) | 18.00 → 15.80 (−12 %) |
 
 The two platforms differ in what the treatment reaches. On SOL it lowers
 `cognitive_max` and `mccabe_max` as well as the per-function size, and every gap except
 `longest_function` exceeds the smaller cell's spread. On Opus it shortens
-functions — average and longest by about a fifth — while the `cognitive_max` and
-`mccabe_max` gaps stay inside either cell's spread.
+the typical function — the average by 15 %, the median by a third — while the
+`longest_function`, `cognitive_max` and `mccabe_max` gaps stay inside either
+cell's spread.
 
 The answer to the RQ's question is therefore not whether the treatment improves
 product structure — it does, on both platforms — but whether the improvement is
@@ -141,16 +142,16 @@ worth its cost, which is what the remaining findings address.
 
 ## F-1.7.2 — The improvement comes from splitting the product, not from simplifying it
 
-Every per-function measure improves while the product itself grows.
+The average function gets shorter while the product itself grows.
 
 | | Opus v1 | Opus v1.1 | SOL v1 | SOL v1.1 |
 |---|---:|---:|---:|---:|
-| `functions` | 25.87 | 39.00 (+51 %) | 14.60 | 32.20 (+121 %) |
+| `functions` | 27.27 | 41.56 (+52 %) | 13.60 | 31.60 (+132 %) |
 | Production LoC | 248.87 | 423.11 (+70 %) | 149.33 | 224.00 (+50 %) |
 | Code Mass (APP) | 712.67 | 920.89 (+29 %) | 616.47 | 685.40 (+11 %) |
-| `avg_loc_per_function` | 5.82 | 4.69 | 6.14 | 4.21 |
+| `avg_loc_per_function` | 6.00 | 5.11 | 7.40 | 4.70 |
 
-On Opus the function count rises by 51 % and Production LoC by 70 % — the average
+On Opus the function count rises by 52 % and Production LoC by 70 % — the average
 function shrinks because there are far more of them, and there is substantially
 more code overall. On SOL the function count more than doubles while Production
 LoC rises by 50 % and Code Mass (APP) by 11 %, which is much closer to
@@ -172,7 +173,7 @@ The platforms differ in where PTDD v1 already lands.
 |---|---:|---:|
 | `cognitive_max` | 3.07 | 4.07 |
 | `mccabe_max` | 3.33 | 4.73 |
-| `median_loc_per_function` | 4.63 | 5.00 |
+| `median_loc_per_function` | 5.10 | 6.47 |
 
 On Opus, v1 is already close to the floor these measures can reach on this kata,
 so the treatment's gain on the peaks is 0.07 on `cognitive_max` and 0.11 on
@@ -180,7 +181,7 @@ so the treatment's gain on the peaks is 0.07 on `cognitive_max` and 0.11 on
 LoC, 3.9× the money and three of twelve attempts over budget.
 
 On SOL, v1 stops well short of the floor, and the treatment closes most of the
-gap: `mccabe_max` 4.73 → 3.60, `avg_loc_per_function` 6.14 → 4.21, at 5 of 5
+gap: `mccabe_max` 4.73 → 3.60, `avg_loc_per_function` 7.40 → 4.70, at 5 of 5
 within budget and a perfect correctness score.
 
 **The answer to the RQ is therefore platform-conditional.** The isolated Refactor

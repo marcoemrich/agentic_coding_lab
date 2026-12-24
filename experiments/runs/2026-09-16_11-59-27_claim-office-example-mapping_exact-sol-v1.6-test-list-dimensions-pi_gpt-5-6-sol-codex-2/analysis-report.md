@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex-2
 
-Generated: 2026-09-22T16:55:52+02:00
+Generated: 2026-12-24T04:25:18+00:00
 
 ## Configuration
 
@@ -29,20 +29,19 @@ Generated: 2026-09-22T16:55:52+02:00
 **Status**: ✅ All tests passing (45 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex-2
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex-2
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex-2
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_11-59-27_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex-2
 
- ✓ src/claim-office.spec.ts  (45 tests) 11213ms
+ ✓ src/claim-office.spec.ts  (45 tests) 4193ms
 
  Test Files  1 passed (1)
       Tests  45 passed (45)
-   Start at  16:55:54
-   Duration  11.65s (transform 84ms, setup 0ms, collect 79ms, tests 11.21s, environment 0ms, prepare 74ms)
+   Start at  04:25:20
+   Duration  4.57s (transform 102ms, setup 0ms, collect 97ms, tests 4.19s, environment 0ms, prepare 107ms)
 ```
 
 ## Coverage
@@ -106,9 +105,9 @@ Generated: 2026-09-22T16:55:52+02:00
 |--------|-------|
 | Cycle Count | 45 |
 | Avg Cycle Time | 0.00s |
-| Avg Red Phase | 0.0s |
-| Avg Green Phase | 0.0s |
-| Avg Refactor Phase | 0.0s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
 
 ### Prediction Accuracy (Guessing Game) — Self-Reported
 

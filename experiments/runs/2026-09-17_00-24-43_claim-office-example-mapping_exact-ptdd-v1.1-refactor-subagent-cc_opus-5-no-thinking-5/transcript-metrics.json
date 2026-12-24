@@ -30,6 +30,19 @@
     "claude-opus-5"
   ],
   "subagent_token_total": 34514336,
+  "main_context_tokens": {
+    "input": 17452,
+    "output": 245539,
+    "cache_read": 55679233,
+    "cache_creation": 510712,
+    "total": 56452936
+  },
+  "subagent_tokens": {
+    "input": 648464,
+    "output": 279541,
+    "cache_read": 30531186,
+    "cache_creation": 3055145
+  },
   "phases": [
     {
       "phase": "refactor",
@@ -462,18 +475,5 @@
     },
     "refactorings_applied": 59,
     "tests_passed_immediately": 0
-  },
-  "main_context_tokens": {
-    "input": 17452,
-    "output": 245539,
-    "cache_read": 55679233,
-    "cache_creation": 510712,
-    "total": 56452936
-  },
-  "subagent_tokens": {
-    "input": 648464,
-    "output": 279541,
-    "cache_read": 30531186,
-    "cache_creation": 3055145
   }
 }

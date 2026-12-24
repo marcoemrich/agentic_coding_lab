@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_14-13-45_claim-office-example-mapping_external-tcr-kentbeck-2026-09-14-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-14T15:55:37+00:00
+Generated: 2026-12-24T04:19:00+00:00
 
 ## Configuration
 
@@ -36,14 +36,14 @@ Generated: 2026-09-14T15:55:37+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_14-13-45_claim-office-example-mapping_external-tcr-kentbeck-2026-09-14-pi_gpt-5-6-sol-codex
 
- ✓ src/scenario.spec.ts  (6 tests) 7ms
- ✓ src/claim-office.spec.ts  (21 tests) 10ms
- ✓ src/cli.spec.ts  (2 tests) 519ms
+ ✓ src/claim-office.spec.ts  (21 tests) 7ms
+ ✓ src/scenario.spec.ts  (6 tests) 4ms
+ ✓ src/cli.spec.ts  (2 tests) 442ms
 
  Test Files  3 passed (3)
       Tests  29 passed (29)
-   Start at  15:55:39
-   Duration  933ms (transform 156ms, setup 0ms, collect 185ms, tests 536ms, environment 2ms, prepare 430ms)
+   Start at  04:19:01
+   Duration  1.35s (transform 112ms, setup 0ms, collect 133ms, tests 453ms, environment 1ms, prepare 288ms)
 ```
 
 ## Coverage
@@ -69,10 +69,10 @@ Generated: 2026-09-14T15:55:37+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 163 |
-| Functions | 16 |
+| Functions | 14 |
 | Longest Function | 29 lines |
-| Avg LOC/Function | 7.56 |
-| Median LOC/Function | 6.00 |
+| Avg LOC/Function | 9.07 |
+| Median LOC/Function | 7.00 |
 | Imports | 2 |
 
 ## Code Smells

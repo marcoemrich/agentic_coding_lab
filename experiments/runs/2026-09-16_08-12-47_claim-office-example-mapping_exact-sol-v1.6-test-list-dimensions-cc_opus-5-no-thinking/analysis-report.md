@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_08-12-47_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-cc_opus-5-no-thinking
 
-Generated: 2026-09-22T16:53:30+02:00
+Generated: 2026-12-24T04:25:35+00:00
 
 ## Configuration
 
@@ -29,21 +29,20 @@ Generated: 2026-09-22T16:53:30+02:00
 **Status**: ✅ All tests passing (54 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_08-12-47_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-cc_opus-5-no-thinking
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-16_08-12-47_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-cc_opus-5-no-thinking
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_08-12-47_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-cc_opus-5-no-thinking
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_08-12-47_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-cc_opus-5-no-thinking
 
- ✓ src/claim-office.spec.ts  (51 tests) 12ms
- ✓ src/cli.spec.ts  (3 tests) 2811ms
+ ✓ src/claim-office.spec.ts  (51 tests) 13ms
+ ✓ src/cli.spec.ts  (3 tests) 1748ms
 
  Test Files  2 passed (2)
       Tests  54 passed (54)
-   Start at  16:53:32
-   Duration  3.19s (transform 186ms, setup 0ms, collect 194ms, tests 2.82s, environment 0ms, prepare 188ms)
+   Start at  04:25:37
+   Duration  2.69s (transform 209ms, setup 0ms, collect 279ms, tests 1.76s, environment 3ms, prepare 254ms)
 ```
 
 ## Coverage
@@ -71,7 +70,7 @@ Generated: 2026-09-22T16:53:30+02:00
 | LOC (non-blank) | 299 |
 | Functions | 31 |
 | Longest Function | 15 lines |
-| Avg LOC/Function | 5.06 |
+| Avg LOC/Function | 5.45 |
 | Median LOC/Function | 5.00 |
 | Imports | 25 |
 

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-17_00-24-43_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking-3
 
-Generated: 2026-09-22T17:09:10+02:00
+Generated: 2026-12-24T04:29:55+00:00
 
 ## Configuration
 
@@ -29,20 +29,19 @@ Generated: 2026-09-22T17:09:10+02:00
 **Status**: ✅ All tests passing (52 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-17_00-24-43_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking-3
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-17_00-24-43_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking-3
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-17_00-24-43_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking-3
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-17_00-24-43_claim-office-example-mapping_exact-ptdd-v1.1-refactor-subagent-cc_opus-5-no-thinking-3
 
- ✓ src/claim-office.spec.ts  (52 tests) 6955ms
+ ✓ src/claim-office.spec.ts  (52 tests) 5000ms
 
  Test Files  1 passed (1)
       Tests  52 passed (52)
-   Start at  17:09:12
-   Duration  7.40s (transform 93ms, setup 0ms, collect 95ms, tests 6.96s, environment 0ms, prepare 79ms)
+   Start at  04:29:56
+   Duration  5.41s (transform 124ms, setup 0ms, collect 126ms, tests 5.00s, environment 0ms, prepare 121ms)
 ```
 
 ## Coverage
@@ -68,10 +67,10 @@ Generated: 2026-09-22T17:09:10+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 351 |
-| Functions | 42 |
-| Longest Function | 13 lines |
-| Avg LOC/Function | 4.38 |
-| Median LOC/Function | 3.00 |
+| Functions | 46 |
+| Longest Function | 22 lines |
+| Avg LOC/Function | 5.67 |
+| Median LOC/Function | 3.50 |
 | Imports | 12 |
 
 ## Code Smells
@@ -97,7 +96,7 @@ Generated: 2026-09-22T17:09:10+02:00
 
 | Metric | Value |
 |--------|-------|
-| Total Tokens | 41723297 |
+| Total Tokens | 66869135 |
 | Context Utilization | 116% |
 
 ### TDD Cycle Metrics

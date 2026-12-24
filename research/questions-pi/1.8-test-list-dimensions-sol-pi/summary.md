@@ -2,7 +2,7 @@
 
 _On GPT-5.6 SOL via pi, does the independent-dimensions test-list cross-check improve the current SOL PTDD default's external completeness without sacrificing its efficiency or product quality?_
 
-Generated: 2026-10-12T10:46:42Z
+Generated: 2026-12-24T04:37:53Z
 
 Cells declared: 2 · matched runs: 20 · min_replicates: 5
 
@@ -47,29 +47,29 @@ Cells declared: 2 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   5.72 | 0.52 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   6.42 | 1.24 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   6.91 | 1.27 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   7.97 | 2.28 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   4.35 | 0.58 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   5.3  | 1.96 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |    5.8 | 1.21 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |    7.1 | 2.69 |
 
 ### longest_function
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   16.8 | 1.69 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   18.4 | 2.37 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   18.7 | 2.26 |
 
 ### functions
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   15.3 | 4.03 |
-| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   13.7 | 4.06 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   13.9 | 4.72 |
+| claim-office-example-mapping | exact-sol-v1.6-test-list-dimensions-pi    | gpt-5-6-sol-codex |  10 |      0 |   12.8 | 4.59 |
 
 ### cognitive_max
 

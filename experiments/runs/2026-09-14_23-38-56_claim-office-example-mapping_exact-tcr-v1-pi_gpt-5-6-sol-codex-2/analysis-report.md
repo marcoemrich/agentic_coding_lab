@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_23-38-56_claim-office-example-mapping_exact-tcr-v1-pi_gpt-5-6-sol-codex-2
 
-Generated: 2026-09-14T23:57:48+00:00
+Generated: 2026-12-24T04:22:28+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-14T23:57:48+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_23-38-56_claim-office-example-mapping_exact-tcr-v1-pi_gpt-5-6-sol-codex-2
 
- ✓ src/claim-office.spec.ts  (36 tests) 2818ms
+ ✓ src/claim-office.spec.ts  (36 tests) 3256ms
 
  Test Files  1 passed (1)
       Tests  36 passed (36)
-   Start at  23:57:49
-   Duration  3.14s (transform 73ms, setup 0ms, collect 72ms, tests 2.82s, environment 0ms, prepare 86ms)
+   Start at  04:22:29
+   Duration  3.61s (transform 104ms, setup 0ms, collect 91ms, tests 3.26s, environment 0ms, prepare 105ms)
 ```
 
 ## Coverage

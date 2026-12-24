@@ -2,7 +2,7 @@
 
 _On Claim Office with SOL/pi, does a TCR-source-parity transfer of the domain-boundary workflow to Predictive TDD reproduce TCR's decomposition when all non-method-specific test-list, domain-review, stack, and lab contracts are retained, or does the commit-or-revert phase mechanism still separate the methods?_
 
-Generated: 2026-10-12T16:44:09Z
+Generated: 2026-12-24T04:39:29Z
 
 Cells declared: 3 · matched runs: 20 · min_replicates: 5
 
@@ -38,15 +38,15 @@ Cells declared: 3 · matched runs: 20 · min_replicates: 5
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   5.67 | 0.69 |
 | claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   6.61 | 1.81 |
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   5.72 | 0.52 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   6.91 | 1.27 |
 
 ### median_loc_per_function
 
 | kata                         | cell_workflow                             | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   4.7  | 0.67 |
-| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   6    | 2.67 |
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   4.35 | 0.58 |
+| claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |    4.7 | 0.67 |
+| claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |    6   | 2.67 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |    5.8 | 1.21 |
 
 ### longest_function
 
@@ -62,7 +62,7 @@ Cells declared: 3 · matched runs: 20 · min_replicates: 5
 |:-----------------------------|:------------------------------------------|:------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-tcr-v1.3-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   15.4 | 0.89 |
 | claim-office-example-mapping | exact-sol-v1.4-domain-boundary-trial-pi   | gpt-5-6-sol-codex |   5 |      0 |   13   | 2.24 |
-| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   15.3 | 4.03 |
+| claim-office-example-mapping | exact-sol-v1.5-tcr-parity-domain-trial-pi | gpt-5-6-sol-codex |  10 |      0 |   13.9 | 4.72 |
 
 ### cognitive_max
 

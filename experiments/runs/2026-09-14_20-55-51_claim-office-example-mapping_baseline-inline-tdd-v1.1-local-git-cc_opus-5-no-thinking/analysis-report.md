@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
-Generated: 2026-09-22T16:49:00+02:00
+Generated: 2026-12-24T04:20:48+00:00
 
 ## Configuration
 
@@ -29,23 +29,22 @@ Generated: 2026-09-22T16:49:00+02:00
 **Status**: ✅ All tests passing (49 passed)
 
 ```
-[WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.onlyBuiltDependencies". See https://pnpm.io/settings for the new home of each setting.
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-14_20-55-51_claim-office-example-mapping_baseline-inline-tdd-v1.1-local-git-cc_opus-5-no-thinking
 
- ✓ src/claim.spec.ts  (15 tests) 8ms
- ✓ src/premium.spec.ts  (24 tests) 7ms
- ✓ src/scenario.spec.ts  (5 tests) 7ms
- ✓ src/cli.spec.ts  (5 tests) 4703ms
+ ✓ src/claim.spec.ts  (15 tests) 5ms
+ ✓ src/premium.spec.ts  (24 tests) 5ms
+ ✓ src/cli.spec.ts  (5 tests) 2717ms
+ ✓ src/scenario.spec.ts  (5 tests) 6ms
 
  Test Files  4 passed (4)
       Tests  49 passed (49)
-   Start at  16:49:02
-   Duration  5.11s (transform 200ms, setup 0ms, collect 212ms, tests 4.72s, environment 1ms, prepare 524ms)
+   Start at  04:20:49
+   Duration  3.86s (transform 125ms, setup 0ms, collect 176ms, tests 2.73s, environment 1ms, prepare 370ms)
 ```
 
 ## Coverage
@@ -71,10 +70,10 @@ Generated: 2026-09-22T16:49:00+02:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 261 |
-| Functions | 14 |
+| Functions | 16 |
 | Longest Function | 28 lines |
-| Avg LOC/Function | 8.00 |
-| Median LOC/Function | 5.50 |
+| Avg LOC/Function | 10.00 |
+| Median LOC/Function | 6.00 |
 | Imports | 10 |
 
 ## Code Smells

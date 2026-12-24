@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-23_13-00-01_claim-office-example-mapping_exact-ptdd-v1-pi_gpt-6-sol-codex
 
-Generated: 2026-09-23T13:24:34+00:00
+Generated: 2026-12-24T04:33:12+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-09-23T13:24:34+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-23_13-00-01_claim-office-example-mapping_exact-ptdd-v1-pi_gpt-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (41 tests) 5195ms
+ ✓ src/claim-office.spec.ts  (41 tests) 4946ms
 
  Test Files  1 passed (1)
       Tests  41 passed (41)
-   Start at  13:24:35
-   Duration  5.56s (transform 113ms, setup 0ms, collect 85ms, tests 5.20s, environment 0ms, prepare 110ms)
+   Start at  04:33:13
+   Duration  5.31s (transform 92ms, setup 0ms, collect 71ms, tests 4.95s, environment 0ms, prepare 105ms)
 ```
 
 ## Coverage
@@ -67,9 +67,9 @@ Generated: 2026-09-23T13:24:34+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 163 |
-| Functions | 19 |
-| Longest Function | 38 lines |
-| Avg LOC/Function | 6.05 |
+| Functions | 18 |
+| Longest Function | 22 lines |
+| Avg LOC/Function | 4.33 |
 | Median LOC/Function | 2.00 |
 | Imports | 6 |
 

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-09-16_16-54-55_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
-Generated: 2026-09-23T06:59:02+02:00
+Generated: 2026-12-24T04:31:13+00:00
 
 ## Configuration
 
@@ -30,18 +30,18 @@ Generated: 2026-09-23T06:59:02+02:00
 
 ```
 
-> tdd-experiment-run@ test /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_16-54-55_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-09-16_16-54-55_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 > vitest run
 
 
- RUN  v1.6.1 /home/memrich/agentic_coding_lab/experiments/runs/2026-09-16_16-54-55_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-09-16_16-54-55_claim-office-example-mapping_exact-sol-v1.6-test-list-dimensions-pi_gpt-5-6-sol-codex
 
- ✓ src/claim-office.spec.ts  (39 tests) 11719ms
+ ✓ src/claim-office.spec.ts  (39 tests) 4682ms
 
  Test Files  1 passed (1)
       Tests  39 passed (39)
-   Start at  06:59:04
-   Duration  12.10s (transform 77ms, setup 0ms, collect 69ms, tests 11.72s, environment 0ms, prepare 83ms)
+   Start at  04:31:15
+   Duration  5.26s (transform 132ms, setup 0ms, collect 119ms, tests 4.68s, environment 0ms, prepare 162ms)
 ```
 
 ## Coverage
@@ -69,7 +69,7 @@ Generated: 2026-09-23T06:59:02+02:00
 | LOC (non-blank) | 195 |
 | Functions | 13 |
 | Longest Function | 23 lines |
-| Avg LOC/Function | 7.15 |
+| Avg LOC/Function | 9.69 |
 | Median LOC/Function | 7.00 |
 | Imports | 1 |
 
@@ -105,9 +105,9 @@ Generated: 2026-09-23T06:59:02+02:00
 |--------|-------|
 | Cycle Count | 39 |
 | Avg Cycle Time | 0.00s |
-| Avg Red Phase | 0.0s |
-| Avg Green Phase | 0.0s |
-| Avg Refactor Phase | 0.0s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
 
 ### Prediction Accuracy (Guessing Game) — Self-Reported
 

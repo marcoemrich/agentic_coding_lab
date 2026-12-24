@@ -2,7 +2,7 @@
 
 _Does GPT-6 Sol match or beat GPT-5.6 Sol on the canonical Predictive TDD workflow (exact-ptdd-v1-pi) — in correctness, code quality and cost?_
 
-Generated: 2026-10-12T10:46:39Z
+Generated: 2026-12-24T04:37:54Z
 
 Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
@@ -93,27 +93,27 @@ Cells declared: 4 · matched runs: 20 · min_replicates: 5
 
 | kata                         | cell_workflow    | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   5.57 | 0.69 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   6    | 1.03 |
 | game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   6.83 | 1.03 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   5.58 | 0.27 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   6.26 | 0.88 |
 | game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   5.81 | 0.81 |
 
 ### longest_function
 
-| kata                         | cell_workflow    | cell_model        |   n |   null |   mean |    sd |
-|:-----------------------------|:-----------------|:------------------|----:|-------:|-------:|------:|
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   20   | 10.32 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   12.2 |  2.17 |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   16.6 |  3.85 |
-| game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   12.8 |  1.1  |
+| kata                         | cell_workflow    | cell_model        |   n |   null |   mean |   sd |
+|:-----------------------------|:-----------------|:------------------|----:|-------:|-------:|-----:|
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   16.8 | 3.7  |
+| game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   12.2 | 2.17 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   16.6 | 3.85 |
+| game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   12.8 | 1.1  |
 
 ### functions
 
 | kata                         | cell_workflow    | cell_model        |   n |   null |   mean |   sd |
 |:-----------------------------|:-----------------|:------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   12.2 | 3.96 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |   11   | 4.18 |
 | game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-6-sol-codex   |   5 |      0 |    4.8 | 1.1  |
-| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   16.4 | 5.27 |
+| claim-office-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |   15.2 | 5.76 |
 | game-of-life-example-mapping | exact-ptdd-v1-pi | gpt-5-6-sol-codex |   5 |      0 |    6.4 | 1.34 |
 
 ### tests_total
