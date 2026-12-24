@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_13-30-44_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking
 
-Generated: 2026-12-23T13:09:12+00:00
+Generated: 2026-12-24T00:37:31+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T13:09:12+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_13-30-44_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking
 
- ✓ src/claim-office.spec.ts  (63 tests) 1191ms
+ ✓ src/claim-office.spec.ts  (63 tests) 1917ms
 
  Test Files  1 passed (1)
       Tests  63 passed (63)
-   Start at  13:09:13
-   Duration  1.55s (transform 127ms, setup 0ms, collect 132ms, tests 1.19s, environment 0ms, prepare 72ms)
+   Start at  00:37:33
+   Duration  2.87s (transform 296ms, setup 1ms, collect 249ms, tests 1.92s, environment 0ms, prepare 250ms)
 ```
 
 ## Coverage

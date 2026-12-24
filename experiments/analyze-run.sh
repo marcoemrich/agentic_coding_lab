@@ -83,6 +83,54 @@ rust_rca_report() {
 }
 
 # Find production and test files for the active stack.
+# One line per named TypeScript function: its length in lines, from the ESLint
+# parser. Prints nothing when the run has no usable ESLint, and the caller then
+# falls back to the brace counter.
+#
+# Named means declarations, class methods, and functions bound to a variable,
+# class field or object key. Anonymous callbacks are part of the function around
+# them, as on Rust. An inner function counts on its own and within the outer one.
+ts_function_lengths() {
+    local run_dir=$1
+    shift
+    [ -x "$run_dir/node_modules/.bin/eslint" ] || return 0
+    local config="$run_dir/.eslint.lengths.mjs"
+    cat > "$config" <<'EOF'
+import tseslint from "typescript-eslint";
+
+const NAMING_PARENTS = new Set([
+  "VariableDeclarator", "MethodDefinition", "PropertyDefinition", "Property",
+]);
+const functionLength = {
+  create(context) {
+    const report = (node, whole) => context.report({
+      node, message: `length ${whole.loc.end.line - whole.loc.start.line + 1}`,
+    });
+    const expression = (node) => {
+      if (NAMING_PARENTS.has(node.parent.type)) report(node, node.parent);
+    };
+    return {
+      FunctionDeclaration: (node) => report(node, node),
+      FunctionExpression: expression,
+      ArrowFunctionExpression: expression,
+    };
+  },
+};
+
+export default [{
+  files: ["**/*.ts"],
+  languageOptions: { parser: tseslint.parser },
+  linterOptions: { noInlineConfig: true },
+  plugins: { lab: { rules: { "function-length": functionLength } } },
+  rules: { "lab/function-length": "warn" },
+}];
+EOF
+    (cd "$run_dir" && node_modules/.bin/eslint --no-ignore --config .eslint.lengths.mjs \
+        --format json "$@" 2>/dev/null) \
+        | jq -r '.[].messages[] | select(.ruleId == "lab/function-length") | .message | ltrimstr("length ")' 2>/dev/null
+    rm -f "$config"
+}
+
 find_impl_files() {
     local run_dir=$1
     case "$(run_stack "$run_dir")" in
@@ -750,6 +798,7 @@ analyze_single_run() {
     local longest_function=0
     local avg_loc_per_function="0.00"
     local median_loc_per_function="0.00"
+    local length_source="null"
     local import_count=0
 
     if [ ${#impl_files[@]} -gt 0 ]; then
@@ -823,6 +872,16 @@ analyze_single_run() {
             }
         ' "${impl_files[@]}" 2>/dev/null)
         else
+        # The brace counter is the fallback for runs without node_modules. It
+        # ends a function where a named inner function starts and misses class
+        # methods, so its values are not comparable to the ESLint ones;
+        # clean_code.length_source records which of the two applies.
+        if [ "$stack" = "typescript-vitest" ]; then
+            func_lengths=$(ts_function_lengths "$run_dir" "${impl_files[@]}")
+            length_source='"eslint"'
+        fi
+        if [ -z "$func_lengths" ]; then
+        [ "$stack" != "typescript-vitest" ] || length_source='"brace-counter"'
         func_lengths=$(awk '
             FNR == 1 {
                 # New file: flush any function still open from previous file
@@ -853,6 +912,7 @@ analyze_single_run() {
                 if (in_func && func_lines > 0) print func_lines
             }
         ' "${impl_files[@]}" 2>/dev/null)
+        fi
         fi
 
         if [ -n "$func_lengths" ]; then
@@ -1772,6 +1832,7 @@ EOF
            --argjson avg_loc_per_function "$avg_loc_per_function" \
            --argjson median_loc_per_function "$median_loc_per_function" \
            --argjson import_count "$import_count" \
+           --argjson length_source "$length_source" \
            --argjson mccabe_max "$mccabe_max" \
            --argjson mccabe_avg "$mccabe_avg" \
            --argjson mccabe_high_count "$mccabe_high_count" \
@@ -1810,6 +1871,7 @@ EOF
             .clean_code.avg_loc_per_function = $avg_loc_per_function |
             .clean_code.median_loc_per_function = $median_loc_per_function |
             .clean_code.imports = $import_count |
+            .clean_code.length_source = $length_source |
             .final_metrics.mccabe_max = $mccabe_max |
             .final_metrics.mccabe_avg = $mccabe_avg |
             .final_metrics.mccabe_high_count = $mccabe_high_count |

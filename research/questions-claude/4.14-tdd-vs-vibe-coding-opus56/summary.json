@@ -1,0 +1,1032 @@
+{
+  "cells": [
+    {
+      "kata": "claim-office-detailed-spec",
+      "workflow": "baseline-oneshot-v1-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-24_00-19-51_claim-office-detailed-spec_baseline-oneshot-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:19:51+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-19-51_claim-office-detailed-spec_baseline-oneshot-v1-cc_opus-5-6-no-thinking-2",
+          "started_at": "2026-12-24T00:19:51+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-19-51_claim-office-detailed-spec_baseline-oneshot-v1-cc_opus-5-6-no-thinking-3",
+          "started_at": "2026-12-24T00:19:51+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-19-51_claim-office-detailed-spec_baseline-oneshot-v1-cc_opus-5-6-no-thinking-4",
+          "started_at": "2026-12-24T00:19:51+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-19-51_claim-office-detailed-spec_baseline-oneshot-v1-cc_opus-5-6-no-thinking-5",
+          "started_at": "2026-12-24T00:19:51+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.4,
+          "sd": 1.3416407864998738,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.776,
+          "sd": 0.19781304304822775,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.8,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 17.6,
+          "sd": 2.073644135332772,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 7.526,
+          "sd": 0.3080259729308552,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 806,
+          "sd": 38.54218468120353,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 248.6,
+          "sd": 25.115732121520963,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 22.4,
+          "sd": 2.6076809620810595,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 9.6,
+          "sd": 2.1908902300206643,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.4,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 0,
+          "null_count": 5
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 98.2,
+          "sd": 7.463243262818116,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 385815,
+          "sd": 71484.3697041528,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.8189799999999999,
+          "sd": 0.06576128800441794,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-detailed-spec",
+      "workflow": "baseline-iterative-v1-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-24_00-21-53_claim-office-detailed-spec_baseline-iterative-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:21:53+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-21-59_claim-office-detailed-spec_baseline-iterative-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:21:59+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-22-07_claim-office-detailed-spec_baseline-iterative-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:22:07+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-22-13_claim-office-detailed-spec_baseline-iterative-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:22:13+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-22-15_claim-office-detailed-spec_baseline-iterative-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:22:15+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2.8,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.534,
+          "sd": 0.05412947441089748,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.2,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 20.4,
+          "sd": 3.286335345030997,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 6.894,
+          "sd": 0.5975617122942198,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 852,
+          "sd": 33.12099032335839,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 267.2,
+          "sd": 21.53369452741447,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 25.4,
+          "sd": 1.51657508881031,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15.8,
+          "sd": 2.7748873851023217,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.4,
+          "sd": 0.8944271909999159,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 0,
+          "null_count": 5
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 93.6,
+          "sd": 16.10279478848315,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 430232.2,
+          "sd": 113739.05687669474,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.89996,
+          "sd": 0.06540308096718382,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-detailed-spec",
+      "workflow": "baseline-inline-tdd-v1-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-24_00-23-59_claim-office-detailed-spec_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:23:59+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-24-04_claim-office-detailed-spec_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:24:04+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-24-04_claim-office-detailed-spec_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking-2",
+          "started_at": "2026-12-24T00:24:04+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-24-16_claim-office-detailed-spec_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:24:16+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-24-38_claim-office-detailed-spec_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:24:38+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3.4,
+          "sd": 1.6733200530681511,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.6360000000000001,
+          "sd": 0.3599027646462306,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.2,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 27.4,
+          "sd": 5.9413803110051795,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 8.062,
+          "sd": 0.9324001287001199,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 623,
+          "sd": 91.00549433962765,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 186,
+          "sd": 26.795522013948524,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15.4,
+          "sd": 3.507135583350036,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 22.2,
+          "sd": 5.06951674225463,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 12,
+          "sd": 1.8708286933869707,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.8,
+          "sd": 1.0954451150103321,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 12.8,
+          "sd": 4.494441010848846,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 113.8,
+          "sd": 10.134100848126586,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 771174.2,
+          "sd": 154600.2205292735,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.18778,
+          "sd": 0.12767428088695076,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "baseline-inline-tdd-v1-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-24_00-26-23_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:26:23+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-26-27_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:26:27+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-26-35_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:26:35+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-26-44_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:26:44+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-27-13_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:27:13+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3.2,
+          "sd": 1.3038404810405297,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.632,
+          "sd": 0.21626372788796555,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 21.2,
+          "sd": 5.357238094391549,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 6.848,
+          "sd": 0.6536589324716677,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 696.2,
+          "sd": 111.86465035926228,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 198.8,
+          "sd": 31.783643592262987,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 18.6,
+          "sd": 5.029910535983717,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 29,
+          "sd": 3.1622776601683795,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 9.2,
+          "sd": 1.3038404810405297,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.2,
+          "sd": 0.4472135954999579,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15,
+          "sd": 2.5495097567963922,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.4,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 104.4,
+          "sd": 15.109599597606815,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 598245.4,
+          "sd": 84186.90175912165,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.45198,
+          "sd": 0.3111340980991958,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-detailed-spec",
+      "workflow": "exact-ptdd-v1.2-verification-split-refactor-subagent-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-24_00-28-15_claim-office-detailed-spec_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:28:15+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-28-32_claim-office-detailed-spec_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:28:32+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-29-06_claim-office-detailed-spec_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:29:06+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-29-08_claim-office-detailed-spec_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:29:08+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-24_00-29-31_claim-office-detailed-spec_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-24T00:29:31+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.6,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.1139999999999999,
+          "sd": 0.1057355191030904,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 3,
+          "sd": 1.224744871391589,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 12.6,
+          "sd": 2.3021728866442674,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.672,
+          "sd": 0.3505281729048324,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 705.8,
+          "sd": 23.66854452643846,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 274.6,
+          "sd": 19.112822920751398,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 34,
+          "sd": 4.06201920231798,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 62.8,
+          "sd": 2.3874672772626644,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 163,
+          "sd": 16.140012391568973,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 24.6,
+          "sd": 5.683308895353129,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 36.4,
+          "sd": 7.300684899377592,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1828.8,
+          "sd": 300.3642788348841,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 32657439.4,
+          "sd": 8012009.676209166,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 24.228260000000002,
+          "sd": 4.0635666726411666,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-example-mapping",
+      "workflow": "exact-ptdd-v1.2-verification-split-refactor-subagent-cc",
+      "model": "opus-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-23_11-36-58_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T11:36:58+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-29-37_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:29:37+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-30-44_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:30:44+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-31-56_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:31:56+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-23_13-51-43_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-cc_opus-5-6-no-thinking",
+          "started_at": "2026-12-23T13:51:43+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.6,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1.086,
+          "sd": 0.08763560920082654,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2.6,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 12.8,
+          "sd": 2.8635642126552705,
+          "null_count": 0
+        },
+        "avg_loc_per_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.524,
+          "sd": 0.256378626254218,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 681.6,
+          "sd": 41.656932196214356,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 271.4,
+          "sd": 19.81918262693999,
+          "null_count": 0
+        },
+        "functions": {
+          "kind": "num",
+          "n": 5,
+          "mean": 35.6,
+          "sd": 4.03732584763727,
+          "null_count": 0
+        },
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 53.4,
+          "sd": 6.024948132556827,
+          "null_count": 0
+        },
+        "chain_suite_runs": {
+          "kind": "num",
+          "n": 5,
+          "mean": 153.8,
+          "sd": 16.66433316997713,
+          "null_count": 0
+        },
+        "cycles_closed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 23.8,
+          "sd": 2.16794833886788,
+          "null_count": 0
+        },
+        "red_batch_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 1,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "refactor_events": {
+          "kind": "num",
+          "n": 5,
+          "mean": 32.4,
+          "sd": 2.1908902300206643,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2037.6,
+          "sd": 270.26246502242964,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 34345518.6,
+          "sd": 3993480.6991355047,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 24.45332,
+          "sd": 2.273469308567855,
+          "null_count": 0
+        }
+      }
+    }
+  ]
+}

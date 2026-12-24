@@ -1,0 +1,136 @@
+# Analysis Report: 2026-12-24_00-26-35_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking
+
+Generated: 2026-12-24T00:39:17+00:00
+
+## Configuration
+
+| Property | Value |
+|----------|-------|
+| Kata | claim-office-example-mapping |
+| Workflow | baseline-inline-tdd-v1-cc |
+| Model | opus-5-6-no-thinking |
+| Model Version(s) | claude-opus-5-6 |
+| Thinking | unknown |
+| Duration | 121s |
+| Started | 2026-12-24T00:26:35+01:00 |
+| Ended | 2026-12-24T00:28:37+01:00 |
+
+## Code Metrics
+
+- **Implementation files**: claimOffice.ts, cli.ts, parseScenario.ts, policy.ts, premium.ts, priceList.ts
+- **Implementation LOC** (total): 259
+- **Test files**: cli.spec.ts, policy.spec.ts, premium.spec.ts
+- **Test LOC** (total): 252
+- **Active tests**: 27
+- **Remaining todos**: 0
+
+## Test Results
+
+**Status**: ✅ All tests passing (66 passed)
+
+```
+
+> tdd-experiment-run@ test /home/experimenter/experiments/runs/2026-12-24_00-26-35_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking
+> vitest run
+
+
+ RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-24_00-26-35_claim-office-example-mapping_baseline-inline-tdd-v1-cc_opus-5-6-no-thinking
+
+ ✓ src/cli.spec.ts  (17 tests) 3822ms
+ ✓ src/policy.spec.ts  (22 tests) 10ms
+ ✓ src/premium.spec.ts  (27 tests) 15ms
+
+ Test Files  3 passed (3)
+      Tests  66 passed (66)
+   Start at  00:39:18
+   Duration  5.19s (transform 195ms, setup 0ms, collect 222ms, tests 3.85s, environment 1ms, prepare 480ms)
+```
+
+## Coverage
+
+| Metric | Coverage |
+|--------|----------|
+| Statements | 52% |
+| Branches | 89% |
+
+## APP Mass Estimation
+
+| Component | Count | Weight | Score |
+|-----------|-------|--------|-------|
+| Constants | 97 | ×1 | 97 |
+| Invocations | 99 | ×2 | 198 |
+| Conditionals | 18 | ×4 | 72 |
+| Loops | 9 | ×5 | 45 |
+| Assignments | 62 | ×6 | 372 |
+| **Total Mass** | | | **784** |
+
+## Clean Code Metrics
+
+| Metric | Value |
+|--------|-------|
+| LOC (non-blank) | 213 |
+| Functions | 20 |
+| Longest Function | 17 lines |
+| Avg LOC/Function | 6.35 |
+| Median LOC/Function | 5.00 |
+| Imports | 11 |
+
+## Code Smells
+
+| Category | Count |
+|----------|-------|
+| Complexity | 0 |
+| Duplication | 0 |
+| Magic Numbers | 0 |
+| Code Quality | 0 |
+| **Total** | **0** |
+
+## Complexity Scores
+
+| Metric | Max | Avg | High (>10) |
+|--------|-----|-----|---------------------------|
+| McCabe (Cyclomatic) | 5 | 1.74 | 0 |
+| Cognitive (SonarJS) | 2 | 1.46 | 0 |
+
+## Transcript Metrics
+
+### Token Usage
+
+| Metric | Value |
+|--------|-------|
+| Total Tokens | 727420 |
+| Context Utilization | 28% |
+
+### TDD Cycle Metrics
+
+| Metric | Value |
+|--------|-------|
+| Cycle Count | 2 |
+| Avg Cycle Time | 0.00s |
+| Avg Red Phase | 0s |
+| Avg Green Phase | 0s |
+| Avg Refactor Phase | 0s |
+
+### Prediction Accuracy (Guessing Game) — Self-Reported
+
+| Metric | Value |
+|--------|-------|
+| Predictions Correct | 0 |
+| Predictions Total | 0 |
+| Accuracy | N/A |
+
+_Counts come from the red-phase agent's own 'Correct'/'Incorrect' markers and may be biased._
+
+### Refactoring Metrics
+
+| Metric | Value |
+|--------|-------|
+| Refactorings Applied | 0 |
+
+### TDD Discipline
+
+| Metric | Value |
+|--------|-------|
+| Tests Passed Immediately | 0 |
+
+
