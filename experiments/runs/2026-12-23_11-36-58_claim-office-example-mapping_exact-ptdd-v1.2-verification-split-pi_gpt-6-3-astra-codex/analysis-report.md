@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_11-36-58_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex
 
-Generated: 2026-12-23T10:51:22+00:00
+Generated: 2026-12-24T00:52:42+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T10:51:22+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_11-36-58_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-pi_gpt-6-3-astra-codex
 
- ✓ src/office.spec.ts  (38 tests) 527ms
+ ✓ src/office.spec.ts  (38 tests) 639ms
 
  Test Files  1 passed (1)
       Tests  38 passed (38)
-   Start at  10:51:23
-   Duration  793ms (transform 59ms, setup 0ms, collect 57ms, tests 527ms, environment 0ms, prepare 73ms)
+   Start at  00:52:44
+   Duration  1.01s (transform 92ms, setup 0ms, collect 92ms, tests 639ms, environment 0ms, prepare 114ms)
 ```
 
 ## Coverage

@@ -40,13 +40,13 @@ Run means, not pooled functions. The final column shows the mean of each run's `
 
 | Model | `functions` | `avg_loc_per_function` | `cognitive_avg` | `cognitive_max` | `mccabe_max` | `longest_function` mean / max |
 |---|---:|---:|---:|---:|---:|---:|
-| GPT-6.1 Sol | 16.5 | 4.73 | 1.36 | 2.33 | 3.17 | 12.83 / 14 |
-| GPT-6.2 Sol | 14.0 | 5.61 | 1.92 | 3.20 | 4.00 | 14.20 / 16 |
-| GPT-6.3 Astra | 15.4 | 6.39 | 1.36 | 2.40 | 3.60 | 13.80 / 14 |
-| Opus 5.5 | 22.2 | 4.75 | 1.42 | 2.33 | 3.33 | 13.00 / 18 |
-| Opus 5.6 | 17.0 | 5.41 | 1.62 | 3.00 | 4.00 | 13.20 / 16 |
+| GPT-6.1 Sol | 16.2 | 4.85 | 1.36 | 2.33 | 3.17 | 12.83 / 14 |
+| GPT-6.2 Sol | 13.0 | 6.19 | 1.92 | 3.20 | 4.00 | 14.20 / 16 |
+| GPT-6.3 Astra | 16.2 | 6.32 | 1.36 | 2.40 | 3.60 | 13.80 / 14 |
+| Opus 5.5 | 21.7 | 4.95 | 1.42 | 2.33 | 3.33 | 13.00 / 18 |
+| Opus 5.6 | 16.8 | 5.89 | 1.62 | 3.00 | 4.00 | 14.20 / 16 |
 
-Production LoC changes little within either family (121.3 → 124.8 for Sol, 182.8 → 182.4 for Opus). Yet `avg_loc_per_function` rises by 19% and 14% respectively. The increase in `cognitive_avg` is clearer for Sol (1.36 ± 0.10 → 1.92 ± 0.15) than for Opus (1.42 ± 0.20 → 1.62 ± 0.29). Opus shows almost no change in mean `longest_function`; the shift concerns typical functions, not necessarily the longest one.
+Production LoC changes little within either family (121.3 → 124.8 for Sol, 182.8 → 182.4 for Opus). Yet `avg_loc_per_function` rises by 28% and 19% respectively. The increase in `cognitive_avg` is clearer for Sol (1.36 ± 0.10 → 1.92 ± 0.15) than for Opus (1.42 ± 0.20 → 1.62 ± 0.29). On Opus, mean `longest_function` moves by less than one standard deviation (13.0 → 14.2); the shift concerns typical functions, not necessarily the longest one.
 
 Sol 6.1 combines the lowest Code Mass (APP) with short functions and low `cognitive_max`. Astra matches its rounded `cognitive_avg` despite longer functions. These exploratory contrasts do not isolate model generation from the historical execution conditions. Older Sol and Astra runs using other workflows are not controls for v1.2.
 

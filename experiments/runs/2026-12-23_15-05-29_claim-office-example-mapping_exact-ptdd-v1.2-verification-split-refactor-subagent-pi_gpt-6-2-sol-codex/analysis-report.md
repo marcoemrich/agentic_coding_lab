@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_15-05-29_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-2-sol-codex
 
-Generated: 2026-12-23T14:44:24+00:00
+Generated: 2026-12-24T00:49:42+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T14:44:24+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_15-05-29_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-2-sol-codex
 
- ✓ src/claim-office.spec.ts  (42 tests) 1154ms
+ ✓ src/claim-office.spec.ts  (42 tests) 1483ms
 
  Test Files  1 passed (1)
       Tests  42 passed (42)
-   Start at  14:44:25
-   Duration  1.48s (transform 86ms, setup 0ms, collect 80ms, tests 1.15s, environment 0ms, prepare 92ms)
+   Start at  00:49:43
+   Duration  1.96s (transform 116ms, setup 0ms, collect 134ms, tests 1.48s, environment 0ms, prepare 138ms)
 ```
 
 ## Coverage

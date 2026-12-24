@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_14-21-52_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-2-sol-codex
 
-Generated: 2026-12-23T13:54:48+00:00
+Generated: 2026-12-24T00:51:39+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T13:54:48+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_14-21-52_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-2-sol-codex
 
- ✓ src/claim-office.spec.ts  (46 tests) 2255ms
+ ✓ src/claim-office.spec.ts  (46 tests) 1775ms
 
  Test Files  1 passed (1)
       Tests  46 passed (46)
-   Start at  13:54:50
-   Duration  2.85s (transform 145ms, setup 0ms, collect 169ms, tests 2.25s, environment 0ms, prepare 133ms)
+   Start at  00:51:41
+   Duration  2.26s (transform 140ms, setup 0ms, collect 98ms, tests 1.77s, environment 0ms, prepare 140ms)
 ```
 
 ## Coverage
@@ -67,9 +67,9 @@ Generated: 2026-12-23T13:54:48+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 157 |
-| Functions | 23 |
+| Functions | 22 |
 | Longest Function | 14 lines |
-| Avg LOC/Function | 4.39 |
+| Avg LOC/Function | 4.64 |
 | Median LOC/Function | 3.00 |
 | Imports | 2 |
 

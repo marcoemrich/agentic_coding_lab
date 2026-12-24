@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_13-30-23_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking
 
-Generated: 2026-12-23T12:51:07+00:00
+Generated: 2026-12-24T00:51:28+00:00
 
 ## Configuration
 
@@ -36,13 +36,13 @@ Generated: 2026-12-23T12:51:07+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_13-30-23_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking
 
- ✓ src/claim-office.spec.ts  (52 tests) 13ms
- ✓ src/cli.spec.ts  (3 tests) 625ms
+ ✓ src/claim-office.spec.ts  (52 tests) 23ms
+ ✓ src/cli.spec.ts  (3 tests) 498ms
 
  Test Files  2 passed (2)
       Tests  55 passed (55)
-   Start at  12:51:08
-   Duration  1.64s (transform 229ms, setup 0ms, collect 284ms, tests 638ms, environment 0ms, prepare 273ms)
+   Start at  00:51:30
+   Duration  1.50s (transform 186ms, setup 0ms, collect 184ms, tests 521ms, environment 0ms, prepare 340ms)
 ```
 
 ## Coverage
@@ -68,9 +68,9 @@ Generated: 2026-12-23T12:51:07+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 185 |
-| Functions | 17 |
+| Functions | 16 |
 | Longest Function | 14 lines |
-| Avg LOC/Function | 5.41 |
+| Avg LOC/Function | 5.81 |
 | Median LOC/Function | 5.00 |
 | Imports | 15 |
 

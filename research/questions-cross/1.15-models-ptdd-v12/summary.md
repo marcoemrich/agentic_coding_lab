@@ -2,7 +2,7 @@
 
 _How do GPT-6.3 Astra, GPT-6.2 and 6.1 Sol on pi and Opus 5.6 and 5.5 on Claude Code compare on Claim Office under shared-context Predictive TDD v1.2?_
 
-Generated: 2026-12-23T18:45:11Z
+Generated: 2026-12-24T00:54:58Z
 
 Cells declared: 5 · matched runs: 27 · min_replicates: 5
 
@@ -112,21 +112,21 @@ Cells declared: 5 · matched runs: 27 · min_replicates: 5
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-3-astra-codex  |   5 |      0 |  15.4  | 2.07 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-2-sol-codex    |   5 |      0 |  14    | 2.92 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |  16.5  | 1.38 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |  17    | 3    |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  22.17 | 2.71 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-3-astra-codex  |   5 |      0 |  16.2  | 1.64 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-2-sol-codex    |   5 |      0 |  13    | 3.46 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |  16.17 | 1.17 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |  16.8  | 2.59 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  21.67 | 3.08 |
 
 ### avg_loc_per_function
 
 | kata                         | cell_workflow                         | cell_model           |   n |   null |   mean |   sd |
 |:-----------------------------|:--------------------------------------|:---------------------|----:|-------:|-------:|-----:|
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-3-astra-codex  |   5 |      0 |   6.39 | 0.22 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-2-sol-codex    |   5 |      0 |   5.61 | 0.49 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   4.73 | 0.3  |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |   5.41 | 0.48 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |   4.75 | 0.51 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-3-astra-codex  |   5 |      0 |   6.32 | 0.21 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-2-sol-codex    |   5 |      0 |   6.19 | 0.59 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |   4.85 | 0.19 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |   5.89 | 0.75 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |   4.95 | 0.73 |
 
 ### cognitive_max
 
@@ -165,7 +165,7 @@ Cells declared: 5 · matched runs: 27 · min_replicates: 5
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-3-astra-codex  |   5 |      0 |  13.8  | 0.45 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-2-sol-codex    |   5 |      0 |  14.2  | 1.1  |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-pi | gpt-6-1-sol-codex    |   6 |      0 |  12.83 | 0.75 |
-| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |  13.2  | 2.28 |
+| claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-6-no-thinking |   5 |      0 |  14.2  | 1.48 |
 | claim-office-example-mapping | exact-ptdd-v1.2-verification-split-cc | opus-5-5-no-thinking |   6 |      0 |  13    | 2.83 |
 
 ### validation_tests

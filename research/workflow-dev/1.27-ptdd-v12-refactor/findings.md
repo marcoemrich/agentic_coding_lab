@@ -50,13 +50,13 @@ Shared → isolated, averaging each run equally. The last column gives the large
 
 | Model | `functions` | `avg_loc_per_function` | `cognitive_avg` | Mean `longest_function` | Observed maximum (lines) |
 |---|---:|---:|---:|---:|---:|
-| GPT-6.1 Sol | 16.5 → 23.2 | 4.73 → 4.48 | 1.36 → 1.35 | 12.83 → 15.00 | 14 → 18 |
-| GPT-6.2 Sol | 14.0 → 20.2 | 5.61 → 5.40 | 1.92 → 1.53 | 14.20 → 14.60 | 16 → 17 |
-| GPT-6.3 Astra | 15.4 → 15.4 | 6.39 → 5.53 | 1.36 → 1.40 | 13.80 → 10.20 | 14 → 12 |
-| Opus 5.5 | 22.2 → 29.4 | 4.75 → 4.31 | 1.42 → 1.29 | 13.00 → 13.60 | 18 → 17 |
-| Opus 5.6 | 17.0 → 36.0 | 5.41 → 4.26 | 1.62 → 1.09 | 13.20 → 12.40 | 16 → 16 |
+| GPT-6.1 Sol | 16.2 → 22.4 | 4.85 → 4.68 | 1.36 → 1.35 | 12.83 → 15.00 | 14 → 18 |
+| GPT-6.2 Sol | 13.0 → 20.2 | 6.19 → 5.47 | 1.92 → 1.53 | 14.20 → 14.60 | 16 → 17 |
+| GPT-6.3 Astra | 16.2 → 16.0 | 6.32 → 5.51 | 1.36 → 1.40 | 13.80 → 10.20 | 14 → 12 |
+| Opus 5.5 | 21.7 → 29.0 | 4.95 → 4.49 | 1.42 → 1.29 | 13.00 → 14.60 | 18 → 17 |
+| Opus 5.6 | 16.8 → 35.6 | 5.89 → 4.52 | 1.62 → 1.09 | 14.20 → 12.80 | 16 → 16 |
 
-On Opus 5.6, `functions` rises from 17.0 ± 3.0 to 36.0 ± 3.8 while `cognitive_avg` falls from 1.62 to 1.09. The largest observed function is still 16 lines in both profiles. Astra shows a different pattern: mean `longest_function` falls from 13.8 ± 0.45 to 10.2 ± 1.30 lines with no change in mean `functions`. The CLI exclusion affects mutation, not these measures.
+On Opus 5.6, `functions` rises from 16.8 ± 2.6 to 35.6 ± 4.0 while `cognitive_avg` falls from 1.62 to 1.09. The largest observed function is still 16 lines in both profiles. Astra shows a different pattern: mean `longest_function` falls from 13.8 ± 0.45 to 10.2 ± 1.30 lines with almost no change in mean `functions`. The CLI exclusion affects mutation, not these measures.
 
 Across all 52 runs the largest measured function is 18 lines. Neither a shorter function nor a larger function count establishes better domain boundaries; assessing cohesion requires inspecting the implementations.
 

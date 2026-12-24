@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_13-35-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-3-astra-codex
 
-Generated: 2026-12-23T13:11:34+00:00
+Generated: 2026-12-24T00:47:09+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T13:11:34+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_13-35-27_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-3-astra-codex
 
- ✓ src/office.spec.ts  (45 tests) 1429ms
+ ✓ src/office.spec.ts  (45 tests) 1525ms
 
  Test Files  1 passed (1)
       Tests  45 passed (45)
-   Start at  13:11:36
-   Duration  2.20s (transform 253ms, setup 1ms, collect 282ms, tests 1.43s, environment 0ms, prepare 205ms)
+   Start at  00:47:11
+   Duration  2.05s (transform 153ms, setup 1ms, collect 118ms, tests 1.52s, environment 0ms, prepare 174ms)
 ```
 
 ## Coverage
@@ -67,9 +67,9 @@ Generated: 2026-12-23T13:11:34+00:00
 | Metric | Value |
 |--------|-------|
 | LOC (non-blank) | 127 |
-| Functions | 18 |
+| Functions | 19 |
 | Longest Function | 11 lines |
-| Avg LOC/Function | 5.61 |
+| Avg LOC/Function | 5.58 |
 | Median LOC/Function | 5.00 |
 | Imports | 3 |
 

@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking-2
 
-Generated: 2026-12-23T12:29:49+00:00
+Generated: 2026-12-24T00:47:43+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T12:29:49+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_13-12-26_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-cc_opus-5-6-no-thinking-2
 
- ✓ src/claim-office.spec.ts  (57 tests) 1086ms
+ ✓ src/claim-office.spec.ts  (57 tests) 1063ms
 
  Test Files  1 passed (1)
       Tests  57 passed (57)
-   Start at  12:29:50
-   Duration  1.58s (transform 184ms, setup 0ms, collect 193ms, tests 1.09s, environment 0ms, prepare 105ms)
+   Start at  00:47:45
+   Duration  1.59s (transform 177ms, setup 0ms, collect 181ms, tests 1.06s, environment 0ms, prepare 140ms)
 ```
 
 ## Coverage

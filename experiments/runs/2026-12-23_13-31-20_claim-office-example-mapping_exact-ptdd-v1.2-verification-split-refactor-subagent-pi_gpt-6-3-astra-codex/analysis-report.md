@@ -1,6 +1,6 @@
 # Analysis Report: 2026-12-23_13-31-20_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-3-astra-codex
 
-Generated: 2026-12-23T13:09:46+00:00
+Generated: 2026-12-24T00:52:01+00:00
 
 ## Configuration
 
@@ -36,12 +36,12 @@ Generated: 2026-12-23T13:09:46+00:00
 
  RUN  v1.6.1 /home/experimenter/experiments/runs/2026-12-23_13-31-20_claim-office-example-mapping_exact-ptdd-v1.2-verification-split-refactor-subagent-pi_gpt-6-3-astra-codex
 
- ✓ src/office.spec.ts  (37 tests) 4722ms
+ ✓ src/office.spec.ts  (37 tests) 6554ms
 
  Test Files  1 passed (1)
       Tests  37 passed (37)
-   Start at  13:09:47
-   Duration  5.00s (transform 61ms, setup 0ms, collect 48ms, tests 4.72s, environment 0ms, prepare 76ms)
+   Start at  00:52:02
+   Duration  7.33s (transform 142ms, setup 1ms, collect 122ms, tests 6.55s, environment 0ms, prepare 204ms)
 ```
 
 ## Coverage
