@@ -110,6 +110,23 @@
   regression. Consequence: every Predictive-TDD arm on a 5.5-or-newer model
   currently measures no prediction accuracy at all. Fixing the marker emission
   is therefore a precondition for any PTDD RQ on current models, not a cleanup.
+  Diagnosis 2026-12-25: asking for the marker more firmly will not fix this. The
+  command and `lab-only.md` already demand it verbatim. Two separate problems:
+  (1) missing: 20 of 22 opus-5-5 and 7 of 21 opus-5-6 PTDD/SOL runs count 0;
+  (2) not evidence of a prior prediction: 446 of the 492 predictions counted on
+  opus-5-6 sit in text blocks with more than four predictions (9 of 21 runs),
+  written after a whole batch of checks had run ("All ten passed as predicted",
+  then ten blocks). In the run inspected (`2026-12-24_01-55-05_…-opus-5-6-no-thinking-5`)
+  they cover the validation group only; its driving cycles have no block. The
+  thinking blocks are empty in the transcript, so nothing can be recovered from there.
+  Built 2026-12-25: `exact-ptdd-v1.3-verification-split-checked-prediction-cc` states
+  the prediction on the test command (`TDD_PREDICT`), graded from the event stream as
+  `checked_predictions_*` (contract: `experiments/workflows/MARKERS.md`). Smoke run
+  opus-5-6 / claim-office-example-mapping: 106 of 106 suite runs carry one.
+  Open: all 106 were correct, so `error`/`fail`/`pass` alone probably hits a ceiling
+  and will not separate models. Grading the stated detail (test counts, received
+  value) would; the counts are already in the event, the failure message is not.
+  Open: whether the changed prompt affects quality, cost or discipline against v1.2 (n=1).
 
 * Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).
   It was load-bearing because neither 2.1.290 nor 2.1.311 carried
@@ -119,3 +136,67 @@
   droppable — but the comment there says to re-verify on the new CLI, and the
   2.1.355 bump did not do that. Needs one run with the suffix removed, checking
   that no context-window warning appears and auto-compact is not capped (2026-12-22).
+
+## UI for Run-Filtering->Statistics
+Moved to [site/docs/](../../site/docs/README.md).
+
+## More workflows
+
+ * Functional Domain Modelling
+ * explicit pre + post steps
+
+## Problem separation first
+Prio: High
+
+* ATDD Loop with Acceptance Test (matching Journeys, Matching John Oesterhoods Deep Modules)
+* Game of Life: Problem Separation
+* iTDD & more by Ralf Westphal (see his book)
+* https://ralfw.de/test-first-codierung/
+* Anti-Pattern: Pear-Programming / Ship in a bottle
+* Integration Segregation Pattern
+
+
+## Encode well know TDD workflows aka schools in rules
+
+* TDD schools
+* Nullables / Portland School of TDD
+* Ted Young description of TDD
+* Books: Fields, Roy Osheroove, J.B. Rainsberger,
+
+## Further dimensions
+
+* Pradigm-Profile: OOP vs FP, base Immutability Profile, Calisthenics
+* FP-Stuff, check for immutabilitym pure functions
+
+
+## Add in more Refactoring rules and Security Stuff
+
+* https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/04-quality-security/qa-expert.md
+* https://github.com/anthropics/skills/tree/main/skills
+* Scanner
+* Research
+
+## PBT
+
+## Papers to CHeck out
+
+* https://arxiv.org/html/2510.03029v1##S6
+
+
+## Usability for others
+
+Currently this is tailored very much to my setup,
+e.g. Portkey + Anthropic subs,
+with paths etc. -> needs to be generalized
+
+More post-tooling (test vs. on every refactoring):
+
+ * https://github.com/fallow-rs/fallow
+ * Agents for refactoring according to different principles
+
+ Refactorstep vs. Postprocessing Steps
+   * use other metrics in refactor step
+
+
+## Optmization Ideas
+ * use Hooks
