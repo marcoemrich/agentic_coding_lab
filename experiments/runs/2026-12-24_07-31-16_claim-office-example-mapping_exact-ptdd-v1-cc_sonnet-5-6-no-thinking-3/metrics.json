@@ -1,0 +1,121 @@
+{
+  "kata": "claim-office-example-mapping",
+  "workflow": "exact-ptdd-v1-cc",
+  "model": "sonnet-5-6-no-thinking",
+  "stack": "typescript-vitest",
+  "cli_model": "claude-sonnet-5-6",
+  "harness_version": "2.1.355 (Claude Code)",
+  "thinking": false,
+  "started_at": "2026-12-24T07:31:16+01:00",
+  "ended_at": "2026-12-24T07:48:35+01:00",
+  "duration_seconds": 1038,
+  "batch_run": true,
+  "plan_file": "rq-current-models-ptdd-fill.shard3.json",
+  "run_status": {
+    "exit_code": 0,
+    "exit_reason": "ok",
+    "rate_limited": false
+  },
+  "tcr": {
+    "initial_commit": "907178130462a0df424a54ffeb4c8169e3767c45",
+    "final_commit": "907178130462a0df424a54ffeb4c8169e3767c45",
+    "commits_total": 1,
+    "method_commits": 0,
+    "red_commits": 0,
+    "green_commits": 0,
+    "refactor_commits": 0
+  },
+  "isolation": {
+    "version": 1,
+    "image": "sha256:dfbb94583a37bd8fe6b453556f45e09a1cc96c981e9d5bf37d3847d9b14a4d35",
+    "network_hosts": [
+      "api.anthropic.com",
+      "registry.npmjs.org"
+    ],
+    "oracle_references": []
+  },
+  "final_metrics": {
+    "lines_of_code": 202,
+    "test_lines": 261,
+    "tests_total": 59,
+    "todos_remaining": 0,
+    "code_mass": 579,
+    "tests_passing": true,
+    "verification_total": 15,
+    "verification_passed": 15,
+    "verification_pct": 1,
+    "cli_built": true,
+    "mccabe_max": 3,
+    "mccabe_avg": 1.39,
+    "mccabe_high_count": 0,
+    "cognitive_max": 2,
+    "cognitive_avg": 1.33,
+    "cognitive_high_count": 0,
+    "cost_usd": 5.5325,
+    "mutation_score": null,
+    "mutants_total": null,
+    "mutants_survived": null,
+    "mutants_no_coverage": null,
+    "mutation_unmeasurable_reason": "stryker produced no mutation-report.json; see stryker.log"
+  },
+  "coverage": {
+    "statements_pct": 96,
+    "branches_pct": 98
+  },
+  "code_smells": {
+    "total": 0,
+    "complexity": 0,
+    "duplication": 0,
+    "magic_numbers": 0,
+    "code_quality": 0
+  },
+  "clean_code": {
+    "loc": 171,
+    "functions": 20,
+    "longest_function": 11,
+    "avg_loc_per_function": 4.5,
+    "median_loc_per_function": 4,
+    "imports": 14,
+    "length_source": "eslint"
+  },
+  "unit_quality": {
+    "units": 20,
+    "size_max": 11,
+    "size_avg": 4.5,
+    "size_median": 4
+  },
+  "summary_metrics": {
+    "total_tokens": 31791447,
+    "context_utilization_pct": 66,
+    "predictions_correct": 14,
+    "predictions_total": 14,
+    "subagent_token_total": 0,
+    "chain_suite_runs": 103,
+    "cycles_total": 60,
+    "cycles_closed": 28,
+    "test_first_rate": 0.5,
+    "red_batch_size": 1,
+    "red_batch_max": 1,
+    "red_batch_unmeasurable": 1,
+    "green_batch_size": 1,
+    "refactor_events": 12,
+    "skip_events": 28,
+    "refactor_per_cycle": 0.429,
+    "green_attempts": 0,
+    "chain_deviations": 30,
+    "chain_opens_red": false,
+    "chain_ends_green": true,
+    "tdd_discipline": 0.616,
+    "tdd_discipline_test_first": 0.5,
+    "tdd_discipline_step": 1,
+    "tdd_discipline_closure": 0.467,
+    "validation_tests": 0,
+    "validation_red": 0,
+    "tdd_after_cutoff": 0,
+    "avg_cycle_seconds": 0,
+    "avg_red_seconds": 0,
+    "avg_green_seconds": 0,
+    "avg_refactor_seconds": 0
+  },
+  "analyze_status": "ok"
+}

@@ -121,6 +121,11 @@ PRICES = {
     # (2.20/11.00/0.22) and must not be mixed with this cell.
     "sonnet-5-native":  (2.00,  10.00, 0.20, 2.50),
     "sonnet-5-native-no-thinking": (2.00, 10.00, 0.20, 2.50),
+    # sonnet-5-6: native (claude-sonnet-5-6 via OAuth bypass), Anthropic list
+    # price 2.00/10.00/0.10/2.50 (platform.claude.com pricing page, retrieved
+    # 2026-12-24). cache_read is 0.05x, as on opus-5-5/opus-5-6.
+    "sonnet-5-6":       (2.00,  10.00, 0.10, 2.50),
+    "sonnet-5-6-no-thinking": (2.00, 10.00, 0.10, 2.50),
     # sonnet-5-5: native (claude-sonnet-5-5 via OAuth bypass), Anthropic list
     # price 2.00/10.00/0.10/2.50 (platform.claude.com pricing page, retrieved
     # 2026-12-24). cache_read is 0.05x, not Sonnet 5's 0.1x.

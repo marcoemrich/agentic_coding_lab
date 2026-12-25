@@ -17,6 +17,9 @@ factors:
     # resolve to the same cell.
     - {model: opus-5-5-no-thinking, workflow: {any: [exact-ptdd-v1-cc, exact-sol-v1.6-test-list-dimensions-cc]}}
     - {model: sonnet-5-5-no-thinking, workflow: exact-ptdd-v1-cc}
+    # Sonnet 5.6, added 2026-12-24 as the successor of Sonnet 5.5. Runs on Claude
+    # Code 2.1.355 (floor 2.1.354), Sonnet 5.5 ran on 2.1.280. See Confound 5.
+    - {model: sonnet-5-6-no-thinking, workflow: exact-ptdd-v1-cc}
     # Fable 5.2, added 2026-11-12 as the Anthropic top-tier anchor above Opus
     # 5.5. The only cell in this RQ on Claude Code 2.1.311 — the model is gated
     # behind 2.1.290 as a hard API 400, which forced the lab pin up; the other
@@ -131,6 +134,7 @@ Each model is reached the way a practitioner would actually reach it:
 |---|---|---|---|
 | `opus-5-5-no-thinking` | Claude Code | Anthropic subscription (native OAuth) | `exact-ptdd-v1-cc` |
 | `sonnet-5-5-no-thinking` | Claude Code | Anthropic subscription (native OAuth) | `exact-ptdd-v1-cc` |
+| `sonnet-5-6-no-thinking` | Claude Code | Anthropic subscription (native OAuth) | `exact-ptdd-v1-cc` |
 | `fable-5-2-no-thinking` | Claude Code | Anthropic subscription (native OAuth) | `exact-ptdd-v1-cc` |
 | `gpt-6-1-sol-codex` | pi | OpenAI subscription (`openai-codex`) | `exact-ptdd-v1-pi` |
 | `gemini-4-argon` | pi | Requesty `vertex/gemini-4-argon@eu` | `exact-ptdd-v1-pi` |
@@ -162,7 +166,7 @@ on one cell at n=5 rather than two.
 Three axes vary together with the model. All three must be named whenever a
 finding of this RQ is quoted.
 
-1. **Harness and workflow port.** Three cells run Claude Code with
+1. **Harness and workflow port.** Four cells run Claude Code with
    `exact-ptdd-v1-cc`, eight run pi with `exact-ptdd-v1-pi`. The two are ports
    of the same contract, not the same file. A measured difference between an
    Anthropic cell and a pi cell is the **sum** of model, harness and port
@@ -208,6 +212,11 @@ finding of this RQ is quoted.
    `RQ-opus55-current-workflow`, which pins the axis deliberately. The CC-side
    comparison this RQ can make cleanly is Opus 5.5 against Sonnet 5.5.
 
+5. **The Sonnet 5.6 cell runs on a third Claude Code version.** The model
+   requires CLI 2.1.354, so the cell is filled on the current pin 2.1.355, while
+   Sonnet 5.5 ran on 2.1.280 and is not re-measured. The generation comparison
+   Sonnet 5.5 against Sonnet 5.6 is therefore model + CLI, not model alone.
+
 ## Reasoning state (caveat)
 
 All eight cells run each model's **native reasoning default**. There is no
@@ -223,6 +232,8 @@ cells is **nominal**:
 - **Sonnet 5.5 is unmeasured on this point.** It enters with the same suffix
   for cell-naming consistency with the Opus cell. Do not report a reasoning
   statement for it.
+- **Sonnet 5.6 thinks adaptively and always**, per Anthropic's models overview
+  (retrieved 2026-12-24). The suffix is nominal here too.
 - **On the Requesty cells the switch is inert anyway.** `RQ-model-novel-pi`
   established that of all probed Requesty-routed models only `opus-4-8`
   responds to `--thinking`; the others deliver reasoning over the
@@ -248,6 +259,7 @@ case map in `run-batch.sh`, `PRICES` in `compute-cost.py`, and for pi also
 | Lab id | Target | Note |
 |---|---|---|
 | `sonnet-5-5` | `claude-sonnet-5-5[1m]` | native; see the CLI gate below |
+| `sonnet-5-6` | `claude-sonnet-5-6` | native; wired 2026-12-24, two entries (`MODEL_CONFIGS`, `PRICES` at $2.00/$10.00/$0.10/$2.50). No `[1m]` suffix: CLI 2.1.355 carries the model in its catalog |
 | `fable-5-2` | `claude-fable-5-2[1m]` | native; wired 2026-11-12, two entries (`MODEL_CONFIGS`, `PRICES` at $8.00/$40.00/$0.20/$10.00). See the CLI gate below |
 | `glm-5-3` | `requesty/sference/glm-5.3` | $1.20/$4.20/$0.26 |
 | `qwen3-8` | `requesty/tensorx/qwen3.8` → `qwen/qwen3.8-2.4t-a95b` | $2.50/$6.00/$0.63 |
@@ -323,7 +335,7 @@ rate.
 
 | Cell | Correctness (external) | `cycles_closed` | `refactor_events` | `red_batch_max` | predictions | `cognitive_max` | `cost_usd` | min |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sonnet-5-5-no-thinking` | 1.00 | 29 | 15 | 1 | 1/2 | 3 | $10.66 | 19 |
+| `sonnet-5-5-no-thinking` | 1.00 | 29 | 15 | 1 | 1/2 | 3 | $7.12 | 19 |
 | `glm-5-3` | 1.00 | 16 | 4 | 1 | 88/90 | 8 | $2.21 | 9 |
 | `deepseek-v4-1-flash` | 1.00 | 16 | 14 | 1 | 80/80 | 3 | $1.34 | 35 |
 | `qwen3-8` | 1.00 | **0** | **0** | **null** | 37/38 | 9 | $5.89 | 29 |
@@ -514,6 +526,7 @@ criterion, not a model result.
 | `gpt-6-1-sol-codex` × `exact-ptdd-v1-pi` | **5** | RQ-workflow-axis-gpt61-sol |
 | all eight others | 0 | — |
 | `fable-5-2-no-thinking` × `exact-ptdd-v1-cc` | 0 | added 2026-11-12, filled by its own batch |
+| `sonnet-5-6-no-thinking` × `exact-ptdd-v1-cc` | 0 | added 2026-12-24, filled by its own batch |
 
 So 10 of the 55 runs this RQ needs (11 cells x 5) existed before the first batch. Both inherited cells are at
 `min_replicates` and on the pinned harness versions; the Fable 5.2 cell was filled

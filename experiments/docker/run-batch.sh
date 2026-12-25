@@ -91,6 +91,13 @@ MODEL_CONFIGS=(
     # Different route, different tariff -- never merge the two cells.
     "sonnet-5-native|claude-sonnet-5|true"
     "sonnet-5-native-no-thinking|claude-sonnet-5|false"
+    # sonnet-5-6: native like sonnet-5-5 (bare claude-* -> OAuth bypass,
+    # subscription). Needs CC >= 2.1.354 (pin is 2.1.355). Bare id, no `[1m]`:
+    # 2.1.355 carries claude-sonnet-5-6 in its catalog (see the Dockerfile).
+    # The `-no-thinking` label is nominal: the models overview lists Sonnet 5.6
+    # as "Adaptive (always on)".
+    "sonnet-5-6|claude-sonnet-5-6|true"
+    "sonnet-5-6-no-thinking|claude-sonnet-5-6|false"
     # sonnet-5-5: native like opus-5-5 (bare claude-* -> OAuth bypass,
     # subscription). No `-native` suffix needed -- unlike `sonnet-5`, the bare
     # `sonnet-5-5` id was never claimed by a Requesty route, so it is free.

@@ -1,0 +1,97 @@
+{
+  "wall_clock_seconds": 712.46,
+  "total_tokens": {
+    "input": 4971,
+    "output": 143698,
+    "cache_read": 24821732,
+    "cache_creation": 204006,
+    "total": 25174407
+  },
+  "context_utilization_pct": 59,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 117533,
+  "cost_usd": null,
+  "message_count": 288,
+  "tool_calls": {
+    "Skill": 1,
+    "Bash": 122,
+    "Read": 1
+  },
+  "skill_invocations": {
+    "exact-coding-ptdd": 1
+  },
+  "task_invocations": {},
+  "cycle_count": 2,
+  "predictions_correct": 4,
+  "predictions_total": 4,
+  "model_versions": [
+    "claude-sonnet-5-6"
+  ],
+  "subagent_token_total": 0,
+  "main_context_tokens": {
+    "input": 4971,
+    "output": 143698,
+    "cache_read": 24821732,
+    "cache_creation": 204006,
+    "total": 25174407
+  },
+  "subagent_tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+  },
+  "phases": [
+    {
+      "phase": "red",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "green",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "red",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "green",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    }
+  ],
+  "phase_source": "text-markers",
+  "phase_summary": {
+    "by_phase": {
+      "red": {
+        "count": 2,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      },
+      "green": {
+        "count": 2,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      }
+    },
+    "averages": {
+      "red": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      },
+      "green": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      }
+    },
+    "refactorings_applied": 0,
+    "tests_passed_immediately": 0
+  }
+}

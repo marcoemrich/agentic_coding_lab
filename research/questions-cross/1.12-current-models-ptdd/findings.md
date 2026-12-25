@@ -1,8 +1,8 @@
 # RQ-current-models-ptdd — Findings
 
-Eleven model cells on `claim-office` (`example-mapping` prompt) under the maintained
+Twelve model cells on `claim-office` (`example-mapping` prompt) under the maintained
 EXACT Coding Predictive TDD workflow, each model reached over its own native
-route. 55 `ok` runs, n=5 per cell, `typescript-vitest` throughout.
+route. 60 `ok` runs, n=5 per cell, `typescript-vitest` throughout.
 
 ## Overview
 
@@ -17,6 +17,7 @@ own run-to-run spread, and a single trophy there would invent a winner.
 |---|---|---:|---:|---|---:|
 | `opus-5-5-no-thinking` | Anthropic subscription | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
 | `sonnet-5-5-no-thinking` | Anthropic subscription | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
+| `sonnet-5-6-no-thinking` | Anthropic subscription | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
 | `fable-5-2-no-thinking` | Anthropic subscription | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
 | `gpt-6-1-sol-codex` | OpenAI subscription | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
 | `gemini-4-argon` | Requesty | **1.00** 🏆 | 0.00 | 1.00 × 5 | 5/5 |
@@ -27,7 +28,7 @@ own run-to-run spread, and a single trophy there would invent a winner.
 | `deepseek-v4-1-flash` | Requesty | 0.80 | 0.45 | **0.00**, 1.00 × 4 | 4/5 |
 | `minimax-m3` | Requesty | 0.77 | 0.44 | **0.00**, 0.867, 1.00 × 3 | 5/5 |
 
-Higher = better. Eight trophies are the reading: the field is saturated on this
+Higher = better. Nine trophies are the reading: the field is saturated on this
 kata. The two cell means below 0.90 are each produced by a **single** failed run
 out of five — see F-1.12.1 and F-1.12.2, and never quote those two means without
 the run values beside them.
@@ -42,7 +43,8 @@ the 0.90 gate and take no quality trophy.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | **2.2** 🏆 | **1.30** 🏆 | **3.0** 🏆 | **10.6** 🏆 | 235.2 | 674.8 | 0.0 |
 | `opus-5-5-no-thinking` | **2.4** 🏆 | **1.43** 🏆 | **3.4** 🏆 | 13.0 | 184.8 | 632.4 | 0.0 |
-| `sonnet-5-5-no-thinking` | **2.6** 🏆 | **1.33** 🏆 | 3.6 | 12.8 | 219.8 | 645.4 | 0.0 |
+| `sonnet-5-5-no-thinking` | 2.6 | **1.33** 🏆 | 3.6 | 12.8 | 219.8 | 645.4 | 0.0 |
+| `sonnet-5-6-no-thinking` | **2.0** 🏆 | **1.38** 🏆 | **3.0** 🏆 | **11.8** 🏆 | 169.0 | **573.2** 🏆 | 0.0 |
 | `gpt-6-1-sol-codex` | 3.0 | 1.47 | 3.8 | **12.0** 🏆 | **130.2** 🏆 | **561.2** 🏆 | 0.0 |
 | `qwen3-8-flash-next` | 4.6 | 1.78 | 4.8 | 24.4 | 264.4 | 706.6 | 0.0 |
 | `gemini-4-argon` | 4.8 | 1.85 | 4.6 | 23.4 | 325.8 | 713.4 | 0.0 |
@@ -52,22 +54,24 @@ the 0.90 gate and take no quality trophy.
 | `deepseek-v4-1-flash` | 4.8 | 1.82 | 4.4 | 20.4 | 244.8 | 680.0 | 0.0 |
 | `minimax-m3` | 6.8 | 2.60 | 6.0 | 22.8 | 269.0 | 699.0 | 0.0 |
 
-The four frontier cells share the complexity trophies because their differences
-are smaller than their own spread: `cognitive_max` 2.2–3.0 at σ 0.45–1.41,
-`mccabe_max` 3.0–3.8 at σ 0.00–1.10. `fable-5-2-no-thinking` holds the best mean
-in all four complexity columns and is the only cell whose `mccabe_max` never
-exceeds 3 (3.0 at σ 0.00, five of five runs) — a lead of 0.4 over
-`opus-5-5-no-thinking`, which is inside that cell's own σ of 0.55.
-`gpt-6-1-sol-codex` sits a hair outside the `cognitive_avg` band (1.47 against a
-limit of 1.46) and keeps both size columns outright.
+The five subscription cells form one complexity band, and the trophies inside it
+are near-ties: `cognitive_max` 2.0–3.0 at σ 0.00–1.41, `mccabe_max` 3.0–3.8 at
+σ 0.00–1.10. `sonnet-5-6-no-thinking` holds the lowest `cognitive_max` and is the
+only cell without any spread on it (2 in five of five runs); it shares
+`mccabe_max` 3 in every run with `fable-5-2-no-thinking`, which leads
+`cognitive_avg` and `longest_function`. `sonnet-5-5-no-thinking` at 2.6 lies
+outside the `cognitive_max` band (limit 2.45) and `gpt-6-1-sol-codex` a hair
+outside the `cognitive_avg` one (1.47 against 1.46). `gpt-6-1-sol-codex` keeps
+Production LoC outright and shares Code Mass (APP) with `sonnet-5-6-no-thinking`
+(573.2 against a limit of 579.3).
 
-**Smell Total gets no trophy**: it is 0.0 at σ = 0.00 in all eleven cells, so there is
+**Smell Total gets no trophy**: it is 0.0 at σ = 0.00 in all twelve cells, so there is
 no contest in that row. On `typescript-vitest` `unit_size_max` is the same
 measurement as `longest_function` and carries the same numbers in every cell — it
 is not independent evidence.
 
 **Mutation Score is in `summary.md` but carries no trophy here.** It spans
-0.70 to 0.97, and that order tracks how much of each cell's domain its suite
+0.70 to 0.98, and that order tracks how much of each cell's domain its suite
 reaches in the test process (`mutants_no_coverage` 0.0 to 24.0) as much as how
 strongly it asserts. Two cells also mix two measurement modes. F-1.12.6 has the
 counts, the two cells that were measurement artifacts until the instrument was
@@ -86,51 +90,52 @@ Means over 5 runs. Same correctness gate.
 |---|---:|---:|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | **31.2** 🏆 | **27.0** 🏆 | 59.4 | 40.1 min | 84.2 M | $48.90 |
 | `opus-5-5-no-thinking` | 24.2 | 16.6 | 47.8 | **15.4 min** 🏆 | 24.4 M | $9.79 |
-| `sonnet-5-5-no-thinking` | **29.6** 🏆 | 15.2 | 57.6 | 20.0 min | 49.3 M | $14.59 |
+| `sonnet-5-5-no-thinking` | **29.6** 🏆 | 15.2 | 57.6 | 20.0 min | 49.3 M | $9.75 |
+| `sonnet-5-6-no-thinking` | 27.0 | 17.2 | 53.8 | **13.8 min** 🏆 | 31.1 M | $5.50 |
 | `gpt-6-1-sol-codex` | 25.0 | 19.6 | 48.8 | 36.2 min | 9.0 M | $1.47 |
 | `gemini-4-argon` | 25.0 | 20.8 | 40.4 | 61.3 min | 13.5 M | $3.48 |
 | `kimi-k3-sference` | 17.8 | 5.4 | 40.0 | 20.6 min | **6.0 M** 🏆 | $3.61 |
-| `glm-5-3` | 17.0 | 6.2 | 45.4 | **16.5 min** 🏆 | 10.1 M | $3.08 |
-| `qwen3-8` | 13.2 | 4.2 | 45.2 | **16.7 min** 🏆 | 11.5 M | $7.80 |
+| `glm-5-3` | 17.0 | 6.2 | 45.4 | 16.5 min | 10.1 M | $3.08 |
+| `qwen3-8` | 13.2 | 4.2 | 45.2 | 16.7 min | 11.5 M | $7.80 |
 | `qwen3-8-flash-next` | 16.8 | 9.6 | 40.2 | 24.6 min | 16.3 M | **$0.90** 🏆 |
 | `deepseek-v4-1-flash` | 20.4 | 9.0 | 44.2 | 20.3 min | 9.6 M | $0.86 |
 | `minimax-m3` | 7.6 | 6.0 | 54.6 | 30.1 min | 8.2 M | $0.92 |
 
 `tests_total` carries no trophy — neither direction is better, and the column
-spans 5 to 91 at run level. Three cells share the duration trophy at
-15.4–16.7 min: `opus-5-5-no-thinking` leads at σ 1.3 min, and both others fall
-inside that band. `refactor_events` is the one column of this table with a
-clean winner — `fable-5-2-no-thinking`'s 27.0 ± 3.67 is 6.2 above
-`gemini-4-argon` and its five runs (23–32) do not overlap any other cell
-(F-1.12.12).
+spans 5 to 91 at run level. Two cells share the duration trophy:
+`sonnet-5-6-no-thinking` leads at 13.8 ± 2.3 min and `opus-5-5-no-thinking`
+(15.4 min) falls inside that band. `refactor_events` is the one column of this
+table with a clean winner on the mean — `fable-5-2-no-thinking`'s 27.0 ± 3.67 is
+6.2 above `gemini-4-argon` (F-1.12.12).
 
 ### Confounds (binding on every finding below)
 
-Four axes vary jointly with the model; the RQ README holds the full argument.
+Several axes vary jointly with the model; the RQ README holds the full argument.
 
-1. **Harness and workflow port.** Three cells run Claude Code with
+1. **Harness and workflow port.** Four cells run Claude Code with
    `exact-ptdd-v1-cc`, eight run pi with `exact-ptdd-v1-pi`. A difference between
    an Anthropic cell and a pi cell is the sum of model, harness and port effect.
 2. **The route has a demonstrated quality effect of its own.**
    `RQ-route-effect-pi` F-1.3.6 measured one model (GPT-5.6 Sol) at constant
    harness, workflow, kata and prompt across the OpenAI subscription and Requesty
    at `cognitive_max` 4.0 against 8.0, and showed it is not a reasoning effect.
-   The three subscription cells here carry that effect on top of the model effect.
+   The five subscription cells here carry that effect on top of the model effect.
    The commercial-against-open comparison that is free of it runs **within** the
    Requesty route: `gemini-4-argon` against the five open-weight cells (F-1.12.4).
 3. **`cost_usd` is a list-price comparison value, never an invoice.** Nothing is
    billed per token on either subscription, and the Requesty cells carry the
    catalogue tariff without workspace discounts. Read `total_tokens` first.
 
-4. **The Claude Code version is not constant across the three CC cells.**
+4. **The Claude Code version is not constant across the four CC cells.**
    Fable 5.2 is gated behind Claude Code 2.1.290 as a hard API 400, so its cell
-   runs on the lab's current pin 2.1.311 while the `opus-5-5-no-thinking` and
+   runs on 2.1.311. Sonnet 5.6 is gated behind 2.1.354, so its cell runs on
+   2.1.355, while the `opus-5-5-no-thinking` and
    `sonnet-5-5-no-thinking` runs are on 2.1.280. An Anthropic-internal difference
-   that involves the Fable cell is model + CLI; the clean CC-side comparison in
+   that involves the Fable or the Sonnet 5.6 cell is model + CLI; the clean CC-side comparison in
    this RQ is Opus 5.5 against Sonnet 5.5. `harness_version` cannot be declared as
    a control here because the two harnesses have different version axes.
 
-All eleven cells run Predictive TDD, so they sit on the **same** side of the
+All twelve cells run Predictive TDD, so they sit on the **same** side of the
 test-list boundary and the Skip-fed discipline columns stay comparable within this
 RQ. They remain incomparable to any ad-hoc-TDD RQ.
 
@@ -138,7 +143,7 @@ RQ. They remain incomparable to any ad-hoc-TDD RQ.
 
 ## F-1.12.1 — Correctness on claim-office is dichotomous per run, not graded per cell
 
-Of 50 `ok` runs, 46 score 1.00, one scores 0.933, one 0.867, and two score exactly
+Of 60 `ok` runs, 56 score 1.00, one scores 0.933, one 0.867, and two score exactly
 0.00. **No run in the field lands between 0.00 and 0.867.** The cell means below
 0.90 are therefore not capability ceilings but failure rates: `deepseek-v4-1-flash`
 solves the kata perfectly in four of five runs, `minimax-m3` in three of five plus
@@ -146,12 +151,12 @@ one near-miss at 0.867.
 
 | Correctness (external) | runs | cells contributing |
 |---|---:|---|
-| 1.00 | 46 | all ten |
+| 1.00 | 56 | all twelve |
 | 0.933 | 1 | `kimi-k3-sference` |
 | 0.867 | 1 | `minimax-m3` |
 | 0.00 | 2 | `deepseek-v4-1-flash`, `minimax-m3` |
 
-Nine of ten cells reach 1.00 in at least four of five runs. Read the two low means
+Eleven of twelve cells reach 1.00 in at least four of five runs. Read the two low means
 as a reliability property — a failure rate of one run in five — and quote the run
 values with them. "80 % correct" describes nothing that happened in the
 `deepseek-v4-1-flash` cell.
@@ -194,8 +199,8 @@ opposite ways, and the column that would be expected to catch them does not.
 **`tests_passing = true` is not a completion signal under a test-list workflow.**
 `it.todo` entries count as passes, so the `minimax-m3` stub reports a green suite
 on 5 of 48 entries. The pair that does detect a drop is `cli_built` together with
-`todos_remaining`: 43 and 10 in the two failed runs against 0 in 47 of the other
-48 (one `deepseek-v4-1-flash` run at 1.00 carries 4). Gate completion on those two,
+`todos_remaining`: 43 and 10 in the two failed runs against 0 in 57 of the other
+58 (one `deepseek-v4-1-flash` run at 1.00 carries 4). Gate completion on those two,
 not on `tests_passing`.
 
 Neither run is deletable. Both exited `ok` with code under `src/`, so the
@@ -205,16 +210,17 @@ Neither run is deletable. Both exited `ok` with code under `src/`, so the
 
 ## F-1.12.3 — The workflow flattens the smell axis completely and the complexity axis not at all
 
-Smell Total is 0.0 at σ = 0.00 in all eleven cells — 55 of 55 runs clean. On that axis
+Smell Total is 0.0 at σ = 0.00 in all twelve cells — 60 of 60 runs clean. On that axis
 the method, not the model, carries the result, and the field has no spread left to
 measure.
 
-`cognitive_max` does the opposite. It spans 2.2 to 9.0 across cells — a factor of
-4.1 — while the within-cell σ stays at 0.45–1.79 for nine of the eleven
+`cognitive_max` does the opposite. It spans 2.0 to 9.0 across cells — a factor of
+4.5 — while the within-cell σ stays at 0.00–1.79 for ten of the twelve
 (`deepseek-v4-1-flash` 2.05 and `minimax-m3` 3.35 are the exceptions):
 
 | Cell | `cognitive_max` | σ | `mccabe_max` | σ |
 |---|---:|---:|---:|---:|
+| `sonnet-5-6-no-thinking` | 2.0 | 0.00 | 3.0 | 0.00 |
 | `fable-5-2-no-thinking` | 2.2 | 0.45 | 3.0 | 0.00 |
 | `opus-5-5-no-thinking` | 2.4 | 0.55 | 3.4 | 0.55 |
 | `sonnet-5-5-no-thinking` | 2.6 | 0.55 | 3.6 | 0.55 |
@@ -229,11 +235,11 @@ measure.
 
 The between-cell spread exceeds the within-cell noise several times over, so H2
 ("the maintained workflow narrows the field") holds only for smells. On complexity
-the model still decides: `glm-5-3` at 9.0 ± 0.71 and `fable-5-2-no-thinking` at
-2.2 ± 0.45 are 6.8 apart, an order of magnitude more than either cell's σ.
+the model still decides: `glm-5-3` at 9.0 ± 0.71 and `sonnet-5-6-no-thinking` at
+2.0 ± 0.00 are 7.0 apart, an order of magnitude more than either cell's σ.
 
-The top of this table is a different matter. The four frontier cells span 2.2–3.0
-at σ 0.45–1.41, so they are one band rather than a ranking — the model decides the
+The top of this table is a different matter. The five subscription cells span 2.0–3.0
+at σ 0.00–1.41, so they are one band rather than a ranking — the model decides the
 distance to `glm-5-3`, not the order inside the band.
 
 ---
@@ -262,9 +268,9 @@ clock in the whole RQ — 61.3 min, 1.7× the next cell and 2.5× the fastest Re
 cell. The smell half of H3 cannot be tested at all, because Smell Total is 0
 everywhere (F-1.12.3).
 
-The structural advantage in this field belongs entirely to the three subscription
-cells — `opus-5-5-no-thinking` 2.4, `sonnet-5-5-no-thinking` 2.6,
-`gpt-6-1-sol-codex` 3.0 on `cognitive_max`, against 4.6–9.0 for every Requesty cell
+The structural advantage in this field belongs entirely to the five subscription
+cells — `sonnet-5-6-no-thinking` 2.0, `fable-5-2-no-thinking` 2.2,
+`opus-5-5-no-thinking` 2.4, `sonnet-5-5-no-thinking` 2.6, `gpt-6-1-sol-codex` 3.0 on `cognitive_max`, against 4.6–9.0 for every Requesty cell
 including the commercial one. That is exactly where Confound 2 lives: the same
 split the route effect of `RQ-route-effect-pi` F-1.3.6 would produce on its own
 (`cognitive_max` 4.0 against 8.0 for one model across the two routes). **This RQ
@@ -287,6 +293,7 @@ families, at loop behaviour the phase chain records as normal. Per-run
 |---|---|---|---|
 | `opus-5-5-no-thinking` | 0, 0, 0, 0, 10 | 22–26 | under-emits |
 | `sonnet-5-5-no-thinking` | 0, 0, 0, 2, 12 | 28–34 | under-emits |
+| `sonnet-5-6-no-thinking` | 0, 4, 4, 6, 14 | 24–30 | under-emits |
 | `qwen3-8-flash-next` | 0, 1, 2, 2, 72 | 9–20 | under-emits |
 | `qwen3-8` | 32, 36, 38, 47, 172 | 0, 11, 16, 19, 20 | over-emits |
 | `gpt-6-1-sol-codex` | 96, 96, 96, 100, 100 | 24–26 | consistent |
@@ -325,6 +332,7 @@ the score does inverted:
 |---|---:|---:|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | 0.98 | 0.03 | 5 | 133.8 | 2.8 | 0.0 |
 | `sonnet-5-5-no-thinking` | 0.97 | 0.02 | 5 | 133.6 | 4.2 | 0.0 |
+| `sonnet-5-6-no-thinking` | 0.97 | 0.01 | 3 | 120.0 | 4.0 | 0.0 |
 | `gemini-4-argon` | 0.95 | 0.04 | 5 | 126.4 | 6.8 | 0.8 |
 | `opus-5-5-no-thinking` | 0.94 | 0.05 | 5 | 124.0 | 7.8 | 2.8 |
 | `gpt-6-1-sol-codex` | 0.93 | 0.04 | 5 | 113.0 | 8.2 | 1.8 |
@@ -336,10 +344,10 @@ the score does inverted:
 | `glm-5-3` | 0.70 | 0.29 | 5 | 155.4 | 43.0 | 24.0 |
 
 The two cells at the bottom are the two that leave 20 and 24 mutants per run
-unreached, and the two at the top — `fable-5-2-no-thinking` and
-`sonnet-5-5-no-thinking` — reach every mutant in all five runs
-(`mutants_no_coverage` 0.0 at σ 0), on a near-identical mutant population
-(133.8 against 133.6). An unreached mutant is a
+unreached, and the three at the top — `fable-5-2-no-thinking`,
+`sonnet-5-5-no-thinking` and `sonnet-5-6-no-thinking` — reach every mutant in
+every scored run (`mutants_no_coverage` 0.0 at σ 0), on mutant populations of
+133.8, 133.6 and 120.0. An unreached mutant is a
 statement about where a model put its test seam — how much of the domain it
 exercises through an imported module versus through the CLI — not about how
 strong its assertions are. The score cannot separate the two, so read it with
@@ -351,11 +359,15 @@ fifth scores 0.195 with 94 of 128 mutants unreached, because its spec imports
 only a test helper out of `src/` and drives everything else through the CLI.
 The cell has no usable mean — report the four and name the fifth.
 
-**Two cells carry a measurement gap that is not a model property.**
+**Three cells carry a measurement gap that is not a model property.**
 `kimi-k3-sference` is at n=3: two of its runs put the whole domain inside
 `src/cli.ts`, which the mutate glob excludes as the CLI adapter, leaving
 nothing to mutate. `deepseek-v4-1-flash` is at n=4 because its failed run has a
 red suite (F-1.12.2), and mutation score on a red suite is meaningless.
+`sonnet-5-6-no-thinking` is at n=3 because two of its suites execute the file
+behind the package's `bin` entry directly. Stryker's sandbox rewrites source files
+without the executable bit, so that one test fails in the initial dry run and
+Stryker aborts. Both suites are green outside the sandbox.
 
 **Exclude `minimax-m3`'s stub run from any reading of this column.** It scores
 0.778 on **9** mutants — the loop-drop run of F-1.12.2, 45 Production LoC. A
@@ -395,7 +407,7 @@ them.** The bridged mode kills mutants that `perTest` leaves uncounted, so the
 four runs above are measured more completely than their siblings: within
 `gpt-6-1-sol-codex`, 0.871/0.907/0.917 under `perTest` against 0.964/0.982
 bridged. A uniform re-measure of every TypeScript run in the bridged mode is
-what would make this column a ranking; until then the eight unmixed cells are
+what would make this column a ranking; until then the ten unmixed cells are
 comparable with each other and the two mixed ones are not.
 
 ---
@@ -412,6 +424,7 @@ route test: `gemini-4-argon`, on Requesty, records the field's highest
 | `fable-5-2-no-thinking` | Anthropic subscription | closed | 27.0 | 3.67 |
 | `gemini-4-argon` | Requesty | closed | 20.8 | 4.44 |
 | `gpt-6-1-sol-codex` | OpenAI subscription | closed | 19.6 | 3.36 |
+| `sonnet-5-6-no-thinking` | Anthropic subscription | closed | 17.2 | 3.96 |
 | `opus-5-5-no-thinking` | Anthropic subscription | closed | 16.6 | 2.41 |
 | `sonnet-5-5-no-thinking` | Anthropic subscription | closed | 15.2 | 3.11 |
 | `qwen3-8-flash-next` | Requesty | open | 9.6 | 5.46 |
@@ -421,7 +434,7 @@ route test: `gemini-4-argon`, on Requesty, records the field's highest
 | `kimi-k3-sference` | Requesty | open | 5.4 | 1.52 |
 | `qwen3-8` | Requesty | open | 4.2 | 3.03 |
 
-All five closed-weight cells sit at 15.2–27.0, all six open-weight cells at
+All six closed-weight cells sit at 15.2–27.0, all six open-weight cells at
 4.2–9.6, with no overlap and a gap of 5.6 between the groups — wider than the
 largest within-group σ (5.46, `qwen3-8-flash-next`). Because `gemini-4-argon` leads
 the Requesty half of the closed group and the laggards of the open group are on the
@@ -429,9 +442,9 @@ same route, the split cannot be explained by Confound 2 here.
 
 The same ordering shows in `cognitive_max` (F-1.12.3), which suggests the two are
 linked: the cells that refactor 3–4× as often are the cells that end with the
-lowest complexity. `fable-5-2-no-thinking` is now the extreme case of that pattern
-on both axes at once — the field's highest `refactor_events` and its lowest
-`cognitive_max` — which fits the link without testing it. This RQ cannot establish
+lowest complexity. Inside the closed group the link does not hold:
+`sonnet-5-6-no-thinking` has the field's lowest `cognitive_max` (2.0) at 17.2
+`refactor_events`, `fable-5-2-no-thinking` needs 27.0 for 2.2. This RQ cannot establish
 the direction: it has no arm that varies refactoring frequency at a fixed model.
 
 Caveat: the within-route closed group is **one cell at n=5**. `mistral-large-4` was
@@ -443,7 +456,7 @@ alone.
 
 ## F-1.12.8 — The cheapest cell that reaches 1.00 costs a fifty-fourth of the most expensive one
 
-Among the nine cells at or above the 0.90 correctness gate, `cost_usd` spans
+Among the ten cells at or above the 0.90 correctness gate, `cost_usd` spans
 $0.90 to $48.90 at identical Correctness (external) and identical Smell Total:
 
 | Cell | Correctness (external) | `cost_usd` | `total_tokens` | `cognitive_max` | `refactor_events` |
@@ -453,20 +466,21 @@ $0.90 to $48.90 at identical Correctness (external) and identical Smell Total:
 | `glm-5-3` | 1.00 | $3.08 | 10.1 M | 9.0 | 6.2 |
 | `gemini-4-argon` | 1.00 | $3.48 | 13.5 M | 4.8 | 20.8 |
 | `kimi-k3-sference` | 0.99 | $3.61 | **6.0 M** 🏆 | 8.6 | 5.4 |
+| `sonnet-5-6-no-thinking` | 1.00 | $5.50 | 31.1 M | 2.0 | 17.2 |
 | `qwen3-8` | 1.00 | $7.80 | 11.5 M | 6.8 | 4.2 |
+| `sonnet-5-5-no-thinking` | 1.00 | $9.75 | 49.3 M | 2.6 | 15.2 |
 | `opus-5-5-no-thinking` | 1.00 | $9.79 | 24.4 M | 2.4 | 16.6 |
-| `sonnet-5-5-no-thinking` | 1.00 | $14.59 | 49.3 M | 2.6 | 15.2 |
 | `fable-5-2-no-thinking` | 1.00 | $48.90 | 84.2 M | 2.2 | 27.0 |
 
-**Price does not order the structure column.** The four cells at `cognitive_max`
-2.2–3.0 are the four subscription cells — and one of them, `gpt-6-1-sol-codex`,
+**Price does not order the structure column.** The five cells at `cognitive_max`
+2.0–3.0 are the five subscription cells — and one of them, `gpt-6-1-sol-codex`,
 is the second *cheapest* row in the table at $1.47, within the same complexity
 band as the $48.90 Fable cell. Every Requesty cell sits at 4.6–9.0 regardless of
 tariff, with the $3.08 `glm-5-3` at 9.0 and the $0.90 `qwen3-8-flash-next` at 4.6.
 What separates the two groups is the route family (Confound 2), not what they cost.
 For a practitioner whose acceptance criterion is the external suite,
 `qwen3-8-flash-next` clears it at 1/54 of the `fable-5-2-no-thinking` tariff and
-1/16 of the `sonnet-5-5-no-thinking` one.
+1/11 of the `sonnet-5-5-no-thinking` one.
 
 Two cells below the gate are cheaper still — `deepseek-v4-1-flash` $0.86 and
 `minimax-m3` $0.92 — and neither is a bargain at a one-in-five total failure rate
@@ -474,9 +488,11 @@ Two cells below the gate are cheaper still — `deepseek-v4-1-flash` $0.86 and
 
 `fable-5-2-no-thinking` is the field's most expensive cell at $48.90 ± 14.12 —
 5.0× `opus-5-5-no-thinking` on 3.4× its token volume, at the same 1.00 (F-1.12.12).
-`sonnet-5-5-no-thinking` is the second, above `opus-5-5-no-thinking`, on 2.0× its
-token volume (49.3 M against 24.4 M) for 1.2× its closed cycles (29.6 against
-24.2). All four subscription figures are list-price comparisons under Confound 3;
+`sonnet-5-5-no-thinking` and `opus-5-5-no-thinking` cost the same ($9.75 ± 2.86
+against $9.79 ± 0.49): Sonnet's half-price tariff is used up by 2.0× the token
+volume (49.3 M against 24.4 M), for 1.2× the closed cycles (29.6 against 24.2).
+`sonnet-5-6-no-thinking` is the cheapest Anthropic cell at $5.50 ± 0.66
+(F-1.12.13). All five subscription figures are list-price comparisons under Confound 3;
 nothing is billed per token on either subscription.
 
 ---
@@ -547,7 +563,7 @@ spans 0.09 to 0.58 across the five.
 `red_batch_max` 6 in one run is a workflow-compliance deviation, not a crash: that
 run completed with 58 tests and Correctness (external) 0.867. It is also not unique
 to this cell — `deepseek-v4-1-flash` reached 3 and `kimi-k3-sference` 2 in one run
-each, so seven of ten cells hold `red_batch_max` at a constant 1 and three do not.
+each, so nine of twelve cells hold `red_batch_max` at a constant 1 and three do not.
 
 Report every `minimax-m3` value as a range. The cell is in the RQ because the
 inclusion rule is per model and four of its five runs ran the loop through; it is
@@ -557,10 +573,10 @@ not a cell any mean describes.
 
 ## F-1.12.11 — `tdd_discipline_step` is saturated here; `tdd_discipline` tracks test-list granularity
 
-All eleven cells sit on the same side of the test-list boundary, so the Skip-fed
+All twelve cells sit on the same side of the test-list boundary, so the Skip-fed
 columns are comparable **within** this RQ. Two cautions on reading them.
 
-`tdd_discipline_step` is **1.00 in all 55 runs** — including the `minimax-m3` run
+`tdd_discipline_step` is **1.00 in all 60 runs** — including the `minimax-m3` run
 with `red_batch_max` 6, because `red_batch_size` averages to 1.00 there over many
 batches. The column CLAUDE.md names as always-comparable carries no signal on this
 field; `red_batch_max` per run is what separates the cells (F-1.12.10).
@@ -575,6 +591,7 @@ column is `skip_events / cycles_total`, both cell means:
 | `gemini-4-argon` | 0.72 | 0.61 | 0.62 | 13.0 | 41.4 | 0.31 |
 | `deepseek-v4-1-flash` | 0.70 | 0.58 | 0.62 | 15.0 | 37.2 | 0.40 |
 | `sonnet-5-5-no-thinking` | 0.64 | 0.50 | 0.52 | 26.4 | 58.8 | 0.45 |
+| `sonnet-5-6-no-thinking` | 0.63 | 0.49 | 0.51 | 25.4 | 55.6 | 0.46 |
 | `opus-5-5-no-thinking` | 0.63 | 0.49 | 0.51 | 23.8 | 49.6 | 0.48 |
 | `gpt-6-1-sol-codex` | 0.63 | 0.49 | 0.51 | 23.0 | 50.6 | 0.45 |
 | `fable-5-2-no-thinking` | 0.63 | 0.49 | 0.50 | 28.6 | 64.4 | 0.44 |
@@ -594,8 +611,8 @@ generalisation is legitimate evidence — so the ordering above is a statement a
 test-list granularity as much as about loop rigour. Do not present it as a quality
 ranking.
 
-`chain_opens_red` is `false` in all 55 runs (a test-list workflow opens with the
-list, not with a red test) and `chain_ends_green` is `true` in 54 — the exception is
+`chain_opens_red` is `false` in all 60 runs (a test-list workflow opens with the
+list, not with a red test) and `chain_ends_green` is `true` in 59 — the exception is
 the failed `deepseek-v4-1-flash` run. Both columns are ambivalent and carry no
 trophy.
 
@@ -621,7 +638,7 @@ what the loop spends and how often it refactors.
 | `mutants_survived` | 2.8 | 7.8 | 4.2 |
 | duration | 40.1 min | 15.4 min | 20.0 min |
 | `total_tokens` | 84.2 M | 24.4 M | 49.3 M |
-| `cost_usd` | $48.90 | $9.79 | $14.59 |
+| `cost_usd` | $48.90 | $9.79 | $9.75 |
 
 **`refactor_events` is the one column that separates cleanly.** The five Fable
 runs (23–32) do not overlap the Opus 5.5 (14–20) or Sonnet 5.5 (10–18) runs, and
@@ -633,8 +650,9 @@ qualitative difference there is that Fable 5.2's `mccabe_max` is 3 in every run
 
 **The suite gets stronger in a way the counts support.** 2.8 surviving mutants
 against 7.8 for Opus 5.5, on an almost identical mutant population (133.8 against
-124.0) and with `mutants_no_coverage` 0.0 in both — so this is assertion strength,
-not a test-seam artifact (F-1.12.6). It is also the one cell that pairs that with
+124.0). 2.8 of Opus 5.5's 7.8 are mutants its suite never reaches
+(`mutants_no_coverage`, 0.0 for Fable), so just over half of the gap is test seam
+and the rest assertion strength (F-1.12.6). It is also the one cell that pairs that with
 the field's highest `refactor_events`.
 
 **What it costs.** 3.4× the tokens of Opus 5.5, 2.6× the wall clock, 5.0× the
@@ -653,3 +671,44 @@ there is no published bound to lean on. Read every row of this block as
 model + CLI. What would separate them is one cell of `opus-5-5-no-thinking` on
 2.1.311; until that exists, the clean comparison inside this RQ is Opus 5.5 against
 Sonnet 5.5, where `refactor_events` differs by 1.4 at σ 2.4–3.1.
+
+---
+
+## F-1.12.13 — Sonnet 5.6 matches Sonnet 5.5 on correctness with a leaner, more uniform result
+
+Same kata, same workflow, same list price for input, output and cache.
+
+| | `sonnet-5-6-no-thinking` | `sonnet-5-5-no-thinking` | runs overlap |
+|---|---:|---:|---|
+| Correctness (external) | 1.00 ± 0.00 | 1.00 ± 0.00 | identical |
+| `cognitive_max` | 2.0 ± 0.00 | 2.6 ± 0.55 | yes |
+| `mccabe_max` | 3.0 ± 0.00 | 3.6 ± 0.55 | yes |
+| `longest_function` | 11.8 ± 0.45 | 12.8 ± 1.30 | yes |
+| Production LoC | 169.0 ± 16.63 | 219.8 ± 52.39 | yes |
+| Code Mass (APP) | 573.2 ± 36.09 | 645.4 ± 74.87 | yes |
+| Test LoC | **253.2** ± 11.80 | 391.8 ± 97.15 | **no** (240–269 against 278–516) |
+| `tests_total` | 53.8 ± 3.70 | 57.6 ± 6.35 | yes |
+| Mutation Score | 0.97 ± 0.01 (n=3) | 0.97 ± 0.02 | yes |
+| `cycles_closed` | 27.0 ± 2.45 | 29.6 ± 2.51 | yes |
+| `refactor_events` | 17.2 ± 3.96 | 15.2 ± 3.11 | yes |
+| duration | 13.8 min ± 2.3 | 20.0 min ± 3.5 | yes |
+| `total_tokens` | 31.1 M ± 3.6 M | 49.3 M ± 14.3 M | yes |
+| `cost_usd` | $5.50 ± 0.66 | $9.75 ± 2.86 | yes, at one pair ($6.24 against $6.18) |
+
+**Test LoC is the one column that separates without overlap.** Sonnet 5.6 writes
+35 % less test code at nearly the same number of tests, and the Mutation Score of
+its three scored runs shows no loss of suite strength.
+
+**Cost and tokens fall by 44 % and 37 % on the mean**, because three of the five
+Sonnet 5.5 runs spent 57–61 M tokens and no Sonnet 5.6 run exceeds 35 M. The
+cheapest Sonnet 5.5 run ($6.18, 31.6 M) lies inside the range of the new cell and
+the second ($7.12, 36.0 M) just above it. What changes is therefore mostly the
+expensive tail.
+
+**The structural lead is small and uniform.** `cognitive_max` is 2 and
+`mccabe_max` 3 in all five Sonnet 5.6 runs; Sonnet 5.5 reaches the same values in
+two of five each. That is a difference of at most one point on either metric.
+
+**Confound 4 is binding on this block.** Sonnet 5.6 runs on Claude Code 2.1.355,
+Sonnet 5.5 on 2.1.280. Every row is model + CLI, and the token and duration rows
+are the ones a CLI change could plausibly move on its own.

@@ -1,0 +1,115 @@
+{
+  "wall_clock_seconds": 1027.78,
+  "total_tokens": {
+    "input": 4970,
+    "output": 174205,
+    "cache_read": 31354256,
+    "cache_creation": 258016,
+    "total": 31791447
+  },
+  "context_utilization_pct": 66,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 132101,
+  "cost_usd": null,
+  "message_count": 334,
+  "tool_calls": {
+    "Bash": 135,
+    "Write": 1
+  },
+  "skill_invocations": {},
+  "task_invocations": {},
+  "cycle_count": 2,
+  "predictions_correct": 14,
+  "predictions_total": 14,
+  "model_versions": [
+    "claude-sonnet-5-6"
+  ],
+  "subagent_token_total": 0,
+  "main_context_tokens": {
+    "input": 4970,
+    "output": 174205,
+    "cache_read": 31354256,
+    "cache_creation": 258016,
+    "total": 31791447
+  },
+  "subagent_tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+  },
+  "phases": [
+    {
+      "phase": "red",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "green",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "refactor",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "red",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "green",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    },
+    {
+      "phase": "refactor",
+      "tokens": 0,
+      "duration_seconds": 0.0,
+      "start_ts": null
+    }
+  ],
+  "phase_source": "text-markers",
+  "phase_summary": {
+    "by_phase": {
+      "red": {
+        "count": 2,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      },
+      "green": {
+        "count": 2,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      },
+      "refactor": {
+        "count": 2,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      }
+    },
+    "averages": {
+      "red": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      },
+      "green": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      },
+      "refactor": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      }
+    },
+    "refactorings_applied": 2,
+    "tests_passed_immediately": 0
+  }
+}
