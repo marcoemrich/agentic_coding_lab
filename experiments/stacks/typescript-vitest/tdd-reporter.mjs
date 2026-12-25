@@ -86,9 +86,31 @@ function collectTests(tasks, prefix, acc) {
     // declares its whole list up front and activates one entry per cycle, so
     // that made every invocation look like it had tests that failed to run.
     const mode = t.mode === "todo" || t.mode === "skip" ? "skip" : null;
-    acc.push({ name, state: mode ?? t.result?.state ?? "unknown" });
+    acc.push({
+      name,
+      state: mode ?? t.result?.state ?? "unknown",
+      error: t.result?.errors?.[0],
+    });
   }
   return acc;
+}
+
+// Why the failing tests failed, so that a stated reason can be checked and not
+// only the outcome. Capped: a broken import can fail a whole suite at once.
+const MAX_FAILURES = 20;
+const MAX_TEXT = 2000;
+
+function clip(value) {
+  return typeof value === "string" ? value.slice(0, MAX_TEXT) : undefined;
+}
+
+function failuresOf(tests) {
+  return tests.filter((t) => t.state === "fail").slice(0, MAX_FAILURES).map((t) => ({
+    test: t.name,
+    message: clip(t.error?.message) ?? "",
+    // vitest serializes this in full, where the message abbreviates objects.
+    actual: clip(t.error?.actual),
+  }));
 }
 
 function nextSeq(cwd) {
@@ -153,6 +175,7 @@ export default class TddEventReporter {
           collection_errors: collectionErrors,
           files_failed: filesFailed,
           failed_tests: tests.filter((t) => t.state === "fail").map((t) => t.name),
+          failures: failuresOf(tests),
           passed_tests: tests.filter((t) => t.state === "pass").map((t) => t.name),
           duration_ms: this.startedAt ? Date.now() - this.startedAt : null,
           // What the agent said this invocation would do, stated on the command

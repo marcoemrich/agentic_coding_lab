@@ -161,6 +161,18 @@ checked_predictions_missing:
   group: TDD discipline
   direction: lower
   description: "Number of test runs started without a readable prediction, in a workflow that asks for one."
+checked_values_correct_rate:
+  group: TDD discipline
+  direction: higher
+  description: "Share of correctly predicted test failures in which the failing test produced exactly the values the agent had named beforehand."
+checked_values_correct:
+  group: TDD discipline
+  direction: informative
+  description: "Number of predicted failures whose named received value appeared in the recorded failure."
+checked_values_total:
+  group: TDD discipline
+  direction: informative
+  description: "Number of predicted failures that named a received value which could be compared."
 tcr_red_commits:
   group: TDD discipline
   direction: informative

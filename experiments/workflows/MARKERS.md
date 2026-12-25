@@ -179,8 +179,16 @@ written after its result.
   name and the columns are `null`.
 - **Not comparable with `predictions_*`**: other unit (every suite run, not two
   per Red), other grader. Those two read 0 in such a workflow by construction.
-- **Only the word is graded.** A test that fails for another reason than the one
-  stated still counts as correct; the stated detail stays in the event.
+- **`checked_predictions_*` grades only the word.** A test that fails for another
+  reason than the one stated still counts as correct there.
+- **`checked_values_*` grades the received value of a predicted failure.** The
+  reporters store why each failing test failed (`failures`: `message`, plus
+  `actual` on TypeScript and Java). The values after `received`, `got` or `was` in
+  the prediction, without parenthesised asides, must all occur in one failure. The
+  expected value is ignored: it is written in the test. A prediction without a
+  received value is not graded, so always report the total with the rate.
+  Python and Rust give a message holding both sides of the comparison, so a
+  value can also match on the expected side there.
 - **Java:** a compile error aborts the build before the listener runs, so an
   `error` prediction leaves no event there.
 

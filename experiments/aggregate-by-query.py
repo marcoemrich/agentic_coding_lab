@@ -75,6 +75,7 @@ CSV_COLUMNS = [
     "validation_tests", "validation_red", "tdd_after_cutoff",
     "checked_predictions_correct", "checked_predictions_total",
     "checked_predictions_missing",
+    "checked_values_correct", "checked_values_total",
     "tcr_method_commits", "tcr_red_commits", "tcr_green_commits",
     "tcr_refactor_commits",
     "tests_passing", "tests_total", "todos_remaining",
@@ -98,6 +99,7 @@ CSV_COLUMNS = [
 OPTIONAL_COLUMNS = {
     "checked_predictions_correct", "checked_predictions_total",
     "checked_predictions_missing",
+    "checked_values_correct", "checked_values_total",
 }
 
 # Sentinel for `harness_version` runs recorded before run-batch.sh started
@@ -527,6 +529,8 @@ def metrics_to_row(metrics: dict, run_id: str, cell_model: str = "",
         "checked_predictions_correct": sm.get("checked_predictions_correct"),
         "checked_predictions_total": sm.get("checked_predictions_total"),
         "checked_predictions_missing": sm.get("checked_predictions_missing"),
+        "checked_values_correct":     sm.get("checked_values_correct"),
+        "checked_values_total":       sm.get("checked_values_total"),
         "tcr_method_commits":          tcr.get("method_commits"),
         "tcr_red_commits":             tcr.get("red_commits"),
         "tcr_green_commits":           tcr.get("green_commits"),

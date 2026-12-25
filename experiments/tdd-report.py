@@ -118,6 +118,38 @@ def predicted_outcome(ev):
     return m.group(1).lower() if m else None
 
 
+# The value the agent expected the code to produce, e.g. `received 5` in
+# `fail: expected premium 115, received 5`. Only this half is graded: the
+# expected value is written in the test, so naming it predicts nothing.
+RECEIVED = re.compile(r"\b(?:received|got|was)\b(.*)", re.IGNORECASE | re.DOTALL)
+ASIDE = re.compile(r"\([^()]*\)")      # `received 88 (82.5 + 5 rounded up)`
+VALUE = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?![\w])"
+                   r"|\b(?:NaN|undefined|null|none|true|false)\b", re.IGNORECASE)
+
+
+def values_in(text):
+    """Comparable values in a text; 115, 115.0 and +115 are the same value."""
+    return {float(v) if v[-1].isdigit() else v.lower() for v in VALUE.findall(text)}
+
+
+def value_hit(ev):
+    """Did a failing test produce the values the agent said it would?
+
+    None when there is nothing to grade: no correctly predicted failure, no
+    received value in the prediction, or an event without failure messages.
+    """
+    if not ev.get("failures") or predicted_outcome(ev) != "fail" or outcome_of(ev) != "fail":
+        return None
+    m = RECEIVED.search(ASIDE.sub(" ", ev["prediction"]))
+    stated = values_in(m.group(1)) if m else set()
+    if not stated:
+        return None
+    # `actual` where the framework gives it; pytest and libtest only have the
+    # message, which holds both sides of the comparison.
+    return any(stated <= values_in(f.get("actual") or f.get("message") or "")
+               for f in ev["failures"])
+
+
 def checked_predictions(events):
     graded = [(predicted_outcome(e), outcome_of(e)) for e in events]
     stated = [(p, o) for p, o in graded if p]
@@ -126,7 +158,16 @@ def checked_predictions(events):
         "checked_predictions_correct": sum(p == o for p, o in stated),
         # Suite runs without a readable prediction: compliance, not accuracy.
         "checked_predictions_missing": len(graded) - len(stated),
+        **checked_values(events),
     }
+
+
+def checked_values(events):
+    """Null, not 0, for streams from before the reporters recorded messages."""
+    if not any("failures" in e for e in events):
+        return {"checked_values_total": None, "checked_values_correct": None}
+    hits = [h for h in map(value_hit, events) if h is not None]
+    return {"checked_values_total": len(hits), "checked_values_correct": sum(hits)}
 
 
 # label -> (symbol, meaning). `ok` marks the four labels that make up a healthy

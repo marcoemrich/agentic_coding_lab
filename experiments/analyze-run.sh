@@ -1913,6 +1913,8 @@ EOF
             .summary_metrics.checked_predictions_correct = ($chain.checked_predictions_correct // null) |
             .summary_metrics.checked_predictions_total = ($chain.checked_predictions_total // null) |
             .summary_metrics.checked_predictions_missing = ($chain.checked_predictions_missing // null) |
+            .summary_metrics.checked_values_correct = ($chain.checked_values_correct // null) |
+            .summary_metrics.checked_values_total = ($chain.checked_values_total // null) |
             .summary_metrics.avg_cycle_seconds = $avg_cycle |
             .summary_metrics.avg_red_seconds = $avg_red |
             .summary_metrics.avg_green_seconds = $avg_green |

@@ -544,8 +544,33 @@ def parse(lines):
     return outcomes, compile_errors
 
 
+# Why the failing tests failed, so that a stated reason can be checked and not
+# only the outcome. Capped: one broken helper can fail a whole suite at once.
+MAX_FAILURES = 20
+MAX_TEXT = 2000
+FAILURE_HEAD = re.compile(r"^---- (.+?) stdout ----$")
+# Carries line, column and thread numbers, which would read as compared values.
+PANIC_NOISE = re.compile(r"^(thread '.*' .*panicked at |note: run with )")
+
+
+def failure_messages(lines):
+    """Test name -> panic text, from libtest's `---- name stdout ----` blocks."""
+    out, name = {}, None
+    for line in lines:
+        m = FAILURE_HEAD.match(line)
+        if m:
+            name = m.group(1)
+            out[name] = []
+        elif line == "failures:" or line.startswith("test result: "):
+            name = None
+        elif name and line.strip() and not PANIC_NOISE.match(line):
+            out[name].append(line.strip())
+    return {n: "\n".join(ls)[:MAX_TEXT] for n, ls in out.items()}
+
+
 def record(root, rc, lines, partial=False):
     outcomes, compile_errors = parse(lines)
+    messages = failure_messages(lines)
     passed = sorted(n for n, o in outcomes.items() if o == "passed")
     failed = sorted(n for n, o in outcomes.items() if o == "failed")
     skipped = [n for n, o in outcomes.items() if o == "skipped"]
@@ -571,6 +596,8 @@ def record(root, rc, lines, partial=False):
             # test count as deleted tests.
             "partial": partial,
             "failed_tests": failed,
+            "failures": [{"test": n, "message": messages.get(n, "")}
+                         for n in failed[:MAX_FAILURES]],
             "passed_tests": passed,
             "duration_ms": None,
             # Stated by the agent on the command itself, so before the

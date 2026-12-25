@@ -40,6 +40,11 @@ SKIP_DIRS = {".venv", "venv", "node_modules", ".git", "__pycache__",
 # count the same test twice.
 _outcomes: dict[str, str] = {}
 _collect_errors = 0
+# Why the failing tests failed, so that a stated reason can be checked and not
+# only the outcome. Capped: one broken fixture can fail a whole suite at once.
+_messages: dict[str, str] = {}
+MAX_FAILURES = 20
+MAX_TEXT = 2000
 
 
 def _snapshot_tree(root: Path) -> dict:
@@ -77,6 +82,9 @@ def pytest_runtest_logreport(report):
             _outcomes[nodeid] = "failed"
         elif report.when == "setup" and report.outcome == "skipped":
             _outcomes.setdefault(nodeid, "skipped")
+        if report.outcome == "failed":
+            crash = getattr(report.longrepr, "reprcrash", None)
+            _messages[nodeid] = str(getattr(crash, "message", ""))[:MAX_TEXT]
     except Exception:
         pass
 
@@ -152,6 +160,8 @@ def pytest_sessionfinish(session, exitstatus):
                 # test count as deleted tests.
                 "partial": _is_partial(session.config),
                 "failed_tests": sorted(failed),
+                "failures": [{"test": n, "message": _messages.get(n, "")}
+                             for n in sorted(failed)[:MAX_FAILURES]],
                 "passed_tests": sorted(passed),
                 "duration_ms": None,
                 # Stated by the agent on the command itself, so before the

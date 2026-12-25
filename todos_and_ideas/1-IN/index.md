@@ -124,8 +124,11 @@
   `checked_predictions_*` (contract: `experiments/workflows/MARKERS.md`). Smoke run
   opus-5-6 / claim-office-example-mapping: 106 of 106 suite runs carry one.
   Open: all 106 were correct, so `error`/`fail`/`pass` alone probably hits a ceiling
-  and will not separate models. Grading the stated detail (test counts, received
-  value) would; the counts are already in the event, the failure message is not.
+  and will not separate models. Since 2026-12-25 the reporters also store why a test
+  failed, and `checked_values_*` grades the received value named beforehand. The smoke
+  run predates that. Replayed from its transcript, 27 of 33 predicted failures name a
+  value and none was found wrong, so Opus 5.6 is probably at the ceiling here too.
+  Open: a run on a weaker model, to see whether the metric separates at all.
   Open: whether the changed prompt affects quality, cost or discipline against v1.2 (n=1).
 
 * Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).

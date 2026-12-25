@@ -7,6 +7,8 @@ whose red_batch_max read 9 for one new test plus eight regressed ones.
 """
 import json
 
+import pytest
+
 from conftest import load_script
 
 tdd = load_script("tdd-report")
@@ -110,7 +112,9 @@ def test_a_prediction_is_graded_against_the_result_of_its_own_run():
     ])
     assert counts == {"checked_predictions_total": 4,
                       "checked_predictions_correct": 3,
-                      "checked_predictions_missing": 0}
+                      "checked_predictions_missing": 0,
+                      "checked_values_total": None,
+                      "checked_values_correct": None}
 
 
 def test_a_run_without_a_readable_prediction_is_missing_not_wrong():
@@ -121,7 +125,9 @@ def test_a_run_without_a_readable_prediction_is_missing_not_wrong():
     ])
     assert counts == {"checked_predictions_total": 1,
                       "checked_predictions_correct": 1,
-                      "checked_predictions_missing": 2}
+                      "checked_predictions_missing": 2,
+                      "checked_values_total": None,
+                      "checked_values_correct": None}
 
 
 def test_only_a_workflow_that_asks_for_predictions_reports_them(
@@ -132,3 +138,34 @@ def test_only_a_workflow_that_asks_for_predictions_reports_them(
     other = cli_json(tmp_path, capsys, monkeypatch,
                      "exact-ptdd-v1.2-verification-split-cc", events)
     assert "checked_predictions_total" not in other
+
+
+def failing(prediction, **failure):
+    return predicted(ev("s1", "i1", failed=["t1"]), prediction) | {
+        "failures": [{"test": "t1", "message": "", **failure}]}
+
+
+@pytest.mark.parametrize("prediction, failure, hit", [
+    ("fail: expected premium 115, received 5", {"actual": '{\n  "premium": 5,\n}'}, True),
+    ("fail: expected premium 115, received 5", {"actual": '{\n  "premium": 15,\n}'}, False),
+    # The expected value is written in the test; naming it earns nothing.
+    ("fail: expected 600/0, received 400/600", {"actual": '{"payout": 1400, "cap": 600}'}, False),
+    ("fail: expected 71, received 88 (82.5 + 5 rounded up)", {"actual": "88"}, True),
+    ("fail: expected 0/2000, received -50/2050", {"actual": '{"a": -50, "b": 2050}'}, True),
+    ("fail: expected 60, received NaN", {"actual": "NaN"}, True),
+    # pytest and libtest give a message only.
+    ("fail: expected 115, got 5", {"message": "assert 5.0 == 115"}, True),
+    ("fail: expected 115, got 5", {"message": "left: 7\nright: 115"}, False),
+    # Nothing comparable was stated.
+    ("fail: received a stack trace", {"actual": "Error"}, None),
+    ("fail: SyntaxError, stdout is empty", {"message": "Unexpected end"}, None),
+])
+def test_the_received_value_is_compared_with_the_recorded_failure(prediction, failure, hit):
+    assert tdd.value_hit(failing(prediction, **failure)) is hit
+
+
+def test_only_a_predicted_failure_is_graded_on_its_values():
+    green = predicted(ev("s1", "i2", passed=["t1"]), "fail: received 5") | {"failures": []}
+    counts = tdd.checked_values([green, failing("pass: got 1 passed", actual="1"),
+                                 failing("fail: received 5", actual="5")])
+    assert counts == {"checked_values_total": 1, "checked_values_correct": 1}

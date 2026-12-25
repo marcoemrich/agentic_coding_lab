@@ -10,4 +10,4 @@ The slug parts `verification-split` and `checked-prediction` are both measuremen
 
 Test list, driving/validation split, dimensions cross-check, stack profiles, domain-boundary trial, narrow undo, the remaining lab markers, and autonomy are unchanged. `predictions_correct` / `predictions_total` read 0 here by construction; use `checked_predictions_*`.
 
-Limits: only the outcome word is graded, not the stated detail. On Java a compile error aborts the build before the reporter runs, so an `error` prediction leaves no event. Claude Code only; there is no pi or OpenCode port.
+Limits: beyond the outcome word, only a received value is graded (`checked_values_*`), not other stated reasons. On Java a compile error aborts the build before the reporter runs, so an `error` prediction leaves no event. Claude Code only; there is no pi or OpenCode port.

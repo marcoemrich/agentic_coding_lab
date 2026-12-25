@@ -19,6 +19,7 @@ import org.junit.platform.engine.TestExecutionResult;
 import org.junit.platform.launcher.TestExecutionListener;
 import org.junit.platform.launcher.TestIdentifier;
 import org.junit.platform.launcher.TestPlan;
+import org.opentest4j.AssertionFailedError;
 
 /**
  * Records one append-only event per test-suite invocation, for measuring TDD
@@ -61,6 +62,12 @@ public class TddEventListener implements TestExecutionListener {
     private final List<String> passed = Collections.synchronizedList(new ArrayList<>());
     private final List<String> failed = Collections.synchronizedList(new ArrayList<>());
     private final List<String> skipped = Collections.synchronizedList(new ArrayList<>());
+    // Why the failing tests failed, as JSON objects, so that a stated reason can
+    // be checked and not only the outcome. Capped: one broken fixture can fail a
+    // whole suite at once.
+    private final List<String> failures = Collections.synchronizedList(new ArrayList<>());
+    private static final int MAX_FAILURES = 20;
+    private static final int MAX_TEXT = 2000;
     private long startedAt;
 
     @Override
@@ -84,7 +91,29 @@ public class TddEventListener implements TestExecutionListener {
             passed.add(name(id));
         } else {
             failed.add(name(id));
+            if (failures.size() < MAX_FAILURES) {
+                failures.add(failure(name(id), result.getThrowable().orElse(null)));
+            }
         }
+    }
+
+    private static String failure(String test, Throwable thrown) {
+        String message = "";
+        String actual = null;
+        try {
+            message = String.valueOf(thrown);
+            if (thrown instanceof AssertionFailedError e && e.isActualDefined()) {
+                actual = e.getActual().getStringRepresentation();
+            }
+        } catch (Exception | Error e) {
+            // A toString() of the agent's own class may throw; keep the entry.
+        }
+        return "{\"test\":\"" + escape(test) + "\",\"message\":\"" + escape(clip(message)) + "\""
+                + (actual == null ? "" : ",\"actual\":\"" + escape(clip(actual)) + "\"") + "}";
+    }
+
+    private static String clip(String s) {
+        return s.length() <= MAX_TEXT ? s : s.substring(0, MAX_TEXT);
     }
 
     private String name(TestIdentifier id) {
@@ -121,6 +150,7 @@ public class TddEventListener implements TestExecutionListener {
               // marks the current event format for tdd-report.py.
               .append(",\"collection_errors\":0,\"files_failed\":0")
               .append(",\"failed_tests\":").append(jsonArray(failed))
+              .append(",\"failures\":[").append(String.join(",", failures)).append(']')
               .append(",\"passed_tests\":").append(jsonArray(passed))
               .append(",\"duration_ms\":").append(System.currentTimeMillis() - startedAt)
               .append(prediction())
@@ -228,6 +258,9 @@ public class TddEventListener implements TestExecutionListener {
 
     private static String escape(String s) {
         return s.replace("\\", "\\\\").replace("\"", "\\\"")
-                .replace("\n", "\\n").replace("\r", "").replace("\t", "\\t");
+                .replace("\n", "\\n").replace("\r", "").replace("\t", "\\t")
+                // Failure messages can hold any other control character, which
+                // would make the line invalid JSON.
+                .replaceAll("\\p{Cntrl}", " ");
     }
 }
