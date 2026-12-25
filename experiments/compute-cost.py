@@ -121,15 +121,11 @@ PRICES = {
     # (2.20/11.00/0.22) and must not be mixed with this cell.
     "sonnet-5-native":  (2.00,  10.00, 0.20, 2.50),
     "sonnet-5-native-no-thinking": (2.00, 10.00, 0.20, 2.50),
-    # sonnet-5-5: native (claude-sonnet-5-5 via OAuth bypass). These figures are
-    # DERIVED, not read off the pricing page: the live Requesty catalogue
-    # (2026-10-23) prices vertex/claude-sonnet-5-5@eu at exactly the same
-    # 2.20/11.00/0.22 as vertex/claude-sonnet-5@eu, and that route sits ~10 %
-    # above Anthropic native (see the opus-4-8 note above), so the native tariff
-    # is taken to equal Sonnet 5's. Confirm against claude.com/pricing before
-    # any finding quotes a Sonnet 5.5 cost figure.
-    "sonnet-5-5":       (2.00,  10.00, 0.20, 2.50),
-    "sonnet-5-5-no-thinking": (2.00, 10.00, 0.20, 2.50),
+    # sonnet-5-5: native (claude-sonnet-5-5 via OAuth bypass), Anthropic list
+    # price 2.00/10.00/0.10/2.50 (platform.claude.com pricing page, retrieved
+    # 2026-12-24). cache_read is 0.05x, not Sonnet 5's 0.1x.
+    "sonnet-5-5":       (2.00,  10.00, 0.10, 2.50),
+    "sonnet-5-5-no-thinking": (2.00, 10.00, 0.10, 2.50),
     "sonnet-4-6":       (3.00,  15.00, 0.30, 3.75),
     "sonnet-4-6-no-thinking": (3.00, 15.00, 0.30, 3.75),
     "sonnet-4-6-portkey": (3.00, 15.00, 0.30, 3.75),

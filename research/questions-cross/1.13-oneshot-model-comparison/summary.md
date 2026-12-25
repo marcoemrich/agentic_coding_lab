@@ -2,7 +2,7 @@
 
 _How do the current commercial and open-weight coding models differ in correctness and code quality on claim-office when they are given no workflow at all — one prompt, no TDD, no phase structure — each model reached over its own native route?_
 
-Generated: 2026-12-24T05:09:52Z
+Generated: 2026-12-25T02:26:21Z
 
 Cells declared: 11 · matched runs: 59 · min_replicates: 5
 
@@ -398,7 +398,7 @@ Cells declared: 11 · matched runs: 59 · min_replicates: 5
 |:-------------------|:-----------------------|:-----------------------|----:|-------:|-------:|-----:|
 | claim-office-prose | baseline-oneshot-v1-cc | fable-5-2-no-thinking  |   5 |      0 |  11.64 | 6.88 |
 | claim-office-prose | baseline-oneshot-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   0.66 | 0.04 |
-| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   0.25 | 0.07 |
+| claim-office-prose | baseline-oneshot-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   0.23 | 0.08 |
 | claim-office-prose | baseline-oneshot-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   0.07 | 0    |
 | claim-office-prose | baseline-oneshot-v1-pi | gemini-4-argon         |   5 |      0 |   0.2  | 0.04 |
 | claim-office-prose | baseline-oneshot-v1-pi | kimi-k3-sference       |   5 |      0 |   0.42 | 0.18 |

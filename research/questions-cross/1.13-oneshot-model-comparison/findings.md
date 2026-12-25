@@ -70,7 +70,7 @@ Read Mutation Score with the mutant counts: the populations differ by a factor o
 |---|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | 367 | 2.12 M | $11.64 | $5.47–21.10 |
 | `opus-5-5-no-thinking` | 88 | 0.44 M | $0.66 | $0.62–0.71 |
-| `sonnet-5-5-no-thinking` | 39 | 0.27 M | $0.25 | $0.17–0.33 |
+| `sonnet-5-5-no-thinking` | 39 | 0.27 M | $0.23 | $0.15–0.32 |
 | `gpt-6-1-sol-codex` | 136 | 0.11 M | $0.07 | $0.07–0.08 |
 | `gemini-4-argon` | 226 | 0.18 M | $0.20 | $0.14–0.25 |
 | `kimi-k3-sference` | 222 | 0.33 M | $0.42 | $0.26–0.73 |

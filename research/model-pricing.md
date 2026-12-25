@@ -129,7 +129,7 @@ Older sources (for traceability): [Requesty GLM-5.2](https://www.requesty.ai/mod
 | Claude Opus 4.8 | $5.00 | $25.00 | $0.50 |
 | Claude Opus 4.7 | $5.00 | $25.00 | $0.50 |
 | Claude Sonnet 5 | $2.00 | $10.00 | $0.20 |
-| Claude Sonnet 5.5 | $2.00 | $10.00 | $0.20 |
+| Claude Sonnet 5.5 | $2.00 | $10.00 | $0.10 |
 | Claude Sonnet 4.6 | $3.00 | $15.00 | $0.30 |
 | Moonshot Kimi K2.6 | $0.73 | $3.49 | $0.37 |
 | Z-AI GLM 5.1 | $0.98 | $3.08 | $0.18 |
