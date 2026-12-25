@@ -132,16 +132,25 @@ def values_in(text):
     return {float(v) if v[-1].isdigit() else v.lower() for v in VALUE.findall(text)}
 
 
+def predicted_failure(ev):
+    return predicted_outcome(ev) == "fail" and outcome_of(ev) == "fail"
+
+
+def named_values(ev):
+    """The received values a prediction names; empty if it names none."""
+    m = RECEIVED.search(ASIDE.sub(" ", ev["prediction"]))
+    return values_in(m.group(1)) if m else set()
+
+
 def value_hit(ev):
     """Did a failing test produce the values the agent said it would?
 
     None when there is nothing to grade: no correctly predicted failure, no
     received value in the prediction, or an event without failure messages.
     """
-    if not ev.get("failures") or predicted_outcome(ev) != "fail" or outcome_of(ev) != "fail":
+    if not ev.get("failures") or not predicted_failure(ev):
         return None
-    m = RECEIVED.search(ASIDE.sub(" ", ev["prediction"]))
-    stated = values_in(m.group(1)) if m else set()
+    stated = named_values(ev)
     if not stated:
         return None
     # `actual` where the framework gives it; pytest and libtest only have the
@@ -153,11 +162,16 @@ def value_hit(ev):
 def checked_predictions(events):
     graded = [(predicted_outcome(e), outcome_of(e)) for e in events]
     stated = [(p, o) for p, o in graded if p]
+    failures = [e for e in events if predicted_failure(e)]
     return {
         "checked_predictions_total": len(stated),
         "checked_predictions_correct": sum(p == o for p, o in stated),
         # Suite runs without a readable prediction: compliance, not accuracy.
         "checked_predictions_missing": len(graded) - len(stated),
+        # How specific the predictions are. Read from the prediction alone, so
+        # it also exists for streams without failure messages.
+        "checked_failures_total": len(failures),
+        "checked_failures_named": sum(bool(named_values(e)) for e in failures),
         **checked_values(events),
     }
 

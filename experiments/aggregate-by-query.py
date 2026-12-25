@@ -75,6 +75,7 @@ CSV_COLUMNS = [
     "validation_tests", "validation_red", "tdd_after_cutoff",
     "checked_predictions_correct", "checked_predictions_total",
     "checked_predictions_missing",
+    "checked_failures_named", "checked_failures_total",
     "checked_values_correct", "checked_values_total",
     "tcr_method_commits", "tcr_red_commits", "tcr_green_commits",
     "tcr_refactor_commits",
@@ -99,6 +100,7 @@ CSV_COLUMNS = [
 OPTIONAL_COLUMNS = {
     "checked_predictions_correct", "checked_predictions_total",
     "checked_predictions_missing",
+    "checked_failures_named", "checked_failures_total",
     "checked_values_correct", "checked_values_total",
 }
 
@@ -529,6 +531,8 @@ def metrics_to_row(metrics: dict, run_id: str, cell_model: str = "",
         "checked_predictions_correct": sm.get("checked_predictions_correct"),
         "checked_predictions_total": sm.get("checked_predictions_total"),
         "checked_predictions_missing": sm.get("checked_predictions_missing"),
+        "checked_failures_named":     sm.get("checked_failures_named"),
+        "checked_failures_total":     sm.get("checked_failures_total"),
         "checked_values_correct":     sm.get("checked_values_correct"),
         "checked_values_total":       sm.get("checked_values_total"),
         "tcr_method_commits":          tcr.get("method_commits"),
@@ -705,14 +709,14 @@ def numeric_stats(values: list) -> dict:
 
 
 def outcome_value(row: dict, outcome: str):
-    """A run's value for one outcome. A pooled rate (`<stem>_correct_rate`) is
-    the pair (`<stem>_correct`, `<stem>_total`), null when the total is null
-    or 0."""
-    if not outcome.endswith("_correct_rate"):
+    """A run's value for one outcome. A pooled rate (`<stem>_correct_rate` or
+    `<stem>_named_rate`) is the pair (`<stem>_correct` or `_named`,
+    `<stem>_total`), null when the total is null or 0."""
+    if not outcome.endswith(("_correct_rate", "_named_rate")):
         return row.get(outcome)
-    stem = outcome[: -len("_correct_rate")]
-    total = row.get(f"{stem}_total")
-    return (row.get(f"{stem}_correct"), total) if total else None
+    counted = outcome.removesuffix("_rate")
+    total = row.get(f"{counted.rpartition('_')[0]}_total")
+    return (row.get(counted), total) if total else None
 
 
 def rate_stats(pairs: list) -> dict:

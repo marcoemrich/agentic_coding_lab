@@ -168,3 +168,9 @@ def test_summary_md_shows_a_pooled_rate_as_k_of_t(tmp_path):
     # columns: n | k | t | null | rate_%
     assert "| 2 | 8 | 10 | 0 | 80 |" in re.sub(r" +", " ", md)
 
+
+
+def test_a_named_rate_pools_its_own_pair_of_counts():
+    row = {"checked_failures_named": 1, "checked_failures_total": 10}
+    assert agg.outcome_value(row, "checked_failures_named_rate") == (1, 10)
+    assert agg.outcome_value({"checked_failures_total": 0}, "checked_failures_named_rate") is None

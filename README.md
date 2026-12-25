@@ -1222,6 +1222,7 @@ text-marker pair `predictions_correct` / `predictions_total`. Contract:
 |---|---|
 | `checked_predictions_correct` / `checked_predictions_total` | Suite runs whose stated outcome (`error`, `fail`, `pass`) was confirmed, of all suite runs with a prediction. The aggregator derives the pooled `checked_predictions_correct_rate`. |
 | `checked_predictions_missing` | Suite runs started without a readable prediction. Compliance, not accuracy: always report it with the rate. Lower is better. |
+| `checked_failures_named` / `checked_failures_total` | Of the suite runs correctly predicted to fail, those whose prediction names a received value (`received 5`) instead of only a reason ("surcharge not implemented"). How specific the predictions are. Pooled as `checked_failures_named_rate`. Higher is better. |
 | `checked_values_correct` / `checked_values_total` | Of the correctly predicted failures that name a received value (`received 5`), those where a failing test produced exactly that value. The harder of the two rates: the outcome word is close to its ceiling on strong models. `null` for runs whose events carry no failure messages. Pooled as `checked_values_correct_rate`. |
 
 Read the whole run, not just the TDD part: `chain_suite_runs`,

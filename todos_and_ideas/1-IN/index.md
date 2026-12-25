@@ -133,8 +133,9 @@
   The word therefore can separate models. The value rate cannot carry a comparison alone:
   only 1 of Haiku's 10 correctly predicted failures names a received value ("cursed
   surcharge not implemented"), against 27 of 33. How often a value is named is the signal.
-  Open: report that share as its own column. Repeated runs of an unchanged failing suite
-  (events 15-18) are trivially predictable and flatter the word rate.
+  That share is its own column now (`checked_failures_named` / `_total`). Re-running a
+  suite that is already red while debugging (events 15-18) is easy to predict and
+  flatters the word rate.
   Open: whether the changed prompt affects quality, cost or discipline against v1.2 (n=1).
 
 * Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).

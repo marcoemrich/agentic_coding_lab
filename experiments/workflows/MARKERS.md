@@ -186,7 +186,9 @@ written after its result.
   `actual` on TypeScript and Java). The values after `received`, `got` or `was` in
   the prediction, without parenthesised asides, must all occur in one failure. The
   expected value is ignored: it is written in the test. A prediction without a
-  received value is not graded, so always report the total with the rate.
+  received value is not graded, so always report `checked_failures_named` out of
+  `checked_failures_total` with it: a model that names few values has a value
+  rate that says nothing.
   Python and Rust give a message holding both sides of the comparison, so a
   value can also match on the expected side there.
 - **Java:** a compile error aborts the build before the listener runs, so an

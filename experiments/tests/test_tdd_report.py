@@ -111,6 +111,8 @@ def test_a_prediction_is_graded_against_the_result_of_its_own_run():
         predicted(ev("s2", "i2", passed=["t1", "t2"]), "fail: expected 115"),
     ])
     assert counts == {"checked_predictions_total": 4,
+                      "checked_failures_total": 1,
+                      "checked_failures_named": 0,
                       "checked_predictions_correct": 3,
                       "checked_predictions_missing": 0,
                       "checked_values_total": None,
@@ -124,6 +126,8 @@ def test_a_run_without_a_readable_prediction_is_missing_not_wrong():
         predicted(ev("s1", "i2", passed=["t1"]), "pass: 1 passed"),
     ])
     assert counts == {"checked_predictions_total": 1,
+                      "checked_failures_total": 0,
+                      "checked_failures_named": 0,
                       "checked_predictions_correct": 1,
                       "checked_predictions_missing": 2,
                       "checked_values_total": None,
@@ -169,3 +173,12 @@ def test_only_a_predicted_failure_is_graded_on_its_values():
     counts = tdd.checked_values([green, failing("pass: got 1 passed", actual="1"),
                                  failing("fail: received 5", actual="5")])
     assert counts == {"checked_values_total": 1, "checked_values_correct": 1}
+
+
+def test_a_reason_without_a_value_is_a_predicted_failure_that_names_none():
+    counts = tdd.checked_predictions([
+        failing("fail: expected 115, received 5", actual="5"),
+        failing("fail: cursed surcharge not implemented", actual="5"),
+        failing("pass: all green", actual="5"),
+    ])
+    assert (counts["checked_failures_named"], counts["checked_failures_total"]) == (1, 2)
