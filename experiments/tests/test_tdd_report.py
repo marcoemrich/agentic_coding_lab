@@ -160,6 +160,15 @@ def failing(prediction, **failure):
     # pytest and libtest give a message only.
     ("fail: expected 115, got 5", {"message": "assert 5.0 == 115"}, True),
     ("fail: expected 115, got 5", {"message": "left: 7\nright: 115"}, False),
+    # vitest puts the received value first.
+    ("fail: expected 5 to be 115", {"actual": "5"}, True),
+    ("fail: expected 115 to be 5", {"actual": "5"}, False),
+    ("fail: expected { premium: NaN } to deeply equal { premium: 93 }", {"actual": '{"premium": NaN}'}, True),
+    ("fail: exit status, expected +0 not to be +0", {"actual": "0"}, True),
+    ("fail: received { a: 1400 } instead of { a: 600 }", {"actual": '{"a": 1400}'}, True),
+    ("fail: 'of undefined' instead of 'no policy was created by step 1'", {"actual": "of undefined"}, True),
+    ("fail: status 1 matches, stderr is a stack trace instead of the message", {"actual": "1"}, None),
+    ("fail: expected function to throw an error, but it didn't", {"actual": "undefined"}, None),
     # Nothing comparable was stated.
     ("fail: received a stack trace", {"actual": "Error"}, None),
     ("fail: SyntaxError, stdout is empty", {"message": "Unexpected end"}, None),

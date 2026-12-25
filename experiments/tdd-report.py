@@ -118,10 +118,20 @@ def predicted_outcome(ev):
     return m.group(1).lower() if m else None
 
 
-# The value the agent expected the code to produce, e.g. `received 5` in
-# `fail: expected premium 115, received 5`. Only this half is graded: the
-# expected value is written in the test, so naming it predicts nothing.
-RECEIVED = re.compile(r"\b(?:received|got|was)\b(.*)", re.IGNORECASE | re.DOTALL)
+# The value the agent expected the code to produce. Only this half is graded: the
+# expected value is written in the test, so naming it predicts nothing. Agents
+# phrase it in three ways, and one run sticks to one of them, so a missing
+# pattern reads as a run that names no values. Tried in this order:
+RECEIVED = (
+    # `expected premium 115, received 5`, also `received 5 instead of 115`
+    re.compile(r"\b(?:received|got|but was)\b(.*?)(?:\binstead of\b|$)", re.I | re.S),
+    # `stderr 'a' instead of 'b'`: only the clause that is contrasted
+    re.compile(r"([^,;]*)\binstead of\b", re.I),
+    # vitest's own wording, where the received value comes first:
+    # `expected 5 to be 115`, `expected { a: 5 } to deeply equal { a: 115 }`
+    re.compile(r"\bexpected\b(.*?)\b(?:not )?to (?:be|(?:deeply |strictly )?equal|match|contain|have)\b",
+               re.I | re.S),
+)
 ASIDE = re.compile(r"\([^()]*\)")      # `received 88 (82.5 + 5 rounded up)`
 VALUE = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?![\w])"
                    r"|\b(?:NaN|undefined|null|none|true|false)\b", re.IGNORECASE)
@@ -138,8 +148,12 @@ def predicted_failure(ev):
 
 def named_values(ev):
     """The received values a prediction names; empty if it names none."""
-    m = RECEIVED.search(ASIDE.sub(" ", ev["prediction"]))
-    return values_in(m.group(1)) if m else set()
+    text = ASIDE.sub(" ", ev["prediction"].partition(":")[2])
+    for pattern in RECEIVED:
+        m = pattern.search(text)
+        if m:
+            return values_in(m.group(1))
+    return set()
 
 
 def value_hit(ev):

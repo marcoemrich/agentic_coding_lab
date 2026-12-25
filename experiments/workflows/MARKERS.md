@@ -183,8 +183,12 @@ written after its result.
   reason than the one stated still counts as correct there.
 - **`checked_values_*` grades the received value of a predicted failure.** The
   reporters store why each failing test failed (`failures`: `message`, plus
-  `actual` on TypeScript and Java). The values after `received`, `got` or `was` in
-  the prediction, without parenthesised asides, must all occur in one failure. The
+  `actual` on TypeScript and Java). The values the prediction says the code will
+  produce, without parenthesised asides, must all occur in one failure. Three
+  wordings are recognised: `expected 115, received 5` (also `got`, `but was`),
+  `5 instead of 115`, and vitest's `expected 5 to be 115`. A wording outside these
+  counts as naming no value, so on a new model or stack read the unnamed ones in
+  `tdd-events.jsonl` before trusting a low share. The
   expected value is ignored: it is written in the test. A prediction without a
   received value is not graded, so always report `checked_failures_named` out of
   `checked_failures_total` with it: a model that names few values has a value
