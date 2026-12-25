@@ -307,23 +307,29 @@ categories:
         description: "The OpenCode port of exact-ptdd-v1.1-refactor-subagent-pi (arm: ptdd). Same
           method and content; only the packaging differs: the isolated refactoring runs through
           OpenCode's built-in task tool instead of the pi subagent extension."}
-      exact-ptdd-v1.2-verification-split-refactor-subagent-pi: {arm: ptdd, version: "1.2", harness: pi, parent: exact-ptdd-v1.2-verification-split-pi, status: branch, alias: [], description: "Optional v1.2 profile on pi: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
-      exact-ptdd-v1.2-verification-split-refactor-subagent-cc: {arm: ptdd, version: "1.2", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: branch, alias: [], port_of: exact-ptdd-v1.2-verification-split-refactor-subagent-pi, description: "Optional v1.2 profile on Claude Code: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
-      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: trunk,      alias: [], note: "Current default: test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
+      exact-ptdd-v1.2-verification-split-refactor-subagent-pi: {arm: ptdd, version: "1.2", harness: pi, parent: exact-ptdd-v1.2-verification-split-pi, status: superseded, alias: [], description: "Optional v1.2 profile on pi: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
+      exact-ptdd-v1.2-verification-split-refactor-subagent-cc: {arm: ptdd, version: "1.2", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: superseded, alias: [], port_of: exact-ptdd-v1.2-verification-split-refactor-subagent-pi, description: "Optional v1.2 profile on Claude Code: keep the driving/validation split and delegate only Refactor to a fresh subagent."}
+      exact-ptdd-v1.2-verification-split-pi:          {arm: ptdd,           version: "1.2",   harness: pi,     parent: exact-ptdd-v1-pi,                     status: superseded,      alias: [], note: "Test list split into driving tests and a trailing `validation` group; each driving test is re-examined before activation and may be moved there. tdd-report.py ends the scored TDD part at the first validation test; driver: RQ-ptdd-verification-split.",
         description: "A variant of exact-ptdd-v1 (arm: ptdd) for pi that changes one thing: the test
           list is split into driving tests and a trailing validation group. Before activation, each
           driving test is checked again and moved to the validation group if an earlier test already
           covers it. Validation tests are activated only after every driving test is green, each
           predicted to pass. The dimensions cross-check and the domain-boundary trial are unchanged."}
-      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: trunk,      alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Current Claude Code default with the driving/validation test-list split.",
+      exact-ptdd-v1.2-verification-split-cc:          {arm: ptdd,           version: "1.2",   harness: cc,     parent: exact-ptdd-v1.2-verification-split-pi, status: superseded,      alias: [], port_of: exact-ptdd-v1.2-verification-split-pi, note: "Claude Code port of the driving/validation test-list split.",
         description: "The Claude Code port of exact-ptdd-v1.2-verification-split-pi (arm: ptdd). It
           uses the same method and content as the pi version; only the packaging differs: slash
           commands and rules instead of pi skills."}
-      exact-ptdd-v1.3-verification-split-checked-prediction-cc: {arm: ptdd, version: "1.3", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: branch, alias: [], note: "Makes prediction accuracy measurable on models that write little assistant text; tdd-report.py grades it from the event stream.",
+      exact-ptdd-v1.3-verification-split-checked-prediction-cc: {arm: ptdd, version: "1.3", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: trunk, alias: [], note: "Makes prediction accuracy measurable on models that write little assistant text; tdd-report.py grades it from the event stream.",
         description: "A variant of exact-ptdd-v1.2-verification-split-cc (arm: ptdd) for Claude Code
           that changes one thing: the agent states each prediction on the command that runs the
           tests, and it is compared with the recorded result of that run, instead of the agent
           reporting afterwards whether its prediction was correct."}
+      exact-ptdd-v1.3-verification-split-checked-prediction-pi: {arm: ptdd, version: "1.3", harness: pi, parent: exact-ptdd-v1.2-verification-split-pi, status: trunk, alias: [], port_of: exact-ptdd-v1.3-verification-split-checked-prediction-cc, note: "Keeps one PTDD version across all models.",
+        description: "The pi port of exact-ptdd-v1.3-verification-split-checked-prediction-cc (arm:
+          ptdd). Same method and content; only the harness packaging differs: pi skills instead of
+          slash commands and rules."}
+      exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-cc: {arm: ptdd, version: "1.3", harness: cc, parent: exact-ptdd-v1.3-verification-split-checked-prediction-cc, status: branch, alias: [], description: "Optional v1.3 profile on Claude Code: predictions stay on the test command, and only Refactor is delegated to a fresh subagent."}
+      exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-pi: {arm: ptdd, version: "1.3", harness: pi, parent: exact-ptdd-v1.3-verification-split-checked-prediction-pi, status: branch, alias: [], port_of: exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-cc, description: "Optional v1.3 profile on pi: predictions stay on the test command, and only Refactor is delegated to a fresh subagent."}
       exact-sol-v1.6.1-naming-refactor-trial-cc:       {arm: sol,            version: "1.6.1", harness: cc,     parent: exact-sol-v1.6-test-list-dimensions-cc, status: branch,     alias: [], note: "Cost-conscious inline-refactor branch: mandatory concrete trial, naming first and explicit helper extraction as an option; domain-cohesion guard stays, no subagent. Driver: RQ-inline-refactor-operationalization-opus-native.",
         description: "A variant of exact-sol-v1.6-test-list-dimensions-cc (arm: sol) for Claude Code
           that changes one thing: every Refactor phase evaluates naming first, then has to try and
