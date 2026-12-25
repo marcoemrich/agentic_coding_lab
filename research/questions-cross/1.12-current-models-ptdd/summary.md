@@ -2,7 +2,7 @@
 
 _How do the current commercial and open-weight coding models differ in correctness and code quality on claim-office under the maintained EXACT Coding Predictive TDD workflow, each reached over its own native route?_
 
-Generated: 2026-12-24T06:52:14Z
+Generated: 2026-12-25T03:49:16Z
 
 Cells declared: 12 · matched runs: 60 · min_replicates: 5
 
@@ -320,7 +320,7 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|-----:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   0.94 | 0.05 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   0.97 | 0.02 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   3 |      2 |   0.97 | 0.01 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   5 |      0 |   0.97 | 0.01 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   0.98 | 0.03 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   0.93 | 0.04 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   0.95 | 0.04 |
@@ -337,7 +337,7 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|------:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 | 124    |  4.9  |
 | claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 | 133.6  | 13.5  |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   3 |      2 | 120    |  6.56 |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   5 |      0 | 115.8  |  9.98 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 | 133.8  |  6.1  |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 | 113    |  3.81 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 | 126.4  | 11.41 |
@@ -354,7 +354,7 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|------:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   7.8  |  6.3  |
 | claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   4.2  |  2.17 |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   3 |      2 |   4    |  1    |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   5 |      0 |   3    |  1.58 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   2.8  |  3.49 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   8.2  |  5.26 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   6.8  |  5.26 |
@@ -371,7 +371,7 @@ Cells declared: 12 · matched runs: 60 · min_replicates: 5
 |:-----------------------------|:-----------------|:-----------------------|----:|-------:|-------:|------:|
 | claim-office-example-mapping | exact-ptdd-v1-cc | opus-5-5-no-thinking   |   5 |      0 |   2.8  |  3.83 |
 | claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-5-no-thinking |   5 |      0 |   0    |  0    |
-| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   3 |      2 |   0    |  0    |
+| claim-office-example-mapping | exact-ptdd-v1-cc | sonnet-5-6-no-thinking |   5 |      0 |   0    |  0    |
 | claim-office-example-mapping | exact-ptdd-v1-cc | fable-5-2-no-thinking  |   5 |      0 |   0    |  0    |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gpt-6-1-sol-codex      |   5 |      0 |   1.8  |  1.64 |
 | claim-office-example-mapping | exact-ptdd-v1-pi | gemini-4-argon         |   5 |      0 |   0.8  |  1.1  |

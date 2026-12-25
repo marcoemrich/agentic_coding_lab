@@ -332,7 +332,7 @@ the score does inverted:
 |---|---:|---:|---:|---:|---:|---:|
 | `fable-5-2-no-thinking` | 0.98 | 0.03 | 5 | 133.8 | 2.8 | 0.0 |
 | `sonnet-5-5-no-thinking` | 0.97 | 0.02 | 5 | 133.6 | 4.2 | 0.0 |
-| `sonnet-5-6-no-thinking` | 0.97 | 0.01 | 3 | 120.0 | 4.0 | 0.0 |
+| `sonnet-5-6-no-thinking` | 0.97 | 0.01 | 5 | 115.8 | 3.0 | 0.0 |
 | `gemini-4-argon` | 0.95 | 0.04 | 5 | 126.4 | 6.8 | 0.8 |
 | `opus-5-5-no-thinking` | 0.94 | 0.05 | 5 | 124.0 | 7.8 | 2.8 |
 | `gpt-6-1-sol-codex` | 0.93 | 0.04 | 5 | 113.0 | 8.2 | 1.8 |
@@ -347,7 +347,7 @@ The two cells at the bottom are the two that leave 20 and 24 mutants per run
 unreached, and the three at the top — `fable-5-2-no-thinking`,
 `sonnet-5-5-no-thinking` and `sonnet-5-6-no-thinking` — reach every mutant in
 every scored run (`mutants_no_coverage` 0.0 at σ 0), on mutant populations of
-133.8, 133.6 and 120.0. An unreached mutant is a
+133.8, 133.6 and 115.8. An unreached mutant is a
 statement about where a model put its test seam — how much of the domain it
 exercises through an imported module versus through the CLI — not about how
 strong its assertions are. The score cannot separate the two, so read it with
@@ -359,15 +359,11 @@ fifth scores 0.195 with 94 of 128 mutants unreached, because its spec imports
 only a test helper out of `src/` and drives everything else through the CLI.
 The cell has no usable mean — report the four and name the fifth.
 
-**Three cells carry a measurement gap that is not a model property.**
+**Two cells carry a measurement gap that is not a model property.**
 `kimi-k3-sference` is at n=3: two of its runs put the whole domain inside
 `src/cli.ts`, which the mutate glob excludes as the CLI adapter, leaving
 nothing to mutate. `deepseek-v4-1-flash` is at n=4 because its failed run has a
 red suite (F-1.12.2), and mutation score on a red suite is meaningless.
-`sonnet-5-6-no-thinking` is at n=3 because two of its suites execute the file
-behind the package's `bin` entry directly. Stryker's sandbox rewrites source files
-without the executable bit, so that one test fails in the initial dry run and
-Stryker aborts. Both suites are green outside the sandbox.
 
 **Exclude `minimax-m3`'s stub run from any reading of this column.** It scores
 0.778 on **9** mutants — the loop-drop run of F-1.12.2, 45 Production LoC. A
@@ -688,7 +684,7 @@ Same kata, same workflow, same list price for input, output and cache.
 | Code Mass (APP) | 573.2 ± 36.09 | 645.4 ± 74.87 | yes |
 | Test LoC | **253.2** ± 11.80 | 391.8 ± 97.15 | **no** (240–269 against 278–516) |
 | `tests_total` | 53.8 ± 3.70 | 57.6 ± 6.35 | yes |
-| Mutation Score | 0.97 ± 0.01 (n=3) | 0.97 ± 0.02 | yes |
+| Mutation Score | 0.97 ± 0.01 | 0.97 ± 0.02 | yes |
 | `cycles_closed` | 27.0 ± 2.45 | 29.6 ± 2.51 | yes |
 | `refactor_events` | 17.2 ± 3.96 | 15.2 ± 3.11 | yes |
 | duration | 13.8 min ± 2.3 | 20.0 min ± 3.5 | yes |
@@ -696,8 +692,8 @@ Same kata, same workflow, same list price for input, output and cache.
 | `cost_usd` | $5.50 ± 0.66 | $9.75 ± 2.86 | yes, at one pair ($6.24 against $6.18) |
 
 **Test LoC is the one column that separates without overlap.** Sonnet 5.6 writes
-35 % less test code at nearly the same number of tests, and the Mutation Score of
-its three scored runs shows no loss of suite strength.
+35 % less test code at nearly the same number of tests, and the Mutation Score
+shows no loss of suite strength.
 
 **Cost and tokens fall by 44 % and 37 % on the mean**, because three of the five
 Sonnet 5.5 runs spent 57–61 M tokens and no Sonnet 5.6 run exceeds 35 M. The

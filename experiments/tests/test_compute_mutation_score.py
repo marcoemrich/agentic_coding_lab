@@ -352,3 +352,25 @@ def test_measurement_keeps_reporter_and_npm_notices_out_of_the_suites(monkeypatc
     cms.prepare_environment()
     assert os.environ["TDD_REPORTER_OFF"] == "1"
     assert os.environ["NPM_CONFIG_UPDATE_NOTIFIER"] == "false"
+
+
+# --- restore_exec_bits_command ------------------------------------------
+
+def _source(run_dir, name, mode):
+    path = run_dir / "src" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("export {};\n")
+    path.chmod(mode)
+
+
+def test_executable_sources_are_marked_again_in_the_sandbox(tmp_path):
+    _source(tmp_path, "cli.ts", 0o755)
+    _source(tmp_path, "bin/run it.ts", 0o755)
+    _source(tmp_path, "premium.ts", 0o644)
+    assert (cms.restore_exec_bits_command(tmp_path)
+            == "chmod +x src/bin/run\\ it.ts src/cli.ts")
+
+
+def test_a_run_without_executable_sources_needs_no_build_command(tmp_path):
+    _source(tmp_path, "cli.ts", 0o644)
+    assert cms.restore_exec_bits_command(tmp_path) is None

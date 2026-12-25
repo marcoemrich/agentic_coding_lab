@@ -857,6 +857,26 @@ def stryker_env_bridge(run_dir: Path, log):
             bridge_path.unlink(missing_ok=True)
 
 
+def restore_exec_bits_command(run_dir: Path) -> str | None:
+    """A Stryker `buildCommand` that re-marks the run's executable sources, or None.
+
+    Stryker writes every source it instruments or preprocesses into its sandbox
+    as a new file, without the original's mode. A suite that starts src/cli.ts
+    as a program (the package's `bin` entry) then gets EACCES in the dry run,
+    and the run ends without a score. The build command runs inside the sandbox
+    after it is filled and before the first test.
+    """
+    src = run_dir / "src"
+    executables = sorted(path.relative_to(run_dir).as_posix()
+                         for path in src.rglob("*")
+                         if path.is_file() and path.stat().st_mode & 0o100)
+    if not executables:
+        return None
+    # Stryker splits the command on spaces without a shell; a backslash escapes one.
+    return " ".join(["chmod", "+x", *(name.replace(" ", "\\ ")
+                                      for name in executables)])
+
+
 def run_stryker(run_dir: Path, timeout_seconds: int, log,
                 coverage_analysis: str = "perTest") -> MutationResult:
     """Run Stryker in run_dir and return its MutationResult.
@@ -867,8 +887,11 @@ def run_stryker(run_dir: Path, timeout_seconds: int, log,
     STRYKER_ENV_BRIDGE — and costs a full suite run per mutant.
     """
     cfg_path = run_dir / "stryker.config.json"
-    cfg_path.write_text(json.dumps(
-        {**STRYKER_CONFIG, "coverageAnalysis": coverage_analysis}, indent=2))
+    config = {**STRYKER_CONFIG, "coverageAnalysis": coverage_analysis}
+    build_command = restore_exec_bits_command(run_dir)
+    if build_command:
+        config["buildCommand"] = build_command
+    cfg_path.write_text(json.dumps(config, indent=2))
 
     log_path = run_dir / "stryker.log"
     report_path = run_dir / "reports" / "mutation" / "mutation-report.json"
