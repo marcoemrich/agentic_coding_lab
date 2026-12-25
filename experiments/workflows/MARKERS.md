@@ -153,6 +153,37 @@ Check after a smoke run: `jq '.summary_metrics.validation_tests'` on the
 run's `metrics.json` should be above zero; 0 with a visibly split test file
 means the name did not match.
 
+### Checked predictions — `TDD_PREDICT` on the test command
+
+The `Red Phase Complete` text block does not work on Claude models from the 5.5
+generation on. They write almost no assistant text, so most runs count 0
+predictions, and on Opus 5.6 most of the predictions that are counted come from
+blocks written in bulk after the checks had run. A firmer instruction does not
+help: the workflows already demand the block verbatim.
+
+A workflow whose slug contains `checked-prediction` puts the prediction on the
+command that runs the tests instead:
+
+```bash
+TDD_PREDICT="fail: expected 115, received 0" pnpm test
+```
+
+The value must start with `error`, `fail` or `pass`. The stack's TDD event
+reporter stores the raw string as `prediction` in the event of that run, and
+`tdd-report.py` compares the word with the recorded outcome. It writes
+`checked_predictions_total`, `_correct` and `_missing` (suite runs without a
+readable prediction). Both halves come from one event, so a prediction cannot be
+written after its result.
+
+- **The slug part is the switch** (`PREDICTION_SLUG`). Drop it from a successor's
+  name and the columns are `null`.
+- **Not comparable with `predictions_*`**: other unit (every suite run, not two
+  per Red), other grader. Those two read 0 in such a workflow by construction.
+- **Only the word is graded.** A test that fails for another reason than the one
+  stated still counts as correct; the stated detail stays in the event.
+- **Java:** a compile error aborts the build before the listener runs, so an
+  `error` prediction leaves no event there.
+
 Two cautions for whoever reads the tables below as a checklist. A `##` string
 inside a command file is often a *document* heading, not an output obligation —
 `## Green Phase Rules` in the hybrid line's `green.md` is section structure, and

@@ -573,6 +573,10 @@ def record(root, rc, lines, partial=False):
             "failed_tests": failed,
             "passed_tests": passed,
             "duration_ms": None,
+            # Stated by the agent on the command itself, so before the
+            # result. Raw; tdd-report.py grades it.
+            **({"prediction": os.environ["TDD_PREDICT"]}
+               if os.environ.get("TDD_PREDICT") else {}),
             "tree": snapshot_tree(root),
         }) + "\n")
 

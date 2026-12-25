@@ -145,6 +145,22 @@ tdd_after_cutoff:
   group: TDD discipline
   direction: informative
   description: "Ordinary TDD tests that arrived only after the validation part had begun, unseen by the discipline score."
+checked_predictions_correct_rate:
+  group: TDD discipline
+  direction: higher
+  description: "Share of predictions stated on the test command itself (error, fail or pass) that the recorded result confirmed."
+checked_predictions_correct:
+  group: TDD discipline
+  direction: informative
+  description: "Number of predictions stated on the test command that the recorded result confirmed."
+checked_predictions_total:
+  group: TDD discipline
+  direction: informative
+  description: "Number of test runs started with a stated prediction."
+checked_predictions_missing:
+  group: TDD discipline
+  direction: lower
+  description: "Number of test runs started without a readable prediction, in a workflow that asks for one."
 tcr_red_commits:
   group: TDD discipline
   direction: informative

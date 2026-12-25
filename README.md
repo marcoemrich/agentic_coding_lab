@@ -1211,6 +1211,18 @@ already written, and renaming it afterwards does not change that event.
 | `validation_red` | Validation tests that arrived red and needed a cycle after all. The hit rate of the split. Lower is better. |
 | `tdd_after_cutoff` | Non-validation tests that arrived only after validation began: TDD work the score does not see. Lower is better. |
 
+**Checked predictions.** Only in workflows whose slug contains
+`checked-prediction`; `null` everywhere else. The agent states the outcome of each
+suite run on the command itself (`TDD_PREDICT="fail: …"`), and `tdd-report.py`
+compares it with the result recorded in the same event. Not comparable with the
+text-marker pair `predictions_correct` / `predictions_total`. Contract:
+`experiments/workflows/MARKERS.md`.
+
+| Metric | Description |
+|---|---|
+| `checked_predictions_correct` / `checked_predictions_total` | Suite runs whose stated outcome (`error`, `fail`, `pass`) was confirmed, of all suite runs with a prediction. The aggregator derives the pooled `checked_predictions_correct_rate`. |
+| `checked_predictions_missing` | Suite runs started without a readable prediction. Compliance, not accuracy: always report it with the rate. Lower is better. |
+
 Read the whole run, not just the TDD part: `chain_suite_runs`,
 `chain_opens_red`, `chain_ends_green` and `refactor_events` (a refactor in the
 validation part is still a refactor). For a workflow without the

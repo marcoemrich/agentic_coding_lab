@@ -154,6 +154,10 @@ def pytest_sessionfinish(session, exitstatus):
                 "failed_tests": sorted(failed),
                 "passed_tests": sorted(passed),
                 "duration_ms": None,
+                # Stated by the agent on the command itself, so before the
+                # result. Raw; tdd-report.py grades it.
+                **({"prediction": os.environ["TDD_PREDICT"]}
+                   if os.environ.get("TDD_PREDICT") else {}),
                 "tree": _snapshot_tree(root),
             }) + "\n")
     except Exception:

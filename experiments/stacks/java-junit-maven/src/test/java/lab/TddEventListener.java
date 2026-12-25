@@ -123,6 +123,7 @@ public class TddEventListener implements TestExecutionListener {
               .append(",\"failed_tests\":").append(jsonArray(failed))
               .append(",\"passed_tests\":").append(jsonArray(passed))
               .append(",\"duration_ms\":").append(System.currentTimeMillis() - startedAt)
+              .append(prediction())
               .append(",\"tree\":").append(tree(root))
               .append("}\n");
             Files.writeString(events, sb.toString(), StandardCharsets.UTF_8,
@@ -131,6 +132,15 @@ public class TddEventListener implements TestExecutionListener {
             // Recording failed. Losing one event is acceptable; failing the run
             // is not.
         }
+    }
+
+    /**
+     * What the agent said this invocation would do, stated on the command itself
+     * and therefore before the result. Raw; tdd-report.py grades it.
+     */
+    private static String prediction() {
+        String p = System.getenv("TDD_PREDICT");
+        return p == null || p.isEmpty() ? "" : ",\"prediction\":\"" + escape(p) + "\"";
     }
 
     private static String jsonArray(List<String> items) {

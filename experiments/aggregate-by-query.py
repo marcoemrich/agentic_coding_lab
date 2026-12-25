@@ -73,6 +73,8 @@ CSV_COLUMNS = [
     "tdd_discipline", "tdd_discipline_test_first",
     "tdd_discipline_step", "tdd_discipline_closure",
     "validation_tests", "validation_red", "tdd_after_cutoff",
+    "checked_predictions_correct", "checked_predictions_total",
+    "checked_predictions_missing",
     "tcr_method_commits", "tcr_red_commits", "tcr_green_commits",
     "tcr_refactor_commits",
     "tests_passing", "tests_total", "todos_remaining",
@@ -89,6 +91,14 @@ CSV_COLUMNS = [
     "verification_total", "verification_passed", "verification_pct",
     "cli_built",
 ]
+
+# Written only when a run in the set carries a value. They belong to a single
+# workflow line; writing them empty everywhere would change the runs.csv of
+# every RQ on its next re-aggregation.
+OPTIONAL_COLUMNS = {
+    "checked_predictions_correct", "checked_predictions_total",
+    "checked_predictions_missing",
+}
 
 # Sentinel for `harness_version` runs recorded before run-batch.sh started
 # capturing the field (2026-09). An empty value means "not recorded" — NOT
@@ -512,6 +522,11 @@ def metrics_to_row(metrics: dict, run_id: str, cell_model: str = "",
         "validation_tests":           sm.get("validation_tests", sm.get("verification_tests")),
         "validation_red":             sm.get("validation_red", sm.get("verification_red")),
         "tdd_after_cutoff":           sm.get("tdd_after_cutoff"),
+        # Predictions stated on the test command and graded from the recorded
+        # result. README, "Checked predictions".
+        "checked_predictions_correct": sm.get("checked_predictions_correct"),
+        "checked_predictions_total": sm.get("checked_predictions_total"),
+        "checked_predictions_missing": sm.get("checked_predictions_missing"),
         "tcr_method_commits":          tcr.get("method_commits"),
         "tcr_red_commits":             tcr.get("red_commits"),
         "tcr_green_commits":           tcr.get("green_commits"),
@@ -569,7 +584,9 @@ def by_run_id(rows: list[dict]) -> list[dict]:
 
 
 def write_runs_csv(csv_path: Path, rows: list[dict]) -> bool:
-    table = _pd().DataFrame(by_run_id(rows), columns=CSV_COLUMNS)
+    columns = [c for c in CSV_COLUMNS if c not in OPTIONAL_COLUMNS
+               or any(row.get(c) is not None for row in rows)]
+    table = _pd().DataFrame(by_run_id(rows), columns=columns)
     return write_if_changed(csv_path, table.to_csv(index=False))
 
 

@@ -319,6 +319,11 @@ categories:
         description: "The Claude Code port of exact-ptdd-v1.2-verification-split-pi (arm: ptdd). It
           uses the same method and content as the pi version; only the packaging differs: slash
           commands and rules instead of pi skills."}
+      exact-ptdd-v1.3-verification-split-checked-prediction-cc: {arm: ptdd, version: "1.3", harness: cc, parent: exact-ptdd-v1.2-verification-split-cc, status: branch, alias: [], note: "Makes prediction accuracy measurable on models that write little assistant text; tdd-report.py grades it from the event stream.",
+        description: "A variant of exact-ptdd-v1.2-verification-split-cc (arm: ptdd) for Claude Code
+          that changes one thing: the agent states each prediction on the command that runs the
+          tests, and it is compared with the recorded result of that run, instead of the agent
+          reporting afterwards whether its prediction was correct."}
       exact-sol-v1.6.1-naming-refactor-trial-cc:       {arm: sol,            version: "1.6.1", harness: cc,     parent: exact-sol-v1.6-test-list-dimensions-cc, status: branch,     alias: [], note: "Cost-conscious inline-refactor branch: mandatory concrete trial, naming first and explicit helper extraction as an option; domain-cohesion guard stays, no subagent. Driver: RQ-inline-refactor-operationalization-opus-native.",
         description: "A variant of exact-sol-v1.6-test-list-dimensions-cc (arm: sol) for Claude Code
           that changes one thing: every Refactor phase evaluates naming first, then has to try and

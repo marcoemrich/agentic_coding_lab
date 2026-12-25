@@ -1,0 +1,51 @@
+{
+  "wall_clock_seconds": 765.64,
+  "total_tokens": {
+    "input": 12665,
+    "output": 131385,
+    "cache_read": 18421956,
+    "cache_creation": 292866,
+    "total": 18858872
+  },
+  "context_utilization_pct": 60,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 120836,
+  "cost_usd": null,
+  "message_count": 216,
+  "tool_calls": {
+    "Skill": 1,
+    "Bash": 92
+  },
+  "skill_invocations": {
+    "exact-coding-ptdd": 1
+  },
+  "task_invocations": {},
+  "cycle_count": 3,
+  "predictions_correct": 0,
+  "predictions_total": 0,
+  "model_versions": [
+    "claude-opus-5-6"
+  ],
+  "subagent_token_total": 0,
+  "main_context_tokens": {
+    "input": 12665,
+    "output": 131385,
+    "cache_read": 18421956,
+    "cache_creation": 292866,
+    "total": 18858872
+  },
+  "subagent_tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+  },
+  "phases": [],
+  "phase_source": "none",
+  "phase_summary": {
+    "by_phase": {},
+    "averages": {},
+    "refactorings_applied": 0,
+    "tests_passed_immediately": 0
+  }
+}

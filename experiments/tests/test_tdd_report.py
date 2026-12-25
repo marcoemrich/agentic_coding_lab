@@ -77,3 +77,58 @@ def test_a_validation_group_ends_the_tdd_part_in_a_split_workflow(tmp_path):
 def test_a_validation_group_in_any_other_workflow_stays_in_the_chain(tmp_path):
     m = run_with_a_validation_group(tmp_path, "external-superpowers-2026-09-04-cc")
     assert (m["cycles_closed"], m["validation_tests"], m["skip_events"]) == (2, 0, 1)
+
+
+# Checked predictions: stated in TDD_PREDICT, graded from the same event.
+CHECKED = "exact-ptdd-v1.3-verification-split-checked-prediction-cc"
+
+
+def predicted(event, prediction):
+    return event | {"prediction": prediction}
+
+
+def unloaded():
+    """A spec whose module does not exist yet: the file fails, no test runs."""
+    return ev("s0", "i0") | {"files_failed": 1}
+
+
+def cli_json(tmp_path, capsys, monkeypatch, workflow, events):
+    (tmp_path / "metrics.json").write_text(json.dumps({"workflow": workflow}))
+    (tmp_path / "tdd-events.jsonl").write_text(
+        "\n".join(json.dumps(e) for e in events) + "\n")
+    monkeypatch.setattr("sys.argv", ["tdd-report.py", str(tmp_path), "--json"])
+    tdd.main()
+    return json.loads(capsys.readouterr().out)
+
+
+def test_a_prediction_is_graded_against_the_result_of_its_own_run():
+    counts = tdd.checked_predictions([
+        predicted(unloaded(), "error: cannot find module"),
+        predicted(ev("s1", "i1", failed=["t1"]), "fail: expected 5"),
+        predicted(ev("s1", "i2", passed=["t1"]), "PASS"),
+        predicted(ev("s2", "i2", passed=["t1", "t2"]), "fail: expected 115"),
+    ])
+    assert counts == {"checked_predictions_total": 4,
+                      "checked_predictions_correct": 3,
+                      "checked_predictions_missing": 0}
+
+
+def test_a_run_without_a_readable_prediction_is_missing_not_wrong():
+    counts = tdd.checked_predictions([
+        ev("s1", "i1", failed=["t1"]),
+        predicted(ev("s1", "i2", passed=["t1"]), "passes, I think"),
+        predicted(ev("s1", "i2", passed=["t1"]), "pass: 1 passed"),
+    ])
+    assert counts == {"checked_predictions_total": 1,
+                      "checked_predictions_correct": 1,
+                      "checked_predictions_missing": 2}
+
+
+def test_only_a_workflow_that_asks_for_predictions_reports_them(
+        tmp_path, capsys, monkeypatch):
+    events = [ev("s1", "i1", failed=["t1"]), ev("s1", "i2", passed=["t1"])]
+    asked = cli_json(tmp_path, capsys, monkeypatch, CHECKED, events)
+    assert asked["checked_predictions_missing"] == 2
+    other = cli_json(tmp_path, capsys, monkeypatch,
+                     "exact-ptdd-v1.2-verification-split-cc", events)
+    assert "checked_predictions_total" not in other

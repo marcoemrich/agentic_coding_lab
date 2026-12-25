@@ -155,6 +155,9 @@ export default class TddEventReporter {
           failed_tests: tests.filter((t) => t.state === "fail").map((t) => t.name),
           passed_tests: tests.filter((t) => t.state === "pass").map((t) => t.name),
           duration_ms: this.startedAt ? Date.now() - this.startedAt : null,
+          // What the agent said this invocation would do, stated on the command
+          // itself and therefore before the result. Raw; tdd-report.py grades it.
+          ...(process.env.TDD_PREDICT ? { prediction: process.env.TDD_PREDICT } : {}),
           tree: snapshotTree(cwd),
         }) + "\n",
         "utf8",

@@ -77,13 +77,56 @@ def is_validation(name):
     return any(_container_is_validation(s) for s in SEGMENT_SPLIT.split(name)[:-1])
 
 
+def _workflow_of(run_dir):
+    try:
+        return json.loads((Path(run_dir) / "metrics.json").read_text()).get("workflow") or ""
+    except (OSError, ValueError):
+        return ""
+
+
 def declares_split(run_dir):
     """Whether the run's workflow separates driving from validation tests."""
-    try:
-        workflow = json.loads((Path(run_dir) / "metrics.json").read_text()).get("workflow")
-    except (OSError, ValueError):
-        return False
-    return SPLIT_SLUG in (workflow or "")
+    return SPLIT_SLUG in _workflow_of(run_dir)
+
+
+# Checked predictions: the agent states the outcome in `TDD_PREDICT` on the
+# command that starts the tests, the reporter stores the string in the event, and
+# the grade is read from that same event. Unlike the `Red Phase Complete` text
+# marker, the prediction cannot be written after the result and the agent does
+# not grade itself. Only in a workflow that declares it, by this part of its
+# slug; elsewhere the columns are null, not 0.
+PREDICTION_SLUG = "checked-prediction"
+PREDICTION = re.compile(r"\s*(error|fail|pass)\b", re.IGNORECASE)
+
+
+def declares_predictions(run_dir):
+    return PREDICTION_SLUG in _workflow_of(run_dir)
+
+
+def outcome_of(ev):
+    """`error` (did not load or compile), `fail` (a test failed) or `pass`."""
+    if ev.get("collection_errors"):
+        return "error"
+    if (ev.get("tests") or {}).get("failed"):
+        return "fail"
+    # Failed without a failing test: a file that never executed.
+    return "error" if suite_failed_of(ev) else "pass"
+
+
+def predicted_outcome(ev):
+    m = PREDICTION.match(ev.get("prediction") or "")
+    return m.group(1).lower() if m else None
+
+
+def checked_predictions(events):
+    graded = [(predicted_outcome(e), outcome_of(e)) for e in events]
+    stated = [(p, o) for p, o in graded if p]
+    return {
+        "checked_predictions_total": len(stated),
+        "checked_predictions_correct": sum(p == o for p, o in stated),
+        # Suite runs without a readable prediction: compliance, not accuracy.
+        "checked_predictions_missing": len(graded) - len(stated),
+    }
 
 
 # label -> (symbol, meaning). `ok` marks the four labels that make up a healthy
@@ -602,7 +645,10 @@ def main():
     rows = build(events, declares_split(a.run))
 
     if a.json:
-        json.dump(metrics(rows), sys.stdout); print()
+        out = metrics(rows)
+        if declares_predictions(a.run):
+            out |= checked_predictions(events)
+        json.dump(out, sys.stdout); print()
         return
     text = chain(rows) if a.chain else render(a.run, rows)
     if a.out:
