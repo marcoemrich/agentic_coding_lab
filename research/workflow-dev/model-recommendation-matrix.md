@@ -8,6 +8,28 @@ an improvement on opus-4-7 is not automatically one on opus-4-6.
 Full finding (table, samples, mechanism):
 `research/questions/3.1-workflow-model-interaction/findings.md` (RQ-workflow-model, F-workflow-model.1/F-workflow-model.2).
 
+## One maintained version: PTDD v1.3
+
+**PTDD v1.3 is the default for all models and harnesses.** The lab does not maintain
+different versions of the method for different models. What varies by model or goal is the
+profile: shared context (default) or isolated Refactor.
+
+| Harness | Shared context (default) | Isolated Refactor |
+|---|---|---|
+| Claude Code | `exact-ptdd-v1.3-verification-split-checked-prediction-cc` | `exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-cc` |
+| pi | `exact-ptdd-v1.3-verification-split-checked-prediction-pi` | `exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-pi` |
+
+v1.3 changes one thing against v1.2: the agent states its prediction on the command that
+runs the tests (`TDD_PREDICT="fail: expected 115, received 0"`) instead of grading itself
+in a text block that Claude models from 5.5 on mostly leave out.
+
+**Evidence boundary:** v1.3 was compared with v1.2 only on Opus 5.6 with Claude Code,
+shared context, Claim Office, TypeScript, five runs each: no worse in Correctness, safety
+net, code quality or cost ([RQ-ptdd-checked-prediction](1.28-ptdd-checked-prediction/findings.md)).
+On every other model, on pi, and in the isolated profile, the change to v1.3 is a
+maintenance decision, not a measured result. All numbers below that name v1 or v1.2
+were measured on those versions.
+
 ## Claim Office on PTDD v1.2 — GPT-6.1/6.2 Sol, GPT-6.3 Astra and Opus 5.5/5.6
 
 **Use shared context by default on all five model–harness pairs.** All 52 runs
@@ -40,20 +62,20 @@ and [RQ-ptdd-v12-refactor](1.27-ptdd-v12-refactor/findings.md).
 
 ## Recommendation native Opus — `opus-5-no-thinking`, `opus-5-5-no-thinking`
 
-**`exact-ptdd-v1.2-verification-split-cc` is the universal EXACT Coding default on native Opus 5 and
-Opus 5.5.** It replaces `exact-hybrid-v2-testlist-fix-cc` as the maintained and exported line. The
+**`exact-ptdd-v1.3-verification-split-checked-prediction-cc` is the universal EXACT Coding default on
+native Opus.** It replaces `exact-hybrid-v2-testlist-fix-cc` as the maintained and exported line. The
 hybrid line remains a reproducible research and decomposition reference, but is no longer
 recommended as a product profile because of its substantially higher context, token and
 runtime demands.
 
 | Goal | recommended workflow | Evidence | Rationale |
 |---|---|---|---|
-| Correctness and price/performance | **`exact-ptdd-v1.2-verification-split-cc`** | RQ-test-list-dimensions-opus-native; RQ-test-list-dimensions-replication (parent v1); RQ-ptdd-verification-split | v1 carries the correctness floor at n=10 on Claim Office (Correctness (external) 0.993, 9/10 perfect runs, minimum 0.933); the validation split is non-inferior to it on Opus 5.5 at n=5 |
+| Correctness and price/performance | **`exact-ptdd-v1.3-verification-split-checked-prediction-cc`** | RQ-test-list-dimensions-opus-native; RQ-test-list-dimensions-replication (v1); RQ-ptdd-verification-split (v1.2); RQ-ptdd-checked-prediction | v1 carries the correctness floor at n=10 on Claim Office (Correctness (external) 0.993, 9/10 perfect runs, minimum 0.933); the validation split is non-inferior to it on Opus 5.5 at n=5, and v1.3 to v1.2 on Opus 5.6 at n=5 |
 | Historical decomposition reference | `exact-hybrid-v2-testlist-fix-cc` | RQ-current-ptdd-vs-exact-opus-native | smaller typical functions, but substantially more runtime and tokens; superseded, no active product recommendation |
 
-### Why the validation split is the default
+### Why the validation split is part of the default
 
-v1.2 changes one thing against its parent `exact-ptdd-v1-cc`: the test list
+v1.2, whose split v1.3 keeps, changes one thing against its parent `exact-ptdd-v1-cc`: the test list
 separates **driving tests**, which must fail first and drive the next
 production change, from a trailing **`validation` group** of tests expected
 to pass once their parts exist — mostly the cross-dimension combinations from
@@ -141,7 +163,7 @@ list-price cost both rise by a factor of 2.9. Isolation is not a correctness
 upgrade on this kata either: on Opus 5.5 one of five runs ends at 0.80, and on
 Opus 5 the isolated arm hits the two-hour budget in 2 of 5 runs (F-2.4.7).
 
-Take `exact-ptdd-v1.2-verification-split-refactor-subagent-cc` when the fresh-eyes property is
+Take `exact-ptdd-v1.3-verification-split-checked-prediction-refactor-subagent-cc` when the fresh-eyes property is
 what is actually wanted: a long session whose cycle history has grown noisy, or
 a judgement that should be made without the memory of how the code got there.
 
@@ -184,18 +206,18 @@ PTDD line. Compared to the earlier hybrid default, however, PTDD remains substan
 
 ## Recommendation GPT-5.6 SOL on pi (OpenAI subscription route)
 
-**`exact-ptdd-v1.2-verification-split-pi` is the universal EXACT Coding default on GPT-5.6 SOL/pi.**
-It is its parent `exact-ptdd-v1-pi` — the canonical product name for the
+**`exact-ptdd-v1.3-verification-split-checked-prediction-pi` is the universal EXACT Coding default on GPT-5.6 SOL/pi.**
+It is `exact-ptdd-v1-pi` — the canonical product name for the
 content measured as `exact-sol-v1.6-test-list-dimensions-pi` — plus the
-driving/validation split of the test list described in the native-Opus
-section.
+driving/validation split of the test list (v1.2, described in the native-Opus
+section) and the prediction on the test command (v1.3).
 
 | Use | recommended workflow | Evidence | Rationale |
 |---|---|---|---|
-| Large or novel specifications | **`exact-ptdd-v1.2-verification-split-pi`** | RQ-test-list-dimensions-sol-pi; RQ-test-list-dimensions-multikata-sol-pi; RQ-test-list-dimensions-replication (parent v1); RQ-ptdd-verification-split | v1 carries full correctness on Claim Office at n=10; the split is non-inferior to it at n=5, kills more mutants (6.6 against 11.7 survivors) and runs 25 % faster; the same maintained contract as the Opus port |
+| Large or novel specifications | **`exact-ptdd-v1.3-verification-split-checked-prediction-pi`** | RQ-test-list-dimensions-sol-pi; RQ-test-list-dimensions-multikata-sol-pi; RQ-test-list-dimensions-replication (v1); RQ-ptdd-verification-split (v1.2) | v1 carries full correctness on Claim Office at n=10; the split is non-inferior to it at n=5, kills more mutants (6.6 against 11.7 survivors) and runs 25 % faster; the same maintained contract as the Opus port |
 
 **Evidence boundary:** the split is measured on GPT-6.1 Sol/pi, not on GPT-5.6
-SOL. The GPT-5.6 evidence belongs to the parent v1.
+SOL. The GPT-5.6 evidence belongs to v1. v1.3 was not compared with v1.2 on any GPT model.
 | Small/training-familiar katas with no need for the full method | `baseline-inline-tdd-v1-pi` | RQ-1.16 | cheap comparison floor, but not a second EXACT Coding product workflow |
 
 PTDD v1.5 remains a reproducible research reference: on SOL/pi it reaches the same
@@ -211,10 +233,12 @@ workflow therefore keeps the more robust cross-check on all ports.
 
 ## Consequence for further development
 
-- New productive Predictive TDD variants branch off `exact-ptdd-v1.2-verification-split-pi` or the matching harness port and receive versioned names (`exact-ptdd-v2-*`, then further major or branch versions). Historical `exact-sol-*` names remain solely for reproduction and RQ assignment.
+- New productive Predictive TDD variants branch off `exact-ptdd-v1.3-verification-split-checked-prediction-pi` or the matching harness port and receive versioned names (`exact-ptdd-v2-*`, then further major or branch versions). Historical `exact-sol-*` names remain solely for reproduction and RQ assignment.
 - Workflow optimisations measured on opus-4-7 (the entire v6.5 reduction chain under
   `research/workflow-dev/2.*`/`3.*`) apply **only to opus-4-7** until they have been replicated
   cross-model.
+- The lab maintains one PTDD version for all models. A variant that only helps one model stays a
+  research branch; it does not become a second maintained line.
 - Before any "this workflow is better" claim: on which model? Cross-model replication is
   mandatory before a recommendation is stated as model-independent.
 - **And on which target metric?** On opus-5, quality, price/performance and duration/performance

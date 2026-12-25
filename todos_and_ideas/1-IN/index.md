@@ -138,7 +138,8 @@
   flatters the word rate.
   RQ-ptdd-checked-prediction (2026-12-25, 5 against 5 runs on opus-5-6) found v1.3
   non-inferior to v1.2 in Correctness, safety net, quality and cost.
-  Open: whether v1.3 becomes the Claude Code default (matrix, LINEAGE, export).
+  Decided 2026-12-25: v1.3 is the default for all models, one maintained version; pi port and
+  isolated-Refactor profiles exist. Open: a consumer export of v1.3 (the exporter supports it).
   Open: test and implementation change together more often in v1.3 (7.4 against 4.2
   `Both` events per run, F-1.28.4). Look at this column in the next v1.3 cell.
 
