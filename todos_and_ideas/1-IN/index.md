@@ -126,17 +126,21 @@
   Open: all 106 were correct, so `error`/`fail`/`pass` alone probably hits a ceiling
   and will not separate models. Since 2026-12-25 the reporters also store why a test
   failed, and `checked_values_*` grades the received value named beforehand. The smoke
-  run predates that. Replayed from its transcript, 27 of 33 predicted failures name a
+  run predates that. Replayed from its transcript, 28 of 33 predicted failures name a
   value and none was found wrong, so Opus 5.6 is probably at the ceiling here too.
   Haiku 4.5 run 2026-12-25 (n=1, `verification_pct` 0.47, 39 todos left open): 20 of 27
   outcome words correct, 1 suite run without a prediction, against 106 of 106 on Opus 5.6.
   The word therefore can separate models. The value rate cannot carry a comparison alone:
   only 1 of Haiku's 10 correctly predicted failures names a received value ("cursed
-  surcharge not implemented"), against 27 of 33. How often a value is named is the signal.
+  surcharge not implemented"), against 131 of 159 on Opus 5.6. How often a value is named is the signal.
   That share is its own column now (`checked_failures_named` / `_total`). Re-running a
   suite that is already red while debugging (events 15-18) is easy to predict and
   flatters the word rate.
-  Open: whether the changed prompt affects quality, cost or discipline against v1.2 (n=1).
+  RQ-ptdd-checked-prediction (2026-12-25, 5 against 5 runs on opus-5-6) found v1.3
+  non-inferior to v1.2 in Correctness, safety net, quality and cost.
+  Open: whether v1.3 becomes the Claude Code default (matrix, LINEAGE, export).
+  Open: test and implementation change together more often in v1.3 (7.4 against 4.2
+  `Both` events per run, F-1.28.4). Look at this column in the next v1.3 cell.
 
 * Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).
   It was load-bearing because neither 2.1.290 nor 2.1.311 carried
