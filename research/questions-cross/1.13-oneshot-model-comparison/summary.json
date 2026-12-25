@@ -623,6 +623,213 @@
     },
     {
       "kata": "claim-office-prose",
+      "workflow": "baseline-oneshot-v1-cc",
+      "model": "sonnet-5-6-no-thinking",
+      "counts": {
+        "runs": 5,
+        "timeouts": 0,
+        "infra": 0,
+        "provider_refusals": 0
+      },
+      "runs": [
+        {
+          "id": "2026-12-25_04-42-34_claim-office-prose_baseline-oneshot-v1-cc_sonnet-5-6-no-thinking",
+          "started_at": "2026-12-25T04:42:35+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-25_04-42-34_claim-office-prose_baseline-oneshot-v1-cc_sonnet-5-6-no-thinking-2",
+          "started_at": "2026-12-25T04:42:35+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-25_04-42-35_claim-office-prose_baseline-oneshot-v1-cc_sonnet-5-6-no-thinking",
+          "started_at": "2026-12-25T04:42:35+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-25_04-42-35_claim-office-prose_baseline-oneshot-v1-cc_sonnet-5-6-no-thinking-2",
+          "started_at": "2026-12-25T04:42:35+01:00",
+          "exit_reason": "ok"
+        },
+        {
+          "id": "2026-12-25_04-42-35_claim-office-prose_baseline-oneshot-v1-cc_sonnet-5-6-no-thinking-3",
+          "started_at": "2026-12-25T04:42:35+01:00",
+          "exit_reason": "ok"
+        }
+      ],
+      "outcomes": {
+        "verification_pct": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.3333,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "verification_passed": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "verification_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 15,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "tests_passing": {
+          "kind": "bool",
+          "n": 5,
+          "k": 5,
+          "null_count": 0
+        },
+        "production_loc": {
+          "kind": "num",
+          "n": 5,
+          "mean": 162.8,
+          "sd": 13.971399357258385,
+          "null_count": 0
+        },
+        "code_mass": {
+          "kind": "num",
+          "n": 5,
+          "mean": 613.4,
+          "sd": 28.5184151032276,
+          "null_count": 0
+        },
+        "smell_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0,
+          "sd": 0.0,
+          "null_count": 0
+        },
+        "cognitive_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.8,
+          "sd": 1.0954451150103321,
+          "null_count": 0
+        },
+        "cognitive_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 2.388,
+          "sd": 0.40678003884163244,
+          "null_count": 0
+        },
+        "mccabe_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 4.6,
+          "sd": 0.5477225575051661,
+          "null_count": 0
+        },
+        "longest_function": {
+          "kind": "num",
+          "n": 5,
+          "mean": 17.6,
+          "sd": 2.6076809620810595,
+          "null_count": 0
+        },
+        "unit_count": {
+          "kind": "num",
+          "n": 5,
+          "mean": 11.2,
+          "sd": 1.0954451150103321,
+          "null_count": 0
+        },
+        "unit_size_max": {
+          "kind": "num",
+          "n": 5,
+          "mean": 17.6,
+          "sd": 2.6076809620810595,
+          "null_count": 0
+        },
+        "unit_size_avg": {
+          "kind": "num",
+          "n": 5,
+          "mean": 7.598,
+          "sd": 0.5376058035401031,
+          "null_count": 0
+        },
+        "unit_size_median": {
+          "kind": "num",
+          "n": 5,
+          "mean": 5.5,
+          "sd": 0.7071067811865476,
+          "null_count": 0
+        },
+        "tests_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 13,
+          "sd": 1.7320508075688772,
+          "null_count": 0
+        },
+        "test_lines": {
+          "kind": "num",
+          "n": 5,
+          "mean": 108,
+          "sd": 13.209844813622906,
+          "null_count": 0
+        },
+        "mutation_score": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.8490240917022983,
+          "sd": 0.06862284497498791,
+          "null_count": 0
+        },
+        "mutants_total": {
+          "kind": "num",
+          "n": 5,
+          "mean": 135.4,
+          "sd": 6.985699678629192,
+          "null_count": 0
+        },
+        "mutants_survived": {
+          "kind": "num",
+          "n": 5,
+          "mean": 20.8,
+          "sd": 10.497618777608567,
+          "null_count": 0
+        },
+        "mutants_no_coverage": {
+          "kind": "num",
+          "n": 5,
+          "mean": 10.2,
+          "sd": 9.5236547606473,
+          "null_count": 0
+        },
+        "duration_seconds": {
+          "kind": "num",
+          "n": 5,
+          "mean": 78.2,
+          "sd": 7.791020472312982,
+          "null_count": 0
+        },
+        "total_tokens": {
+          "kind": "num",
+          "n": 5,
+          "mean": 371067.6,
+          "sd": 24063.603528981275,
+          "null_count": 0
+        },
+        "cost_usd": {
+          "kind": "num",
+          "n": 5,
+          "mean": 0.36452,
+          "sd": 0.021866229670430167,
+          "null_count": 0
+        }
+      }
+    },
+    {
+      "kata": "claim-office-prose",
       "workflow": "baseline-oneshot-v1-pi",
       "model": "gpt-6-1-sol-codex",
       "counts": {
