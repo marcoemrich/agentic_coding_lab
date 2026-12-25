@@ -1,0 +1,74 @@
+{
+  "wall_clock_seconds": 432.73,
+  "total_tokens": {
+    "input": 985,
+    "output": 98370,
+    "cache_read": 16805097,
+    "cache_creation": 304082,
+    "total": 17208534
+  },
+  "context_utilization_pct": 64,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 127951,
+  "cost_usd": null,
+  "message_count": 195,
+  "tool_calls": {
+    "Read": 16,
+    "Skill": 2,
+    "Bash": 35,
+    "Write": 4,
+    "Edit": 43
+  },
+  "skill_invocations": {
+    "exact-coding-ptdd": 1,
+    "test-list": 1
+  },
+  "task_invocations": {},
+  "cycle_count": 10,
+  "predictions_correct": 0,
+  "predictions_total": 0,
+  "model_versions": [
+    "claude-haiku-4-5-20251001"
+  ],
+  "subagent_token_total": 0,
+  "main_context_tokens": {
+    "input": 985,
+    "output": 98370,
+    "cache_read": 16805097,
+    "cache_creation": 304082,
+    "total": 17208534
+  },
+  "subagent_tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+  },
+  "phases": [
+    {
+      "phase": "test-list",
+      "tokens": 16345378,
+      "duration_seconds": 417.74,
+      "start_ts": "2026-12-25T08:41:09.426000+00:00"
+    }
+  ],
+  "phase_source": "skills",
+  "phase_summary": {
+    "by_phase": {
+      "test-list": {
+        "count": 1,
+        "tokens": 16345378,
+        "duration_seconds": 417.74
+      }
+    },
+    "averages": {
+      "test-list": {
+        "avg_tokens": 16345378.0,
+        "avg_duration_seconds": 417.74
+      }
+    },
+    "refactorings_applied": 2,
+    "tests_passed_immediately": 0
+  },
+  "refactor_count_source": "text-markers"
+}

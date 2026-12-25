@@ -128,7 +128,13 @@
   failed, and `checked_values_*` grades the received value named beforehand. The smoke
   run predates that. Replayed from its transcript, 27 of 33 predicted failures name a
   value and none was found wrong, so Opus 5.6 is probably at the ceiling here too.
-  Open: a run on a weaker model, to see whether the metric separates at all.
+  Haiku 4.5 run 2026-12-25 (n=1, `verification_pct` 0.47, 39 todos left open): 20 of 27
+  outcome words correct, 1 suite run without a prediction, against 106 of 106 on Opus 5.6.
+  The word therefore can separate models. The value rate cannot carry a comparison alone:
+  only 1 of Haiku's 10 correctly predicted failures names a received value ("cursed
+  surcharge not implemented"), against 27 of 33. How often a value is named is the signal.
+  Open: report that share as its own column. Repeated runs of an unchanged failing suite
+  (events 15-18) are trivially predictable and flatter the word rate.
   Open: whether the changed prompt affects quality, cost or discipline against v1.2 (n=1).
 
 * Drop the `[1m]` suffix from `fable-5-2` in `MODEL_CONFIGS` (run-batch.sh).
