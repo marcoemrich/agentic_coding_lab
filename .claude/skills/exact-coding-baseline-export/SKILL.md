@@ -36,7 +36,7 @@ alongside this file under `templates/`, and the harness research lives in
 - **One artifact per line and date**: Opus writes
   `<DATE>-exact-coding-baseline/`; SOL writes
   `<DATE>-exact-coding-ptdd-v<VERSION>/`, where `<VERSION>` is the source's
-  version (`exact-ptdd-v1.2-verification-split-pi` → `v1.2`). Each contains
+  version (`exact-ptdd-v1.3-verification-split-checked-prediction-pi` → `v1.3`). Each contains
   one subtree per exported harness.
 - **Idempotent within a date and line**: refuses to overwrite an existing
   same-date snapshot unless the user explicitly says "overwrite" / "force".

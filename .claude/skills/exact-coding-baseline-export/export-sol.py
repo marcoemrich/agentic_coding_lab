@@ -63,6 +63,75 @@ def replace_once(text: str, old: str, new: str, label: str) -> str:
 ST_PAULI_NOTE = ('\n\nThe term *validation test* comes from the St. Pauli School of TDD (Steven\nCollins), whose cycle ends with "finish off with a validation test". There it\ncloses each cycle once a stub has been replaced; here the validation tests form\none block after all driving tests.')
 
 
+# The lab version that introduced the driving/validation split. Its measurements
+# belong to it, not to whatever later version is being exported.
+SPLIT_VERSION = "1.2"
+SPLIT_SOURCE = "exact-ptdd-v1.2-verification-split-pi"
+
+CHECKED_HEADING = "## State the prediction on the test command"
+CHECKED_EVIDENCE = (
+    "Stating the prediction on the test command (v1.3) was measured in "
+    "`RQ-ptdd-checked-prediction` against v1.2 on Opus 5.6 with Claude Code "
+    "(five runs each, Claim Office, TypeScript): no worse in correctness, "
+    "mutation score, code quality or cost. Other models were not compared."
+)
+
+
+def has_checked_prediction(predictive: str) -> bool:
+    return CHECKED_HEADING in predictive
+
+
+def consumer_checked_prediction(text: str) -> str:
+    """Reframe `TDD_PREDICT` for a project without the lab's event reporter.
+
+    In the lab the stack's reporter records the variable and a script grades it.
+    A consumer project has neither, so the promise of a mechanical comparison
+    would be false. The variable stays: it puts the prediction in the command the
+    human sees, before the result exists.
+    """
+    text = replace_once(
+        text,
+        "On the command, it is recorded together with the outcome of that run, and "
+        "the two are compared mechanically. You do not grade your own prediction.",
+        "On the command, it stands in front of the outcome of that run, where the "
+        "human can check it and it cannot be adjusted afterwards. The variable has no "
+        "effect on the tests. Compare it with the result yourself, and say so when it was wrong.",
+        "checked prediction rationale",
+    )
+    return replace_once(
+        text,
+        "- Checks that run no tests, such as type checking and linting, need no variable; "
+        "state their prediction as before.",
+        "- Checks that run no tests, such as type checking and linting, need no variable; "
+        "state their prediction as before.\n"
+        "- In a shell that cannot set a variable in front of a command, such as PowerShell, "
+        "write the same prediction in your message right before the call.",
+        "checked prediction shells",
+    )
+
+
+def consumer_refactor_agent(text: str, checked: bool) -> str:
+    """The isolated agent never reads the method file, so it needs the rule itself."""
+    if not checked:
+        return text
+    anchor = (
+        "- Before every deterministic check, state a falsifiable prediction; compare it "
+        "honestly with the result and investigate mismatches.\n"
+    )
+    return replace_once(
+        text,
+        anchor,
+        anchor + "- Put the prediction for every test run on the command that starts the tests, as "
+        '`TDD_PREDICT="<word>: <detail>" <test command>`. The word is `error` (the tests do not '
+        "load or compile), `fail` (at least one test fails; name the message or values) or `pass` "
+        "(every test that runs passes). Decide it anew for every run; do not export the variable. "
+        "In `a && b`, a variable in front of `a` does not reach `b`. In a shell that cannot set a "
+        "variable in front of a command, such as PowerShell, write the prediction right before "
+        "the call.\n",
+        "refactor agent prediction",
+    )
+
+
 def consumer_predictive(text: str, hitl_path: str) -> str:
     """Add the HITL checkpoints without removing the phase markers.
 
@@ -89,22 +158,35 @@ def consumer_predictive(text: str, hitl_path: str) -> str:
         # Kept out of the lab prompt: an added line there changes the treatment.
         text = replace_once(text, split_intro, split_intro + ST_PAULI_NOTE,
                             "validation-test provenance")
+    checked = has_checked_prediction(text)
+    if checked:
+        text = consumer_checked_prediction(text)
     text = replace_once(
         text,
-        "Predictions and phases are read mechanically from your output text. Emit these markers verbatim.",
+        ("Phases are" if checked else "Predictions and phases are")
+        + " read mechanically from your output text. Emit these markers verbatim.",
         "Each phase opens with a heading, so the cycle is visible to anyone reading\n"
         "along and the structure holds even at an Autonomy Level that never stops\n"
         "for approval. Emit them verbatim.",
         "markers intro framing",
     )
-    text = replace_once(
-        text,
-        "Close the phase with the `Red Phase Complete:` block and both prediction lines.",
-        f"Close the phase with the `Red Phase Complete:` block and both prediction "
-        f"lines. Then consult `{hitl_path}` and apply the Red checkpoint for the "
-        f"active Autonomy Level.",
-        "predictive red close",
-    )
+    if checked:
+        # No closing block since v1.3; the checkpoint follows the step's last paragraph.
+        red_close = (
+            "record that no production change was needed, and do not manufacture a failure.\n"
+        )
+        red_checkpoint = (
+            red_close + f"\nClose the phase by consulting `{hitl_path}` and applying the Red "
+            "checkpoint for the active Autonomy Level.\n"
+        )
+    else:
+        red_close = "Close the phase with the `Red Phase Complete:` block and both prediction lines."
+        red_checkpoint = (
+            f"Close the phase with the `Red Phase Complete:` block and both prediction "
+            f"lines. Then consult `{hitl_path}` and apply the Red checkpoint for the "
+            f"active Autonomy Level."
+        )
+    text = replace_once(text, red_close, red_checkpoint, "predictive red close")
     text = replace_once(
         text,
         "**In this workflow the refactoring runs in this context.** Open the phase with\nthe `## Refactor` marker (see below) and emit it also when the review concludes\nthat no refactoring improves the code.",
@@ -226,7 +308,8 @@ def has_validation_split(predictive: str) -> bool:
 
 def exact_coding_skill(config: str, hitl_path: str, source: str, domain_boundary: bool,
                        isolated: bool = False, harness: str = "cc",
-                       validation_split: bool = False) -> str:
+                       validation_split: bool = False,
+                       checked_prediction: bool = False) -> str:
     boundary_intro = (
         " Refactoring also applies a domain-responsibility review and a mandatory "
         "concrete boundary trial whenever it finds a credible semantic seam."
@@ -306,6 +389,8 @@ def exact_coding_skill(config: str, hitl_path: str, source: str, domain_boundary
             "as non-inferior to that base on GPT-6.1 Sol with pi and on Opus 5.5 with\n"
             "Claude Code."
         )
+    if checked_prediction:
+        provenance_validation += " " + CHECKED_EVIDENCE
     if isolated:
         intro = (
             f"Refactoring uses the Four Rules of Simple Design in an isolated subagent."
@@ -475,7 +560,8 @@ V1_VALIDATION = (
 
 
 def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary: bool,
-           validation_split: bool = False, stack_files: tuple[str, ...] = ()) -> str:
+           validation_split: bool = False, stack_files: tuple[str, ...] = (),
+           checked_prediction: bool = False) -> str:
     version = line_version(source)
     boundary_summary = (
         " It treats domain language as the semantic anchor, tests independently "
@@ -490,7 +576,7 @@ def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary:
         validation = (
             "The base line `exact-ptdd-v1-pi` is " + V1_VALIDATION[0].lower()
             + V1_VALIDATION[1:] + " The driving/validation split that "
-            f"`{source}` adds was measured against that base in "
+            f"`{SPLIT_SOURCE}` adds was measured against that base in "
             "`RQ-ptdd-verification-split` (n=5 per cell, Claim Office, "
             "TypeScript/Vitest) on GPT-6.1 Sol with pi and Opus 5.5 with Claude "
             "Code: non-inferior on both, with Correctness (external) 1.00 in every "
@@ -503,6 +589,8 @@ def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary:
             "`RQ-stack-profile-extraction-sol` (20/20 fresh runs internally and "
             "externally correct)."
         )
+    if checked_prediction:
+        validation += " " + CHECKED_EVIDENCE
     split_summary = (
         "\n\nThe test list has two parts. **Driving tests** come first and must fail\n"
         "before they are implemented; each failure justifies the next production\n"
@@ -517,9 +605,17 @@ def readme(source: str, stamp: str, harnesses: tuple[str, ...], domain_boundary:
         if validation_split
         else ""
     )
+    checked_summary = (
+        "\nFor test runs the prediction stands on the command itself, as\n"
+        "`TDD_PREDICT=\"fail: expected 115, received 0\" <test command>`, so you see it before\n"
+        "the result. The variable has no effect on the tests."
+        if checked_prediction
+        else ""
+    )
     isolated_split_note = (
         " They were measured on the base line\nwithout the driving/validation "
-        "split; the isolated profile with the split is\nnot measured separately."
+        "split. With the split (v1.2,\n`RQ-ptdd-v12-refactor`, five models) isolation took about twice as long and\n"
+        "cost 1.8 to 3.3 times as much at list price, with correctness unchanged."
         if validation_split
         else ""
     )
@@ -547,7 +643,7 @@ Predictive-TDD line.
 
 The workflow creates a complete test list, then runs one-test Predictive
 Red-Green-Refactor cycles in one shared context. Before every deterministic
-check it states a falsifiable prediction and compares it with reality.
+check it states a falsifiable prediction and compares it with reality.{checked_summary}
 Refactoring is inline and follows the Four Rules of Simple Design.{boundary_summary}
 The loop itself has no APP mass objective, no metric-driven end pass, and no
 refactor subagent.{split_summary}
@@ -676,12 +772,14 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
         and "#### Domain responsibility review" in predictive
     )
     split = has_validation_split(predictive)
+    checked = has_checked_prediction(predictive)
     body = exact_coding_skill(
-        config, hitl_path, source, domain_boundary, harness=harness, validation_split=split
+        config, hitl_path, source, domain_boundary, harness=harness, validation_split=split,
+        checked_prediction=checked,
     )
     isolated_body = exact_coding_skill(
         config, hitl_path, source, domain_boundary, isolated=True, harness=harness,
-        validation_split=split,
+        validation_split=split, checked_prediction=checked,
     )
 
     phase_skills = {
@@ -760,7 +858,9 @@ def write_harness(target: Path, harness: str, predictive: str, test_list: str, s
     agent_name = "refactor.agent.md" if harness == "copilot" else "refactor.md"
     (root / "agents").mkdir(parents=True, exist_ok=True)
     (root / "agents" / agent_name).write_text(
-        (Path(__file__).parent / "templates/refactor-agent.md").read_text()
+        consumer_refactor_agent(
+            (Path(__file__).parent / "templates/refactor-agent.md").read_text(), checked
+        )
     )
 
     # pi has no native subagent mechanism; the isolated profile needs the extension.
@@ -932,7 +1032,8 @@ def run_git(repo: Path, *args: str, capture: bool = False) -> str:
     return result.stdout.strip() if capture else ""
 
 
-def distribution_fill(source: str, validation_split: bool) -> dict[str, str]:
+def distribution_fill(source: str, validation_split: bool,
+                      checked_prediction: bool = False) -> dict[str, str]:
     """Version-dependent text for the distribution README section."""
     base_promotion = (
         "The Predictive TDD line was promoted after "
@@ -999,9 +1100,12 @@ misjudged which tests would pass. On Opus 5.5 it costs about 15 % more time and
 tokens; on Sol it was faster. What it buys is a cleaner method — every Red in
 the driving part means something — not better numbers.
 
-The refactor-profile comparison further up was measured on v1 as well; the
-isolated profile with the split is not measured separately.
-""".replace("{version}", line_version(source)),
+The refactor-profile comparison further up was measured on v1. With the split
+(five models, TypeScript) isolation took about twice as long and cost 1.8 to 3.3
+times as much at list price, with correctness unchanged.
+""".replace("{version}", SPLIT_VERSION)
+        + (f"\n#### What stating the prediction on the test command changes\n\n{CHECKED_EVIDENCE}\n"
+           if checked_prediction else ""),
         "{{PROMOTION_EVIDENCE}}": (
             base_promotion + " The driving/validation split was promoted after "
             "`RQ-ptdd-verification-split` showed it non-inferior to that base."
@@ -1091,6 +1195,7 @@ def distribution_commit_message(source: str, stamp: str, harness: str, config: s
 
 def sync_distribution(snapshot: Path, repo: Path, source: str, stamp: str,
                       validation_split: bool = False,
+                      checked_prediction: bool = False,
                       notes: tuple[str, ...] = ()) -> None:
     if not notes:
         raise SystemExit(
@@ -1116,7 +1221,8 @@ def sync_distribution(snapshot: Path, repo: Path, source: str, stamp: str,
         Path(__file__).parent
         / "templates/SOL-DISTRIBUTION-README-SECTION.template.md"
     ).read_text()
-    for placeholder, value in distribution_fill(source, validation_split).items():
+    for placeholder, value in distribution_fill(
+            source, validation_split, checked_prediction).items():
         section = section.replace(placeholder, value)
     section = section.replace("{{DATE}}", stamp).replace("{{SOURCE_WORKFLOW}}", source)
     if "{{" in section:
@@ -1261,7 +1367,8 @@ def main() -> int:
     (target / "README.md").write_text(
         readme(source, args.date, harnesses, domain_boundary,
                validation_split=has_validation_split(predictive),
-               stack_files=tuple(stacks))
+               stack_files=tuple(stacks),
+               checked_prediction=has_checked_prediction(predictive))
     )
     (target / "VERSION").write_text(args.date + "\n")
     for entry in DISTRIBUTION_ROOT_ENTRIES:
@@ -1270,6 +1377,7 @@ def main() -> int:
     if args.sync_distribution:
         sync_distribution(target, args.sync_distribution.resolve(), source, args.date,
                           validation_split=has_validation_split(predictive),
+                          checked_prediction=has_checked_prediction(predictive),
                           notes=tuple(args.note))
     print(f"source={source}")
     print(f"target={target}")
