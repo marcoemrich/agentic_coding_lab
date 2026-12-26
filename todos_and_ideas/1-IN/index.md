@@ -140,7 +140,7 @@
   non-inferior to v1.2 in Correctness, safety net, quality and cost.
   Decided 2026-12-25: v1.3 is the default for all models, one maintained version; pi port and
   isolated-Refactor profiles exist. Consumer snapshot: export/2026-12-25-exact-coding-ptdd-v1.3.
-  Open: sync it to the EXACT-Coding distribution branches.
+  Done 2026-12-26: synced v1.3 from lab commit 9f36dd802 and pushed all five EXACT-Coding distribution branches.
   Open: test and implementation change together more often in v1.3 (7.4 against 4.2
   `Both` events per run, F-1.28.4). Look at this column in the next v1.3 cell.
 
