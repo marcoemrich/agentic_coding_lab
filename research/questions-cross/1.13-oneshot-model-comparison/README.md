@@ -154,7 +154,7 @@ there — pi cannot talk to Mistral's endpoint.
 2. **The route has a demonstrated quality effect of its own.**
    `RQ-route-effect-pi` F-1.3.6 measured one model at constant harness,
    workflow, kata and prompt across the OpenAI subscription and Requesty, and
-   found a real difference that is not a reasoning effect. The five
+   found a real difference (transport and reasoning volume not separated). The five
    subscription cells carry it on top of the model effect; the comparison free
    of it runs **within** the Requesty route — `gemini-4-argon` against the six
    open-weight cells.

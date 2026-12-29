@@ -173,13 +173,13 @@ finding of this RQ is quoted.
    effect. Isolated harness effect: `RQ-harness-requesty` (`../1.2-harness-requesty/`),
    `RQ-model-quality-cc-vs-pi` (`../1.4-opus-cc-vs-pi/`).
 
-2. **The route has a demonstrated quality effect of its own, and it is not a
-   reasoning effect.** `RQ-route-effect-pi` F-1.3.6 measured one and the same
+2. **The subscription route has a demonstrated quality effect of its own; its
+   cause is open.** `RQ-route-effect-pi` F-1.3.6 measured one and the same
    model (GPT-5.6 Sol), at constant harness, workflow, kata and prompt, over
    the OpenAI subscription against Requesty: `cognitive_max` 4.0 against 8.0,
-   **Smell Total** 0.0 against 2.0, Production LoC 41 against 28. Turning
-   reasoning **on** for the Requesty route did not reproduce the subscription
-   profile on any quality metric. The effect is real and it is not small.
+   **Smell Total** 0.0 against 2.0, Production LoC 41 against 28. The
+   subscription cell also reasoned about twice as much, so transport and
+   reasoning volume are not separated. The effect is real and it is not small.
 
    It does **not**, however, coincide with the commercial/open-weight split in
    this RQ, and that is deliberate. `gemini-4-argon` and `mistral-large-4` are

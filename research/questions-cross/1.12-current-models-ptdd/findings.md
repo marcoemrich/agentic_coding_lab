@@ -118,7 +118,8 @@ Several axes vary jointly with the model; the RQ README holds the full argument.
 2. **The route has a demonstrated quality effect of its own.**
    `RQ-route-effect-pi` F-1.3.6 measured one model (GPT-5.6 Sol) at constant
    harness, workflow, kata and prompt across the OpenAI subscription and Requesty
-   at `cognitive_max` 4.0 against 8.0, and showed it is not a reasoning effect.
+   at `cognitive_max` 4.0 against 8.0. Transport and reasoning volume are not
+   separated there.
    The five subscription cells here carry that effect on top of the model effect.
    The commercial-against-open comparison that is free of it runs **within** the
    Requesty route: `gemini-4-argon` against the five open-weight cells (F-1.12.4).

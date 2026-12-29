@@ -8,7 +8,7 @@ factors:
   model:
     - gpt-6-astra-codex-no-thinking   # NEW — subscription, openai-codex/gpt-6-astra
     - gpt-5-6-sol-codex-no-thinking   # subscription — same-route anchor
-    - gpt-5-6-sol-no-thinking         # Requesty, reasoning off — route-calibration pair
+    - gpt-5-6-sol-no-thinking         # Requesty, reasoning hidden — route-calibration pair
     - gpt-5-6-sol-reasoning           # Requesty, reasoning ON — reasoning control
     - opus-5-requesty                 # Requesty — the Anthropic reference
 controls:
@@ -71,7 +71,7 @@ calibration instead.
 model** (Sol), at **exactly the controls this RQ uses** —
 `game-of-life-example-mapping` × `exact-hybrid-v4.2-phase-continuation-pi`, n=5 per cell:
 
-| | Requesty (reasoning off) | Requesty (reasoning ON) | Subscription |
+| | Requesty (`reasoning: false`) | Requesty (`reasoning: true`) | Subscription |
 |---|---:|---:|---:|
 | `cognitive_max` | 8.0 | 9.0 | **4.0** |
 | Smell Total | 2.0 | 2.0 | **0.0** |
@@ -79,9 +79,9 @@ model** (Sol), at **exactly the controls this RQ uses** —
 | Cycles / Refactorings | 8 / 5 | 8 / 5 | 10 / 7 |
 | Throughput (tok/s) | 3379 | 2899 | 2074 |
 
-F-1.3.6 establishes that this is a **route** effect, not a reasoning effect:
-switching reasoning on for the Requesty arm does not reproduce the
-subscription profile on any quality metric. An Astra cell placed among
+F-1.3.6 leaves open whether transport or reasoning volume causes this: all three
+cells reason, the subscription cell most. Declaring reasoning on the Requesty arm
+does not reproduce the subscription profile on any quality metric. An Astra cell placed among
 Requesty cells would therefore be unattributable — any Astra advantage on
 `cognitive_max` or `smell_total` would be indistinguishable from the known
 route bonus. That is the confound CLAUDE.md forbids ("Never mix control
@@ -102,7 +102,7 @@ On these controls the pool already holds (verified 2026-09-05):
 |---|---|---|---|---:|---|
 | `gpt-6-astra-codex-no-thinking` | subscription | ON (forced) | `pi-config` | **0** | — |
 | `gpt-5-6-sol-codex-no-thinking` | subscription | ON (forced) | `pi-config` | 5 ✅ | RQ-route-effect-pi |
-| `gpt-5-6-sol-no-thinking` | Requesty | off | `pi-config` | 5 ✅ | RQ-route-effect-pi |
+| `gpt-5-6-sol-no-thinking` | Requesty | hidden | `pi-config` | 5 ✅ | RQ-route-effect-pi |
 | `gpt-5-6-sol-reasoning` | Requesty | ON | `pi-config-reasoning` | 5 ✅ | RQ-route-effect-pi |
 | `opus-5-requesty` | Requesty | off | `pi-config` | 5 ✅ | RQ-model-quality-pi |
 

@@ -27,8 +27,8 @@ factors:
     # only one arm: reasoning state not selectable
     - glm-5-2                      # GLM 5.2 (tensorx/glm-5.2) — always reasons, no -no-thinking arm
     - kimi-k3-sference             # current Kimi (sference/kimi-k3) — always reasons, no -no-thinking arm
-    - gpt-5-6-sol                  # GPT SOL (azure/gpt-5.6-sol@swedencentral) — forced off
-    - gpt-5-6-terra                # GPT TERRA (azure/gpt-5.6-terra@swedencentral) — forced off
+    - gpt-5-6-sol                  # GPT SOL (azure/gpt-5.6-sol@swedencentral) — reasons, not visible
+    - gpt-5-6-terra                # GPT TERRA (azure/gpt-5.6-terra@swedencentral) — reasons, not visible
 controls:
   # OR match: hybrid-v4.2 fixes only the continuation drop at the test-list->red
   # transition (kimi/minimax/qwen aborted there: spec.ts only, no cli.ts).
@@ -146,8 +146,8 @@ Measurement was done per model with a reasoning-demanding prompt (rope riddle), 
 | `kimi-k2-7` | 217 | 137 | no — always reasons |
 | `kimi-k3-sference` | 5439 | not probed | no — always reasons (measured under the kata, not by rope riddle) |
 | `minimax-m3` | 615 | 396 | no — always reasons |
-| `gpt-5-6-sol` | 0 | 0 | no — forced off |
-| `gpt-5-6-terra` | 0 | 0 | no — forced off |
+| `gpt-5-6-sol` | 0 blocks | 0 blocks | no — always reasons, only the tokens show it |
+| `gpt-5-6-terra` | 0 blocks | 0 blocks | no — always reasons, only the tokens show it |
 
 **`opus-5-requesty`: both arms on an assumption, not a measurement (added 2026-08-05).** The model was wired into pi on 2026-08-05 (see RQ-model-quality-pi, "opus-5-requesty: added 2026-08-05") and has not been through the rope-riddle probe. It enters with both arms because it shares the Vertex EU route with `opus-4-8`, the one model whose switch demonstrably works — routing, not the model family, is what determines controllability for every other entry in this table. That is a plausible inference, not a finding.
 
@@ -155,7 +155,7 @@ The fill settles it either way: `thinking_delta` counts per arm are read off the
 
 **Of the probed models, only `opus-4-8` responds to `--thinking`.** (`kimi-k3-sference` was added after this measurement; its row comes from a direct kata measurement instead — see below.) For all other probed models the reasoning state is a property of the model or the route, not of the call — `--thinking off`, the `:off` suffix on the model string and `models.json "reasoning": false` all remain without effect. Requesty-routed OpenAI-compatible models deliver reasoning over the `reasoning_content` channel (`thinkingSignature: "reasoning_content"`); switching it off requires a provider-specific body parameter that pi neither sends nor allows to be injected (model entries only know `contextWindow, id, input, maxTokens, name, reasoning`; no `--extra-body`).
 
-**`gpt-5-6-sol` / `gpt-5-6-terra`: forced off.** With reasoning on, the Azure endpoint answers `400: Function tools with reasoning_effort are not supported … use /oneshot-v1/responses instead`; an `openai-responses/gpt-5.6-*` does not exist in the Requesty catalog (only for 5.4 and 5.5). Both therefore run with `"reasoning": false` in `pi-config/agent/models.json`.
+**`gpt-5-6-sol` / `gpt-5-6-terra`: no explicit reasoning level possible, but both reason.** With reasoning on, the Azure endpoint answers `400: Function tools with reasoning_effort are not supported … use /oneshot-v1/responses instead`; an `openai-responses/gpt-5.6-*` does not exist in the Requesty catalog (only for 5.4 and 5.5). Both therefore run with `"reasoning": false` in `pi-config/agent/models.json`. pi then omits the parameter and the endpoint reasons at its own default: every run reports reasoning tokens (sol 340–4307, terra 652–5261 in the runs of 2026-07-25), but no thinking blocks.
 
 **Consequence for the design.** Reasoning is carried as a **model suffix**, not as a separate `factors` entry: `<id>` (native default) and `<id>-no-thinking` (`--thinking off`) are two standalone lab variants with identical routing. This is the same convention as `opus-4-7-no-thinking` in `research/workflow-dev/` and leaves the cell resolution of the aggregation unchanged.
 
@@ -167,14 +167,9 @@ Two things separate this from the "both arms as a test of controllability" treat
 
 The `--thinking off` run itself is kept in the runs pool as a non-matching run (`2026-08-04_21-48-40`, claim-office). Its outcome sits squarely inside the default-arm distribution — `verification_pct` 0.933 at 35 tests and 52 cycles, against 0.933–1.0 at 31–36 tests and 32–54 cycles across the five cell runs — which is the second, independent reason there is nothing for a separate cell to measure.
 
-This puts K3 in the single-arm group alongside `glm-5-2`, which reasons even with `--thinking off` (confirmed in the aborted 08:46 run with full `reasoning_content` blocks), and `gpt-5-6-sol`/`-terra`, which run technically forced with `"reasoning": false`. For all four the reasoning state is confounded with the model and must be read along when interpreting.
+This puts K3 in the single-arm group alongside `glm-5-2`, which reasons even with `--thinking off` (confirmed in the aborted 08:46 run with full `reasoning_content` blocks), and `gpt-5-6-sol`/`-terra`, which reason despite `"reasoning": false`. For all four the reasoning state is confounded with the model and must be read along when interpreting.
 
-Check query for whether reasoning was actually off in a run:
-
-```bash
-grep -oE '"reasoning":[0-9]+' run.log | grep -v ':0' | wc -l   # nonzero reasoning events
-grep -c '"thinking":"' run.log                                  # thinking blocks
-```
+Whether a run reasoned: use the query in the top-level `README.md`, section "Reasoning state is a model property". It reads thinking blocks **and** reasoning tokens from `transcript-pi.jsonl`; either one alone misses models.
 
 ## Hypotheses
 

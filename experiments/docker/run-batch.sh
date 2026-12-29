@@ -305,7 +305,7 @@ MODEL_CONFIGS=(
     # container-global CC routing (see CLAUDE.md).
     #
     #   lab id                          profile              reasoning
-    #   gpt-5-6-sol-no-thinking         pi-config            off (requesty declares false)
+    #   gpt-5-6-sol-no-thinking         pi-config            hidden (requesty declares false; still reasons, returns no blocks)
     #   gpt-5-6-sol-codex-no-thinking   pi-config            ON  (codex declares true)
     #   gpt-5-6-sol-reasoning           pi-config-reasoning  ON  (requesty flipped to true)
     #   gpt-5-6-sol-codex-noreason      pi-config-noreason   off (codex flipped to false)

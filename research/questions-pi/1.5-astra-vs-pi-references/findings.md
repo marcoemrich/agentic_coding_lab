@@ -172,9 +172,9 @@ All 25 runs pass: Correctness (external) 1.0, Correctness (internal) green,
 saturated rows gate rather than differentiate, and every cell is eligible for
 the quality trophies.
 
-The reasoning channel likewise separates nothing. `gpt-5-6-sol-no-thinking` and
+Declaring reasoning on Requesty likewise separates nothing. `gpt-5-6-sol-no-thinking` and
 `gpt-5-6-sol-reasoning` differ only in whether the Requesty profile declares
-`reasoning: true`, and they land within noise of each other on every row
+`reasoning: true` (both reason, F-1.3.5), and they land within noise of each other on every row
 (`cognitive_max` 9.0 vs 10.6, Smell Total 2.4 vs 2.8, Production LoC 30.6 vs
 27.2) — both inside the floor of F-1.5.4. This reproduces F-1.3.6 on
 independent replicates.

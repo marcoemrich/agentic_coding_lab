@@ -14,82 +14,88 @@ in this lab). Prose below says "subscription route"; ids keep the literal
 
 Median per cell. Direction per column; ties get a trophy on every winning cell.
 
-| Cell | Route | Reasoning | Throughput (tok/s) higher = better | Duration (s) lower = better | `cognitive_max` lower = better | Smell Total lower = better | Production LoC lower = better | Correctness (external) higher = better |
+| Cell | Route | Reasoning tokens per run | Throughput (tok/s) higher = better | Duration (s) lower = better | `cognitive_max` lower = better | Smell Total lower = better | Production LoC lower = better | Correctness (external) higher = better |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| `gpt-5-6-sol-no-thinking` | Requesty | off | **3379** 🏆 | **251** 🏆 | 8.0 | 2.0 | **28** 🏆 | **100 %** 🏆 |
-| `gpt-5-6-sol-reasoning` | Requesty | ON | 2899 | 304 | 9.0 | 2.0 | **28** 🏆 | **100 %** 🏆 |
-| `gpt-5-6-sol-codex-no-thinking` | OpenAI subscription | ON | 2074 | 614 | **4.0** 🏆 | **0.0** 🏆 | 41 | **100 %** 🏆 |
-| _subscription route without reasoning_ | OpenAI subscription | — | _not constructible — see F-1.3.5_ | | | | | |
+| `gpt-5-6-sol-no-thinking` | Requesty | 449 | **3379** 🏆 | **251** 🏆 | 8.0 | 2.0 | **28** 🏆 | **100 %** 🏆 |
+| `gpt-5-6-sol-reasoning` | Requesty | 859 | 2899 | 304 | 9.0 | 2.0 | **28** 🏆 | **100 %** 🏆 |
+| `gpt-5-6-sol-codex-no-thinking` | OpenAI subscription | 1822 | 2074 | 614 | **4.0** 🏆 | **0.0** 🏆 | 41 | **100 %** 🏆 |
+| _subscription route without reasoning_ | OpenAI subscription | 0 | _not constructible — see F-1.3.5_ | | | | | |
 
-## F-1.3.6 — The subscription-route quality advantage is a route effect, not a reasoning effect
+## F-1.3.6 — The subscription route writes structurally cleaner code; whether transport or reasoning volume causes it is open
 
-This is the finding the RQ was rebuilt to answer. Switching reasoning **on** for
-the Requesty route does not reproduce the subscription-route profile on any quality metric:
+At the same model, harness, workflow, kata and prompt, the subscription cell sits
+apart from both Requesty cells on every structural metric:
 
-| | Requesty off | Requesty **ON** | subscription ON |
+| | Requesty, `reasoning: false` | Requesty, `reasoning: true` | subscription |
 |---|---:|---:|---:|
+| Reasoning tokens, median (range) | 449 (214–707) | 859 (368–1465) | 1822 (1238–2201) |
 | `cognitive_max` | 8.0 | 9.0 | **4.0** |
 | Smell Total | 2.0 | 2.0 | **0.0** |
 | Production LoC | 28 | 28 | 41 |
 | Cycles / Refactorings | 8 / 5 | 8 / 5 | 10 / 7 |
 
-Reasoning was verified active in all five runs of the middle cell (207–1649
-thinking blocks, never zero). Yet `cognitive_max` does not improve — it is
-marginally *worse* — and Smell Total, LoC, cycles and refactorings are
-unchanged. The subscription cell sits apart from both Requesty cells on every one of
-them.
+**The three cells differ in the amount of reasoning, not in whether it happens.**
+The model reasons in all 15 runs (`usage.reasoning` in `transcript-pi.jsonl`).
+`reasoning: false` on Requesty hides the thinking blocks and roughly halves the
+tokens, it does not switch reasoning off. No cell of this RQ is a no-reasoning
+control.
 
-The single-run distributions make the same point more sharply than the medians:
-Requesty ranges 4–17 on `cognitive_max` in **both** reasoning states, while
-the subscription route stays inside 3–7. That is not a gradient along thinking effort; it is a
-different régime.
+What the data supports: declaring reasoning on Requesty (median 449 → 859 tokens)
+does not move any quality metric. What it does not support is ruling reasoning
+out. The subscription cell reasons about twice as much as the larger Requesty
+cell, and all five of its runs lie above nine of the ten Requesty runs, so route and
+reasoning volume move together. Within the ten Requesty runs, more reasoning
+tokens tend to go with a lower `cognitive_max` (Spearman −0.48, not
+distinguishable from chance at n=10).
 
-**Consequence**: the extra thoroughness on the subscription route — more refactoring
-passes, halved complexity peak, zero smells — is not bought by the reasoning
-channel. What produces it is not identified by this RQ. Remaining candidates,
-none of them separated here: server-side defaults of the Responses API
-(sampling parameters, system-prompt handling, tool-call semantics), or a
-different serving backend behind the same model name. That is a question for a
-follow-up, not an answer this data supports.
+**Consequence**: read the difference as the effect of the *subscription cell as a
+whole*. The candidates are not separated here: reasoning volume, server-side
+defaults of the Responses API (sampling parameters, system-prompt handling,
+tool-call semantics), or a different serving backend behind the same model name.
+Separating them needs cells with matched reasoning volume across the routes.
 
-## F-1.3.5 — Reasoning is coupled to the route and cannot be switched off on the subscription route
+## F-1.3.5 — No setting switches reasoning off, on either route
 
-The two routes speak different APIs, and that decides whether the model reasons:
+The two routes speak different APIs. That decides whether the reasoning is
+visible in the event stream, not whether it happens:
 
-| Route | API | thinking blocks per run |
-|---|---|---|
-| Requesty | `openai-completions` | 0 (all 5 runs, default profile) |
-| OpenAI subscription | `openai-codex-responses` | 2667–3311 (all 5 runs) |
+| Route | API | `reasoning:` | thinking events per run | reasoning tokens per run |
+|---|---|---|---|---|
+| Requesty | `openai-completions` | `false` | 0 (all 5 runs) | 214–707 |
+| Requesty | `openai-completions` | `true` | 207–1649 | 368–1465 |
+| OpenAI subscription | `openai-codex-responses` | `true` | 2667–3311 (all 5 runs) | 1238–2201 |
 
-`--thinking off` does not change this. It sets pi's thinking *level*; on the
-Responses API the lowest level still reasons, and on Chat Completions there is
-no reasoning channel at all.
+`--thinking off` sets pi's thinking *level*; on the Responses API the lowest level
+still reasons. Declaring `reasoning: false` in `models.json` makes pi omit the
+parameter on Requesty, and the model then reasons at the endpoint's own default
+without returning the text. On the subscription route the declaration is not
+honoured at all: a run with a verified `reasoning: false` profile, verified
+`PI_CONFIG_DIR` and verified API produced 2882 thinking events, the same volume as
+the standard runs. A cell without reasoning is therefore unattainable on both
+routes.
 
-Declaring `reasoning: false` in `models.json` works on Requesty in both
-directions (0 ↔ 207–1649 blocks) but **not** on the subscription route: a run with a verified
-`reasoning: false` profile, verified `PI_CONFIG_DIR` and verified API produced
-2882 blocks — the same volume as the standard runs. The Responses API decides
-server-side; the client declaration is not honoured. The fourth cell is
-therefore documented as unattainable rather than left open.
+Count reasoning by tokens, not by thinking events: an empty event stream reads
+like "no reasoning" and is not.
 
-## F-1.3.1 — Requesty delivers 1.63× the throughput, and it is a transport effect
+## F-1.3.1 — Requesty delivers 1.63× the throughput, mostly a transport effect
 
 Median 3379 vs 2074 tokens/second between the two `-no-thinking` cells. Stable
 across replicates and unchanged across two batches roughly ten hours apart
 (Requesty 3448/3427, subscription 2035/2123), so upstream load is not the driver. Cache
 behaviour explains part of it (93–94 % hits vs 83 %).
 
-The reasoning cell settles the attribution that was open in the first version of
-this finding. Reasoning does cost throughput on Requesty — 3379 → 2899 tok/s,
-about 14 % — but that is far short of the gap to the subscription route at 2074. Reasoning-on
-Requesty is still 1.40× faster than the subscription route. Most of the difference is transport.
+Reasoning volume accounts for part of the gap at most. On Requesty, about twice the
+reasoning tokens (449 → 859) cost 14 % throughput (3379 → 2899 tok/s). The
+subscription cell reasons about twice as much again and sits at 2074, a further
+28 % lower. Reasoning tokens are a fraction of a percent of all tokens in every
+cell, which points to transport as the larger part, but no cell isolates it.
 
 **Replicated on a second kata.** On `sphinx-score-example-mapping` (n=3 per
 route) the gap is 3432 vs 2388 tok/s — 1.44×, the same order as the 1.63× here.
 Requesty's absolute throughput is nearly identical across both katas (3379 /
 3432), the subscription route's a little higher on sphinx (2074 / 2388). This is the most robust
 finding of the RQ: it holds across katas, across replicates, across time of day,
-and it survives the reasoning control.
+and it holds against both Requesty cells.
 
 ## F-1.3.2 — The subscription cell produces the structurally cleaner artefact — on game-of-life
 
@@ -97,9 +103,9 @@ and it survives the reasoning control.
 drops to zero (vs 2.0/2.0), `smell_complexity` is 0 in all 5 subscription-route runs.
 
 Variance is part of the finding: Requesty's `cognitive_max` spans 4–17 (σ=5.6)
-with reasoning off and 4–17 with it on, subscription 3–7 (σ=1.5). The subscription cell is
-both better and markedly more predictable. Attribution: route, not reasoning
-(F-1.3.6).
+in both Requesty cells, subscription 3–7 (σ=1.5). The subscription cell is
+both better and markedly more predictable. Attribution: route or reasoning volume,
+not separated (F-1.3.6).
 
 **This does not generalise across katas.** A replication on
 `sphinx-score-example-mapping` (n=3 per route, same workflow, default profile)
@@ -130,14 +136,14 @@ Median 10 vs 8 cycles and 7 vs 5 refactorings against both Requesty cells, which
 are identical to each other on both counts. In the first eight runs the
 separation was absolute; the fifth replicate broke that and the ranges now
 overlap (cycles 8–9 vs 8–11, refactorings 3–6 vs 5–9), so only the medians
-separate. Weakest of the findings, but the reasoning cell does confirm it tracks
-the route rather than thinking effort.
+separate. Weakest of the findings, and like F-1.3.6 it does not separate the route
+from the reasoning volume.
 
 ## F-1.3.4 — Correctness is invariant across every cell
 
 All 17 runs pass: `tests_passing` true and `verification_pct` 1.0 everywhere,
 including both feasibility smokes, `completed_within_budget` 100 %. Neither route
-nor reasoning affects whether the task gets solved — they affect speed, work
+nor reasoning volume affects whether the task gets solved — they affect speed, work
 volume and code structure.
 
 `tests_total` tracks `cycle_count` (9.8 subscription vs 8.4 Requesty mean), i.e. the

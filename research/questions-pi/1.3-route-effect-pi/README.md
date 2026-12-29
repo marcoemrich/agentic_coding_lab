@@ -7,8 +7,10 @@ factors:
     # per-run flag: the route is the pi provider, reasoning is a property of
     # the models.json entry and thus of the pi-config profile (see README).
     #
+    # reasoning "hidden" = still reasons, but returns no thinking blocks.
+    #
     #   id                             route         reasoning  profile
-    - gpt-5-6-sol-no-thinking        # requesty      off        pi-config
+    - gpt-5-6-sol-no-thinking        # requesty      hidden     pi-config
     - gpt-5-6-sol-reasoning          # requesty      ON         pi-config-reasoning
     - gpt-5-6-sol-codex-no-thinking  # oai-subscr.  ON         pi-config
     # The fourth cell (subscription route without reasoning) is NOT constructible -- the
@@ -88,17 +90,19 @@ takes the full quality metric set rather than just duration.
 
 **`--thinking off` does not suppress reasoning on the subscription route.** Both factor
 levels carry the `-no-thinking` suffix, and it was originally assumed that this
-held reasoning constant. Transcript evidence from the first ten runs shows it
-did not:
+held reasoning constant. Transcript evidence shows it did not:
 
-| Route | API | thinking blocks per run |
-|---|---|---|
-| Requesty | `openai-completions` (Chat Completions) | 0 (all 5 runs) |
-| codex | `openai-codex-responses` (Responses API) | 2667–3311 (all 5 runs) |
+| Route | API | `reasoning:` | thinking events per run | reasoning tokens per run |
+|---|---|---|---|---|
+| Requesty | `openai-completions` (Chat Completions) | `false` | 0 (all 5 runs) | 214–707 |
+| Requesty | `openai-completions` (Chat Completions) | `true` | 207–1649 | 368–1465 |
+| OpenAI subscription | `openai-codex-responses` (Responses API) | `true` | 2667–3311 (all 5 runs) | 1238–2201 |
 
-The flag sets pi's *thinking level*, it does not switch the reasoning channel
-off. On the Responses API the lowest level still reasons; on Chat Completions
-there is no reasoning channel to begin with.
+The flag sets pi's *thinking level*, it does not switch reasoning off. On the
+Responses API the lowest level still reasons. On Chat Completions pi omits the
+parameter when `models.json` says `reasoning: false`; the endpoint then reasons at
+its own default and returns no thinking blocks. **Zero thinking events is therefore
+not zero reasoning** — read the tokens (`usage.reasoning`).
 
 Reasoning is a property of the `models.json` entry, and that entry is
 **container-global per model id** — it cannot be varied per run within a batch.
@@ -106,28 +110,19 @@ Each (route, reasoning) cell therefore needs its own lab id plus its own
 pi-config profile, and a batch plan must not mix ids from different profiles.
 Same constraint class as the container-global CC routing (see CLAUDE.md).
 
-### One cell is not constructible
+### A no-reasoning cell is not constructible
 
-A `reasoning: false` declaration works on Requesty but **not** on the
-subscription route:
-
-| Route | `reasoning: false` | `reasoning: true` |
-|---|---|---|
-| Requesty | 0 blocks ✅ | 1649 blocks ✅ |
-| OpenAI subscription | **2882 blocks ❌** | 2667–3311 ✅ |
-
-The subscription-route smoke ran with a verified profile (`reasoning: false`,
+On the subscription route a smoke with a verified profile (`reasoning: false`,
 `thinkingLevelMap` removed), a verified `PI_CONFIG_DIR` and a verified API
-(`openai-codex-responses`) — and reasoned anyway, at the same volume as the
-standard runs. **The Responses API decides server-side; a client declaring the
-model cannot reason does not change that.** This is itself a finding about the
-API, not a configuration defect, and the cell is documented as unattainable
-rather than left open.
+(`openai-codex-responses`) produced 2882 thinking events, the same volume as the
+standard runs: the Responses API decides server-side. On Requesty the declaration
+only halves the reasoning tokens and hides them.
 
-The consequence for this RQ is that route and reasoning cannot be fully crossed
-for GPT-5.6 Sol. The reasoning effect is isolated on the Requesty side instead
-(`gpt-5-6-sol-no-thinking` vs `gpt-5-6-sol-reasoning`), where the switch works
-in both directions.
+The consequence for this RQ is that route and reasoning cannot be crossed for
+GPT-5.6 Sol, and that `gpt-5-6-sol-no-thinking` vs `gpt-5-6-sol-reasoning`
+compares less with more reasoning, not off with on. Because the subscription cell
+reasons most, the RQ cannot separate the route from the reasoning volume
+(F-1.3.6).
 
 ## Routing
 

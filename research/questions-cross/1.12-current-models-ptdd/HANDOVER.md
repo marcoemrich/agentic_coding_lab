@@ -134,8 +134,8 @@ finding quotes.
 They are in the README under "Confounds (binding)" and belong in any quoted
 finding. The heaviest is the route effect: `RQ-route-effect-pi` F-1.3.6 measured
 one model (GPT-5.6 Sol) at constant harness, workflow, kata and prompt across
-the two routes at `cognitive_max` 4.0 against 8.0 — and showed it is not a
-reasoning effect.
+the two routes at `cognitive_max` 4.0 against 8.0. Transport and reasoning
+volume are not separated there.
 
 **Read the commercial-against-open comparison within the Requesty route first**:
 `gemini-4-argon` against the five open-weight cells. The three subscription
