@@ -1,0 +1,299 @@
+/* ===================================================================
+   Variante: WORKSHOP — Durchführung von Workshops und Coachings.
+
+   Opt-in-Modul. Wird NICHT vom Theme geladen, sondern ausschließlich
+   vom Workshop-Template (templates/workshop/styles/index.ts). Die
+   Varianten sind bewusst voneinander getrennt: ein Deck lädt genau
+   eine davon, deshalb dürfen Kindklassen wie .n oder .t hier frei
+   verwendet werden.
+
+   Setzt auf die Pitch-Layouts des Themes auf (pitch, pitch-cover,
+   pitch-section). Präfix .ws-*, Typografie auf .slidev-layout.pitch
+   gescoped, damit sie die Theme-Defaults schlägt.
+   =================================================================== */
+
+
+/* ---------- Cover ---------- */
+.ws-cover { position: absolute; inset: 0; display: grid;
+  grid-template-columns: 1.2fr 0.8fr; align-items: center; padding: 0 4.2rem; gap: 2rem; }
+.ws-cover .eyebrow { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; margin-bottom: 1rem; }
+.slidev-layout.pitch .ws-cover h1 { font-size: 5.2rem; line-height: 0.95; letter-spacing: -0.025em; }
+.ws-cover .sub { font-size: 1.45rem; margin-top: 1.5rem; max-width: 26ch; line-height: 1.25; }
+.ws-cover .bubble { display: inline-block; background: #fff; border-radius: 28px 28px 4px 28px;
+  padding: 1.5rem 1.7rem; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
+.ws-cover .bubble strong { font-weight: 800; }
+
+/* ---------- Gemeinsame Text-Bausteine ---------- */
+.ws-eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--cc-iris); margin-bottom: 1.1rem; }
+
+/* Bühne: eine Kernaussage, vertikal zentriert im freien Raum */
+.ws-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: 1.5rem; }
+
+/* Szenario-Text (Annahme). .sm für die Arbeitspaket-Folie mit Kopfzeile */
+.slidev-layout.pitch .ws-scenario { font-size: 2.15rem; font-weight: 800; line-height: 1.3;
+  letter-spacing: -0.01em; margin: 0; max-width: 54ch; }
+.slidev-layout.pitch .ws-scenario.sm { font-size: 1.9rem; }
+
+/* Große Leitfrage / Arbeitsauftrag */
+.slidev-layout.pitch .ws-big { font-size: 2.45rem; font-weight: 800; line-height: 1.22;
+  letter-spacing: -0.015em; margin: 0; max-width: 40ch; }
+.ws-sub { margin-top: 1.6rem !important; display: flex; flex-direction: column; gap: 0.6rem; }
+.ws-sub li { position: relative; padding-left: 1.6rem; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
+.ws-sub li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 0.8rem; height: 0.8rem;
+  border-radius: 50%; background: var(--cc-green); }
+
+/* Zitat oder Kernaussage als Sprechblase */
+.ws-quote { background: var(--cc-green); border-radius: 32px 32px 32px 6px; padding: 2rem 2.4rem;
+  font-size: 2.05rem; font-weight: 800; line-height: 1.28; letter-spacing: -0.01em; max-width: 58ch; }
+
+/* ---------- Agenda ---------- */
+/* Zeitbalken: Segmentbreite proportional zur Dauer (flex = Minuten) */
+.ws-bar { display: flex; gap: 4px; margin: 0.4rem 0 1.4rem; }
+.ws-bar span { height: 2rem; border-radius: 6px; display: flex; align-items: center;
+  padding: 0 0.6rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap; overflow: hidden; }
+.ws-bar .s1 { background: var(--cc-green); }
+.ws-bar .s2 { background: var(--cc-blue); }
+.ws-bar .s3 { background: var(--cc-mint); }
+.ws-bar .s4 { background: var(--cc-yellow); }
+.ws-bar .s5 { background: var(--cc-iris-100); }
+
+.ws-agenda { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2rem; }
+.ws-agenda .row { display: grid; grid-template-columns: 6.6rem 5.4rem 3.8rem 1.15fr 1fr;
+  align-items: center; padding: 1.05rem 0; border-bottom: 1px solid #e4e7e8; }
+.ws-agenda .row:last-child { border-bottom: 0; }
+.ws-agenda .row.head { padding: 0 0 0.4rem; border-bottom: 2px solid #000; font-size: 0.72rem;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7378; }
+.ws-agenda .t { font-size: 1.1rem; font-weight: 600; color: #3a444d; font-variant-numeric: tabular-nums; }
+.ws-agenda .d { justify-self: start; font-size: 0.78rem; font-weight: 800; border-radius: 999px;
+  padding: 0.18rem 0.65rem; }
+.ws-agenda .no { font-size: 1.9rem; font-weight: 900; color: var(--cc-green); letter-spacing: -0.02em; line-height: 1; }
+.ws-agenda .ti { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.ws-agenda .er { font-size: 1.05rem; color: #3a444d; line-height: 1.3; }
+.ws-agenda .row:nth-child(2) .d { background: var(--cc-green); }
+.ws-agenda .row:nth-child(3) .d { background: var(--cc-blue); }
+.ws-agenda .row:nth-child(4) .d { background: var(--cc-mint); }
+.ws-agenda .row:nth-child(5) .d { background: var(--cc-yellow); }
+.ws-agenda .row:nth-child(6) .d { background: var(--cc-iris-100); }
+
+/* ---------- Masterfolie je Arbeitspaket ---------- */
+.ws-wp { position: absolute; inset: 0; padding: 2rem 3.6rem 4.4rem;
+  display: flex; flex-direction: column; gap: 1rem; }
+
+/* Fortschritt oben, Segmentbreite proportional zur Dauer (5/15/20/12/8) */
+.ws-progress { display: grid; grid-template-columns: 5fr 15fr 20fr 12fr 8fr; gap: 0.5rem; }
+.ws-progress span { border-top: 4px solid var(--cc-grey-card); padding-top: 0.4rem;
+  font-size: 0.68rem; font-weight: 600; color: #a0a7ac; letter-spacing: 0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-progress span.done { border-color: var(--cc-iris-100); color: #6b7378; }
+.ws-progress span.on { border-color: var(--cc-green); color: var(--cc-black); font-weight: 800; }
+
+.ws-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6rem;
+  margin-top: 0.3rem; }
+.ws-head .no { font-size: 4.4rem; font-weight: 900; line-height: 0.8; color: var(--cc-green);
+  letter-spacing: -0.05em; }
+.ws-head .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cc-iris); margin-bottom: 0.35rem; }
+.slidev-layout.pitch .ws-head h1 { font-size: 2.35rem; line-height: 1; letter-spacing: -0.02em; }
+.ws-time { background: var(--cc-green); border-radius: 12px 12px 4px 12px; padding: 0.55rem 1rem;
+  display: flex; align-items: baseline; gap: 0.35rem; }
+.ws-time .n { font-size: 2.1rem; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+.ws-time .u { font-size: 0.85rem; font-weight: 700; }
+
+/* ============================================================
+   Material-Folien (hinter den Arbeitspaketen)
+   ============================================================ */
+
+/* Phasenfarben, gemeinsam für Kategorien, Journey und nächste Schritte */
+.ws-c1 { --ws-c: var(--cc-green); }
+.ws-c2 { --ws-c: var(--cc-blue); }
+.ws-c3 { --ws-c: var(--cc-mint); }
+.ws-c4 { --ws-c: var(--cc-yellow); }
+.ws-c5 { --ws-c: var(--cc-iris-100); }
+
+/* Cluster-Spalten: fünf Spalten, eine Spalte = ein Cluster */
+.ws-cluster { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem;
+  align-content: center; margin: 0 0 2.2rem; }
+.ws-cluster .cat { background: var(--cc-grey-bg); border-top: 6px solid var(--ws-c); border-radius: 12px;
+  padding: 1.4rem 1.2rem 1.6rem; min-height: 17rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.ws-cluster .n { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--cc-iris); }
+.slidev-layout.pitch .ws-cluster h3 { font-size: 1.45rem; line-height: 1.12; font-weight: 900; }
+.slidev-layout.pitch .ws-cluster p { font-size: 1.12rem; line-height: 1.35; color: #3a444d; margin: 0; }
+
+/* Journey: fünf Phasen als Pfeil-Kette */
+.ws-journey { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem;
+  align-content: center; margin: 0 0 2.2rem; }
+.ws-journey .ph { display: flex; flex-direction: column; gap: 0.6rem; }
+.ws-journey .chev { background: var(--ws-c); height: 4.2rem; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 1.6rem 0 1.9rem; font-size: 1.08rem; font-weight: 900; line-height: 1.1;
+  clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%, 1.1rem 50%); }
+.ws-journey .ph:first-child .chev { padding-left: 1.1rem;
+  clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%); }
+.ws-journey .chev .n { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; opacity: 0.7; margin-bottom: 0.15rem; }
+.ws-journey .body { flex: 1; background: var(--cc-grey-bg); border-radius: 12px; padding: 1.1rem 1rem 1.3rem; margin-right: 0.5rem; }
+.slidev-layout.pitch .ws-journey .kf { font-size: 1.1rem; font-weight: 700; font-style: italic; line-height: 1.25;
+  margin: 0 0 0.9rem; min-height: 2.5em; }
+.ws-journey .lab { font-size: 0.66rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris); margin-bottom: 0.45rem; }
+.ws-journey ul { display: flex; flex-direction: column; gap: 0.4rem; margin: 0; }
+.ws-journey li { position: relative; padding-left: 0.9rem; font-size: 1rem; line-height: 1.28; }
+.ws-journey li::before { content: ""; position: absolute; left: 0; top: 0.42rem; width: 0.4rem; height: 0.4rem;
+  border-radius: 50%; background: var(--cc-iris); }
+
+/* Themenfelder 2x2 mit Beispiel-Chips */
+.ws-fields { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr;
+  gap: 1rem; align-content: center; margin: 0 0 2.2rem; }
+.ws-fields .sk { border-radius: 14px; padding: 1.5rem 1.6rem; }
+.slidev-layout.pitch .ws-fields h3 { font-size: 1.55rem; font-weight: 900; margin-bottom: 0.8rem; }
+.ws-fields .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ws-fields .chips span { background: #fff; border-radius: 999px; padding: 0.4rem 0.95rem;
+  font-size: 1.05rem; font-weight: 500; line-height: 1.25; }
+.ws-fields .sk:nth-child(1) { background: var(--cc-green-100); }
+.ws-fields .sk:nth-child(2) { background: var(--cc-blue-100); }
+.ws-fields .sk:nth-child(3) { background: var(--cc-yellow-100); }
+.ws-fields .sk:nth-child(4) { background: var(--cc-iris-100); }
+
+/* Mögliche nächste Schritte: vier Optionen nebeneinander */
+.ws-next { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  align-content: center; margin: 0 0 2.2rem; }
+.ws-next .nx { background: var(--cc-grey-bg); border-radius: 14px; padding: 1.6rem 1.5rem 1.9rem; min-height: 19rem;
+  display: flex; flex-direction: column; gap: 0.7rem; }
+.ws-next .n { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--ws-c);
+  display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 900; }
+.slidev-layout.pitch .ws-next h3 { font-size: 1.55rem; font-weight: 900; line-height: 1.12; margin-top: 0.3rem; }
+.slidev-layout.pitch .ws-next p { font-size: 1.15rem; line-height: 1.38; color: #3a444d; margin: 0; }
+
+/* ============================================================
+   Matrix-Folien (Mapping + Kurzbeschreibung)
+   ============================================================ */
+
+/* Marker: .on = Schwerpunkt (voll), .part = teilweise (halb gefüllt).
+   Bewusst einfarbig schwarz: in hellen Spaltenfarben wären voll/halb kaum lesbar */
+.ws-m { display: inline-block; width: 0.95rem; height: 0.95rem; border-radius: 50%;
+  border: 2px solid var(--cc-black); vertical-align: -0.12rem; margin-right: 0.45rem; flex: none; }
+.ws-m.on { background: var(--cc-black); }
+.ws-m.part { background: linear-gradient(90deg, var(--cc-black) 50%, #fff 50%); }
+
+/* Mapping-Matrix: Kandidaten x fünf Kategorien */
+.ws-map { width: 100%; border-collapse: collapse; margin-top: 0.4rem; table-layout: fixed; }
+.ws-map th { text-align: left; vertical-align: bottom; padding: 0 0.6rem 0.5rem; font-size: 0.8rem;
+  font-weight: 800; line-height: 1.15; border-bottom: 2px solid #000; }
+.ws-map th .n { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--cc-iris);
+  margin-bottom: 0.15rem; }
+.ws-map th:not(:first-child) { border-top: 5px solid var(--ws-c); padding-top: 0.45rem; }
+.ws-map td { padding: 0.55rem 0.6rem; border-bottom: 1px solid #d8dcde; font-size: 0.8rem; line-height: 1.25;
+  vertical-align: middle; }
+.ws-map tr:last-child td { border-bottom: 0; }
+.ws-map td:first-child { font-size: 1rem; font-weight: 900; line-height: 1.1; }
+.ws-map td:first-child small { display: block; font-size: 0.7rem; font-weight: 500; color: #6b7378; margin-top: 0.15rem; }
+.ws-map td.x { color: #c3c8cb; }
+.ws-map td .cell { display: flex; align-items: flex-start; }
+.ws-map th:nth-child(2), .ws-map td:nth-child(2) { --ws-c: var(--cc-green); }
+.ws-map th:nth-child(3), .ws-map td:nth-child(3) { --ws-c: var(--cc-blue); }
+.ws-map th:nth-child(4), .ws-map td:nth-child(4) { --ws-c: var(--cc-mint); }
+.ws-map th:nth-child(5), .ws-map td:nth-child(5) { --ws-c: var(--cc-yellow); }
+.ws-map th:nth-child(6), .ws-map td:nth-child(6) { --ws-c: var(--cc-iris-100); }
+.ws-legend { display: flex; align-items: center; gap: 1.2rem; margin-top: 0.9rem; font-size: 0.78rem; color: #5c6469; }
+.ws-legend span.it { display: inline-flex; align-items: center; }
+
+/* Kurzbeschreibungen: 4x2 Karten, Kopflinie = Schwerpunkt-Kategorie */
+.ws-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr;
+  gap: 0.8rem; margin: 0.2rem 0 2.2rem; }
+.ws-cards .pr { background: var(--cc-grey-bg); border-top: 5px solid var(--ws-c); border-radius: 12px;
+  padding: 0.85rem 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.slidev-layout.pitch .ws-cards h3 { font-size: 1.25rem; font-weight: 900; line-height: 1.05; }
+.ws-cards .full { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: var(--cc-iris); line-height: 1.2; }
+.ws-cards .by { font-size: 0.74rem; font-weight: 600; color: #3a444d; line-height: 1.25; }
+.slidev-layout.pitch .ws-cards p { font-size: 0.8rem; line-height: 1.32; color: #2a343c; margin: 0.15rem 0 0; }
+.ws-cards .st { margin-top: auto; align-self: flex-start; background: #fff; border-radius: 999px;
+  padding: 0.14rem 0.6rem; font-size: 0.68rem; font-weight: 700; }
+
+/* ---------- Weitere Material-Bausteine ---------- */
+
+.ws-statement { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+  gap: 1.6rem; padding-bottom: 2rem; }
+.slidev-layout.pitch .ws-statement p { font-size: 3.3rem; font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.02em; margin: 0; max-width: 28ch; }
+.ws-map-foot { display: flex; align-items: center; margin-bottom: 2.4rem; }
+.ws-stories { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
+  align-content: center; margin: 0 0 2.4rem; }
+.ws-stories .st { background: var(--cc-grey-bg); border-top: 6px solid var(--ws-c); border-radius: 12px;
+  padding: 1.1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.ws-stories .who { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cc-iris); }
+.slidev-layout.pitch .ws-stories h3 { font-size: 1.4rem; font-weight: 900; line-height: 1.1; min-height: 2.2em; }
+.ws-stories .lab { font-size: 0.64rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #6b7378; margin-top: 0.3rem; }
+.slidev-layout.pitch .ws-stories p { font-size: 0.9rem; line-height: 1.34; color: #2a343c; margin: 0; }
+.ws-stories .res { margin-top: auto; background: #fff; border-radius: 10px; padding: 0.6rem 0.75rem; }
+.slidev-layout.pitch .ws-stories .res p { font-weight: 600; color: var(--cc-black); }
+.ws-learn { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr;
+  gap: 0.85rem; margin: 0.2rem 0 2.4rem; }
+.ws-learn .lc { background: var(--cc-grey-bg); border-radius: 12px; padding: 1rem 1.15rem 1rem;
+  display: flex; flex-direction: column; gap: 0.4rem; border-left: 6px solid var(--ws-lc, var(--cc-green)); }
+.ws-learn.warn .lc { --ws-lc: var(--cc-yellow); }
+.ws-learn .n { font-size: 1.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--cc-iris); }
+.slidev-layout.pitch .ws-learn h3 { font-size: 1.22rem; font-weight: 900; line-height: 1.14; }
+.slidev-layout.pitch .ws-learn p { font-size: 0.9rem; line-height: 1.34; color: #2a343c; margin: 0; }
+.ws-learn .bel { margin-top: auto; font-size: 0.74rem; line-height: 1.3; color: #4a545c; }
+.ws-learn .bel b { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.64rem;
+  color: var(--cc-iris); margin-right: 0.35rem; }
+.ws-learn .to { font-size: 0.86rem; font-weight: 700; line-height: 1.3; background: #fff; border-radius: 8px;
+  padding: 0.4rem 0.6rem; }
+.ws-learn .to::before { content: "→ "; color: var(--cc-iris); }
+.ws-roles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem;
+  align-content: center; margin: 0 0 2.4rem; }
+.ws-roles .ro { background: var(--cc-grey-bg); border-radius: 14px; padding: 1.1rem 1rem 1.15rem;
+  display: flex; flex-direction: column; gap: 0.55rem; min-height: 21rem; }
+.ws-roles .n { width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--ws-c);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; }
+.slidev-layout.pitch .ws-roles h3 { font-size: 1.22rem; font-weight: 900; line-height: 1.12; margin-top: 0.2rem; min-height: 2.24em; }
+.slidev-layout.pitch .ws-roles p { font-size: 0.88rem; line-height: 1.34; color: #2a343c; margin: 0; }
+.ws-roles .lab { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cc-iris); margin-top: 0.3rem; }
+.ws-roles .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ws-roles .chips span { background: #fff; border-radius: 999px; padding: 0.18rem 0.6rem; font-size: 0.76rem; font-weight: 600; }
+.ws-roles .lvl { margin-top: auto; align-self: flex-start; font-size: 0.7rem; font-weight: 800;
+  border-radius: 6px; padding: 0.25rem 0.6rem; background: var(--cc-green); }
+.ws-roles .lvl.exp { background: var(--cc-black); color: #fff; }
+.ws-questions { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 1rem;
+  align-content: center; margin: 0 0 2.4rem; }
+.ws-questions .qc { border-radius: 14px; padding: 1.3rem 1.4rem; }
+.ws-questions .qc:nth-child(1) { background: var(--cc-green-100); }
+.ws-questions .qc:nth-child(2) { background: var(--cc-blue-100); }
+.ws-questions .qc:nth-child(3) { background: var(--cc-grey-bg); }
+.slidev-layout.pitch .ws-questions h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.8rem; }
+.ws-questions ul { display: flex; flex-direction: column; gap: 0.55rem; margin: 0; }
+.ws-questions li { position: relative; padding-left: 1.1rem; font-size: 1.02rem; line-height: 1.32; }
+.ws-questions li::before { content: "?"; position: absolute; left: 0; top: 0; font-weight: 900; color: var(--cc-iris); }
+.ws-questions .qc:nth-child(2) li::before { content: "»"; }
+.ws-questions .steps li::before { content: none; }
+.ws-questions .steps li { padding-left: 0; display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; align-items: baseline; }
+.ws-questions .steps .tm { font-size: 0.8rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ws-rules { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.2rem;
+  align-content: center; margin: 0 0 2.4rem; }
+.ws-rules .bx { border-radius: 14px; padding: 1.3rem 1.5rem 1.4rem; }
+.ws-rules .bx.r { background: var(--cc-green-100); }
+.ws-rules .bx.o { background: var(--cc-grey-bg); }
+.slidev-layout.pitch .ws-rules h3 { font-size: 1.35rem; font-weight: 900; margin-bottom: 0.9rem; }
+.ws-rules ul { display: flex; flex-direction: column; gap: 0.7rem; margin: 0; }
+.ws-rules .r li { position: relative; padding-left: 1.7rem; font-size: 1.05rem; line-height: 1.3; }
+.ws-rules .r li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 900; }
+.ws-rules .r li small { display: block; font-size: 0.78rem; color: #4a545c; margin-top: 0.15rem; }
+.ws-rules .o li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.8rem; align-items: baseline;
+  background: #fff; border-radius: 10px; padding: 0.6rem 0.8rem; }
+.ws-rules .o li b { font-size: 1rem; font-weight: 800; }
+.ws-rules .o li .dt { font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ws-rules .o li small { grid-column: 1 / -1; font-size: 0.8rem; color: #4a545c; line-height: 1.28; }
+.ws-table { width: 100%; border-collapse: collapse; margin-top: 0.3rem; table-layout: fixed; }
+.ws-table th { text-align: left; vertical-align: bottom; padding: 0 0.7rem 0.5rem; font-size: 0.7rem;
+  font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7378; border-bottom: 2px solid #000; }
+.ws-table td { padding: 0.62rem 0.7rem; border-bottom: 1px solid #d8dcde; font-size: 0.86rem; line-height: 1.3; vertical-align: top; }
+.ws-table tr:last-child td { border-bottom: 0; }
+.ws-table td:first-child { font-weight: 900; font-size: 0.95rem; }
+.ws-table td:first-child small { display: block; font-size: 0.7rem; font-weight: 600; color: #6b7378; margin-top: 0.1rem; }
+.ws-table tr.hi td { background: var(--cc-green-100); }
+.ws-table .k { display: inline-block; min-width: 2.2rem; text-align: center; border-radius: 6px; padding: 0.1rem 0.4rem;
+  background: var(--cc-black); color: #fff; font-size: 0.78rem; font-weight: 900; }
+.ws-note { margin-top: 0.9rem; font-size: 0.78rem; color: #5c6469; max-width: 90ch; }

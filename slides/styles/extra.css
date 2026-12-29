@@ -1,0 +1,22 @@
+/* Deck-specific additions. Brand-wide styling comes from ./theme/styles. */
+
+/* Live-Experiment: Code-Blöcke im Stream lesbar halten */
+.slidev-layout .live pre,
+.slidev-layout .live pre code,
+.slidev-layout .live .slidev-code { font-size: 16px !important; line-height: 1.45 !important; }
+
+/* Markdown-Backticks erzeugen <code> ohne .inline – sonst greift Slidevs
+   dunkler Default-Hintergrund und schwarze Schrift wird unlesbar. */
+.slidev-layout :not(pre) > code {
+  background: var(--cc-light) !important;
+  color: var(--cc-black) !important;
+  padding: 0.05em 0.35em;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+.slidev-layout table th code {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Example-Mapping-Karten größer */
+.cc .em-row .em-card { font-size: 1.3em; padding: 0.8em 1em; }
