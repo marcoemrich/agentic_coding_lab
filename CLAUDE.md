@@ -78,6 +78,10 @@ subtrees.
 
 - **Everything in this repo is written in English** — docs, findings, RQ questions, code comments, todos. The snapshot generator pulls `question:` fields and finding titles verbatim, so German in an RQ source file resurfaces in the published snapshot. Archived snapshots under `research/reports/` from before 2026-07 stay German. German workshop and kata-design material lives in the sister repo kata-builder.
 
+### Workflow names
+
+- **Always use the current lineage name of a workflow**, e.g. `exact-hybrid-v2-testlist-fix-cc`, never a former name (`v6.1-hybrid-testlist-scope-fix`) or a short form ("v6.1"). This holds for chat, tables, docs and commit messages. Former names still appear in older `metrics.json`, `runs.csv` and findings: translate them with `experiments/workflows/ALIASES.json`. Add the former name in parentheses only when it is needed to look something up in raw data.
+
 ### Git branches
 
 - **Create branches only on explicit request.** Never branch automatically, not even when HEAD is on `main`. Always commit on the current branch. If a branch seems useful, ask instead of creating one unasked.

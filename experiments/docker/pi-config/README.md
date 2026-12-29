@@ -26,6 +26,13 @@ cp ~/.pi/agent/extensions/subagent/{index.ts,agents.ts,README.md} \
    experiments/workflows/exact-coding/opus/exact-hybrid-v4-cleaned-pi/.pi/extensions/subagent/
 ```
 
+## No web extension
+
+Do not add an extension with web access (`web_fetch`, `web_search`) here or to a
+workflow's `.pi/extensions/`. Live web content changes between runs, so it would be
+an uncontrolled input that confounds the RQs. A web extension belongs only in the
+personal profile (`~/.pi/agent/extensions/`), which the batch containers do not see.
+
 ## Agent dirs are mounted read-only (hardened 2026-08-05)
 
 The parent mount has to stay `:rw` — pi creates a session directory per cwd at
