@@ -11,11 +11,11 @@ layout: cc
 
 | | Claude Code | OpenCode | pi |
 |---|---:|---:|---:|
-| Korrektheit | 0.93 | 0.88 | **0.99** |
-| Kosten pro Run | $41.09 | $22.30 | **$14.43** |
-| Tokens | 54.7 M | 34.1 M | **13.8 M** |
-| Dauer | 52 min | 40 min | **31 min** |
-| `cognitive_max` | **3.0** | 4.6 | 3.6 |
+| Korrektheit | 0.93 ± 0.12 | 0.88 ± 0.17 | **0.99** ± 0.03 |
+| Kosten pro Run | $41.09 ± 7.10 | $22.30 ± 4.64 | **$14.43** ± 2.98 |
+| Tokens | 54.7 ± 8.8 M | 34.1 ± 7.9 M | **13.8** ± 3.1 M |
+| Dauer | 52 ± 11 min | 40 ± 10 min | **31** ± 7 min |
+| `cognitive_max` | **3.0** ± 1.0 | 4.6 ± 1.3 | 3.6 ± 1.3 |
 
 <p class="note">Opus 4.8, gleicher Workflow, Claim Office, n = 5 pro Zelle.</p>
 
@@ -34,10 +34,10 @@ layout: cc
 
 | | GPT-5.6 Sol auf pi | Opus 4.8 auf Claude Code |
 |---|---:|---:|
-| Kosten pro Run | **$2.13** | $41.09 |
-| Korrektheit | **1.00** | 0.93 |
-| `cognitive_max` | 9.2 | **3.0** |
-| Smells | 15.4 | **0.0** |
+| Kosten pro Run | **$2.13** ± 0.56 | $41.09 ± 7.10 |
+| Korrektheit | **1.00** ± 0.00 | 0.93 ± 0.12 |
+| `cognitive_max` | 9.2 ± 4.3 | **3.0** ± 1.0 |
+| Smells | 15.4 ± 1.7 | **0.0** ± 0.0 |
 
 <p class="lead" v-click>Billiger heißt nicht sauberer.</p>
 

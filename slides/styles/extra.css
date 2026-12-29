@@ -18,5 +18,19 @@
   background: rgba(255, 255, 255, 0.55) !important;
 }
 
+/* „Wert ± SD“ nie umbrechen; umbrechen darf nur die Beschriftungsspalte */
+.cc table td:not(:first-child) { white-space: nowrap; }
+
+/* Breite Tabellen (fünf Spalten mit ± SD) */
+.cc .dense table { font-size: 0.6em; }
+
+/* Text-Tabellen (z. B. Metrik-Glossar) dürfen in allen Spalten umbrechen */
+.cc .textual table td { white-space: normal; }
+.cc .textual table { font-size: 0.55em; }
+
+/* Karten-Raster 4 × 2 (Metrik-Übersicht) */
+.cc .cards.grid4 { flex-wrap: wrap; }
+.cc .cards.grid4 .card { flex: 1 1 20%; min-width: 0; box-sizing: border-box; font-size: 0.56em !important; padding: 0.6em 0.7em; }
+
 /* Example-Mapping-Karten größer */
 .cc .em-row .em-card { font-size: 1.3em; padding: 0.8em 1em; }

@@ -58,7 +58,7 @@ src: ./pages/08-was-hilft.md
 ---
 
 ---
-src: ./pages/09-live-ergebnisse-quiz.md
+src: ./pages/09-live-ergebnisse.md
 ---
 
 ---

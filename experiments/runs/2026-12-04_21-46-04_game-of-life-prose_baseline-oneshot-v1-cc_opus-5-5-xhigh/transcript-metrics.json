@@ -1,0 +1,81 @@
+{
+  "wall_clock_seconds": 110.39,
+  "total_tokens": {
+    "input": 10366,
+    "output": 33210,
+    "cache_read": 1178714,
+    "cache_creation": 86267,
+    "total": 1308557
+  },
+  "context_utilization_pct": 27,
+  "context_window_tokens": 200000,
+  "context_peak_tokens": 53287,
+  "cost_usd": null,
+  "message_count": 27,
+  "tool_calls": {
+    "Bash": 8,
+    "Write": 2,
+    "Edit": 2
+  },
+  "skill_invocations": {},
+  "task_invocations": {},
+  "cycle_count": 1,
+  "predictions_correct": 0,
+  "predictions_total": 0,
+  "model_versions": [
+    "claude-opus-5-5"
+  ],
+  "subagent_token_total": 0,
+  "main_context_tokens": {
+    "input": 10366,
+    "output": 33210,
+    "cache_read": 1178714,
+    "cache_creation": 86267,
+    "total": 1308557
+  },
+  "subagent_tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_creation": 0
+  },
+  "phases": [
+    {
+      "phase": "green",
+      "tokens": 0,
+      "duration_seconds": 0.0
+    },
+    {
+      "phase": "red",
+      "tokens": 659698,
+      "duration_seconds": 38.13
+    }
+  ],
+  "phase_source": "inline-tool",
+  "phase_summary": {
+    "by_phase": {
+      "green": {
+        "count": 1,
+        "tokens": 0,
+        "duration_seconds": 0.0
+      },
+      "red": {
+        "count": 1,
+        "tokens": 659698,
+        "duration_seconds": 38.13
+      }
+    },
+    "averages": {
+      "green": {
+        "avg_tokens": 0.0,
+        "avg_duration_seconds": 0.0
+      },
+      "red": {
+        "avg_tokens": 659698.0,
+        "avg_duration_seconds": 38.13
+      }
+    },
+    "refactorings_applied": 0,
+    "tests_passed_immediately": 1
+  }
+}

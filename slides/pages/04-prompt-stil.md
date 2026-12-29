@@ -26,10 +26,10 @@ layout: cc
 
 | Modell | Prosa | User Story | Example Mapping |
 |---|---:|---:|---:|
-| Opus 4.7 | 0.21 | 0.28 | **0.97** |
-| Opus 4.6 | 0.23 | 0.18 | **0.87** |
-| Sonnet 4.6 | 0.23 | 0.17 | **0.71** |
-| Haiku 4.5 | 0.00 | 0.00 | 0.00 |
+| Opus 4.7 | 0.21 ± 0.06 | 0.28 ± 0.11 | **0.97** ± 0.09 |
+| Opus 4.6 | 0.23 ± 0.10 | 0.18 ± 0.15 | **0.87** ± 0.30 |
+| Sonnet 4.6 | 0.23 ± 0.06 | 0.17 ± 0.08 | **0.71** ± 0.18 |
+| Haiku 4.5 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 |
 
 <p class="note">Korrektheit gegen die externe Suite, Claim Office, ohne Thinking, n ≥ 5 pro Zelle.</p>
 
