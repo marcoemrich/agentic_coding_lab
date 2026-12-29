@@ -14,7 +14,12 @@
 
 set -euo pipefail
 
-# Model configurations: name|cli_model|thinking_enabled
+# Model configurations: name|cli_model|thinking_enabled[|effort]
+# effort (optional, Claude Code only): passed as `claude --effort <level>`
+# (low|medium|high|xhigh|max). Without it the CLI uses `effortLevel` from the
+# container's claude-config/settings.json, which is "medium" — so every cell
+# without a 4th field is a medium-effort cell. The effort is part of the cell
+# label (e.g. opus-5-5-xhigh), never mixed into an existing label.
 # cli_model is the explicit Claude API ID (not the short alias like
 # `opus`/`sonnet`), since the short aliases currently resolve to legacy
 # versions (`opus` -> claude-opus-4-6, not 4.7). Pinning the full ID
@@ -83,6 +88,12 @@ MODEL_CONFIGS=(
     # caveat in RQ-current-models-ptdd rather than defined away.
     "fable-5-2|claude-fable-5-2[1m]|true"
     "fable-5-2-no-thinking|claude-fable-5-2[1m]|false"
+    # Explicit effort cells (RQ-opus55-xhigh-vs-fable52-high). Same model and
+    # route as opus-5-5 / fable-5-2 above, but `--effort` overrides the
+    # container default (medium). Separate labels, separate cells: never merge
+    # them with the medium-effort cells via `any:`.
+    "opus-5-5-xhigh|claude-opus-5-5|true|xhigh"
+    "fable-5-2-high|claude-fable-5-2[1m]|true|high"
     # sonnet-5-native: native like opus-5/fable-5 (bare claude-* -> OAuth bypass,
     # subscription). The bare name `sonnet-5` is NOT free -- it belongs to the
     # pi/Requesty route (vertex/claude-sonnet-5@eu) further down, and 15 runs
@@ -582,10 +593,11 @@ json_array() { jq -cn '$ARGS.positional' --args -- "$@"; }
 #   env                   non-secret environment for the harness
 resolve() {
     local harness="$1" model_name="$2" run_dir="$3"
-    local cfg cli_model thinking route env='{}' argv nudge=null
+    local cfg cli_model thinking effort route env='{}' argv nudge=null
     cfg="$(lookup_model_config "$model_name")" || { echo "unknown model: $model_name" >&2; return 2; }
     cli_model=$(echo "$cfg" | cut -d'|' -f2)
     thinking=$(echo "$cfg" | cut -d'|' -f3)
+    effort=$(echo "$cfg" | cut -d'|' -f4)
 
     case "$harness" in
     pi)
@@ -642,7 +654,9 @@ resolve() {
         # WebSearch runs on the provider's side and would bypass the network
         # allowlist, so it is removed from the tool set rather than blocked.
         local cc_cmd=(claude --dangerously-skip-permissions --strict-mcp-config
-                      --disallowedTools "WebSearch,WebFetch" --model "$cli_model" --print)
+                      --disallowedTools "WebSearch,WebFetch" --model "$cli_model")
+        [ -n "$effort" ] && cc_cmd+=(--effort "$effort")
+        cc_cmd+=(--print)
         argv=$(json_array "${cc_cmd[@]}" "$CC_PROMPT")
         nudge=$(json_array "${cc_cmd[@]}" "$NUDGE_PROMPT")
         ;;
@@ -650,8 +664,10 @@ resolve() {
     esac
 
     jq -cn --arg cli_model "$cli_model" --argjson thinking "$thinking" --arg route "$route" \
+        --arg effort "$effort" \
         --argjson env "$env" --argjson argv "$argv" --argjson nudge "$nudge" \
         '{cli_model: $cli_model, thinking: $thinking, route: $route, env: $env,
+          effort: (if $effort == "" then null else $effort end),
           argv: $argv, nudge_argv: $nudge}'
 }
 

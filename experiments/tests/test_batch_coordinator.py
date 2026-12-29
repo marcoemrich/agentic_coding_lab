@@ -266,6 +266,16 @@ def test_resolver_routes():
             resolve(harness, model)
 
 
+def test_an_effort_cell_passes_its_level_and_other_cells_do_not():
+    high = coord.resolve_command("claude", "opus-5-5-xhigh", "/x")
+    default = coord.resolve_command("claude", "opus-5-5", "/x")
+
+    assert high["effort"] == "xhigh"
+    assert high["argv"][high["argv"].index("--effort") + 1] == "xhigh"
+    assert default["effort"] is None
+    assert "--effort" not in default["argv"]
+
+
 @pytest.mark.parametrize("bad", ["../runs", "a/b", ".hidden", "a b"])
 def test_plan_names_cannot_leave_their_directory(bad):
     with pytest.raises(coord.SetupProblem, match="invalid name"):

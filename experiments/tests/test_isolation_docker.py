@@ -118,7 +118,7 @@ def run_agents(lab, tmp_path, monkeypatch):
     def start(*sources, stack="typescript-vitest", nudge=None, jobs=1):
         argvs = [["python3", "-c", s] for s in sources]
         monkeypatch.setattr(coord, "resolve_command", lambda *_: {
-            "cli_model": "fake", "thinking": False, "route": "fake", "env": {"PI_INHERIT_MODEL": "x"},
+            "cli_model": "fake", "thinking": False, "effort": None, "route": "fake", "env": {"PI_INHERIT_MODEL": "x"},
             "argv": argvs[0], "nudge_argv": ["python3", "-c", nudge] if nudge else None})
 
         def access(job, command, home, _owner):

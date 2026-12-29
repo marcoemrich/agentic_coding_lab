@@ -636,6 +636,7 @@ def analyze(run_dir: Path, owner: str) -> int:
 
 
 COORDINATOR_FIELDS = ("kata", "workflow", "model", "stack", "cli_model", "harness_version", "thinking",
+                      "effort",
                       "started_at", "ended_at", "duration_seconds", "batch_run", "plan_file",
                       "run_status", "tcr", "isolation")
 
@@ -743,7 +744,7 @@ class Shard:
         run.metrics = {
             "kata": job.kata, "workflow": job.workflow, "model": job.model, "stack": job.stack,
             "cli_model": command["cli_model"], "harness_version": self.batch.versions[job.harness],
-            "thinking": command["thinking"], "started_at": now(), "ended_at": None,
+            "thinking": command["thinking"], "effort": command["effort"], "started_at": now(), "ended_at": None,
             "duration_seconds": None, "batch_run": True, "plan_file": f"{self.plan}.json",
         }
         started = time.monotonic()
