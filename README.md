@@ -304,9 +304,17 @@ Under the pi harness with Requesty routing, whether a model reasons is **not** s
 - **Reasoning is confounded with the model.** In any pi model comparison the reasoning state rides along with the model identity. Document it per model in the RQ README and read model differences with it in view — "always reasons" (`glm-5-2`, `kimi-k2-7`, `minimax-m3`) vs. "never reasons" (`sonnet-5`, `deepseek-v4-pro`, `qwen3-235b`, `gpt-5-6-*`).
 - **Verify, do not assume.** `"reasoning": true` in `models.json` advertises a capability; it does not mean the state is settable, and it does not even mean the model reasons. Check the run itself:
   ```bash
-  grep -c '"thinking":"' run.log                                 # thinking blocks
-  grep -oE '"reasoning":[0-9]+' run.log | grep -v ':0' | wc -l   # nonzero reasoning events
+  jq -nc '[inputs | select(.type == "message_end" and .message.role == "assistant") | .message]
+    | {turns: length,
+       thinking_blocks: ([.[].content[]? | select(.type == "thinking")] | length),
+       reasoning_tokens: (map(.usage.reasoning // 0) | add)}' \
+    experiments/runs/<run>/transcript-pi.jsonl
   ```
+  The model reasoned if **either** count is above 0. Read both, because some routes fill only one: Kimi K3 returns thinking blocks but no token count, `gpt-5-6-sol` a token count but no blocks. Two sources that look right and are not:
+  - `run.log`: after a successful analysis a log above 1 MiB is cut to its last 500 lines, so a count there covers only the end of the run.
+  - `thinking_delta` events in the transcript: newer transcripts no longer contain them, so the count is 0 for every model.
+
+  The transcript is not in Git, so this works only on a machine that still has it.
 - A trivial prompt makes every model look non-reasoning. Probe with a task that actually demands reasoning, otherwise the measurement is an artifact.
 
 ### Timeouts and aborted runs

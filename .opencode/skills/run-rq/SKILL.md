@@ -33,6 +33,10 @@ End-to-end orchestration for advancing a single research question (RQ) in this l
   On no match → ask the user. On multiple → take the first and inform the user. Pass `"$RQ_DIR"` to all scripts below (they accept any path and write outputs to the dir).
 - Mandatory frontmatter fields: `id, question, factors, controls, outcomes, min_replicates, status`.
 - Methodology constraint: `baseline-oneshot-*` / `baseline-iterative-*` only with `prompt: prose` or `prompt: detailed-spec`; every other arm with all styles. If `factors.workflow_x_prompt` exists, no additional `factors.workflow` / `controls.workflow` is allowed.
+- **Cross-harness RQs** (same model on CC, pi, cursor, …): use the paired factor `model_x_workflow`, a list of `{model: …, workflow: …}` entries, not `factors.workflow` alone (that aborts with `cell missing 'model'`). Model and harness are coupled bundles, because the harness is encoded in the workflow suffix, not an independent cross product.
+  - Each entry's `model` and `workflow` may itself be `{any: [...]}`, to collapse equivalent spellings into one cell, e.g. `model: {any: [opus-4-8-requesty, opus-4-8]}`. The workflow side keeps the CC and pi cells apart even when both match the same model ID.
+  - If the harnesses run different workflow lines, name that as a caveat: the line cannot be separated from the harness effect.
+  - Do not end a frontmatter comment with `---`: `parse_frontmatter` cuts the block there and the factors come out as `null`.
 - Active katas: `game-of-life`, `mars-rover`, `claim-office`. `controls.kata_base` must be from this set.
 - Model IDs are **lab-variant IDs** (`opus-4-7`, `opus-4-7-no-thinking`, `opus-4-6-portkey`, `opus-4-6-portkey-no-thinking`, `sonnet-4-6`, `sonnet-4-6-no-thinking`, `sonnet-4-6-portkey`, `sonnet-4-6-portkey-no-thinking`, `haiku-4-5`, `haiku-4-5-no-thinking`, `haiku-4-5-portkey`, `haiku-4-5-portkey-no-thinking`). The `-portkey` suffix marks models routed via the Portkey gateway.
 - Aggregation is query-based: ALL runs in `experiments/runs/` matching the selector query count — regardless of which batch produced them.
