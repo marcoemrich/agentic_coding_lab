@@ -1,5 +1,8 @@
 # TODOs and Ideas - In-Box
 
+* Move `slides/` (My Coding Zone live stream, including the codecentric Slidev theme)
+  out of this repo to a better place (2026-12-29).
+
 * RQ-ptdd-v12-refactor: validate a mutation policy for TypeScript implementations housed entirely in `src/cli.ts`. Recheck all five Astra isolated runs and matched controls under the same policy; only two isolated runs are measurable under the adapter exclusion.
 * RQ-models-ptdd-v12: detect Vitest reporter overrides on targeted Red checks (Sol 6.2, `2026-12-23_14-51-28`). Verify the chain captures the failing check before treating zero closed cycles as a workflow result.
 
