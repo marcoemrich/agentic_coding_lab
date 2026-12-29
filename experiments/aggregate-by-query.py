@@ -137,7 +137,8 @@ def parse_frontmatter(md_path: Path) -> dict:
     text = md_path.read_text()
     if not text.startswith("---\n"):
         raise SystemExit(f"{md_path}: no YAML frontmatter (must start with ---)")
-    _, fm, _body = text.split("---\n", 2)
+    # Only a line that is exactly `---` ends the block; a comment may end in dashes.
+    _, fm, _body = re.split(r"^---\n", text, maxsplit=2, flags=re.MULTILINE)
     return yaml.safe_load(fm)
 
 

@@ -87,6 +87,12 @@ SRC_NAME=$(grep -E '\*\*Default for correctness-critical work' \
            | sed -E 's/.*`([^`]+)`.*/\1/')
 ```
 
+**These sentences are parser anchors.** Rewording or translating either one in the
+two documents breaks the export, and nothing in them points back here. After any
+edit to those lines, run the resolver again and check that it names an existing
+workflow. Keep exactly one backtick-quoted name on the line. The skill exists in
+`.claude/skills/` and `.opencode/skills/`; change both.
+
 The first backtick-quoted workflow name on that line is the recommendation.
 Verify the directory exists:
 

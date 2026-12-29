@@ -119,6 +119,19 @@ Two gotchas:
    If the token expires mid-batch, the affected runs die on auth, not on a
    rate limit — the built-in backoff will not rescue them.
 
+3. **A plan change invalidates the token on the server, but `expires` still looks
+   valid.** The coordinator refreshes the login only when `expires` is near, so runs
+   die on auth. Set `openai-codex.expires` to `1` in `agent/auth.json` (not `0`,
+   which the coordinator rejects as a missing login); the next batch then refreshes
+   it. Seen on OpenCode with its own login, not yet tested through the coordinator.
+
+OpenCode uses the same login (since 2026-12-23). Before an OpenCode batch, check the
+login and the remaining subscription quota. Add `forceReasoning: true` to a new
+model's entry in the workflow's `opencode.json`, otherwise `reasoningEffort` is
+dropped silently. After the batch, `subagent_sessions.counted` must equal
+`subagent_sessions.expected`. When logging in through a container, start it without
+a TTY (`docker run -d`): a stray key press aborts the login.
+
 **Caveat for cross-route comparisons:** the two entries are not only routed
 differently, they are also declared differently — the Requesty entry carries
 `reasoning: false`, the codex entry `reasoning: true`. Pin `--thinking off`
